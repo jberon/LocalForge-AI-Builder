@@ -179,27 +179,8 @@ class RuntimeExecutionService extends BaseService {
       return desc;
     }).join("\n");
 
-    const fixPrompt = `You are fixing runtime errors in a React application. The code was generated and is running in a browser preview, but it has runtime errors.
-
-## Runtime Errors Detected
-${errorSummary}
-
-## Current Code
-\`\`\`jsx
-${code}
-\`\`\`
-
-## Instructions
-1. Analyze each runtime error carefully
-2. Fix ONLY the issues causing these specific errors
-3. Do NOT change unrelated code
-4. Return the COMPLETE fixed code (not just the changed parts)
-5. If an error is about a missing import, add the import
-6. If an error is about undefined variables/functions, define them or fix the reference
-7. If an error is about incorrect JSX, fix the JSX syntax
-8. Wrap the code in a single code fence
-
-Output ONLY the fixed code, no explanations.`;
+    const { buildRuntimeFixSystemPrompt, buildRuntimeFixUserPrompt } = await import("../prompts/runtime-execution");
+    const fixPrompt = buildRuntimeFixSystemPrompt(code, errorSummary);
 
     sse.write({ type: "status", message: `Analyzing ${errors.length} runtime error(s)...` });
 
@@ -212,7 +193,7 @@ Output ONLY the fixed code, no explanations.`;
         model: isCloud ? "gpt-4o-mini" : (settings?.model || "local-model"),
         messages: [
           { role: "system", content: fixPrompt },
-          { role: "user", content: `Fix the ${errors.length} runtime error(s) listed above. Return the complete fixed code.` },
+          { role: "user", content: buildRuntimeFixUserPrompt(errors.length) },
         ],
         temperature: 0.2,
         max_tokens: LLM_DEFAULTS.maxTokens.quickApp,

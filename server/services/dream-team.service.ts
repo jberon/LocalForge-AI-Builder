@@ -15,7 +15,14 @@ import { eq, desc } from "drizzle-orm";
 import { streamCompletion } from "../llm-client";
 import { safeParseJSON } from "./orchestrator/json-parser";
 import { llmSpecialistAnalysisSchema, llmBusinessCaseSchema } from "../lib/llm-response-schemas";
-import { SPECIALIST_CREATION_PROMPT, BUSINESS_CASE_PROMPT, README_PROMPT } from "../prompts/dream-team";
+import {
+  SPECIALIST_CREATION_PROMPT,
+  BUSINESS_CASE_PROMPT,
+  README_PROMPT,
+  TEAM_COMPOSITION_ANALYST_SYSTEM,
+  MARTY_PERSONA_SYSTEM,
+  MARTIN_PERSONA_SYSTEM,
+} from "../prompts/dream-team";
 import { logger } from "../lib/logger";
 
 export interface DreamTeamConfig {
@@ -131,7 +138,7 @@ export class DreamTeamService {
           temperature: this.config.temperature || 0.3,
         },
         {
-          systemPrompt: "You are a team composition analyst.",
+          systemPrompt: TEAM_COMPOSITION_ANALYST_SYSTEM,
           messages: [{ role: "user", content: prompt }],
           maxTokens: 2000,
           onChunk: onThinking,
@@ -233,7 +240,7 @@ export class DreamTeamService {
           temperature: this.config.temperature || 0.4,
         },
         {
-          systemPrompt: "You are Marty Cagan, the Product Visionary. Channel your philosophy from 'Inspired' and 'Empowered'. Focus on outcomes, customer problems, and empowered teams.",
+          systemPrompt: MARTY_PERSONA_SYSTEM,
           messages: [{ role: "user", content: prompt }],
           maxTokens: 3000,
           onChunk: onThinking,
@@ -362,7 +369,7 @@ export class DreamTeamService {
           temperature: 0.5,
         },
         {
-          systemPrompt: "You are Martin Fowler, Chief Architect. Champion clean code, refactoring, and maintainable architecture. Write code for humans first.",
+          systemPrompt: MARTIN_PERSONA_SYSTEM,
           messages: [{ role: "user", content: prompt }],
           maxTokens: 2000,
           onChunk: onThinking,

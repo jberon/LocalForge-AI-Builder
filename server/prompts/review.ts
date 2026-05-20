@@ -43,4 +43,21 @@ RULES:
 5. When autoFixAvailable is true, the suggestion field MUST contain the corrected code
 6. Return ONLY valid JSON. No markdown, no explanations outside the JSON.`;
 
+export function buildReviewUserPrompt(params: {
+  truncatedCode: string;
+  projectName: string;
+  projectDescription: string | null | undefined;
+}): string {
+  return `Review this React application code:\n\n\`\`\`jsx\n${params.truncatedCode}\n\`\`\`\n\nProject name: ${params.projectName}\nProject description: ${params.projectDescription || "N/A"}`;
+}
+
+export function buildReviewAutofixUserPrompt(params: {
+  title: string;
+  description: string;
+  suggestion: string;
+  originalCode: string;
+}): string {
+  return `ISSUE: ${params.title}\n${params.description}\n\nSUGGESTED FIX: ${params.suggestion}\n\nORIGINAL CODE:\n${params.originalCode}`;
+}
+
 export const REVIEW_AUTOFIX_SYSTEM_PROMPT = `You are a code fixer. Apply the suggested fix to the code. Return ONLY the complete fixed code, no explanations, no markdown fencing.`;

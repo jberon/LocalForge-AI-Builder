@@ -43,6 +43,7 @@ import {
   PROMPT_ENHANCEMENT_SYSTEM,
   ERROR_FIX_SYSTEM,
   REFINEMENT_SYSTEM,
+  buildErrorFixUserPrompt,
 } from "../prompts/generation";
 
 const router = Router();
@@ -305,7 +306,7 @@ router.post("/fix-code", llmRateLimiter, asyncHandler(async (req, res) => {
     model: isCloud ? (settings.model || "gpt-4o-mini") : (settings.model || "local-model"),
     messages: [
       { role: "system", content: ERROR_FIX_SYSTEM },
-      { role: "user", content: `BROKEN CODE:\n\`\`\`jsx\n${code}\n\`\`\`\n\nERRORS:\n${errors.join("\n")}` },
+      { role: "user", content: buildErrorFixUserPrompt(code, errors) },
     ],
     temperature: LLM_DEFAULTS.temperature.deterministic,
     max_tokens: LLM_DEFAULTS.maxTokens.quickApp,

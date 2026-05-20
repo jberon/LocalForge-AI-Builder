@@ -9,6 +9,7 @@ import { LLM } from "../lib/constants";
 import { safeParseJSON } from "../services/orchestrator/json-parser";
 import { llmDiscussionMessagesSchema } from "../lib/llm-response-schemas";
 import { DISCUSSION_SIMULATION_SYSTEM } from "../prompts/assistants";
+import { buildDreamTeamDiscussionUser } from "../prompts/dream-team";
 import { createSSEConnection } from "../lib/sse";
 import { dreamTeamRateLimit } from "../middleware/rate-limiter";
 
@@ -294,7 +295,7 @@ router.post("/discuss", dreamTeamRateLimit, asyncHandler(async (req, res) => {
     model: "",
     messages: [
       { role: "system", content: systemPrompt },
-      { role: "user", content: `TOPIC: ${topic}\n\nCONTEXT: ${context}\n\nPlease begin the discussion.` }
+      { role: "user", content: buildDreamTeamDiscussionUser(topic, context) }
     ],
     temperature: temperature ?? 0.7,
     max_tokens: config.maxTokens,

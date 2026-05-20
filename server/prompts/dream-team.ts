@@ -124,3 +124,13 @@ Structure it like this:
 9. **Contributing** — How to set up dev environment and submit changes
 
 Write clean, professional markdown. No JSON wrapper. Just the README.`;
+
+export const TEAM_COMPOSITION_ANALYST_SYSTEM = "You are a team composition analyst.";
+
+export const MARTY_PERSONA_SYSTEM = "You are Marty Cagan, the Product Visionary. Channel your philosophy from 'Inspired' and 'Empowered'. Focus on outcomes, customer problems, and empowered teams.";
+
+export const MARTIN_PERSONA_SYSTEM = "You are Martin Fowler, Chief Architect. Champion clean code, refactoring, and maintainable architecture. Write code for humans first.";
+
+export function buildDreamTeamDiscussionUser(topic: string, context: string): string {
+  return `TOPIC: ${topic}\n\nCONTEXT: ${context}\n\nPlease begin the discussion.`;
+}

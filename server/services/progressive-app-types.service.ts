@@ -1,5 +1,10 @@
 import { BaseService } from "../lib/base-service";
 import { lazyService } from "../lib/lazy-service";
+import {
+  APP_TYPE_COMPONENT_SYSTEM_PROMPT,
+  APP_TYPE_PAGE_SYSTEM_PROMPT,
+  APP_TYPE_APP_SYSTEM_PROMPT,
+} from "../prompts/app-types";
 
 type AppType = "component" | "page" | "app";
 
@@ -32,7 +37,7 @@ const APP_TYPE_CONFIGS: Record<AppType, AppTypeConfig> = {
     description: "Single React component with inline styling",
     features: ["Single file output", "Inline styles or Tailwind", "Self-contained state", "CDN preview"],
     scaffoldFiles: [],
-    systemPromptAddition: `Generate a single, self-contained React component. Include all state management, event handlers, and styling within one file. The component should render into a #root element using ReactDOM.createRoot or ReactDOM.render. Use Tailwind CSS for styling. Do NOT use import/export statements - keep everything in one file as a script.`,
+    systemPromptAddition: APP_TYPE_COMPONENT_SYSTEM_PROMPT,
   },
   page: {
     type: "page",
@@ -40,12 +45,7 @@ const APP_TYPE_CONFIGS: Record<AppType, AppTypeConfig> = {
     description: "Multi-section page with composed components",
     features: ["Multiple composed components", "Shared state", "Section-based layout", "Internal navigation"],
     scaffoldFiles: [],
-    systemPromptAddition: `Generate a complete page with multiple React components composed together. Define each component as a named function, then compose them in a main App component. Include:
-- A layout structure (header, main content, footer as appropriate)
-- Shared state between components using React.useState at the App level
-- Props passed down to child components
-- Consistent styling with Tailwind CSS
-Render the App into #root. Keep everything in one file.`,
+    systemPromptAddition: APP_TYPE_PAGE_SYSTEM_PROMPT,
   },
   app: {
     type: "app",
@@ -57,15 +57,7 @@ Render the App into #root. Keep everything in one file.`,
       { path: "src/pages/Home.tsx", template: "page", required: true },
       { path: "src/components/Layout.tsx", template: "layout", required: true },
     ],
-    systemPromptAddition: `Generate a multi-page React application. Structure the code as follows:
-1. Define a simple hash-based router at the top (no external router library needed)
-2. Create multiple page components (Home, and others as needed)
-3. Create a shared Layout component with navigation
-4. Implement global state management using React.useState or useReducer at the App level
-5. Add a mock data layer for any data the app needs
-6. Include consistent Tailwind CSS styling throughout
-7. Handle navigation between pages using the hash router
-Structure: Router -> Layout -> Pages -> Components. Render into #root. Keep everything in one file but clearly separate each component with comments.`,
+    systemPromptAddition: APP_TYPE_APP_SYSTEM_PROMPT,
   },
 };
 

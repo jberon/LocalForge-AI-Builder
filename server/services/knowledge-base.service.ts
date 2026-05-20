@@ -7,6 +7,14 @@ import { logger } from "../lib/logger";
 import { getErrorMessage } from "../lib/errors";
 import { safeParseJSON } from "./orchestrator/json-parser";
 import { llmTopicSuggestionsSchema, llmSearchQueriesSchema, llmKBProcessedEntriesSchema } from "../lib/llm-response-schemas";
+import {
+  KB_TOPIC_SUGGESTION_SYSTEM,
+  KB_RESULT_ANALYST_SYSTEM,
+  buildKBTopicSuggestionUser,
+  buildKBSearchQueriesSystem,
+  buildKBSearchQueriesUser,
+  buildKBResultAnalystUser,
+} from "../prompts/knowledge-base";
 import type { KnowledgeBase, KBResearchEntry } from "@shared/schema";
 
 interface SSEWriter {
@@ -140,11 +148,15 @@ class KnowledgeBaseService extends BaseService {
         messages: [
           {
             role: "system",
-            content: "You are a research planning assistant. Given a project description, suggest 8-12 focused research topics that would provide valuable knowledge for building this application. Return ONLY a JSON array of topic strings, no explanation.",
+            content: KB_TOPIC_SUGGESTION_SYSTEM,
           },
           {
             role: "user",
-            content: `Project: ${project.name}\nDescription: ${project.description || "No description"}\n\nExisting code: ${project.generatedCode ? "Yes" : "No"}\n\nSuggest research topics:`,
+            content: buildKBTopicSuggestionUser({
+              projectName: project.name,
+              projectDescription: project.description,
+              hasCode: !!project.generatedCode,
+            }),
           },
         ],
       });
@@ -336,11 +348,15 @@ class KnowledgeBaseService extends BaseService {
         messages: [
           {
             role: "system",
-            content: `Generate ${count} specific web search queries to research the given topic for a software project. Return ONLY a JSON array of search query strings. Make queries specific and actionable.`,
+            content: buildKBSearchQueriesSystem(count),
           },
           {
             role: "user",
-            content: `Project: ${project.name}\nDescription: ${project.description || "Web application"}\nTopic: ${topic}`,
+            content: buildKBSearchQueriesUser({
+              projectName: project.name,
+              projectDescription: project.description,
+              topic,
+            }),
           },
         ],
       });
@@ -401,19 +417,11 @@ class KnowledgeBaseService extends BaseService {
         messages: [
           {
             role: "system",
-            content: `You are a research analyst. Extract structured knowledge from search results about a given topic. For each useful result, create a knowledge entry with:
-- title: A clear, concise title
-- content: Detailed extracted knowledge (2-4 paragraphs of actionable information)
-- summary: One sentence summary
-- category: One of [best-practices, architecture, ui-ux, performance, security, api-design, testing, seo, market-research, documentation, tooling, accessibility]
-- tags: Array of 3-5 relevant tags
-- relevanceScore: 1-100 how relevant this is for the project
-
-Return a JSON array of objects with these fields. Only include results with genuinely useful information.`,
+            content: KB_RESULT_ANALYST_SYSTEM,
           },
           {
             role: "user",
-            content: `Topic: ${topic}\n\nSearch Results:\n${searchContext}`,
+            content: buildKBResultAnalystUser(topic, searchContext),
           },
         ],
       });

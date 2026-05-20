@@ -165,6 +165,14 @@ Respond with the JSON plan only.`;
 
 export type PromptPolishDimension = "concise" | "logical" | "explicit" | "adaptive" | "reflective";
 
+export function buildErrorFixUserPrompt(code: string, errors: string[]): string {
+  return `BROKEN CODE:\n\`\`\`jsx\n${code}\n\`\`\`\n\nERRORS:\n${errors.join("\n")}`;
+}
+
+export function buildPlanRequestUserPrompt(prompt: string): string {
+  return `Create an implementation plan for: ${prompt}`;
+}
+
 export function buildPromptPolishSystem(weakDimensions: PromptPolishDimension[]): string {
   const dimensionGuidance = weakDimensions.map(d => {
     switch (d) {

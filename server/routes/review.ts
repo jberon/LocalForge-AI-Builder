@@ -8,7 +8,12 @@ import type { ReviewFinding } from "@shared/schema";
 import { safeParseJSON } from "../services/orchestrator/json-parser";
 import { llmCodeReviewResponseSchema } from "../lib/llm-response-schemas";
 import { randomUUID } from "crypto";
-import { REVIEW_SYSTEM_PROMPT, REVIEW_AUTOFIX_SYSTEM_PROMPT } from "../prompts/review";
+import {
+  REVIEW_SYSTEM_PROMPT,
+  REVIEW_AUTOFIX_SYSTEM_PROMPT,
+  buildReviewUserPrompt,
+  buildReviewAutofixUserPrompt,
+} from "../prompts/review";
 
 const router = Router();
 
@@ -63,7 +68,11 @@ router.post("/:id/review", asyncHandler(async (req, res) => {
         { role: "system", content: REVIEW_SYSTEM_PROMPT },
         {
           role: "user",
-          content: `Review this React application code:\n\n\`\`\`jsx\n${truncatedCode}\n\`\`\`\n\nProject name: ${project.name}\nProject description: ${project.description || "N/A"}`,
+          content: buildReviewUserPrompt({
+            truncatedCode,
+            projectName: project.name,
+            projectDescription: project.description,
+          }),
         },
       ],
       max_completion_tokens: 4096,
@@ -198,7 +207,12 @@ router.post("/:id/review/:reviewId/autofix", asyncHandler(async (req, res) => {
       },
       {
         role: "user",
-        content: `ISSUE: ${finding.title}\n${finding.description}\n\nSUGGESTED FIX: ${finding.suggestion}\n\nORIGINAL CODE:\n${project.generatedCode}`,
+        content: buildReviewAutofixUserPrompt({
+          title: finding.title,
+          description: finding.description,
+          suggestion: finding.suggestion,
+          originalCode: project.generatedCode,
+        }),
       },
     ],
     max_completion_tokens: 8192,

@@ -262,7 +262,12 @@ export {
   DIAGNOSIS_PROMPT,
   REVIEW_PROMPT,
 } from "./orchestrator";
-export { REVIEW_SYSTEM_PROMPT, REVIEW_AUTOFIX_SYSTEM_PROMPT } from "./review";
+export {
+  REVIEW_SYSTEM_PROMPT,
+  REVIEW_AUTOFIX_SYSTEM_PROMPT,
+  buildReviewUserPrompt,
+  buildReviewAutofixUserPrompt,
+} from "./review";
 export {
   CODE_GENERATION_SYSTEM,
   PROMPT_ENHANCEMENT_SYSTEM,
@@ -271,10 +276,55 @@ export {
   ERROR_FIX_SYSTEM_DETAILED,
   SIMPLE_PLANNING_SYSTEM,
   buildPromptPolishSystem,
+  buildErrorFixUserPrompt,
+  buildPlanRequestUserPrompt,
   type PromptPolishDimension,
 } from "./generation";
 export { ASSIST_PROMPTS } from "./assistants";
-export { SPECIALIST_CREATION_PROMPT, BUSINESS_CASE_PROMPT, README_PROMPT } from "./dream-team";
+export {
+  SPECIALIST_CREATION_PROMPT,
+  BUSINESS_CASE_PROMPT,
+  README_PROMPT,
+  TEAM_COMPOSITION_ANALYST_SYSTEM,
+  MARTY_PERSONA_SYSTEM,
+  MARTIN_PERSONA_SYSTEM,
+  buildDreamTeamDiscussionUser,
+} from "./dream-team";
+export {
+  PLANNER_DESIGN_MODE_INSTRUCTIONS,
+  PLANNER_REVIEW_MODE_INSTRUCTIONS,
+  PLANNER_REASONING_INSTRUCTIONS,
+  PLANNER_DEFAULT_INSTRUCTIONS,
+  BUILDER_CODING_INSTRUCTIONS,
+  BUILDER_DEFAULT_INSTRUCTIONS,
+} from "./model-instructions";
+export {
+  APP_TYPE_COMPONENT_SYSTEM_PROMPT,
+  APP_TYPE_PAGE_SYSTEM_PROMPT,
+  APP_TYPE_APP_SYSTEM_PROMPT,
+} from "./app-types";
+export {
+  PRODUCTION_PLANNING_PROMPT,
+  PRODUCTION_FILE_GENERATION_PROMPT,
+  PRODUCTION_TEST_GENERATION_PROMPT,
+  PRODUCTION_README_PROMPT,
+  PRODUCTION_FIX_SYSTEM,
+  PRINCIPAL_ENGINEER_REVIEWER_SYSTEM,
+  buildProductionFixUserPrompt,
+  buildProductionReviewUserPrompt,
+} from "./production-orchestrator";
+export {
+  buildRuntimeFixSystemPrompt,
+  buildRuntimeFixUserPrompt,
+} from "./runtime-execution";
+export {
+  KB_TOPIC_SUGGESTION_SYSTEM,
+  KB_RESULT_ANALYST_SYSTEM,
+  buildKBTopicSuggestionUser,
+  buildKBSearchQueriesSystem,
+  buildKBSearchQueriesUser,
+  buildKBResultAnalystUser,
+} from "./knowledge-base";
 export {
   ENHANCED_PLANNER_PROMPT,
   ENHANCED_BUILDER_PROMPT,

@@ -6,7 +6,7 @@ import { llmSettingsSchema, dataModelSchema } from "@shared/schema";
 import { generateFullStackProject } from "../../code-generator";
 import { validateGeneratedCode } from "../../generators/validator";
 import { asyncHandler } from "../../lib/async-handler";
-import { CODE_GENERATION_SYSTEM as SYSTEM_PROMPT } from "../../prompts/generation";
+import { CODE_GENERATION_SYSTEM as SYSTEM_PROMPT, buildPlanRequestUserPrompt } from "../../prompts/generation";
 import {
   PLANNING_SYSTEM_PROMPT,
   getModelForPhase,
@@ -122,7 +122,7 @@ export function registerPlanBuildRoutes(router: Router): void {
           model: isCloud ? (plannerConfig.model || "gpt-4o-mini") : (plannerConfig.model || "local-model"),
           messages: [
             { role: "system", content: planSystemPrompt },
-            { role: "user", content: `Create an implementation plan for: ${prompt}` },
+            { role: "user", content: buildPlanRequestUserPrompt(prompt) },
           ],
           temperature: plannerConfig.temperature,
           max_tokens: LLM_DEFAULTS.maxTokens.plan,
