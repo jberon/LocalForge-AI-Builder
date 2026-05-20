@@ -301,20 +301,18 @@ router.post("/discuss", dreamTeamRateLimit, asyncHandler(async (req, res) => {
   });
 
   const content = response.choices[0]?.message?.content || "[]";
-  
-  let messages: any[] = [];
+
+  let messages: Array<{ personaId?: string; content: string; type: string; timestamp?: number }> = [];
   let recommendation = "";
-  
-  try {
-    const parseResult = safeParseJSON(content, llmDiscussionMessagesSchema);
-    if (parseResult.success) {
-      messages = parseResult.data;
-      const lastMsg = messages[messages.length - 1];
-      if (lastMsg && (lastMsg.type === "suggestion" || lastMsg.content.toLowerCase().includes("recommend"))) {
-        recommendation = lastMsg.content;
-      }
+
+  const parseResult = safeParseJSON(content, llmDiscussionMessagesSchema);
+  if (parseResult.success && parseResult.data.length > 0) {
+    messages = parseResult.data;
+    const lastMsg = messages[messages.length - 1];
+    if (lastMsg && (lastMsg.type === "suggestion" || lastMsg.content.toLowerCase().includes("recommend"))) {
+      recommendation = lastMsg.content;
     }
-  } catch (parseError) {
+  } else {
     messages = personas.map(p => ({
       personaId: p.id,
       content: `As ${p.title}, I think this needs careful consideration of ${p.focus[0]}.`,
@@ -324,7 +322,7 @@ router.post("/discuss", dreamTeamRateLimit, asyncHandler(async (req, res) => {
     recommendation = "The team recommends proceeding with careful attention to all perspectives raised.";
   }
 
-  messages = messages.map((m: any, i: number) => ({
+  messages = messages.map((m, i) => ({
     ...m,
     timestamp: Date.now() + (i * 1000),
   }));

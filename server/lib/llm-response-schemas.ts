@@ -329,3 +329,33 @@ export const llmTaskPlanResponseSchema = z.object({
 
 export type LLMTaskPlanStep = z.infer<typeof llmTaskPlanStepSchema>;
 export type LLMTaskPlanResponse = z.infer<typeof llmTaskPlanResponseSchema>;
+
+export const llmCodeReviewFindingSchema = z.object({
+  severity: z.enum(["critical", "warning", "suggestion", "praise"]).default("suggestion"),
+  category: z.enum([
+    "bug",
+    "security",
+    "performance",
+    "accessibility",
+    "best-practice",
+    "error-handling",
+    "style",
+    "architecture",
+  ]).default("best-practice"),
+  title: z.string().default("Untitled finding"),
+  description: z.string().default(""),
+  file: z.string().nullable().optional(),
+  line: z.number().nullable().optional(),
+  codeSnippet: z.string().nullable().optional(),
+  suggestion: z.string().nullable().optional(),
+  autoFixAvailable: z.boolean().default(false),
+});
+
+export const llmCodeReviewResponseSchema = z.object({
+  findings: z.array(llmCodeReviewFindingSchema).default([]),
+  summary: z.string().default("Review completed."),
+  score: z.number().nullable().optional(),
+});
+
+export type LLMCodeReviewFinding = z.infer<typeof llmCodeReviewFindingSchema>;
+export type LLMCodeReviewResponse = z.infer<typeof llmCodeReviewResponseSchema>;

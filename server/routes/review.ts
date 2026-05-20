@@ -5,6 +5,8 @@ import logger from "../lib/logger";
 import { getReviewClient } from "../lib/review-client";
 import { reviewLearningService } from "../services/review-learning.service";
 import type { ReviewFinding } from "@shared/schema";
+import { safeParseJSON } from "../services/orchestrator/json-parser";
+import { llmCodeReviewResponseSchema } from "../lib/llm-response-schemas";
 import { randomUUID } from "crypto";
 
 const router = Router();
@@ -117,30 +119,37 @@ router.post("/:id/review", asyncHandler(async (req, res) => {
 
     sendSSE("review_progress", { stage: "parsing", message: "Processing AI feedback..." });
 
-    let parsed: { findings: ReviewFinding[]; summary: string; score: number };
-    try {
-      parsed = JSON.parse(content);
-    } catch {
-      throw new Error("Failed to parse AI response as JSON");
+    const parseResult = safeParseJSON(content, llmCodeReviewResponseSchema);
+    if (!parseResult.success) {
+      const parseError = `Failed to parse AI review response: ${parseResult.error}`;
+      logger.error("Failed to parse AI review response", { error: parseResult.error, reviewId: review.id });
+      await storage.updateCodeReview(review.id, {
+        status: "failed",
+        errorMessage: parseError,
+        completedAt: Date.now(),
+      });
+      sendSSE("review_error", { reviewId: review.id, error: parseError });
+      return;
     }
+    const parsed = parseResult.data;
 
-    const findings: ReviewFinding[] = (parsed.findings || []).map((f: Partial<ReviewFinding>) => ({
+    const findings: ReviewFinding[] = parsed.findings.map((f) => ({
       id: randomUUID(),
-      severity: f.severity || "suggestion",
-      category: f.category || "best-practice",
-      title: f.title || "Untitled finding",
-      description: f.description || "",
-      file: f.file,
-      line: f.line,
-      codeSnippet: f.codeSnippet,
-      suggestion: f.suggestion,
-      autoFixAvailable: f.autoFixAvailable ?? false,
+      severity: f.severity,
+      category: f.category,
+      title: f.title,
+      description: f.description,
+      file: f.file ?? undefined,
+      line: f.line ?? undefined,
+      codeSnippet: f.codeSnippet ?? undefined,
+      suggestion: f.suggestion ?? undefined,
+      autoFixAvailable: f.autoFixAvailable,
     }));
 
     const updatedReview = await storage.updateCodeReview(review.id, {
       status: "completed",
       findings,
-      summary: parsed.summary || "Review completed.",
+      summary: parsed.summary,
       score: typeof parsed.score === "number" ? Math.min(100, Math.max(0, parsed.score)) : null,
       codeSnippetReviewed: truncatedCode,
       completedAt: Date.now(),
