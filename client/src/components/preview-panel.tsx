@@ -18,6 +18,7 @@ import type { SearchResult } from "./preview/search-tab";
 import { LocalBuildDialog } from "./preview/local-build-dialog";
 import { RegenerateDialog } from "./preview/regenerate-dialog";
 import { PreviewContent } from "./preview/preview-content";
+import { PreviewErrorBoundary } from "./error-boundary";
 import { BuildStatusBar } from "./preview/build-status-bar";
 import { usePreviewDataUrl } from "./preview/use-preview-data-url";
 import { useLocalBuild } from "./preview/use-local-build";
@@ -432,6 +433,16 @@ export function PreviewPanel({
           <>
             <div className="flex-1 overflow-hidden">
             {activeTab === "preview" ? (
+              <PreviewErrorBoundary
+                onRequestAIFix={(err) => {
+                  reportAutoHealError({
+                    message: err.message,
+                    stack: err.stack,
+                    type: "render",
+                  });
+                }}
+                onReset={resetHealCount}
+              >
               <PreviewContent
                 code={code}
                 localCode={localCode}
@@ -469,6 +480,7 @@ export function PreviewPanel({
                 devServerUrl={devServerUrl}
                 previewMode={previewMode}
               />
+              </PreviewErrorBoundary>
             ) : activeTab === "files" ? (
               <CodeEditorPane
                 generatedFiles={generatedFiles}

@@ -15,6 +15,7 @@ import { WebSearchDialog } from "@/components/home/web-search-dialog";
 import { SidePanels } from "@/components/home/side-panels";
 import { DesktopChatPanel } from "@/components/home/desktop-chat-panel";
 import { DesktopContentPanel } from "@/components/home/desktop-content-panel";
+import { EnhancedErrorBoundary, NetworkErrorBoundary } from "@/components/enhanced-error-boundary";
 import { HomeNoProject } from "@/components/home/home-no-project";
 import { GuidedPromptEnhancer } from "@/components/guided-prompt-enhancer";
 import { useProjectWorkspace } from "@/hooks/use-project-workspace";
@@ -179,6 +180,19 @@ function HomeInner() {
           <div className="flex-1 overflow-hidden relative">
             <ResizablePanelGroup direction="horizontal">
               <ResizablePanel defaultSize={30} minSize={20} maxSize={45}>
+                <NetworkErrorBoundary
+                  endpoint={w.settings?.endpoint}
+                  onRetry={w.checkConnection}
+                  onNavigate={w.navigate}
+                  recoveryActions={{
+                    onSwitchModel: () => w.navigate("/settings"),
+                    onSimplifyPrompt: () => w.panels.setPanel("showPromptEnhancer", true),
+                    onCheckAuth: () => w.navigate("/settings"),
+                    onFreeMemory: () => w.navigate("/settings"),
+                    onRetryStricterPrompt: () => w.handleRetryFromError?.(),
+                    onRawTextFallback: () => w.handleRetryFromError?.(),
+                  }}
+                >
                 <DesktopChatPanel
                   activeProject={w.activeProject}
                   activeProjectId={w.activeProjectId}
@@ -220,12 +234,28 @@ function HomeInner() {
                   externalPrompt={w.promptEnhancerInput}
                   onPromptChange={w.setPromptEnhancerInput}
                 />
+                </NetworkErrorBoundary>
               </ResizablePanel>
 
               <ResizableHandle withHandle />
 
               <ResizablePanel defaultSize={70} minSize={40}>
-                <DesktopContentPanel />
+                <EnhancedErrorBoundary
+                  context="preview"
+                  onNavigate={w.navigate}
+                  recoveryActions={{
+                    onReconnect: w.checkConnection,
+                    onSwitchModel: () => w.navigate("/settings"),
+                    onSimplifyPrompt: () => w.panels.setPanel("showPromptEnhancer", true),
+                    onRequestAIFix: () => w.handleRetryFromError?.(),
+                    onCheckAuth: () => w.navigate("/settings"),
+                    onFreeMemory: () => w.navigate("/settings"),
+                    onRetryStricterPrompt: () => w.handleRetryFromError?.(),
+                    onRawTextFallback: () => w.handleRetryFromError?.(),
+                  }}
+                >
+                  <DesktopContentPanel />
+                </EnhancedErrorBoundary>
               </ResizablePanel>
             </ResizablePanelGroup>
           </div>
