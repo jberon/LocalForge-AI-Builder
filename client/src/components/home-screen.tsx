@@ -168,10 +168,15 @@ export function HomeScreen({
             />
           ) : activeNav === "Templates" ? (
             <div className="p-6">
-              <TemplateGallery onSelectTemplate={(templatePrompt) => {
-                setPrompt(templatePrompt);
-                setActiveNav("Home");
-              }} />
+              <TemplateGallery
+                onSelectTemplate={(templatePrompt) => {
+                  setPrompt(templatePrompt);
+                  setActiveNav("Home");
+                }}
+                onSelectProject={(projectId) => {
+                  onSelectProject(projectId);
+                }}
+              />
             </div>
           ) : activeNav === "Autopilot" ? (
             <AutopilotView projects={projects} onSelectProject={onSelectProject} onSessionChange={setAutopilotActive} />

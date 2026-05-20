@@ -184,6 +184,38 @@ export type ImportJob = z.infer<typeof importJobSchema>;
 export type ImportJobDb = typeof importJobs.$inferSelect;
 export type InsertImportJob = z.infer<typeof insertImportJobSchema>;
 
+export const projectTemplateCategories = [
+  "dashboard", "ecommerce", "social", "productivity", "landing",
+  "portfolio", "utility", "game", "other",
+] as const;
+
+export const projectTemplates = pgTable("project_templates", {
+  id: varchar("id", { length: 36 }).primaryKey(),
+  name: text("name").notNull(),
+  description: text("description").notNull(),
+  category: varchar("category", { length: 30 }).notNull(),
+  coverImage: text("cover_image"),
+  sourceProjectId: varchar("source_project_id", { length: 36 }),
+  generatedCode: text("generated_code"),
+  generatedFiles: jsonb("generated_files").default([]),
+  dataModel: jsonb("data_model"),
+  tags: jsonb("tags").default([]),
+  usageCount: bigint("usage_count", { mode: "number" }).default(0),
+  createdAt: bigint("created_at", { mode: "number" }).notNull(),
+  updatedAt: bigint("updated_at", { mode: "number" }).notNull(),
+}, (table) => [
+  index("idx_project_templates_category").on(table.category),
+]);
+
+export const insertProjectTemplateSchema = createInsertSchema(projectTemplates).omit({
+  id: true,
+  createdAt: true,
+  updatedAt: true,
+  usageCount: true,
+});
+export type ProjectTemplate = typeof projectTemplates.$inferSelect;
+export type InsertProjectTemplate = z.infer<typeof insertProjectTemplateSchema>;
+
 export const reviewSeverities = ["critical", "warning", "suggestion", "praise"] as const;
 export const reviewCategories = ["bug", "security", "performance", "accessibility", "best-practice", "error-handling", "style", "architecture"] as const;
 export const reviewStatuses = ["pending", "running", "completed", "failed"] as const;

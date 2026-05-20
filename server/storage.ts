@@ -1,7 +1,7 @@
 import { db } from "./db";
 import { logger } from "./lib/logger";
-import { projects, projectVersions, promptTemplates, designPresets, componentEntries, shareTokens, importJobs, codeReviews, businessHubs, businessHubActivities, businessHubDeliverables, businessHubGoals, knowledgeBases, kbResearchEntries, autofixHistory, learnedErrorPatterns, projectTasks, projectSnapshots, securityFindings } from "@shared/schema";
-import type { Project, Message, InsertProject, DataModel, GeneratedFile, ValidationResult, ProjectVersion, Plan, PromptTemplate, DesignPreset, ComponentEntry, ShareToken, ImportJob, CodeReview, ReviewFinding, BusinessHub, InsertBusinessHub, HubActivity, InsertHubActivity, HubDeliverable, InsertHubDeliverable, HubGoal, InsertHubGoal, KnowledgeBase, InsertKnowledgeBase, KBResearchEntry, InsertKBResearchEntry, AutofixHistoryEntry, InsertAutofixHistoryEntry, ProjectTask, InsertProjectTask, ProjectSnapshot, FileDiff, SnapshotTrigger, SecurityFinding, InsertSecurityFinding } from "@shared/schema";
+import { projects, projectVersions, promptTemplates, designPresets, componentEntries, shareTokens, importJobs, codeReviews, businessHubs, businessHubActivities, businessHubDeliverables, businessHubGoals, knowledgeBases, kbResearchEntries, autofixHistory, learnedErrorPatterns, projectTasks, projectSnapshots, securityFindings, projectTemplates } from "@shared/schema";
+import type { Project, Message, InsertProject, DataModel, GeneratedFile, ValidationResult, ProjectVersion, Plan, PromptTemplate, DesignPreset, ComponentEntry, ShareToken, ImportJob, CodeReview, ReviewFinding, BusinessHub, InsertBusinessHub, HubActivity, InsertHubActivity, HubDeliverable, InsertHubDeliverable, HubGoal, InsertHubGoal, KnowledgeBase, InsertKnowledgeBase, KBResearchEntry, InsertKBResearchEntry, AutofixHistoryEntry, InsertAutofixHistoryEntry, ProjectTask, InsertProjectTask, ProjectSnapshot, FileDiff, SnapshotTrigger, SecurityFinding, InsertSecurityFinding, ProjectTemplate, InsertProjectTemplate } from "@shared/schema";
 import { eq, desc, sql, and, isNull, gt, lt } from "drizzle-orm";
 import { randomUUID, randomBytes } from "crypto";
 
@@ -93,6 +93,14 @@ export interface IStorage {
   createProjectSnapshot(data: { projectId: string; label: string; trigger: SnapshotTrigger; fileDiff: FileDiff }): Promise<ProjectSnapshot>;
   deleteProjectSnapshot(id: string): Promise<boolean>;
   deleteProjectSnapshotsBefore(projectId: string, cutoffTimestamp: number): Promise<number>;
+
+  getProjectTemplates(category?: string): Promise<ProjectTemplate[]>;
+  getProjectTemplate(id: string): Promise<ProjectTemplate | undefined>;
+  createProjectTemplate(data: InsertProjectTemplate): Promise<ProjectTemplate>;
+  updateProjectTemplate(id: string, updates: Partial<InsertProjectTemplate>): Promise<ProjectTemplate | undefined>;
+  deleteProjectTemplate(id: string): Promise<boolean>;
+  incrementProjectTemplateUsage(id: string): Promise<void>;
+  createProjectFromTemplate(templateId: string, name: string): Promise<Project | undefined>;
 
   getSecurityFindings(projectId: string): Promise<SecurityFinding[]>;
   createSecurityFinding(data: InsertSecurityFinding): Promise<SecurityFinding>;
@@ -702,6 +710,65 @@ export class MemoryStorage implements IStorage {
       }
     }
     return map;
+  }
+
+  private memProjectTemplates = new Map<string, ProjectTemplate>();
+
+  async getProjectTemplates(category?: string): Promise<ProjectTemplate[]> {
+    const all = Array.from(this.memProjectTemplates.values());
+    return category ? all.filter(t => t.category === category) : all;
+  }
+  async getProjectTemplate(id: string): Promise<ProjectTemplate | undefined> {
+    return this.memProjectTemplates.get(id);
+  }
+  async createProjectTemplate(data: InsertProjectTemplate): Promise<ProjectTemplate> {
+    const id = randomUUID();
+    const now = Date.now();
+    const tpl: ProjectTemplate = {
+      id,
+      name: data.name,
+      description: data.description,
+      category: data.category,
+      coverImage: data.coverImage ?? null,
+      sourceProjectId: data.sourceProjectId ?? null,
+      generatedCode: data.generatedCode ?? null,
+      generatedFiles: data.generatedFiles ?? [],
+      dataModel: data.dataModel ?? null,
+      tags: data.tags ?? [],
+      usageCount: 0,
+      createdAt: now,
+      updatedAt: now,
+    };
+    this.memProjectTemplates.set(id, tpl);
+    return tpl;
+  }
+  async updateProjectTemplate(id: string, updates: Partial<InsertProjectTemplate>): Promise<ProjectTemplate | undefined> {
+    const existing = this.memProjectTemplates.get(id);
+    if (!existing) return undefined;
+    const updated = { ...existing, ...updates, updatedAt: Date.now() } as ProjectTemplate;
+    this.memProjectTemplates.set(id, updated);
+    return updated;
+  }
+  async deleteProjectTemplate(id: string): Promise<boolean> {
+    return this.memProjectTemplates.delete(id);
+  }
+  async incrementProjectTemplateUsage(id: string): Promise<void> {
+    const t = this.memProjectTemplates.get(id);
+    if (t) this.memProjectTemplates.set(id, { ...t, usageCount: (t.usageCount ?? 0) + 1 });
+  }
+  async createProjectFromTemplate(templateId: string, name: string): Promise<Project | undefined> {
+    const tpl = this.memProjectTemplates.get(templateId);
+    if (!tpl) return undefined;
+    const project = await this.createProject({
+      name,
+      description: tpl.description,
+      messages: [],
+      generatedCode: tpl.generatedCode ?? undefined,
+      generatedFiles: (tpl.generatedFiles as GeneratedFile[]) ?? [],
+      dataModel: (tpl.dataModel as DataModel) ?? undefined,
+    });
+    await this.incrementProjectTemplateUsage(templateId);
+    return project;
   }
 }
 
@@ -1714,6 +1781,103 @@ export class DatabaseStorage implements IStorage {
       map.set(fp, r.dismissed);
     }
     return map;
+  }
+
+  private dbToProjectTemplate(row: typeof projectTemplates.$inferSelect): ProjectTemplate {
+    return {
+      id: row.id,
+      name: row.name,
+      description: row.description,
+      category: row.category,
+      coverImage: row.coverImage ?? null,
+      sourceProjectId: row.sourceProjectId ?? null,
+      generatedCode: row.generatedCode ?? null,
+      generatedFiles: row.generatedFiles ?? [],
+      dataModel: row.dataModel ?? null,
+      tags: row.tags ?? [],
+      usageCount: row.usageCount ?? 0,
+      createdAt: row.createdAt,
+      updatedAt: row.updatedAt,
+    };
+  }
+
+  async getProjectTemplates(category?: string): Promise<ProjectTemplate[]> {
+    const q = category
+      ? db!.select().from(projectTemplates).where(eq(projectTemplates.category, category))
+      : db!.select().from(projectTemplates);
+    const rows = await q.orderBy(desc(projectTemplates.createdAt));
+    return rows.map(r => this.dbToProjectTemplate(r));
+  }
+
+  async getProjectTemplate(id: string): Promise<ProjectTemplate | undefined> {
+    const [row] = await db!.select().from(projectTemplates).where(eq(projectTemplates.id, id));
+    return row ? this.dbToProjectTemplate(row) : undefined;
+  }
+
+  async createProjectTemplate(data: InsertProjectTemplate): Promise<ProjectTemplate> {
+    const id = randomUUID();
+    const now = Date.now();
+    const [row] = await db!.insert(projectTemplates).values({
+      id,
+      name: data.name,
+      description: data.description,
+      category: data.category,
+      coverImage: data.coverImage ?? null,
+      sourceProjectId: data.sourceProjectId ?? null,
+      generatedCode: data.generatedCode ?? null,
+      generatedFiles: data.generatedFiles ?? [],
+      dataModel: data.dataModel ?? null,
+      tags: data.tags ?? [],
+      usageCount: 0,
+      createdAt: now,
+      updatedAt: now,
+    }).returning();
+    return this.dbToProjectTemplate(row);
+  }
+
+  async updateProjectTemplate(id: string, updates: Partial<InsertProjectTemplate>): Promise<ProjectTemplate | undefined> {
+    const setVals: Record<string, unknown> = { updatedAt: Date.now() };
+    if (updates.name !== undefined) setVals.name = updates.name;
+    if (updates.description !== undefined) setVals.description = updates.description;
+    if (updates.category !== undefined) setVals.category = updates.category;
+    if (updates.coverImage !== undefined) setVals.coverImage = updates.coverImage;
+    if (updates.tags !== undefined) setVals.tags = updates.tags;
+    if (updates.generatedCode !== undefined) setVals.generatedCode = updates.generatedCode;
+    if (updates.generatedFiles !== undefined) setVals.generatedFiles = updates.generatedFiles;
+    if (updates.dataModel !== undefined) setVals.dataModel = updates.dataModel;
+    const [row] = await db!.update(projectTemplates).set(setVals).where(eq(projectTemplates.id, id)).returning();
+    return row ? this.dbToProjectTemplate(row) : undefined;
+  }
+
+  async deleteProjectTemplate(id: string): Promise<boolean> {
+    const result = await db!.delete(projectTemplates).where(eq(projectTemplates.id, id)).returning();
+    return result.length > 0;
+  }
+
+  async incrementProjectTemplateUsage(id: string): Promise<void> {
+    await db!.update(projectTemplates)
+      .set({ usageCount: sql`coalesce(${projectTemplates.usageCount}, 0) + 1` })
+      .where(eq(projectTemplates.id, id));
+  }
+
+  async createProjectFromTemplate(templateId: string, name: string): Promise<Project | undefined> {
+    const tpl = await this.getProjectTemplate(templateId);
+    if (!tpl) return undefined;
+    const id = randomUUID();
+    const now = Date.now();
+    const [row] = await db!.insert(projects).values({
+      id,
+      name,
+      description: tpl.description,
+      messages: [],
+      generatedCode: tpl.generatedCode ?? null,
+      generatedFiles: (tpl.generatedFiles as GeneratedFile[]) ?? [],
+      dataModel: (tpl.dataModel as DataModel) ?? null,
+      createdAt: now,
+      updatedAt: now,
+    }).returning();
+    await this.incrementProjectTemplateUsage(templateId);
+    return dbToProject(row);
   }
 }
 

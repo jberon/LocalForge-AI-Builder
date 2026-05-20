@@ -6,6 +6,110 @@ import { getErrorMessage } from "../lib/errors";
 
 const router = Router();
 
+const createProjectTemplateSchema = z.object({
+  name: z.string().min(1).max(120),
+  description: z.string().min(1).max(2000),
+  category: z.string().min(1).max(30),
+  coverImage: z.string().nullable().optional(),
+  sourceProjectId: z.string().nullable().optional(),
+  tags: z.array(z.string()).optional(),
+});
+
+const updateProjectTemplateSchema = z.object({
+  name: z.string().min(1).max(120).optional(),
+  description: z.string().min(1).max(2000).optional(),
+  category: z.string().min(1).max(30).optional(),
+  coverImage: z.string().nullable().optional(),
+  tags: z.array(z.string()).optional(),
+});
+
+router.get("/project-templates", asyncHandler(async (req, res) => {
+  try {
+    const category = req.query.category as string | undefined;
+    const templates = await storage.getProjectTemplates(category);
+    res.json(templates);
+  } catch (error: unknown) {
+    res.status(500).json({ error: getErrorMessage(error) });
+  }
+}));
+
+router.get("/project-templates/:id", asyncHandler(async (req, res) => {
+  try {
+    const template = await storage.getProjectTemplate(req.params.id as string);
+    if (!template) return res.status(404).json({ error: "Template not found" });
+    res.json(template);
+  } catch (error: unknown) {
+    res.status(500).json({ error: getErrorMessage(error) });
+  }
+}));
+
+router.post("/projects/:id/save-as-template", asyncHandler(async (req, res) => {
+  try {
+    const parsed = createProjectTemplateSchema.safeParse(req.body);
+    if (!parsed.success) {
+      return res.status(400).json({ error: "Invalid request body", details: parsed.error });
+    }
+    const project = await storage.getProject(req.params.id as string);
+    if (!project) return res.status(404).json({ error: "Source project not found" });
+    const template = await storage.createProjectTemplate({
+      name: parsed.data.name,
+      description: parsed.data.description,
+      category: parsed.data.category,
+      coverImage: parsed.data.coverImage ?? null,
+      sourceProjectId: project.id,
+      generatedCode: project.generatedCode ?? null,
+      generatedFiles: project.generatedFiles ?? [],
+      dataModel: project.dataModel ?? null,
+      tags: parsed.data.tags ?? [],
+    });
+    res.status(201).json(template);
+  } catch (error: unknown) {
+    res.status(500).json({ error: getErrorMessage(error) });
+  }
+}));
+
+router.patch("/project-templates/:id", asyncHandler(async (req, res) => {
+  try {
+    const parsed = updateProjectTemplateSchema.safeParse(req.body);
+    if (!parsed.success) {
+      return res.status(400).json({ error: "Invalid request body", details: parsed.error });
+    }
+    const updated = await storage.updateProjectTemplate(req.params.id as string, parsed.data);
+    if (!updated) return res.status(404).json({ error: "Template not found" });
+    res.json(updated);
+  } catch (error: unknown) {
+    res.status(500).json({ error: getErrorMessage(error) });
+  }
+}));
+
+router.delete("/project-templates/:id", asyncHandler(async (req, res) => {
+  try {
+    const ok = await storage.deleteProjectTemplate(req.params.id as string);
+    if (!ok) return res.status(404).json({ error: "Template not found" });
+    res.json({ success: true });
+  } catch (error: unknown) {
+    res.status(500).json({ error: getErrorMessage(error) });
+  }
+}));
+
+const useProjectTemplateSchema = z.object({
+  name: z.string().min(1).max(120),
+});
+
+router.post("/project-templates/:id/use", asyncHandler(async (req, res) => {
+  try {
+    const parsed = useProjectTemplateSchema.safeParse(req.body);
+    if (!parsed.success) {
+      return res.status(400).json({ error: "Invalid request body", details: parsed.error });
+    }
+    const project = await storage.createProjectFromTemplate(req.params.id as string, parsed.data.name);
+    if (!project) return res.status(404).json({ error: "Template not found" });
+    res.status(201).json(project);
+  } catch (error: unknown) {
+    res.status(500).json({ error: getErrorMessage(error) });
+  }
+}));
+
 router.get("/templates", asyncHandler(async (req, res) => {
   try {
     const category = req.query.category as string | undefined;

@@ -3,8 +3,9 @@ import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { DeployButton } from "@/components/deploy-button";
 import { DeployStatusBadge } from "@/components/publishing/deploy-status-badge";
-import { ChevronDown, FlaskConical, Plus, GraduationCap, ShieldCheck, Cloud, ShieldOff, HelpCircle, Settings, Download, GitFork, History, Share2, MoreHorizontal, BookOpen, Shield, ShieldAlert } from "lucide-react";
+import { ChevronDown, FlaskConical, Plus, GraduationCap, ShieldCheck, Cloud, ShieldOff, HelpCircle, Settings, Download, GitFork, History, Share2, MoreHorizontal, BookOpen, Shield, ShieldAlert, Bookmark } from "lucide-react";
 import { ProjectForkDialog } from "@/components/project-fork-dialog";
+import { SaveAsTemplateDialog } from "@/components/save-as-template-dialog";
 import { IterationTimeline } from "@/components/iteration-timeline";
 import { ShareDialog } from "@/components/share-dialog";
 import { Link, useLocation } from "wouter";
@@ -43,6 +44,7 @@ export function HomeHeader() {
   const [showFork, setShowFork] = useState(false);
   const [showTimeline, setShowTimeline] = useState(false);
   const [showShare, setShowShare] = useState(false);
+  const [showSaveTemplate, setShowSaveTemplate] = useState(false);
 
   const hasFiles = activeProject?.generatedFiles && activeProject.generatedFiles.length > 0;
 
@@ -237,6 +239,10 @@ export function HomeHeader() {
                 <GitFork className="h-4 w-4 mr-2" />
                 Fork Project
               </DropdownMenuItem>
+              <DropdownMenuItem onClick={() => setShowSaveTemplate(true)} data-testid="menu-save-template">
+                <Bookmark className="h-4 w-4 mr-2" />
+                Save as Template
+              </DropdownMenuItem>
               <DropdownMenuItem onClick={() => setShowTimeline(true)} data-testid="menu-iteration-timeline">
                 <History className="h-4 w-4 mr-2" />
                 Version History
@@ -264,6 +270,14 @@ export function HomeHeader() {
           projectId={activeProject.id}
           projectName={activeProject.name}
           onForked={(id) => onSelectProject(id)}
+        />
+      )}
+      {activeProject && (
+        <SaveAsTemplateDialog
+          open={showSaveTemplate}
+          onOpenChange={setShowSaveTemplate}
+          projectId={activeProject.id}
+          projectName={activeProject.name}
         />
       )}
       {activeProjectId && (
