@@ -35,6 +35,7 @@ export function useGlobalShortcuts(handlers: GlobalShortcutHandlers): void {
         if (editable) return;
         if (handlers.onToggleSidebar) {
           e.preventDefault();
+          e.stopPropagation();
           handlers.onToggleSidebar();
         }
         return;
