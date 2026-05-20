@@ -257,38 +257,46 @@ export function TemplateGallery({ onSelectTemplate, onSelectProject }: TemplateG
               return (
                 <Card
                   key={`builtin-${t.id}`}
-                  className="overflow-visible cursor-pointer hover-elevate active-elevate-2 transition-all group"
-                  onClick={() => handleSelectBuiltIn(t)}
+                  className="overflow-hidden hover-elevate transition-all group flex flex-col"
                   data-testid={`card-template-${t.id}`}
                 >
-                  <div className="p-3 space-y-2">
-                    <div className="flex items-start justify-between gap-2">
-                      <div className="flex items-center gap-2">
-                        <div className="flex items-center justify-center w-8 h-8 rounded-md bg-primary/10">
-                          <IconComp className="h-4 w-4 text-primary" />
-                        </div>
-                        <h3 className="text-sm font-medium text-foreground truncate" data-testid={`text-template-name-${t.id}`}>
-                          {t.name}
-                        </h3>
-                      </div>
-                      <ArrowRight className="h-3.5 w-3.5 text-muted-foreground/0 group-hover:text-muted-foreground transition-colors flex-shrink-0 mt-1" />
+                  <div className="h-24 w-full bg-gradient-to-br from-primary/15 via-primary/5 to-transparent flex items-center justify-center">
+                    <IconComp className="h-7 w-7 text-primary/70" />
+                  </div>
+                  <div className="p-3 space-y-2 flex-1 flex flex-col">
+                    <div className="min-w-0">
+                      <h3 className="text-sm font-medium text-foreground truncate" data-testid={`text-template-name-${t.id}`}>
+                        {t.name}
+                      </h3>
+                      <div className="text-xs text-muted-foreground mt-0.5">Built-in template</div>
                     </div>
-                    <p className="text-xs text-muted-foreground line-clamp-2" data-testid={`text-template-desc-${t.id}`}>
+                    <p className="text-xs text-muted-foreground line-clamp-2 flex-1" data-testid={`text-template-desc-${t.id}`}>
                       {t.description}
                     </p>
-                    <div className="flex items-center gap-1.5 flex-wrap">
-                      <Badge
-                        variant="secondary"
-                        className={`text-xs px-1.5 py-0 border ${DIFFICULTY_COLORS[t.difficulty]}`}
-                        data-testid={`badge-difficulty-${t.id}`}
+                    <div className="flex items-center justify-between gap-2">
+                      <div className="flex items-center gap-1.5 flex-wrap">
+                        <Badge
+                          variant="secondary"
+                          className={`text-xs px-1.5 py-0 border ${DIFFICULTY_COLORS[t.difficulty]}`}
+                          data-testid={`badge-difficulty-${t.id}`}
+                        >
+                          {t.difficulty}
+                        </Badge>
+                        {t.usageCount > 0 && (
+                          <span className="text-xs text-muted-foreground" data-testid={`text-usage-${t.id}`}>
+                            {t.usageCount} uses
+                          </span>
+                        )}
+                      </div>
+                      <Button
+                        size="sm"
+                        className="h-7 text-xs rounded-lg"
+                        onClick={() => handleSelectBuiltIn(t)}
+                        data-testid={`button-use-builtin-${t.id}`}
                       >
-                        {t.difficulty}
-                      </Badge>
-                      {t.usageCount > 0 && (
-                        <span className="text-xs text-muted-foreground" data-testid={`text-usage-${t.id}`}>
-                          {t.usageCount} uses
-                        </span>
-                      )}
+                        Use Template
+                        <ArrowRight className="h-3 w-3 ml-1" />
+                      </Button>
                     </div>
                   </div>
                 </Card>

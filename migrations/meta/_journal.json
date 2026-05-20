@@ -78,6 +78,13 @@
       "when": 1773773804654,
       "tag": "0010_loose_toxin",
       "breakpoints": true
+    },
+    {
+      "idx": 11,
+      "version": "7",
+      "when": 1779298338363,
+      "tag": "0011_pretty_strong_guy",
+      "breakpoints": true
     }
   ]
 }
