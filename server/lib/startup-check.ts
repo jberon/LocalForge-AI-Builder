@@ -101,5 +101,6 @@ export async function runStartupChecks(): Promise<void> {
     process.exit(1);
   }
 
+  console.log("[startup] \u2713 LLM provider ... not checked (configured via Settings)");
   console.log("[startup] All checks passed — starting server\n");
 }
