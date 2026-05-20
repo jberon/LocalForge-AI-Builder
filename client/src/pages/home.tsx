@@ -189,8 +189,27 @@ function HomeInner() {
                     onSimplifyPrompt: () => w.panels.setPanel("showPromptEnhancer", true),
                     onCheckAuth: () => w.navigate("/settings"),
                     onFreeMemory: () => w.navigate("/settings"),
-                    onRetryStricterPrompt: () => w.handleRetryFromError?.(),
-                    onRawTextFallback: () => w.handleRetryFromError?.(),
+                    onRetryStricterPrompt: () => {
+                      w.toast?.({
+                        title: "Retrying with stricter prompt",
+                        description: "Forcing strict JSON-only output on this retry.",
+                      });
+                      w.handleRetryFromError?.(
+                        "Retry the previous task with STRICT output discipline: respond with ONLY valid JSON matching the requested schema. No prose, no markdown fences, no explanations."
+                      );
+                    },
+                    onRawTextFallback: () => {
+                      try {
+                        localStorage.setItem("localforge-raw-text-fallback", "1");
+                      } catch {}
+                      w.toast?.({
+                        title: "Raw text fallback enabled",
+                        description: "The next generation will accept plain text without parsing JSON.",
+                      });
+                      w.handleRetryFromError?.(
+                        "Retry the previous task and respond in plain text only — do not attempt JSON formatting."
+                      );
+                    },
                   }}
                 >
                 <DesktopChatPanel
@@ -250,8 +269,27 @@ function HomeInner() {
                     onRequestAIFix: () => w.handleRetryFromError?.(),
                     onCheckAuth: () => w.navigate("/settings"),
                     onFreeMemory: () => w.navigate("/settings"),
-                    onRetryStricterPrompt: () => w.handleRetryFromError?.(),
-                    onRawTextFallback: () => w.handleRetryFromError?.(),
+                    onRetryStricterPrompt: () => {
+                      w.toast?.({
+                        title: "Retrying with stricter prompt",
+                        description: "Forcing strict JSON-only output on this retry.",
+                      });
+                      w.handleRetryFromError?.(
+                        "Retry the previous task with STRICT output discipline: respond with ONLY valid JSON matching the requested schema. No prose, no markdown fences, no explanations."
+                      );
+                    },
+                    onRawTextFallback: () => {
+                      try {
+                        localStorage.setItem("localforge-raw-text-fallback", "1");
+                      } catch {}
+                      w.toast?.({
+                        title: "Raw text fallback enabled",
+                        description: "The next generation will accept plain text without parsing JSON.",
+                      });
+                      w.handleRetryFromError?.(
+                        "Retry the previous task and respond in plain text only — do not attempt JSON formatting."
+                      );
+                    },
                   }}
                 >
                   <DesktopContentPanel />
