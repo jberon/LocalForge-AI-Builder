@@ -262,8 +262,9 @@ export function PromptComposer({
 
         <div
           className={`absolute bottom-2.5 left-3 right-3 flex items-center justify-between gap-2 transition-opacity duration-300 ease-out ${
-            revealed ? "opacity-100" : "opacity-40"
+            revealed ? "opacity-100" : "opacity-0 pointer-events-none"
           }`}
+          aria-hidden={revealed ? undefined : true}
         >
           <div className="flex items-center gap-1 flex-wrap">
             <Tooltip>

@@ -48,6 +48,8 @@ export function MobileHomeScreen({
   const [, navigate] = useLocation();
   const [prompt, setPrompt] = useState("");
   const [mobileShowAllProjects, setMobileShowAllProjects] = useState(false);
+  const [composerFocused, setComposerFocused] = useState(false);
+  const composerRevealed = composerFocused || prompt.trim().length > 0;
   const [compareProjects, setCompareProjects] = useState<{ idA: string; idB: string } | null>(null);
 
   const handleSubmit = () => {
@@ -133,7 +135,15 @@ export function MobileHomeScreen({
         <div className="flex items-center gap-1.5">
           <MobileConnectionPill />
           <ThemeToggle />
-          <Button variant="ghost" size="icon" onClick={() => navigate("/settings")} data-testid="button-mobile-settings">
+          <Button
+            variant="ghost"
+            size="icon"
+            onClick={() => navigate("/settings")}
+            data-testid="button-mobile-settings"
+            tabIndex={composerRevealed ? 0 : -1}
+            aria-hidden={composerRevealed ? undefined : true}
+            className={`transition-opacity duration-300 ease-out ${composerRevealed ? "opacity-100" : "opacity-0 pointer-events-none"}`}
+          >
             <Settings className="h-4 w-4" />
           </Button>
         </div>
@@ -152,11 +162,13 @@ export function MobileHomeScreen({
           {projects.length > 0 && <div className="mb-4" />}
 
           <div className="w-full space-y-3">
-            <div className="relative bg-background border rounded-2xl shadow-sm focus-within:ring-2 focus-within:ring-primary/20 focus-within:border-primary/50 transition-all group/composer-mobile">
+            <div className="relative bg-background border rounded-2xl shadow-sm focus-within:ring-2 focus-within:ring-primary/20 focus-within:border-primary/50 transition-all">
               <textarea
                 value={prompt}
                 onChange={(e) => setPrompt(e.target.value)}
                 onKeyDown={handleKeyDown}
+                onFocus={() => setComposerFocused(true)}
+                onBlur={() => setComposerFocused(false)}
                 placeholder="Describe your idea..."
                 className="w-full min-h-[100px] max-h-[160px] p-4 pb-14 bg-transparent border-0 resize-none focus:outline-none text-sm placeholder:text-muted-foreground/60"
                 disabled={isGenerating || !isConnected}
@@ -164,11 +176,13 @@ export function MobileHomeScreen({
               />
 
               <div
-                className="absolute bottom-2.5 left-3 right-3 flex items-center justify-between gap-2 opacity-50 group-focus-within/composer-mobile:opacity-100 data-[has-text=true]:opacity-100 transition-opacity duration-300 ease-out"
-                data-has-text={prompt.trim().length > 0 ? "true" : "false"}
+                className={`absolute bottom-2.5 left-3 right-3 flex items-center justify-between gap-2 transition-opacity duration-300 ease-out ${
+                  composerRevealed ? "opacity-100" : "opacity-0 pointer-events-none"
+                }`}
+                aria-hidden={composerRevealed ? undefined : true}
               >
                 <div className="flex items-center gap-1 flex-wrap">
-                  <Button variant="ghost" size="icon" data-testid="button-attach-mobile">
+                  <Button variant="ghost" size="icon" data-testid="button-attach-mobile" tabIndex={composerRevealed ? 0 : -1}>
                     <Paperclip className="h-4 w-4" />
                   </Button>
                 </div>
@@ -179,6 +193,7 @@ export function MobileHomeScreen({
                   size="icon"
                   className="rounded-full"
                   data-testid="button-start-generation"
+                  tabIndex={composerRevealed ? 0 : -1}
                 >
                   <ArrowRight className="h-4 w-4" />
                 </Button>
