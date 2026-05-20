@@ -540,6 +540,8 @@ export interface PerformanceProfileTuning {
   gpuOffloadPercent: number;
   threadFactor: number;
   memoryPoolFactor: number;
+  gpuLayersFactor: number;
+  contextReservedFactor: number;
 }
 
 const PERFORMANCE_PROFILES: Record<PerformanceProfile, PerformanceProfileConfig & PerformanceProfileTuning> = {
@@ -556,6 +558,8 @@ const PERFORMANCE_PROFILES: Record<PerformanceProfile, PerformanceProfileConfig 
     gpuOffloadPercent: 75,
     threadFactor: 0.6,
     memoryPoolFactor: 0.6,
+    gpuLayersFactor: 0.5,
+    contextReservedFactor: 0.5,
   },
   balanced: {
     label: "Balanced",
@@ -570,12 +574,14 @@ const PERFORMANCE_PROFILES: Record<PerformanceProfile, PerformanceProfileConfig 
     gpuOffloadPercent: 100,
     threadFactor: 1.0,
     memoryPoolFactor: 1.0,
+    gpuLayersFactor: 1.0,
+    contextReservedFactor: 1.0,
   },
   performance: {
     label: "Performance",
     description: "Maximum quality and parallelism. Uses more memory and CPU for best results.",
     temperatureMultiplier: 0.9,
-    contextLengthMultiplier: 1.5,
+    contextLengthMultiplier: 2.0,
     batchSizeMultiplier: 1.5,
     maxConcurrentRequests: 2,
     qualityBoostEnabled: true,
@@ -584,6 +590,8 @@ const PERFORMANCE_PROFILES: Record<PerformanceProfile, PerformanceProfileConfig 
     gpuOffloadPercent: 100,
     threadFactor: 1.1,
     memoryPoolFactor: 1.15,
+    gpuLayersFactor: 1.0,
+    contextReservedFactor: 1.5,
   },
 };
 
@@ -610,6 +618,18 @@ export function applyPerformanceProfile(
       Math.round(baseConfig.memory.maxModelSizeMB * p.memoryPoolFactor),
     ),
   );
+  const baseGpuLayers = baseConfig.lmStudio.gpuLayers;
+  const tunedGpuLayers =
+    baseGpuLayers < 0
+      ? baseGpuLayers
+      : Math.max(0, Math.round(baseGpuLayers * p.gpuLayersFactor));
+  const tunedContextReserved = Math.max(
+    512,
+    Math.min(
+      detectedHardware.totalMemoryGB * 1024,
+      Math.round(baseConfig.memory.contextReservedMB * p.contextReservedFactor),
+    ),
+  );
 
   return {
     ...baseConfig,
@@ -625,11 +645,13 @@ export function applyPerformanceProfile(
       ),
       threads: tunedThreads,
       gpuOffloadPercent: p.gpuOffloadPercent,
+      gpuLayers: tunedGpuLayers,
     },
     memory: {
       ...baseConfig.memory,
       llmPoolSizeMB: tunedPool,
       maxModelSizeMB: tunedMaxModel,
+      contextReservedMB: tunedContextReserved,
     },
     connection: {
       ...baseConfig.connection,

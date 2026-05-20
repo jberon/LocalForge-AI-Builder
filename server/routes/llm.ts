@@ -228,10 +228,15 @@ router.post("/performance-profiles/apply", asyncHandler(async (req, res) => {
     applied: {
       contextLength: applied.lmStudio.contextLength,
       batchSize: applied.lmStudio.batchSize,
+      threads: applied.lmStudio.threads,
+      gpuOffloadPercent: applied.lmStudio.gpuOffloadPercent,
+      gpuLayers: applied.lmStudio.gpuLayers,
       maxConcurrentRequests: applied.connection.maxConcurrentRequests,
       maxParallelTasks: applied.performance.maxParallelTasks,
       qualityBoostEnabled: applied.qualityBoost.enabled,
       cacheMaxSizeMB: applied.performance.cacheMaxSizeMB,
+      llmPoolSizeMB: applied.memory.llmPoolSizeMB,
+      contextReservedMB: applied.memory.contextReservedMB,
     },
   });
 }));

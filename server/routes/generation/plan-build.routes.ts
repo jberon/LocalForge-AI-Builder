@@ -12,6 +12,7 @@ import {
   getModelForPhase,
   extractLLMLimitations,
   extractCodeFromLLMResponse,
+  syncPerformanceProfileFromSettings,
 } from "./shared";
 import { generateRateLimit } from "../../middleware/rate-limiter";
 import { codeQualityPipelineService } from "../../services/code-quality-pipeline.service";
@@ -80,6 +81,7 @@ export function registerPlanBuildRoutes(router: Router): void {
 
       const rawSettings = baseSettings || plannerSettings;
       const parsedSettings = llmSettingsSchema.safeParse(rawSettings);
+      if (parsedSettings.success) syncPerformanceProfileFromSettings(parsedSettings.data);
       const settings = parsedSettings.success ? parsedSettings.data : {
         endpoint: rawSettings?.endpoint || LLM.DEFAULT_ENDPOINT,
         model: rawSettings?.model || "",

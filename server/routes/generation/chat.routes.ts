@@ -2,7 +2,7 @@ import { Router } from "express";
 import { z } from "zod";
 import { asyncHandler } from "../../lib/async-handler";
 import { llmSettingsSchema } from "@shared/schema";
-import { chatRequestSchema } from "./shared";
+import { chatRequestSchema, syncPerformanceProfileFromSettings } from "./shared";
 import { chatRateLimit } from "../../middleware/rate-limiter";
 import { chatGenerationService, SSEWriter, pendingPatchStore } from "../../services/chat-generation.service";
 import { componentMemoryService } from "../../services/component-memory.service";
@@ -27,6 +27,7 @@ export function registerChatRoutes(router: Router): void {
     }
 
     const { content, settings, buildMode } = parsed.data;
+    syncPerformanceProfileFromSettings(settings);
     const projectId = String(req.params.id);
 
     const sse = createSSEConnection(req, res, "chat");
@@ -61,6 +62,7 @@ export function registerChatRoutes(router: Router): void {
     }
 
     const { refinement, settings } = parsed.data;
+    syncPerformanceProfileFromSettings(settings);
     const projectId = String(req.params.id);
 
     const sse = createSSEConnection(req, res, "refine");

@@ -219,6 +219,13 @@ export function HardwareTab({ endpoint, onApplyRecommended }: HardwareTabProps) 
     onSuccess: (_data, profile) => {
       setActiveProfile(profile);
       localStorage.setItem("localforge-perf-profile", profile);
+      try {
+        const raw = localStorage.getItem("localforge-llm-settings");
+        const parsed = raw ? JSON.parse(raw) : {};
+        const updated = { ...(typeof parsed === "object" && parsed ? parsed : {}), performanceProfile: profile };
+        localStorage.setItem("localforge-llm-settings", JSON.stringify(updated));
+        window.dispatchEvent(new StorageEvent("storage", { key: "localforge-llm-settings" }));
+      } catch {}
       queryClient.invalidateQueries({ queryKey: ["/api/llm/hardware"] });
       queryClient.invalidateQueries({ queryKey: ["/api/llm/performance-profiles"] });
       toast({ title: "Profile applied", description: `Switched to ${profile} mode.` });

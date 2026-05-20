@@ -1,6 +1,16 @@
 import { z } from "zod";
 import { LLM_DEFAULTS, getActiveLLMClient } from "../../llm-client";
 import { llmSettingsSchema, LLMSettings } from "@shared/schema";
+import { getActivePerformanceProfile, setActivePerformanceProfile, type PerformanceProfile } from "../../lib/m4-pro-config";
+
+export function syncPerformanceProfileFromSettings(settings: { performanceProfile?: string } | undefined | null): void {
+  const profile = settings?.performanceProfile as PerformanceProfile | undefined;
+  if (!profile) return;
+  if (profile !== "efficiency" && profile !== "balanced" && profile !== "performance") return;
+  if (profile !== getActivePerformanceProfile()) {
+    setActivePerformanceProfile(profile);
+  }
+}
 import logger from "../../lib/logger";
 import { LLM } from "../../lib/constants";
 import { ERROR_FIX_SYSTEM_DETAILED as ERROR_FIX_SYSTEM_PROMPT, SIMPLE_PLANNING_SYSTEM, buildAttemptCodeFixUserPrompt } from "../../prompts/generation";

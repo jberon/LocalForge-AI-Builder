@@ -398,7 +398,12 @@ export async function streamCompletion(
       const client = createLLMClient(config);
       const startTime = Date.now();
     
-      const maxTokens = options.maxTokens || LLM_DEFAULTS.maxTokens.fullStack;
+      const requestedMaxTokens = options.maxTokens || LLM_DEFAULTS.maxTokens.fullStack;
+      const profileCtx = (() => {
+        try { return getOptimalConfig().lmStudio.contextLength; } catch { return 0; }
+      })();
+      const profileBudget = profileCtx > 0 ? Math.max(1024, Math.floor(profileCtx / 2)) : requestedMaxTokens;
+      const maxTokens = Math.min(requestedMaxTokens, profileBudget);
 
       const timeoutController = new AbortController();
       const timeoutId = setTimeout(() => {
@@ -478,6 +483,12 @@ export async function generateCompletion(
       const client = createLLMClient(config);
       const startTime = Date.now();
 
+      const profileCtx2 = (() => {
+        try { return getOptimalConfig().lmStudio.contextLength; } catch { return 0; }
+      })();
+      const cappedMaxTokens = profileCtx2 > 0
+        ? Math.min(maxTokens, Math.max(1024, Math.floor(profileCtx2 / 2)))
+        : maxTokens;
       const response = await client.chat.completions.create({
         model: config.model || "local-model",
         messages: [
@@ -485,7 +496,7 @@ export async function generateCompletion(
           { role: "user", content: userPrompt },
         ],
         temperature: config.temperature ?? 0.7,
-        max_tokens: maxTokens,
+        max_tokens: cappedMaxTokens,
       });
 
       const content = response.choices[0]?.message?.content || "";
