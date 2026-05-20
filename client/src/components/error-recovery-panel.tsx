@@ -3,6 +3,7 @@ import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { ScrollArea } from "@/components/ui/scroll-area";
+import { EmptyState } from "@/components/empty-state";
 import {
   AlertCircle,
   AlertTriangle,
@@ -682,15 +683,12 @@ export function ErrorRecoveryPanel({
       {activeTab === "errors" && (
         <>
           {errors.length === 0 ? (
-            <div className="flex flex-col items-center justify-center py-12 text-center">
-              <div className="flex items-center justify-center w-12 h-12 rounded-2xl bg-muted/50 mb-3">
-                <Check className="h-5 w-5 text-emerald-500" />
-              </div>
-              <p className="text-sm font-medium text-foreground">No errors detected</p>
-              <p className="text-xs text-muted-foreground mt-1">
-                Your code is running smoothly
-              </p>
-            </div>
+            <EmptyState
+              icon={Check}
+              title="All quiet"
+              description="No errors right now. Keep building."
+              testId="empty-errors"
+            />
           ) : (
             <div className="space-y-3">
               <div className="flex items-center justify-between gap-3">

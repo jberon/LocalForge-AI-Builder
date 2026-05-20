@@ -5,6 +5,7 @@ import { Badge } from "@/components/ui/badge";
 import { Shield, ShieldAlert, ShieldCheck, ScanLine, Eye, EyeOff, ChevronDown, ChevronRight, FileCode, Lightbulb } from "lucide-react";
 import { queryClient, apiRequest } from "@/lib/queryClient";
 import type { SecurityFinding } from "@shared/schema";
+import { EmptyState } from "@/components/empty-state";
 
 interface FindingsResponse {
   findings: SecurityFinding[];
@@ -165,19 +166,14 @@ export function SecurityPanel({ projectId }: SecurityPanelProps) {
       )}
 
       {!findingsQuery.isLoading && displayFindings.length === 0 && (
-        <div className="flex flex-col items-center justify-center py-10 text-center">
-          <div className="flex items-center justify-center w-12 h-12 rounded-2xl bg-emerald-500/10 mb-3">
-            <ShieldCheck className="h-5 w-5 text-emerald-500" />
-          </div>
-          <p className="text-sm font-medium text-muted-foreground">
-            {hasScanned ? "All clear" : "No scan results yet"}
-          </p>
-          <p className="text-xs text-muted-foreground/60 mt-1.5 max-w-[220px]">
-            {hasScanned
-              ? "No security issues detected in your generated code."
-              : "Run a security scan to check your code for vulnerabilities."}
-          </p>
-        </div>
+        <EmptyState
+          icon={ShieldCheck}
+          title={hasScanned ? "All clear" : "Nothing to report yet"}
+          description={hasScanned
+            ? "No vulnerabilities found in your generated code."
+            : "Run a scan to check your code for common security issues."}
+          testId="empty-security"
+        />
       )}
 
       {sortedGroups.length > 0 && (

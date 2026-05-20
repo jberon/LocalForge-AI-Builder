@@ -4,6 +4,7 @@ import { useServiceHealth } from "@/hooks/use-service-health";
 import { useParams, useLocation } from "wouter";
 import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
 import { apiRequest } from "@/lib/queryClient";
+import { EmptyState } from "@/components/empty-state";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
@@ -578,10 +579,12 @@ export default function KnowledgeBasePage() {
                 <Loader2 className="h-6 w-6 animate-spin text-muted-foreground" />
               </div>
             ) : entries.length === 0 ? (
-              <div className="text-center py-12 text-muted-foreground" data-testid="text-no-entries">
-                <FileText className="h-8 w-8 mx-auto mb-3 opacity-50" />
-                <p className="text-sm">No entries yet. Start researching topics to build your knowledge base.</p>
-              </div>
+              <EmptyState
+                icon={FileText}
+                title="Your knowledge base is empty"
+                description="Research a topic above and entries will appear here."
+                testId="text-no-entries"
+              />
             ) : (
               <div className="grid gap-3" data-testid="entries-list">
                 {entries.map((entry) => (

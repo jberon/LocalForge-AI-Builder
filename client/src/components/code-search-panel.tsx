@@ -20,6 +20,7 @@ import {
 import { useWorkspace } from "@/contexts/workspace-context";
 import { useMutation } from "@tanstack/react-query";
 import { apiRequest } from "@/lib/queryClient";
+import { EmptyState } from "@/components/empty-state";
 import { queryClient } from "@/lib/queryClient";
 import { useToast } from "@/hooks/use-toast";
 import type { GeneratedFile } from "@shared/schema";
@@ -545,21 +546,17 @@ export function CodeSearchPanel({ projectId }: CodeSearchPanelProps) {
             })}
           </div>
         ) : debounced.length >= 2 ? (
-          <div className="flex flex-col items-center justify-center py-12 text-center px-4">
-            <Search className="h-8 w-8 text-muted-foreground/40 mb-3" />
-            <p className="text-sm text-muted-foreground">
-              No results for "{debounced}"
-            </p>
-            {typeFilters.size > 0 && (
-              <button
-                className="text-xs text-primary mt-2 hover:underline"
-                onClick={() => setTypeFilters(new Set())}
-                data-testid="button-clear-filters"
-              >
-                Clear file type filters
-              </button>
-            )}
-          </div>
+          <EmptyState
+            icon={Search}
+            title={`No matches for "${debounced}"`}
+            description="Try a different term, or widen your file-type filters."
+            action={typeFilters.size > 0 ? {
+              label: "Clear file type filters",
+              onClick: () => setTypeFilters(new Set()),
+              testId: "button-clear-filters",
+            } : undefined}
+            testId="empty-code-search"
+          />
         ) : (
           <div className="flex flex-col items-center justify-center py-12 text-center px-4">
             <Search className="h-8 w-8 text-muted-foreground/40 mb-3" />

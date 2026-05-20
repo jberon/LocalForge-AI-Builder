@@ -10,7 +10,9 @@ import {
   MessageSquare,
   BookOpen,
   Briefcase,
+  Sparkles,
 } from "lucide-react";
+import { EmptyState } from "@/components/empty-state";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import { ThemeToggle } from "@/components/theme-toggle";
@@ -150,7 +152,7 @@ export function MobileHomeScreen({
           {projects.length > 0 && <div className="mb-4" />}
 
           <div className="w-full space-y-3">
-            <div className="relative bg-background border rounded-2xl shadow-sm focus-within:ring-2 focus-within:ring-primary/20 focus-within:border-primary/50 transition-all">
+            <div className="relative bg-background border rounded-2xl shadow-sm focus-within:ring-2 focus-within:ring-primary/20 focus-within:border-primary/50 transition-all group/composer-mobile">
               <textarea
                 value={prompt}
                 onChange={(e) => setPrompt(e.target.value)}
@@ -161,7 +163,10 @@ export function MobileHomeScreen({
                 data-testid="textarea-home-prompt"
               />
 
-              <div className="absolute bottom-2.5 left-3 right-3 flex items-center justify-between gap-2">
+              <div
+                className="absolute bottom-2.5 left-3 right-3 flex items-center justify-between gap-2 opacity-50 group-focus-within/composer-mobile:opacity-100 data-[has-text=true]:opacity-100 transition-opacity duration-300 ease-out"
+                data-has-text={prompt.trim().length > 0 ? "true" : "false"}
+              >
                 <div className="flex items-center gap-1 flex-wrap">
                   <Button variant="ghost" size="icon" data-testid="button-attach-mobile">
                     <Paperclip className="h-4 w-4" />
@@ -279,10 +284,14 @@ export function MobileHomeScreen({
         )}
 
         {recentProjects.length === 0 && projects.length === 0 && (
-          <div className="px-4 pb-6 text-center" data-testid="text-no-projects-mobile">
-            <p className="text-sm text-muted-foreground">
-              No projects yet. Describe your idea above to get started.
-            </p>
+          <div className="px-4 pb-6">
+            <EmptyState
+              icon={Sparkles}
+              title="A fresh canvas."
+              description="Type an idea above. Your projects will appear here."
+              size="sm"
+              testId="text-no-projects-mobile"
+            />
           </div>
         )}
 

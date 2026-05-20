@@ -26,6 +26,9 @@ import { HomeSidebar } from "@/components/home/home-sidebar";
 import { PromptComposer } from "@/components/home/prompt-composer";
 import { RecentProjectsGrid } from "@/components/home/recent-projects-grid";
 import { FirstRunBanner } from "@/components/home/first-run-banner";
+import { WelcomeOverlay } from "@/components/welcome-overlay";
+import { EmptyState } from "@/components/empty-state";
+import { Sparkles as SparklesIcon } from "lucide-react";
 import type { Project } from "@shared/schema";
 
 type ProjectListItem = Pick<Project, "id" | "name" | "updatedAt"> & { messageCount?: number } & Record<string, any>;
@@ -174,21 +177,25 @@ export function HomeScreen({
 
   if (isMobile) {
     return (
-      <MobileHomeScreen
-        projects={projects}
-        onCreateProject={onCreateProject}
-        onSelectProject={onSelectProject}
-        onGenerate={onGenerate}
-        isGenerating={isGenerating}
-        isConnected={isConnected}
-        testModeActive={testModeActive}
-        testModeConnected={testModeConnected}
-      />
+      <>
+        {projects.length === 0 && <WelcomeOverlay />}
+        <MobileHomeScreen
+          projects={projects}
+          onCreateProject={onCreateProject}
+          onSelectProject={onSelectProject}
+          onGenerate={onGenerate}
+          isGenerating={isGenerating}
+          isConnected={isConnected}
+          testModeActive={testModeActive}
+          testModeConnected={testModeConnected}
+        />
+      </>
     );
   }
 
   return (
     <SidebarProvider style={sidebarStyle} data-testid="home-screen">
+      {projects.length === 0 && <WelcomeOverlay />}
       <div className="flex h-screen w-full">
         <HomeSidebar
           activeNav={activeNav}
@@ -279,7 +286,7 @@ export function HomeScreen({
                 )}
               </div>
 
-              {projects.length === 0 && (
+              {projects.length === 0 && !isConnected && !testModeActive && (
                 <FirstRunBanner
                   onOpenSettings={onOpenSettings}
                   onTryItNow={() => {
@@ -313,10 +320,13 @@ export function HomeScreen({
               />
 
               {recentProjects.length === 0 && projects.length === 0 && (
-                <div className="w-full max-w-[600px] mt-16 text-center" data-testid="text-no-projects">
-                  <p className="text-sm text-muted-foreground">
-                    No projects yet. Describe your idea above to get started.
-                  </p>
+                <div className="w-full max-w-[600px] mt-12">
+                  <EmptyState
+                    icon={SparklesIcon}
+                    title="A fresh canvas."
+                    description="Type an idea above. Your projects will live here once you start building."
+                    testId="text-no-projects"
+                  />
                 </div>
               )}
             </div>

@@ -177,9 +177,29 @@ export function PromptComposer({
     setUserOverrode(true);
   };
 
+  const [isFocused, setIsFocused] = useState(false);
+  const [isHovered, setIsHovered] = useState(false);
+  const revealed = isFocused || isHovered || prompt.trim().length > 0;
+
   return (
-    <div className="w-full max-w-[600px] space-y-3">
-      <div className="flex items-center justify-center gap-1 p-1 bg-muted/50 rounded-xl w-fit mx-auto" data-testid="build-mode-selector">
+    <div
+      className="w-full max-w-[600px] space-y-3 group/composer"
+      onMouseEnter={() => setIsHovered(true)}
+      onMouseLeave={() => setIsHovered(false)}
+      onFocus={() => setIsFocused(true)}
+      onBlur={(e) => {
+        if (!e.currentTarget.contains(e.relatedTarget as Node)) setIsFocused(false);
+      }}
+    >
+      <div
+        className={`flex items-center justify-center gap-1 p-1 bg-muted/50 rounded-xl w-fit mx-auto transition-all duration-300 ease-out ${
+          revealed
+            ? "opacity-100 translate-y-0 pointer-events-auto"
+            : "opacity-0 -translate-y-1 pointer-events-none"
+        }`}
+        aria-hidden={revealed ? undefined : true}
+        data-testid="build-mode-selector"
+      >
         {BUILD_MODES.map((m) => {
           const Icon = m.icon;
           const isActive = buildMode === m.value;
@@ -191,6 +211,7 @@ export function PromptComposer({
                   onClick={() => handleModeSelect(m.value)}
                   disabled={isGenerating}
                   aria-pressed={isActive}
+                  tabIndex={revealed ? 0 : -1}
                   className={`relative flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-medium transition-all duration-200 ${
                     isActive
                       ? "bg-background text-foreground shadow-sm"
@@ -239,7 +260,11 @@ export function PromptComposer({
           data-testid="textarea-home-prompt"
         />
 
-        <div className="absolute bottom-2.5 left-3 right-3 flex items-center justify-between gap-2">
+        <div
+          className={`absolute bottom-2.5 left-3 right-3 flex items-center justify-between gap-2 transition-opacity duration-300 ease-out ${
+            revealed ? "opacity-100" : "opacity-40"
+          }`}
+        >
           <div className="flex items-center gap-1 flex-wrap">
             <Tooltip>
               <TooltipTrigger asChild>

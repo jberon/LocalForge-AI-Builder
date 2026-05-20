@@ -38,6 +38,7 @@ import { apiRequest, queryClient } from "@/lib/queryClient";
 import type { PromptTemplate, ProjectTemplate, Project } from "@shared/schema";
 import { useToast } from "@/hooks/use-toast";
 import { SaveAsTemplateDialog } from "@/components/save-as-template-dialog";
+import { EmptyState } from "@/components/empty-state";
 
 const ICON_MAP: Record<string, React.ComponentType<{ className?: string }>> = {
   "list-todo": ListTodo,
@@ -251,9 +252,17 @@ export function TemplateGallery({ onSelectTemplate, onSelectProject }: TemplateG
       </div>
 
       {filtered.length === 0 ? (
-        <div className="text-center py-12 text-sm text-muted-foreground" data-testid="text-no-results">
-          No templates match your search.
-        </div>
+        <EmptyState
+          icon={Search}
+          title="No templates match"
+          description="Try a different search or clear the filters to see everything."
+          action={search.trim() || activeCategory !== "all" ? {
+            label: "Clear filters",
+            onClick: () => { setSearch(""); setActiveCategory("all"); },
+            testId: "button-clear-template-filters",
+          } : undefined}
+          testId="text-no-results"
+        />
       ) : (
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
           {filtered.map((entry) => {

@@ -13,6 +13,7 @@ import { IntegrationsPanel, getEnabledIntegrationPrompt } from "../integrations-
 import { usePromptQueueSafe, type QueueItem, type BuildModeOverride } from "@/contexts/prompt-queue-context";
 import { AnimatePresence, motion } from "framer-motion";
 import { listItem, springs } from "@/lib/motion";
+import { EmptyState } from "@/components/empty-state";
 
 interface QueueStatus {
   pending: number;
@@ -498,7 +499,7 @@ function PromptQueuePanel({ queue, expanded, onToggleExpanded }: PromptQueuePane
   const [dragIndex, setDragIndex] = useState<number | null>(null);
 
   const visibleItems = queue.items.filter(i => i.status !== "completed" || Date.now() - i.createdAt < 60000);
-  if (visibleItems.length === 0) return null;
+  if (visibleItems.length === 0 && !expanded) return null;
 
   const handleStartEdit = (item: QueueItem) => {
     setEditingId(item.id);
@@ -711,9 +712,13 @@ function PromptQueuePanel({ queue, expanded, onToggleExpanded }: PromptQueuePane
           ))}
 
           {visibleItems.length === 0 && (
-            <div className="px-3 py-4 text-center">
-              <p className="text-xs text-muted-foreground">Queue is empty</p>
-            </div>
+            <EmptyState
+              icon={ListPlus}
+              title="Nothing queued"
+              description="Type a follow-up while a build runs and it'll line up here."
+              size="sm"
+              testId="empty-prompt-queue"
+            />
           )}
         </div>
       )}
