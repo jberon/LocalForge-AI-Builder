@@ -252,7 +252,7 @@ export default function SettingsPage() {
             <ArrowLeft className="h-4 w-4" />
           </Button>
           <div>
-            <h1 className="text-xl font-semibold" data-testid="text-settings-title">Settings</h1>
+            <h1 className="text-section text-foreground" data-testid="text-settings-title">Settings</h1>
             <p className="text-sm text-muted-foreground">Manage your LocalForge configuration</p>
           </div>
         </div>

@@ -2,7 +2,6 @@ import { useState } from "react";
 import { useLocation } from "wouter";
 import {
   Settings,
-  FlaskConical,
   ArrowRight,
   Paperclip,
   Plus,
@@ -13,9 +12,9 @@ import {
   Briefcase,
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import { Badge } from "@/components/ui/badge";
 import { Card } from "@/components/ui/card";
 import { ThemeToggle } from "@/components/theme-toggle";
+import { ConnectionPill } from "@/components/connection-pill";
 import { AgentControlCenter } from "@/components/agent-control-center";
 import { ProjectCompare } from "@/components/project-compare";
 import type { Project } from "@shared/schema";
@@ -128,17 +127,13 @@ export function MobileHomeScreen({
           </div>
           <span className="font-semibold text-sm text-foreground">LocalForge</span>
         </div>
-        <div className="flex items-center gap-1">
-          {testModeActive && (
-            <Badge 
-              variant="secondary" 
-              className={`${testModeConnected ? 'bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 border-emerald-500/20' : 'bg-amber-500/10 text-amber-600 dark:text-amber-400 border-amber-500/20'} border text-xs`}
-              data-testid="badge-test-mode-mobile"
-            >
-              <FlaskConical className="w-2.5 h-2.5 mr-0.5" />
-              Test
-            </Badge>
-          )}
+        <div className="flex items-center gap-1.5">
+          <ConnectionPill
+            isConnected={isConnected}
+            testModeActive={testModeActive}
+            testModeConnected={testModeConnected}
+            size="sm"
+          />
           <ThemeToggle />
           <Button variant="ghost" size="icon" onClick={() => navigate("/settings")} data-testid="button-mobile-settings">
             <Settings className="h-4 w-4" />
@@ -147,20 +142,13 @@ export function MobileHomeScreen({
       </div>
 
       <div className="flex-1 overflow-y-auto">
-        <div className="flex flex-col items-center px-4 pt-8 pb-6">
-          {isConnected && (
-            <div className="flex items-center gap-1.5 mb-4" data-testid="indicator-connection-status-mobile">
-              <div className="w-2 h-2 rounded-full bg-emerald-500" />
-              <span className="text-xs text-muted-foreground">Connected</span>
-            </div>
-          )}
-
-          <h1 className="text-2xl font-semibold tracking-tight text-foreground text-center mb-2" data-testid="text-greeting-mobile">
+        <div className="flex flex-col items-center px-4 pt-10 pb-6">
+          <h1 className="text-hero text-foreground text-center mb-2" data-testid="text-greeting-mobile">
             {projects.length === 0 ? "Welcome to LocalForge" : "What do you want to make?"}
           </h1>
           {projects.length === 0 && (
-            <p className="text-sm text-muted-foreground text-center mb-4" data-testid="text-welcome-subtitle-mobile">
-              Describe your app idea below and we'll build it for you
+            <p className="text-subline text-center mb-4" data-testid="text-welcome-subtitle-mobile">
+              Describe an app. We'll build it locally.
             </p>
           )}
           {projects.length > 0 && <div className="mb-4" />}

@@ -1,5 +1,5 @@
 import { useEffect } from "react";
-import { Wifi, WifiOff, Loader2, X, RefreshCw, Circle, Cloud } from "lucide-react";
+import { Wifi, WifiOff, Loader2, X, RefreshCw } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import type { ConnectionState, ActiveProvider } from "@/hooks/use-llm-connection";
 
@@ -104,22 +104,5 @@ export function ConnectionStatusBanner({
     );
   }
 
-  const isCloud = activeProvider === "cloud" || testModeActive;
-
-  return (
-    <div
-      className="flex items-center justify-center gap-1.5 px-3 py-1 border-b border-border/20 text-muted-foreground text-xs"
-      data-testid="banner-connected"
-    >
-      <Circle className="h-2 w-2 fill-emerald-500 text-emerald-500" />
-      {isCloud ? (
-        <>
-          <Cloud className="h-3 w-3" />
-          <span>{label} connected</span>
-        </>
-      ) : (
-        <span>{label} connected</span>
-      )}
-    </div>
-  );
+  return null;
 }

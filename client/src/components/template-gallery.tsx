@@ -186,7 +186,7 @@ export function TemplateGallery({ onSelectTemplate, onSelectProject }: TemplateG
       <div className="w-full max-w-[1100px] mt-8">
         <div className="flex items-center gap-2 mb-4">
           <Sparkles className="h-4 w-4 text-primary" />
-          <h2 className="text-lg font-semibold text-foreground" data-testid="text-templates-heading">Templates</h2>
+          <h2 className="text-section text-foreground" data-testid="text-templates-heading">Templates</h2>
         </div>
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
           {[1, 2, 3, 4, 5, 6].map(i => (
@@ -204,7 +204,7 @@ export function TemplateGallery({ onSelectTemplate, onSelectProject }: TemplateG
       <div className="flex items-center justify-between gap-2 mb-4 px-1 flex-wrap">
         <div className="flex items-center gap-2">
           <Sparkles className="h-4 w-4 text-primary" />
-          <h2 className="text-lg font-semibold text-foreground" data-testid="text-templates-heading">Templates</h2>
+          <h2 className="text-section text-foreground" data-testid="text-templates-heading">Templates</h2>
           <Badge variant="secondary" className="text-xs" data-testid="badge-template-count">
             {unified.length}
           </Badge>
