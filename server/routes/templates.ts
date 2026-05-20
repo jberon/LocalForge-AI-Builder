@@ -139,6 +139,19 @@ router.post("/templates/:id/use", asyncHandler(async (req, res) => {
       return res.status(404).json({ error: "Template not found" });
     }
     await storage.incrementTemplateUsage(req.params.id as string);
+    const createProject = req.body?.createProject === true;
+    if (createProject) {
+      const project = await storage.createProject({
+        name: template.name,
+        description: template.description,
+        messages: [],
+        lastPrompt: template.prompt,
+      } as any);
+      return res.status(201).json({
+        template: { ...template, usageCount: template.usageCount + 1 },
+        project,
+      });
+    }
     res.json({ ...template, usageCount: template.usageCount + 1 });
   } catch (error: unknown) {
     res.status(500).json({ error: getErrorMessage(error) });

@@ -100,11 +100,18 @@ export function TemplateGallery({ onSelectTemplate, onSelectProject }: TemplateG
 
   const useBuiltInMut = useMutation({
     mutationFn: async (id: string) => {
-      const res = await apiRequest("POST", `/api/templates/${id}/use`);
-      return res.json();
+      const res = await apiRequest("POST", `/api/templates/${id}/use`, { createProject: true });
+      return res.json() as Promise<{ template: PromptTemplate; project: Project }>;
     },
-    onSuccess: () => {
+    onSuccess: (data) => {
       queryClient.invalidateQueries({ queryKey: ["/api/templates"] });
+      queryClient.invalidateQueries({ queryKey: ["/api/projects"] });
+      toast({ title: "Project created", description: `"${data.project.name}" was created from the template.` });
+      if (onSelectProject) onSelectProject(data.project.id);
+      else onSelectTemplate(data.template.prompt);
+    },
+    onError: () => {
+      toast({ title: "Failed to use template", variant: "destructive" });
     },
   });
 
@@ -168,7 +175,6 @@ export function TemplateGallery({ onSelectTemplate, onSelectProject }: TemplateG
 
   const handleSelectBuiltIn = (t: PromptTemplate) => {
     useBuiltInMut.mutate(t.id);
-    onSelectTemplate(t.prompt);
   };
 
   const handleUseUser = (t: ProjectTemplate) => {
