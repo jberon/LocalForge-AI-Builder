@@ -1,22 +1,20 @@
 # Publishing LocalForge to GitHub
 
-This guide explains how to publish LocalForge to GitHub so the automatic build system creates downloadable desktop apps.
+This guide explains how to publish LocalForge to GitHub so the automatic build system creates downloadable desktop apps. This workflow is **optional** — it's only needed if you want signed, distributable Electron desktop builds. The web app works without any of this (see [README.md](README.md)).
 
 ## Step 1: Create a GitHub Repository
 
 1. Go to https://github.com/new
-2. Repository name: `localforge`
-3. Description: `Privacy-first AI app builder using local LLMs`
-4. Set to **Public** (required for free GitHub Actions minutes)
+2. Repository name: choose any name (e.g., `localforge`)
+3. Description: e.g., `Privacy-first AI app builder using local LLMs`
+4. Set to **Public** (required for free GitHub Actions minutes on personal accounts)
 5. Click **Create repository**
 
 ## Step 2: Push the Code
 
-In your terminal, navigate to your LocalForge folder and run:
+From the root of your LocalForge checkout:
 
 ```bash
-cd /path/to/localforge
-
 # Initialize git (if not already)
 git init
 
@@ -26,8 +24,8 @@ git add .
 # Commit
 git commit -m "Initial commit"
 
-# Add your GitHub remote (replace with your username)
-git remote add origin https://github.com/<your-username>/localforge.git
+# Add your GitHub remote (replace <your-username> and <repo-name>)
+git remote add origin https://github.com/<your-username>/<repo-name>.git
 
 # Push to GitHub
 git push -u origin main
@@ -80,9 +78,10 @@ Right-click the app and choose "Open" the first time. macOS may block unsigned a
 If you prefer to build locally without GitHub Actions:
 
 ```bash
-cd /path/to/localforge
 ./scripts/setup-electron.sh
-npm run electron:build:arm64
+npm run electron:build:arm64      # Apple Silicon
+# or
+npm run electron:build:x64        # Intel Macs / Windows / Linux x64
 ```
 
 The app will be in the `release` folder. See [ELECTRON_BUILD.md](ELECTRON_BUILD.md) for detailed instructions.

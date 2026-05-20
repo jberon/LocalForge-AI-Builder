@@ -1,12 +1,14 @@
 # Building LocalForge as a Desktop App
 
-This guide explains how to build LocalForge as a native desktop application using Electron.
+This guide explains how to build LocalForge as a **native desktop application** using Electron. This is an **optional** add-on — LocalForge runs as a web app on any modern browser by default (see [README.md](README.md)).
 
 ## Prerequisites
 
 1. **Node.js 18+** - Install from https://nodejs.org
-2. **LM Studio** - Install from https://lmstudio.ai (for local AI functionality)
-3. **Xcode Command Line Tools** (macOS only) - Run `xcode-select --install`
+2. **PostgreSQL** - Required by the embedded backend. Install via Homebrew, apt, the official installer, or use a managed provider.
+3. **LM Studio** (optional) - Install from https://lmstudio.ai for local AI inference. You can also configure a cloud provider (OpenAI, Groq, Together AI) inside the app instead.
+4. **Xcode Command Line Tools** (macOS only) - Run `xcode-select --install`
+5. **Windows build tools** (Windows only) - `npm install --global windows-build-tools` if you hit native-module errors
 
 ## One-Command Setup (Recommended)
 
@@ -111,14 +113,18 @@ Alternatively, configure a cloud LLM provider (OpenAI, Groq, or Together AI) in 
 
 ## Recommended Local Models
 
-For systems with 48GB+ RAM:
-- `qwen2.5-coder-32b-instruct` - Excellent for code generation
+For systems with 48GB+ RAM (Apple Silicon M-series with unified memory works especially well):
+- `qwen2.5-coder-32b-instruct` - Excellent for code generation (builder role)
 - `deepseek-coder-v2-lite-instruct` - Fast and accurate
-- `qwen2.5-32b-instruct` - Strong general/planning model
+- `qwen2.5-32b-instruct` - Strong general/planning model (planner role)
+- `llama-3.1-70b-instruct-q4` - High-capability planner if you have headroom
 
 For systems with 16-32GB RAM:
 - `qwen2.5-coder-14b-instruct` - Good balance of speed and quality
+- `qwen2.5-coder-7b-instruct` - Fast iteration
 - `codellama-7b-instruct` - Fast code completion
+
+You can pair a planner model with a builder model in **Settings > Models** (Dream Team) for higher-quality output.
 
 ## Troubleshooting
 

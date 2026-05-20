@@ -9,10 +9,11 @@ LocalForge is a full-stack web application that connects to LM Studio (or cloud 
 ### AI-Powered Code Generation
 - **Natural Language to Code** — Describe what you want to build and get working React/TypeScript applications
 - **Plan & Build Modes** — Two-stage generation: plan architecture first, then execute the build
+- **Tiered Build Modes** — Choose **Quick Fix** (scoped edits, 10–60s), **Build** (full generation, 1–10min), or **Deep Build** (multi-feature decomposition, 10–30min). Auto-detected from prompt complexity or selectable in the prompt composer.
 - **Discussion Mode** — Chat about ideas before committing to code generation
 - **Design Mode** — Visual editing with an interactive overlay for inspecting and modifying UI elements
 - **Component Decomposition** — Break complex apps into independent components for parallel generation
-- **Multi-File Architecture** — Generate full project structures with proper separation of concerns
+- **Multi-File Project Architecture** — Generate full project structures with proper separation of concerns; supports `[FILE: path]` and `// FILE: path` formats with unified parsing and refinement merging
 
 ### AI Dream Team
 Configure dual models to activate collaborative AI agents:
@@ -73,16 +74,29 @@ Generate scaffolding for:
 - **Electron** — macOS, Windows, Linux
 - **PWA** — Progressive Web App
 
-### Additional Features
-- **Live Preview** — Real-time app preview as code is generated
-- **Version History** — Checkpoint-based version control
+### Visual Tools
+- **Visual Design Canvas** — Spatial, zoomable canvas for exploring and comparing design mockups at mobile/tablet/desktop viewports before committing to code; approved frames can be promoted to project code
+- **Figma Design Import** — Paste a Figma file/frame URL to import the component tree (with styles, spacing, typography) and route it through the generation pipeline as high-fidelity React + Tailwind components
+- **Project Asset Manager** — Drag-and-drop upload zone for images, fonts, JSON, and CSV files; asset paths are automatically injected into the system prompt so the LLM can reference them
+- **Project Code Search** — IDE-level full-project search with regex mode, case sensitivity, file-type filters, and search-and-replace
+
+### Developer Experience
+- **Live Preview** — Real-time app preview as code is generated, with automatic Vite dev server and `esbuild-wasm` in-browser fallback
+- **Version History & Snapshots** — Checkpoint-based version control with automatic snapshots, diffs, and rollback
 - **Component Library** — Browse and manage generated components
+- **Prompt Message Queue** — Stack multiple prompts; the queue auto-executes them sequentially with pause/resume, reorder, inline edit, and remove
+- **Background Task Planner** — Kanban board where the AI autonomously drafts detailed build instructions for queued tasks
 - **Share & Export** — Export projects as ZIP with optional Docker/CI-CD configs
+- **One-Click Cloud Deployment** — Deploy to Netlify or Railway with a built-in monitoring dashboard (health checks, logs, analytics, QR code, status badge)
 - **Command Palette** — Quick actions via keyboard shortcuts
 - **Analytics Dashboard** — LLM usage metrics and performance insights
-- **Platform Self-Edit** — Modify LocalForge's own source code via natural language
-- **Smart Error Boundaries** — Auto-retry transient errors with context-specific recovery suggestions
-- **Privacy Controls** — Air-Gap Mode, Data Locality Dashboard, and Privacy Badge
+- **E2E Testing Pipeline** — Automated Playwright-based test generation, execution, and test-fix loop
+
+### Safety & Privacy
+- **Security Scanner** — Rule-based vulnerability detection (XSS, hardcoded secrets, eval/innerHTML, SQL injection, prototype pollution, etc.) integrated into the code quality pipeline
+- **Smart Error Boundaries** — Auto-retry transient errors with context-specific recovery suggestions and navigation to relevant settings
+- **Platform Self-Edit** — Modify LocalForge's own source code via natural language with safety guardrails
+- **Privacy Controls** — Air-Gap Mode, Data Locality Dashboard, and Privacy Badge for complete data control
 
 ### LLM Provider Support
 - **LM Studio** — Local inference for complete privacy (recommended)
@@ -107,26 +121,32 @@ For systems with less RAM, 7B-14B parameter models work well at lower quality.
 
 ## Installation
 
+LocalForge runs as a web application on any OS that supports Node.js (macOS, Linux, Windows). Optional Electron packaging is available for desktop builds.
+
 ```bash
-# Clone the repository
+# 1. Clone the repository
 git clone <repository-url>
 cd localforge
 
-# Install dependencies
+# 2. Install dependencies
 npm install
 
-# Set up environment variables
+# 3. Set up environment variables
+#    DATABASE_URL must point to a running PostgreSQL instance.
+#    SESSION_SECRET can be any random string.
 export DATABASE_URL="postgresql://user:password@localhost:5432/localforge"
 export SESSION_SECRET="your-random-secret-string"
 
-# Create database tables
+# 4. Create database tables
 npm run db:push
 
-# Start the application
+# 5. Start the application (frontend + backend on a single port)
 npm run dev
 ```
 
 Open your browser to `http://localhost:5000`.
+
+> **PostgreSQL not installed?** Install via Homebrew (`brew install postgresql`), apt (`sudo apt install postgresql`), the official installer at https://www.postgresql.org/download/, or any managed provider (Neon, Supabase, Railway, etc.).
 
 ## Quick Start
 
@@ -169,48 +189,58 @@ For best results, configure two models:
 
 ```
 localforge/
-├── client/                     # React frontend (Vite + TypeScript)
+├── client/                     # React 18 frontend (Vite + TypeScript)
 │   └── src/
 │       ├── components/         # UI components
-│       │   ├── agents/         # Agent management
+│       │   ├── agents/         # AI agent management
 │       │   ├── analytics/      # Analytics dashboard
 │       │   ├── business-hub/   # Business Hub UI
 │       │   ├── chat/           # Chat interface
 │       │   ├── continuous-work/ # Autopilot UI
+│       │   ├── design-canvas/  # Visual Design Canvas
+│       │   ├── documentation/  # In-app documentation viewer
 │       │   ├── mobile/         # Mobile-responsive components
-│       │   ├── preview/        # Live preview
-│       │   ├── settings/       # Settings tabs (hardware, etc.)
+│       │   ├── settings/       # Settings tabs (hardware, models, cloud, …)
 │       │   ├── sidebar/        # Navigation sidebar
 │       │   ├── ui/             # Shadcn component library
 │       │   └── visual-editor/  # Visual editing overlay
-│       ├── contexts/           # React contexts (experience level, etc.)
-│       ├── hooks/              # Custom hooks (theme, toast, etc.)
+│       ├── contexts/           # React contexts (experience level, queue, …)
+│       ├── hooks/              # Custom hooks (theme, toast, queue executor)
 │       ├── lib/                # Utilities (error classifier, query client)
-│       └── pages/              # Page components (home, settings, etc.)
-├── server/                     # Express.js backend
+│       └── pages/              # Page components (home, settings, business-hub)
+├── server/                     # Express.js 5 backend
 │   ├── generators/             # Code generators (schema, routes, testing)
 │   ├── lib/                    # Core utilities
 │   │   ├── llm-response-schemas.ts  # Zod schemas for LLM responses
-│   │   └── m4-pro-config.ts         # Hardware profiles
-│   ├── middleware/             # Express middleware
+│   │   ├── m4-pro-config.ts         # Hardware detection & performance profiles
+│   │   ├── circuit-breaker.ts       # LLM circuit breaker
+│   │   ├── correlation-logger.ts    # Tracing & structured logging
+│   │   └── sse.ts                   # Server-Sent Events helpers
+│   ├── middleware/             # Express middleware (rate limiting, auth)
 │   ├── prompts/                # Consolidated prompt templates
 │   │   ├── generation.ts       # Code generation prompts
 │   │   └── dream-team.ts       # Dream Team agent prompts
+│   ├── repositories/           # Data access layer
 │   ├── routes/                 # API routes
-│   │   ├── generation/         # Code generation endpoints
-│   │   └── optimization/       # Performance & analysis endpoints
-│   ├── services/               # Business logic (50+ services)
+│   │   ├── generation/         # Plan/build/chat/team endpoints
+│   │   ├── optimization/       # Performance & analysis endpoints
+│   │   ├── business-hub.ts     # Business Hub API
+│   │   ├── knowledge-base.ts   # Knowledge Base API
+│   │   ├── design-canvas.ts    # Design Canvas persistence
+│   │   ├── deploy.ts           # Cloud deployment
+│   │   └── llm.ts              # LLM/hardware/profile endpoints
+│   ├── services/               # Business logic (60+ services)
 │   │   ├── agent-queue/        # Job queue management
 │   │   ├── autofix/            # Auto-fix loop
-│   │   ├── business-hub/       # Business Hub logic
+│   │   ├── business-hub/       # Business Hub agents
 │   │   ├── code-quality/       # Code quality pipeline
-│   │   ├── intelligence/       # AI intelligence features
-│   │   ├── orchestrator/       # LLM orchestration & JSON parsing
-│   │   └── __tests__/          # Service unit tests
+│   │   ├── intelligence/       # Smart context, decomposition, RAG
+│   │   └── orchestrator/       # LLM orchestration & JSON parsing
 │   └── workers/                # Worker threads
 ├── shared/                     # Shared types and schemas
 │   ├── schema.ts               # Drizzle ORM schema (PostgreSQL)
-│   └── schema/                 # Schema modules
+│   ├── schema/                 # Modular schema files (core, business, design)
+│   └── models/                 # Shared model definitions
 └── electron/                   # Optional desktop app packaging
     ├── main.cjs                # Electron main process
     └── assets/                 # App icons
@@ -254,9 +284,15 @@ LocalForge can be packaged as a native desktop app using Electron. See [ELECTRON
 - Run `npm run db:push` to sync the schema
 - For clean reinstall: `npm ci`
 
+### Cloud Provider Errors
+- Confirm your API key is correct in **Settings > Cloud**
+- Check provider status pages (OpenAI, Groq, Together AI) for outages
+- Note that some cloud providers rate-limit free tiers — switch profiles to **Efficiency** to reduce request volume
+
 ### Build Errors
 - Run `npm ci` for clean dependency installation
 - Ensure Node.js 18+ is installed
+- If TypeScript types are stale after a `git pull`: `rm -rf node_modules/.vite && npm install`
 
 ## License
 
