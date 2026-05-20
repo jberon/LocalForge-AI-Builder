@@ -28,6 +28,10 @@ import { RecentProjectsGrid } from "@/components/home/recent-projects-grid";
 import { FirstRunBanner } from "@/components/home/first-run-banner";
 import { WelcomeOverlay } from "@/components/welcome-overlay";
 import { EmptyState } from "@/components/empty-state";
+import { IdleTipPill } from "@/components/idle-tip-pill";
+import { useGlobalShortcuts } from "@/hooks/use-global-shortcuts";
+import { useSidebar } from "@/components/ui/sidebar";
+import { playClick } from "@/lib/sound";
 import { Sparkles as SparklesIcon } from "lucide-react";
 import type { Project } from "@shared/schema";
 
@@ -74,6 +78,7 @@ export function HomeScreen({
 
   const handleSubmit = () => {
     if (prompt.trim() && !isGenerating && isConnected) {
+      playClick();
       onGenerate(prompt.trim(), "app");
       setPrompt("");
     }
@@ -196,6 +201,12 @@ export function HomeScreen({
   return (
     <SidebarProvider style={sidebarStyle} data-testid="home-screen">
       {projects.length === 0 && <WelcomeOverlay />}
+      <HomeShortcutsAndTip
+        onOpenSettings={() => navigate("/settings")}
+        recentProjects={recentProjects}
+        onSelectProject={onSelectProject}
+        showIdleTip={activeNav === "Home" && !compareProjects}
+      />
       <div className="flex h-screen w-full">
         <HomeSidebar
           activeNav={activeNav}
@@ -723,6 +734,50 @@ function AutopilotView({ projects, onSelectProject, onSessionChange }: { project
       )}
     </div>
   );
+}
+
+function HomeShortcutsAndTip({
+  onOpenSettings,
+  recentProjects,
+  onSelectProject,
+  showIdleTip,
+}: {
+  onOpenSettings: () => void;
+  recentProjects: ProjectListItem[];
+  onSelectProject: (id: string) => void;
+  showIdleTip: boolean;
+}) {
+  const { toggleSidebar } = useSidebar();
+  const [navIdx, setNavIdx] = useState<number>(-1);
+
+  useGlobalShortcuts({
+    onOpenSettings,
+    onToggleSidebar: toggleSidebar,
+    onFocusComposer: () => {
+      const el = document.querySelector<HTMLTextAreaElement>('[data-testid="textarea-home-prompt"]');
+      el?.focus();
+    },
+    onNavigateProjectPrev: () => {
+      if (recentProjects.length === 0) return;
+      setNavIdx((i) => {
+        const next = i <= 0 ? recentProjects.length - 1 : i - 1;
+        const p = recentProjects[next];
+        if (p) onSelectProject(p.id);
+        return next;
+      });
+    },
+    onNavigateProjectNext: () => {
+      if (recentProjects.length === 0) return;
+      setNavIdx((i) => {
+        const next = i >= recentProjects.length - 1 ? 0 : i + 1;
+        const p = recentProjects[next];
+        if (p) onSelectProject(p.id);
+        return next;
+      });
+    },
+  });
+
+  return showIdleTip ? <IdleTipPill /> : null;
 }
 
 function HomeConnectionPill({ onOpenSettings }: { onOpenSettings?: () => void }) {

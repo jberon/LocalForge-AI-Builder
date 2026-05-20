@@ -94,6 +94,7 @@ export function SaveAsTemplateDialog({
     },
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ["/api/project-templates"] });
+      import("@/lib/sound").then(m => m.playTick()).catch(() => {});
       toast({
         title: isEdit ? "Template updated" : "Template saved",
         description: isEdit ? `"${name}" has been updated.` : `"${name}" is now in your gallery.`,

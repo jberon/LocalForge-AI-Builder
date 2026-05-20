@@ -1,9 +1,10 @@
-import { useState, useEffect, useCallback } from "react";
+import { useState, useEffect, useCallback, useMemo, useRef } from "react";
 import { useLocation } from "wouter";
 import { z } from "zod";
 import { Button } from "@/components/ui/button";
+import { Input } from "@/components/ui/input";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
-import { ArrowLeft, Wifi, Brain, Cloud, Monitor, Shield, Cpu } from "lucide-react";
+import { ArrowLeft, Wifi, Brain, Cloud, Monitor, Shield, Cpu, Search, ChevronRight, X } from "lucide-react";
 import { useToast } from "@/hooks/use-toast";
 import { useTheme } from "@/hooks/use-theme";
 import { useLLMConnection } from "@/hooks/use-llm-connection";
@@ -108,6 +109,9 @@ export default function SettingsPage() {
   const { isDarkMode, toggleTheme } = useTheme();
 
   const { level: experienceLevel, setLevel: setExperienceLevel, isFeatureVisible } = useExperienceLevel();
+  const [activeTab, setActiveTab] = useState<string>("connection");
+  const [searchQuery, setSearchQuery] = useState<string>("");
+  const contentRef = useRef<HTMLDivElement | null>(null);
   const [settings, setSettings] = useState<LLMSettings>(loadSettings);
   const [dualModel, setDualModel] = useState<DualModelSettingsType>(loadDualModelSettings);
   const [cloudSettings, setCloudSettings] = useState<CloudSettings>(loadCloudSettings);
@@ -239,6 +243,72 @@ export default function SettingsPage() {
     setShowApiKeys(prev => ({ ...prev, [provider]: !prev[provider] }));
   }, []);
 
+  const tabsMeta = useMemo(
+    () => [
+      { id: "connection", label: "Connection", keywords: "endpoint url lm studio model temperature web search serper production", visible: true },
+      { id: "models", label: "Models", keywords: "planner builder dual model temperature creativity", visible: isFeatureVisible("settings-models") },
+      { id: "hardware", label: "Hardware", keywords: "cpu gpu efficiency balanced performance profile vram ram", visible: isFeatureVisible("settings-hardware") },
+      { id: "cloud", label: "Cloud", keywords: "openai groq together anthropic google api key provider", visible: isFeatureVisible("settings-cloud") },
+      { id: "interface", label: "Interface", keywords: "theme dark light experience beginner intermediate advanced sound haptic feedback chime click tick keyboard shortcuts", visible: true },
+      { id: "privacy", label: "Privacy", keywords: "air gap data locality on-device", visible: isFeatureVisible("settings-privacy") },
+    ],
+    [isFeatureVisible],
+  );
+
+  const matchedTabIds = useMemo(() => {
+    const q = searchQuery.trim().toLowerCase();
+    if (!q) return new Set(tabsMeta.map(t => t.id));
+    return new Set(
+      tabsMeta
+        .filter(t => t.visible)
+        .filter(t => t.label.toLowerCase().includes(q) || t.keywords.toLowerCase().includes(q))
+        .map(t => t.id),
+    );
+  }, [searchQuery, tabsMeta]);
+
+  useEffect(() => {
+    const q = searchQuery.trim().toLowerCase();
+    if (q && matchedTabIds.size > 0 && !matchedTabIds.has(activeTab)) {
+      const first = tabsMeta.find(t => t.visible && matchedTabIds.has(t.id));
+      if (first) setActiveTab(first.id);
+    }
+  }, [searchQuery, activeTab, matchedTabIds, tabsMeta]);
+
+  useEffect(() => {
+    const root = contentRef.current;
+    if (!root) return;
+    const clear = () => {
+      root.querySelectorAll<HTMLElement>("[data-settings-match='true']").forEach(el => {
+        el.removeAttribute("data-settings-match");
+        el.style.removeProperty("box-shadow");
+        el.style.removeProperty("border-radius");
+      });
+    };
+    clear();
+    const q = searchQuery.trim().toLowerCase();
+    if (!q) return clear;
+    const t = setTimeout(() => {
+      const candidates = root.querySelectorAll<HTMLElement>("[data-field-label], label, .text-base");
+      let firstMatch: HTMLElement | null = null;
+      candidates.forEach(el => {
+        const txt = (el.textContent || "") + " " + (el.getAttribute("data-field-label") || "");
+        if (txt.toLowerCase().includes(q)) {
+          el.setAttribute("data-settings-match", "true");
+          el.style.boxShadow = "0 0 0 2px hsl(var(--primary) / 0.5)";
+          el.style.borderRadius = "0.375rem";
+          if (!firstMatch) firstMatch = el;
+        }
+      });
+      if (firstMatch) (firstMatch as HTMLElement).scrollIntoView({ behavior: "smooth", block: "center" });
+    }, 80);
+    return () => {
+      clearTimeout(t);
+      clear();
+    };
+  }, [searchQuery, activeTab]);
+
+  const activeTabLabel = tabsMeta.find(t => t.id === activeTab)?.label ?? "";
+
   return (
     <div className="min-h-screen bg-background" data-testid="settings-page">
       <div className="max-w-4xl mx-auto px-4 py-6">
@@ -251,42 +321,85 @@ export default function SettingsPage() {
           >
             <ArrowLeft className="h-4 w-4" />
           </Button>
-          <div>
+          <div className="min-w-0 flex-1">
             <h1 className="text-section text-foreground" data-testid="text-settings-title">Settings</h1>
-            <p className="text-sm text-muted-foreground">Manage your LocalForge configuration</p>
+            <nav className="flex items-center gap-1 text-xs text-muted-foreground mt-0.5" aria-label="Breadcrumb" data-testid="settings-breadcrumbs">
+              <span>Settings</span>
+              {activeTabLabel && (
+                <>
+                  <ChevronRight className="h-3 w-3 shrink-0" />
+                  <span className="text-foreground" data-testid="text-breadcrumb-active">{activeTabLabel}</span>
+                </>
+              )}
+            </nav>
           </div>
         </div>
 
-        <Tabs defaultValue="connection" className="w-full">
+        <div className="relative mb-4">
+          <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground pointer-events-none" />
+          <Input
+            value={searchQuery}
+            onChange={(e) => setSearchQuery(e.target.value)}
+            placeholder="Search settings (e.g. sound, theme, endpoint, cloud)"
+            className="pl-9 pr-9 h-10 rounded-lg"
+            data-testid="input-settings-search"
+            aria-label="Search settings"
+          />
+          {searchQuery && (
+            <button
+              type="button"
+              onClick={() => setSearchQuery("")}
+              className="absolute right-2 top-1/2 -translate-y-1/2 p-1 text-muted-foreground hover:text-foreground"
+              aria-label="Clear search"
+              data-testid="button-clear-settings-search"
+            >
+              <X className="h-3.5 w-3.5" />
+            </button>
+          )}
+          {searchQuery && (
+            <p className="text-xs text-muted-foreground mt-1.5" data-testid="text-settings-search-summary">
+              {matchedTabIds.size === 0
+                ? "No settings match your search."
+                : `${matchedTabIds.size} section${matchedTabIds.size === 1 ? "" : "s"} match.`}
+            </p>
+          )}
+        </div>
+
+        <div ref={contentRef}>
+        <Tabs value={activeTab} onValueChange={setActiveTab} className="w-full">
           <TabsList className="flex w-full mb-6 overflow-x-auto justify-start md:justify-center gap-1" data-testid="settings-tabs">
-            <TabsTrigger value="connection" className="shrink-0 whitespace-nowrap" data-testid="tab-connection">
+            <TabsTrigger
+              value="connection"
+              className={`shrink-0 whitespace-nowrap ${searchQuery && !matchedTabIds.has("connection") ? "opacity-40" : ""}`}
+              data-testid="tab-connection"
+            >
               <Wifi className="w-4 h-4 mr-2" />
               Connection
             </TabsTrigger>
             {isFeatureVisible("settings-models") && (
-              <TabsTrigger value="models" className="shrink-0 whitespace-nowrap" data-testid="tab-models">
+              <TabsTrigger value="models" className={`shrink-0 whitespace-nowrap ${searchQuery && !matchedTabIds.has("models") ? "opacity-40" : ""}`} data-testid="tab-models">
                 <Brain className="w-4 h-4 mr-2" />
                 Models
               </TabsTrigger>
             )}
             {isFeatureVisible("settings-hardware") && (
-              <TabsTrigger value="hardware" className="shrink-0 whitespace-nowrap" data-testid="tab-hardware">
+              <TabsTrigger value="hardware" className={`shrink-0 whitespace-nowrap ${searchQuery && !matchedTabIds.has("hardware") ? "opacity-40" : ""}`} data-testid="tab-hardware">
                 <Cpu className="w-4 h-4 mr-2" />
                 Hardware
               </TabsTrigger>
             )}
             {isFeatureVisible("settings-cloud") && (
-              <TabsTrigger value="cloud" className="shrink-0 whitespace-nowrap" data-testid="tab-cloud">
+              <TabsTrigger value="cloud" className={`shrink-0 whitespace-nowrap ${searchQuery && !matchedTabIds.has("cloud") ? "opacity-40" : ""}`} data-testid="tab-cloud">
                 <Cloud className="w-4 h-4 mr-2" />
                 Cloud
               </TabsTrigger>
             )}
-            <TabsTrigger value="interface" className="shrink-0 whitespace-nowrap" data-testid="tab-interface">
+            <TabsTrigger value="interface" className={`shrink-0 whitespace-nowrap ${searchQuery && !matchedTabIds.has("interface") ? "opacity-40" : ""}`} data-testid="tab-interface">
               <Monitor className="w-4 h-4 mr-2" />
               Interface
             </TabsTrigger>
             {isFeatureVisible("settings-privacy") && (
-              <TabsTrigger value="privacy" className="shrink-0 whitespace-nowrap" data-testid="tab-privacy">
+              <TabsTrigger value="privacy" className={`shrink-0 whitespace-nowrap ${searchQuery && !matchedTabIds.has("privacy") ? "opacity-40" : ""}`} data-testid="tab-privacy">
                 <Shield className="w-4 h-4 mr-2" />
                 Privacy
               </TabsTrigger>
@@ -372,6 +485,7 @@ export default function SettingsPage() {
             </TabsContent>
           )}
         </Tabs>
+        </div>
       </div>
     </div>
   );

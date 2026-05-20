@@ -73,7 +73,7 @@ export function useKeyboardShortcutsDialog() {
 
   const handleKeyDown = useCallback((event: KeyboardEvent) => {
     const isCmdOrCtrl = event.metaKey || event.ctrlKey;
-    if (isCmdOrCtrl && event.key === "/") {
+    if (isCmdOrCtrl && event.shiftKey && (event.key === "?" || event.key === "/")) {
       event.preventDefault();
       setOpen((prev) => !prev);
     }

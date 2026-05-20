@@ -235,9 +235,16 @@ export function CommandPalette({
         </CommandGroup>
       </CommandList>
 
-      <div className="border-t px-3 py-2">
+      <div className="border-t px-3 py-2 space-y-1">
         <p className="text-xs text-muted-foreground text-center">
           Press <kbd className="px-1.5 py-0.5 rounded bg-muted text-[10px] font-mono">⌘K</kbd> to open this menu anytime
+        </p>
+        <p className="text-[11px] text-muted-foreground text-center flex flex-wrap items-center justify-center gap-x-3 gap-y-1">
+          <span><kbd className="px-1 py-0.5 rounded bg-muted text-[10px] font-mono">⌘N</kbd> new</span>
+          <span><kbd className="px-1 py-0.5 rounded bg-muted text-[10px] font-mono">⌘,</kbd> settings</span>
+          <span><kbd className="px-1 py-0.5 rounded bg-muted text-[10px] font-mono">⌘B</kbd> sidebar</span>
+          <span><kbd className="px-1 py-0.5 rounded bg-muted text-[10px] font-mono">⌘/</kbd> focus</span>
+          <span><kbd className="px-1 py-0.5 rounded bg-muted text-[10px] font-mono">⌘↑↓</kbd> projects</span>
         </p>
       </div>
     </CommandDialog>

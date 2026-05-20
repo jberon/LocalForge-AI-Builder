@@ -1,8 +1,18 @@
+import { useState } from "react";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Switch } from "@/components/ui/switch";
 import { Badge } from "@/components/ui/badge";
-import { Check, GraduationCap, Moon, Sun, Keyboard } from "lucide-react";
+import { Check, GraduationCap, Moon, Sun, Keyboard, Volume2 } from "lucide-react";
+import {
+  isSoundEnabled,
+  setSoundEnabled,
+  isHapticEnabled,
+  setHapticEnabled,
+  playClick,
+  playChime,
+  playTick,
+} from "@/lib/sound";
 
 type ExperienceLevel = "beginner" | "intermediate" | "advanced";
 
@@ -11,6 +21,9 @@ const SHORTCUTS = [
   { keys: ["Ctrl/Cmd", "S"], description: "Save project" },
   { keys: ["Ctrl/Cmd", "K"], description: "Command palette" },
   { keys: ["Ctrl/Cmd", ","], description: "Open settings" },
+  { keys: ["Ctrl/Cmd", "B"], description: "Toggle sidebar" },
+  { keys: ["Ctrl/Cmd", "/"], description: "Focus composer" },
+  { keys: ["Ctrl/Cmd", "↑/↓"], description: "Navigate recent projects" },
 ];
 
 interface InterfaceTabProps {
@@ -28,6 +41,22 @@ export function InterfaceTab({
   toggleTheme,
   saveInterfaceSettings,
 }: InterfaceTabProps) {
+  const [soundOn, setSoundOn] = useState<boolean>(() => isSoundEnabled());
+  const [hapticOn, setHapticOn] = useState<boolean>(() => isHapticEnabled());
+
+  const handleSoundChange = (v: boolean) => {
+    setSoundOn(v);
+    setSoundEnabled(v);
+    if (v) playClick();
+  };
+  const handleHapticChange = (v: boolean) => {
+    setHapticOn(v);
+    setHapticEnabled(v);
+    if (v && typeof navigator !== "undefined" && navigator.vibrate) {
+      try { navigator.vibrate(10); } catch {}
+    }
+  };
+
   return (
     <div className="space-y-4" data-testid="section-interface">
       <Card>
@@ -116,6 +145,55 @@ export function InterfaceTab({
                 </div>
               </div>
             ))}
+          </div>
+        </CardContent>
+      </Card>
+
+      <Card data-field-label="Feedback Sound Haptic">
+        <CardHeader>
+          <CardTitle className="flex items-center gap-2 text-base">
+            <Volume2 className="w-4 h-4" />
+            Feedback
+          </CardTitle>
+          <CardDescription>
+            Optional subtle sound and haptic cues. Off by default.
+          </CardDescription>
+        </CardHeader>
+        <CardContent className="space-y-3">
+          <div className="flex items-center justify-between gap-4">
+            <div>
+              <p className="text-sm font-medium" data-field-label="Sound">Sound</p>
+              <p className="text-xs text-muted-foreground">
+                Soft click on Build, chime on success, tick on save.
+              </p>
+            </div>
+            <div className="flex items-center gap-2">
+              {soundOn && (
+                <div className="flex items-center gap-1">
+                  <Button size="sm" variant="ghost" onClick={() => playClick()} data-testid="button-preview-sound-click">Click</Button>
+                  <Button size="sm" variant="ghost" onClick={() => playChime()} data-testid="button-preview-sound-chime">Chime</Button>
+                  <Button size="sm" variant="ghost" onClick={() => playTick()} data-testid="button-preview-sound-tick">Tick</Button>
+                </div>
+              )}
+              <Switch
+                checked={soundOn}
+                onCheckedChange={handleSoundChange}
+                data-testid="switch-sound-enabled"
+              />
+            </div>
+          </div>
+          <div className="flex items-center justify-between gap-4">
+            <div>
+              <p className="text-sm font-medium" data-field-label="Haptic">Haptic</p>
+              <p className="text-xs text-muted-foreground">
+                Light vibrations on supported devices (mobile).
+              </p>
+            </div>
+            <Switch
+              checked={hapticOn}
+              onCheckedChange={handleHapticChange}
+              data-testid="switch-haptic-enabled"
+            />
           </div>
         </CardContent>
       </Card>

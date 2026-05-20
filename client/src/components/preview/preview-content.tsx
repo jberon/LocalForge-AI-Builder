@@ -2,6 +2,7 @@ import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { Loader2, Zap, Square, X, AlertTriangle, Search } from "lucide-react";
 import { PreviewIframe } from "./preview-iframe";
+import { PreviewReveal } from "./preview-reveal";
 import type { GeneratedFile, ValidationResult } from "@shared/schema";
 
 interface EnvVariable {
@@ -153,34 +154,36 @@ export function PreviewContent({
           </div>
         </div>
       )}
-      <PreviewIframe
-        code={code}
-        localCode={localCode}
-        isGenerating={isGenerating}
-        hasFullStackProject={hasFullStackProject}
-        iframeKey={iframeKey}
-        previewIframeRef={previewIframeRef}
-        previewDataUrl={previewDataUrl}
-        isFullscreen={isFullscreen}
-        setIsFullscreen={setIsFullscreen}
-        visualEditorEnabled={visualEditorEnabled}
-        setVisualEditorEnabled={setVisualEditorEnabled}
-        projectId={projectId}
-        setLocalCode={setLocalCode}
-        setHasUnsavedChanges={setHasUnsavedChanges}
-        saveCode={saveCode}
-        isCompiling={isCompiling}
-        bundleErrors={bundleErrors}
-        bundledPreviewHtml={bundledPreviewHtml}
-        bundleWarnings={bundleWarnings}
-        lastBundleTime={lastBundleTime}
-        rebundle={rebundle}
-        safeGeneratedFiles={safeGeneratedFiles}
-        validation={validation}
-        toast={toast}
-        devServerUrl={devServerUrl}
-        previewMode={previewMode}
-      />
+      <PreviewReveal isGenerating={isGenerating}>
+        <PreviewIframe
+          code={code}
+          localCode={localCode}
+          isGenerating={isGenerating}
+          hasFullStackProject={hasFullStackProject}
+          iframeKey={iframeKey}
+          previewIframeRef={previewIframeRef}
+          previewDataUrl={previewDataUrl}
+          isFullscreen={isFullscreen}
+          setIsFullscreen={setIsFullscreen}
+          visualEditorEnabled={visualEditorEnabled}
+          setVisualEditorEnabled={setVisualEditorEnabled}
+          projectId={projectId}
+          setLocalCode={setLocalCode}
+          setHasUnsavedChanges={setHasUnsavedChanges}
+          saveCode={saveCode}
+          isCompiling={isCompiling}
+          bundleErrors={bundleErrors}
+          bundledPreviewHtml={bundledPreviewHtml}
+          bundleWarnings={bundleWarnings}
+          lastBundleTime={lastBundleTime}
+          rebundle={rebundle}
+          safeGeneratedFiles={safeGeneratedFiles}
+          validation={validation}
+          toast={toast}
+          devServerUrl={devServerUrl}
+          previewMode={previewMode}
+        />
+      </PreviewReveal>
     </div>
   );
 }
