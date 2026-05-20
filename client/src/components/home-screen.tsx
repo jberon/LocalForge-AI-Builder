@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { useLocation } from "wouter";
 import { useQuery } from "@tanstack/react-query";
 import { FlaskConical, Zap, FolderOpen, Briefcase, Search, BookOpen, ExternalLink, Loader2 } from "lucide-react";
@@ -120,8 +120,53 @@ export function HomeScreen({
     .filter(p => p.messages && p.messages.length > 0 || p.generatedCode || (p.generatedFiles && p.generatedFiles.length > 0))
     .slice(0, 6);
 
+  const SIDEBAR_WIDTH_KEY = "localforge-sidebar-width";
+  const SIDEBAR_MIN = 180;
+  const SIDEBAR_MAX = 420;
+  const [sidebarWidth, setSidebarWidth] = useState<number>(() => {
+    if (typeof window === "undefined") return 220;
+    const stored = window.localStorage.getItem(SIDEBAR_WIDTH_KEY);
+    const n = stored ? parseInt(stored, 10) : NaN;
+    return Number.isFinite(n) && n >= SIDEBAR_MIN && n <= SIDEBAR_MAX ? n : 220;
+  });
+  const resizingRef = useRef(false);
+
+  useEffect(() => {
+    if (typeof window !== "undefined") {
+      window.localStorage.setItem(SIDEBAR_WIDTH_KEY, String(sidebarWidth));
+    }
+  }, [sidebarWidth]);
+
+  useEffect(() => {
+    const onMove = (e: MouseEvent) => {
+      if (!resizingRef.current) return;
+      const next = Math.min(SIDEBAR_MAX, Math.max(SIDEBAR_MIN, e.clientX));
+      setSidebarWidth(next);
+    };
+    const onUp = () => {
+      if (resizingRef.current) {
+        resizingRef.current = false;
+        document.body.style.cursor = "";
+        document.body.style.userSelect = "";
+      }
+    };
+    window.addEventListener("mousemove", onMove);
+    window.addEventListener("mouseup", onUp);
+    return () => {
+      window.removeEventListener("mousemove", onMove);
+      window.removeEventListener("mouseup", onUp);
+    };
+  }, []);
+
+  const startResize = (e: React.MouseEvent) => {
+    e.preventDefault();
+    resizingRef.current = true;
+    document.body.style.cursor = "col-resize";
+    document.body.style.userSelect = "none";
+  };
+
   const sidebarStyle = {
-    "--sidebar-width": "220px",
+    "--sidebar-width": `${sidebarWidth}px`,
     "--sidebar-width-icon": "3rem",
   } as React.CSSProperties;
 
@@ -152,7 +197,17 @@ export function HomeScreen({
           autopilotActive={autopilotActive}
         />
 
-        <main className="flex-1 overflow-y-auto">
+        <div
+          onMouseDown={startResize}
+          className="hidden md:block w-1 cursor-col-resize bg-transparent hover:bg-primary/40 active:bg-primary/60 transition-colors group-data-[state=collapsed]/sidebar-wrapper:hidden"
+          role="separator"
+          aria-orientation="vertical"
+          aria-label="Resize sidebar"
+          data-testid="handle-sidebar-resize"
+          title="Drag to resize sidebar"
+        />
+
+        <main className="flex-1 overflow-y-auto min-w-0">
           {compareProjects ? (
             <ProjectCompare
               projectIdA={compareProjects.idA}

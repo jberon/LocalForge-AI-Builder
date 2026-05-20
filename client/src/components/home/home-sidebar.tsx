@@ -25,7 +25,9 @@ import {
   SidebarMenu,
   SidebarMenuButton,
   SidebarMenuItem,
+  SidebarTrigger,
 } from "@/components/ui/sidebar";
+import { PanelLeftClose } from "lucide-react";
 import { useExperienceLevel } from "@/contexts/experience-level-context";
 
 interface HomeSidebarProps {
@@ -47,19 +49,28 @@ export function HomeSidebar({
 }: HomeSidebarProps) {
   const { isFeatureVisible } = useExperienceLevel();
   return (
-    <Sidebar data-testid="nav-sidebar">
+    <Sidebar collapsible="icon" data-testid="nav-sidebar">
       <SidebarHeader className="p-3">
-        <div className="flex items-center justify-between">
+        <div className="flex items-center justify-between group-data-[collapsible=icon]:justify-center">
           <div className="flex items-center gap-2">
-            <div className="w-7 h-7 rounded-md bg-gradient-to-br from-primary/80 to-primary flex items-center justify-center" data-testid="img-logo">
+            <div className="w-7 h-7 rounded-md bg-gradient-to-br from-primary/80 to-primary flex items-center justify-center flex-shrink-0" data-testid="img-logo">
               <span className="text-white font-bold text-xs">L</span>
             </div>
           </div>
-          <Button variant="ghost" size="icon" data-testid="button-nav-search">
-            <Search className="h-4 w-4" />
-          </Button>
+          <div className="flex items-center gap-1">
+            <Button variant="ghost" size="icon" className="group-data-[collapsible=icon]:hidden" data-testid="button-nav-search">
+              <Search className="h-4 w-4" />
+            </Button>
+            <SidebarTrigger
+              className="h-8 w-8"
+              data-testid="button-sidebar-toggle"
+              aria-label="Toggle sidebar"
+            >
+              <PanelLeftClose className="h-4 w-4 group-data-[collapsible=icon]:hidden" />
+            </SidebarTrigger>
+          </div>
         </div>
-        <div className="space-y-1 mt-2">
+        <div className="space-y-1 mt-2 group-data-[collapsible=icon]:hidden">
           <Button
             variant="outline"
             size="sm"
