@@ -1430,7 +1430,7 @@ export class ChatGenerationService extends BaseService {
 
       try {
         const projectAssets = (project.generatedFiles as Array<{ path?: string; content?: string }> | undefined) || [];
-        const assetExtensions = new Set(["png", "jpg", "jpeg", "gif", "webp", "svg", "ico", "bmp", "woff", "woff2", "ttf", "otf", "eot", "csv"]);
+        const assetExtensions = new Set(["png", "jpg", "jpeg", "gif", "webp", "svg", "ico", "bmp", "woff", "woff2", "ttf", "otf", "eot", "json", "csv"]);
         const assetPaths = projectAssets
           .map(f => f.path || "")
           .filter(p => {

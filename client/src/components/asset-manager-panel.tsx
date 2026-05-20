@@ -293,6 +293,32 @@ export function AssetManagerPanel({
     setRenamingPath(null);
   }, []);
 
+  const handleMoveAsset = useCallback((path: string) => {
+    if (!onCreateFile || !onDeleteFile) return;
+
+    const fileName = path.split("/").pop() || path;
+    const currentDir = path.includes("/")
+      ? path.substring(0, path.lastIndexOf("/"))
+      : "";
+
+    const promptMessage = `Move "${fileName}" to which directory? (e.g., assets/images)`;
+    const input = window.prompt(promptMessage, currentDir || "assets");
+    if (input === null) return;
+
+    const normalizedDir = input.trim().replace(/^\/+|\/+$/g, "");
+    const newPath = normalizedDir ? `${normalizedDir}/${fileName}` : fileName;
+
+    if (newPath === path) return;
+
+    const target = files.find(f => f.path === path);
+    if (!target) return;
+
+    onCreateFile(newPath, target.content);
+    setTimeout(() => {
+      onDeleteFile(path);
+    }, 100);
+  }, [files, onCreateFile, onDeleteFile]);
+
   return (
     <div className="border-t">
       <button
@@ -383,6 +409,7 @@ export function AssetManagerPanel({
                   onConfirmRename={handleConfirmRename}
                   onCancelRename={handleCancelRename}
                   onCopyImportPath={handleCopyImportPath}
+                  onMove={canUpload ? handleMoveAsset : undefined}
                   onDelete={onDeleteFile}
                   onSelect={onSelectFile}
                   onLoadDimensions={loadDimensions}
@@ -405,6 +432,7 @@ interface AssetItemProps {
   onConfirmRename: () => void;
   onCancelRename: () => void;
   onCopyImportPath: (path: string) => void;
+  onMove?: (path: string) => void;
   onDelete?: (path: string) => void;
   onSelect?: (file: GeneratedFile) => void;
   onLoadDimensions: (path: string, content: string) => void;
@@ -419,6 +447,7 @@ function AssetItem({
   onConfirmRename,
   onCancelRename,
   onCopyImportPath,
+  onMove,
   onDelete,
   onSelect,
   onLoadDimensions,
@@ -517,6 +546,18 @@ function AssetItem({
             <Pencil className="h-3.5 w-3.5 mr-2" />
             Rename
           </DropdownMenuItem>
+          {onMove && (
+            <DropdownMenuItem
+              onClick={(e) => {
+                e.stopPropagation();
+                onMove(file.path);
+              }}
+              data-testid="menu-move-asset"
+            >
+              <FolderInput className="h-3.5 w-3.5 mr-2" />
+              Move to subdirectory
+            </DropdownMenuItem>
+          )}
           <DropdownMenuSeparator />
           {onDelete && (
             <DropdownMenuItem

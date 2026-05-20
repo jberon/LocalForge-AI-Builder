@@ -294,6 +294,11 @@ export function FileExplorer({
   const [deleteConfirm, setDeleteConfirm] = useState<string | null>(null);
   
   const fileTree = useMemo(() => buildFileTree(files), [files]);
+
+  const assetCount = useMemo(
+    () => files.filter(f => isAssetFile(f.path)).length,
+    [files]
+  );
   
   const toggleFolder = useCallback((path: string) => {
     setExpandedFolders(prev => {
@@ -340,7 +345,18 @@ export function FileExplorer({
   return (
     <div className={`flex flex-col h-full ${className}`}>
       <div className="flex items-center justify-between gap-2 p-2 border-b">
-        <span className="text-xs font-medium text-muted-foreground uppercase tracking-wide">Files</span>
+        <div className="flex items-center gap-2">
+          <span className="text-xs font-medium text-muted-foreground uppercase tracking-wide">Files</span>
+          {assetCount > 0 && (
+            <span
+              className="text-xs px-1.5 py-0 rounded-md bg-muted text-muted-foreground"
+              data-testid="badge-file-explorer-asset-count"
+              title={`${assetCount} asset file${assetCount !== 1 ? "s" : ""}`}
+            >
+              {assetCount} asset{assetCount !== 1 ? "s" : ""}
+            </span>
+          )}
+        </div>
         <div className="flex items-center gap-1">
           {onCreateFile && (
             <Button

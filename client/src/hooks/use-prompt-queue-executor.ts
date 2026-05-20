@@ -1,7 +1,8 @@
-import { useEffect, useRef, useCallback } from "react";
+import { useEffect, useRef } from "react";
 import { usePromptQueue } from "@/contexts/prompt-queue-context";
 
 const STALL_TIMEOUT_MS = 30000;
+const START_DELAY_MS = 500;
 
 interface UsePromptQueueExecutorOptions {
   isGenerating: boolean;
@@ -19,48 +20,35 @@ export function usePromptQueueExecutor({
   const queue = usePromptQueue();
   const wasBusyRef = useRef(false);
   const executingIdRef = useRef<string | null>(null);
-  const debounceRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const startTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
   const stallTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
 
+  const queueRef = useRef(queue);
+  const generateRef = useRef(handleIntelligentGenerate);
+  const lastErrorRef = useRef(lastGenerationError);
+  const isBusyRef = useRef(false);
+
+  queueRef.current = queue;
+  generateRef.current = handleIntelligentGenerate;
+  lastErrorRef.current = lastGenerationError;
+
   const isBusy = isGenerating || isPlanning;
+  isBusyRef.current = isBusy;
 
-  const clearStallTimer = useCallback(() => {
-    if (stallTimerRef.current) {
-      clearTimeout(stallTimerRef.current);
-      stallTimerRef.current = null;
-    }
-  }, []);
-
-  const startNext = useCallback(() => {
-    if (debounceRef.current) clearTimeout(debounceRef.current);
-
-    debounceRef.current = setTimeout(() => {
-      const next = queue.nextPending;
-      if (!next || queue.paused || isBusy) return;
-
-      executingIdRef.current = next.id;
-      queue.setStatus(next.id, "executing");
-
-      if (next.buildMode) {
-        localStorage.setItem("localforge-build-mode", next.buildMode);
-      }
-
-      clearStallTimer();
-      stallTimerRef.current = setTimeout(() => {
-        if (executingIdRef.current === next.id && !wasBusyRef.current) {
-          queue.setStatus(next.id, "failed", "Generation did not start — item timed out");
-          executingIdRef.current = null;
-        }
-      }, STALL_TIMEOUT_MS);
-
-      handleIntelligentGenerate(next.prompt);
-    }, 500);
-  }, [queue.nextPending, queue.paused, isBusy, queue.setStatus, handleIntelligentGenerate, clearStallTimer]);
+  const nextPendingId = queue.nextPending?.id ?? null;
+  const paused = queue.paused;
 
   useEffect(() => {
     if (isBusy) {
       wasBusyRef.current = true;
-      clearStallTimer();
+      if (stallTimerRef.current) {
+        clearTimeout(stallTimerRef.current);
+        stallTimerRef.current = null;
+      }
+      if (startTimerRef.current) {
+        clearTimeout(startTimerRef.current);
+        startTimerRef.current = null;
+      }
       return;
     }
 
@@ -68,28 +56,54 @@ export function usePromptQueueExecutor({
       wasBusyRef.current = false;
 
       if (executingIdRef.current) {
-        if (lastGenerationError) {
-          queue.setStatus(executingIdRef.current, "failed", lastGenerationError);
+        const err = lastErrorRef.current;
+        if (err) {
+          queueRef.current.setStatus(executingIdRef.current, "failed", err);
         } else {
-          queue.setStatus(executingIdRef.current, "completed");
+          queueRef.current.setStatus(executingIdRef.current, "completed");
         }
         executingIdRef.current = null;
       }
     }
 
-    if (!queue.paused && queue.nextPending) {
-      startNext();
+    if (paused || !nextPendingId) {
+      return;
     }
 
-    return () => {
-      if (debounceRef.current) clearTimeout(debounceRef.current);
-    };
-  }, [isBusy, queue.paused, queue.nextPending, lastGenerationError, startNext, queue.setStatus, clearStallTimer]);
+    if (startTimerRef.current) {
+      return;
+    }
+
+    startTimerRef.current = setTimeout(() => {
+      startTimerRef.current = null;
+      const currentQueue = queueRef.current;
+      const next = currentQueue.nextPending;
+      if (!next || currentQueue.paused || isBusyRef.current) return;
+
+      executingIdRef.current = next.id;
+      currentQueue.setStatus(next.id, "executing");
+
+      if (next.buildMode) {
+        localStorage.setItem("localforge-build-mode", next.buildMode);
+      }
+
+      if (stallTimerRef.current) clearTimeout(stallTimerRef.current);
+      stallTimerRef.current = setTimeout(() => {
+        stallTimerRef.current = null;
+        if (executingIdRef.current === next.id && !isBusyRef.current) {
+          queueRef.current.setStatus(next.id, "failed", "Generation did not start — item timed out");
+          executingIdRef.current = null;
+        }
+      }, STALL_TIMEOUT_MS);
+
+      generateRef.current(next.prompt);
+    }, START_DELAY_MS);
+  }, [isBusy, paused, nextPendingId]);
 
   useEffect(() => {
     return () => {
-      clearStallTimer();
-      if (debounceRef.current) clearTimeout(debounceRef.current);
+      if (startTimerRef.current) clearTimeout(startTimerRef.current);
+      if (stallTimerRef.current) clearTimeout(stallTimerRef.current);
     };
-  }, [clearStallTimer]);
+  }, []);
 }
