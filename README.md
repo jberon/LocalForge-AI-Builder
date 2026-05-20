@@ -13,7 +13,7 @@ For an architectural overview and user preferences see [`replit.md`](./replit.md
   - macOS (Homebrew): `brew install postgresql@16 && brew services start postgresql@16`
   - Create the database: `createdb localforge`
 - **(Optional) [LM Studio](https://lmstudio.ai/)** if you want fully local LLM inference. Start its server (default `http://localhost:1234/v1`) and load a coder model (e.g. Qwen2.5-Coder-14B).
-- **(Optional) Playwright browsers** if you plan to use the E2E test pipeline: `npx playwright install`.
+- **(Optional) Playwright browsers** if you plan to run the E2E test suite: `npm run test:e2e:install` (downloads Chromium only). On Linux you may also need `npx playwright install-deps` for system libraries.
 
 ### 2. Install dependencies
 
@@ -100,6 +100,28 @@ Also copy any values you stored in Replit Secrets (e.g. `OPENAI_API_KEY`) into y
 | `npm start` | Run the production bundle |
 | `npm run check` | Type-check the project with `tsc` |
 | `npm run db:push` | Apply the Drizzle schema to the database |
+| `npm run test:e2e:install` | Download the Chromium browser Playwright needs (run once) |
+| `npm run test:e2e` | Run the Playwright end-to-end test suite (headless) |
+| `npm run test:e2e:headed` | Run the suite with a visible browser window |
+| `npm run test:e2e:ui` | Open the Playwright UI runner for interactive debugging |
+
+## End-to-end tests
+
+LocalForge ships with a Playwright suite in [`e2e/`](./e2e) that exercises the
+real app via a headless browser. It currently covers the global keyboard
+shortcuts (⌘, / ⌘/ / ⌘B / ⌘↑↓) and the idle "⌘/ to focus" tip pill on the
+home screen.
+
+1. Start the dev server in one terminal: `npm run dev`
+2. In another terminal, run the suite once to download the browser:
+   `npm run test:e2e:install`
+3. Run the tests: `npm run test:e2e`
+
+The test runner reads `PLAYWRIGHT_BASE_URL` (defaults to
+`http://localhost:5000`) so you can point it at a different port or even a
+remote preview URL. Specs are plain TypeScript files matching
+`e2e/*.spec.ts` — add new ones alongside the existing
+`home-shortcuts.spec.ts`.
 
 ## Troubleshooting
 
