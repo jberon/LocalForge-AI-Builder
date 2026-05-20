@@ -18,6 +18,7 @@ import { Card } from "@/components/ui/card";
 import { ThemeToggle } from "@/components/theme-toggle";
 import { ConnectionPill } from "@/components/connection-pill";
 import { useWorkspace } from "@/contexts/workspace-context";
+import { playClick } from "@/lib/sound";
 import { AgentControlCenter } from "@/components/agent-control-center";
 import { ProjectCompare } from "@/components/project-compare";
 import type { Project } from "@shared/schema";
@@ -54,6 +55,7 @@ export function MobileHomeScreen({
 
   const handleSubmit = () => {
     if (prompt.trim() && !isGenerating && isConnected) {
+      playClick();
       onGenerate(prompt.trim(), "app");
       setPrompt("");
     }
