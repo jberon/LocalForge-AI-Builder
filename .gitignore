@@ -13,3 +13,7 @@ vite.config.ts.*
 
 # Development assets (screenshots, attachments)
 attached_assets/
+
+# Playwright artifacts
+test-results/
+playwright-report/
