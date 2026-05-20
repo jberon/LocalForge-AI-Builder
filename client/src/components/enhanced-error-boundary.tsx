@@ -32,6 +32,8 @@ export interface RecoveryActions {
   onRequestAIFix?: () => void;
   onFreeMemory?: () => void;
   onCheckAuth?: () => void;
+  onRetryStricterPrompt?: () => void;
+  onRawTextFallback?: () => void;
 }
 
 interface Props {
@@ -138,56 +140,67 @@ function ConnectionStatusInline({ state }: { state: ConnectionState }) {
 
 function RecoveryActionBar({
   hint,
+  errorType,
   actions,
   onRetry,
   canRetry,
   isRetrying,
 }: {
   hint: ErrorClassification["recoveryHint"] | null;
+  errorType: ErrorType;
   actions?: RecoveryActions;
   onRetry: () => void;
   canRetry: boolean;
   isRetrying: boolean;
 }) {
-  if (!hint || !actions) return null;
+  const primaryButtons: Array<{ label: string; icon: typeof Wifi; onClick: () => void; testId: string }> = [];
 
-  const primary = (() => {
+  // Parse-error specific recovery comes first regardless of hint mapping
+  if (errorType === "parse_error" && actions) {
+    if (actions.onRetryStricterPrompt) {
+      primaryButtons.push({ label: "Retry with Stricter Prompt", icon: Sparkles, onClick: actions.onRetryStricterPrompt, testId: "button-stricter-prompt" });
+    }
+    if (actions.onRawTextFallback) {
+      primaryButtons.push({ label: "Fallback to Raw Text", icon: FileWarning, onClick: actions.onRawTextFallback, testId: "button-raw-text-fallback" });
+    }
+  }
+
+  if (primaryButtons.length === 0 && hint && actions) {
     switch (hint) {
       case "reconnect":
-        if (actions.onReconnect) return { label: "Reconnect Now", icon: Wifi, onClick: actions.onReconnect, testId: "button-reconnect" };
+        if (actions.onReconnect) primaryButtons.push({ label: "Reconnect Now", icon: Wifi, onClick: actions.onReconnect, testId: "button-reconnect" });
         break;
       case "switch-model":
-        if (actions.onSwitchModel) return { label: "Switch to Faster Model", icon: Zap, onClick: actions.onSwitchModel, testId: "button-switch-model" };
+        if (actions.onSwitchModel) primaryButtons.push({ label: "Switch to Faster Model", icon: Zap, onClick: actions.onSwitchModel, testId: "button-switch-model" });
         break;
       case "simplify":
-        if (actions.onSimplifyPrompt) return { label: "Retry with Simpler Prompt", icon: Sparkles, onClick: actions.onSimplifyPrompt, testId: "button-simplify-prompt" };
+        if (actions.onSimplifyPrompt) primaryButtons.push({ label: "Retry with Simpler Prompt", icon: Sparkles, onClick: actions.onSimplifyPrompt, testId: "button-simplify-prompt" });
         break;
       case "retry":
-        if (hint === "retry" && actions.onRequestAIFix) return { label: "Request AI Fix", icon: Sparkles, onClick: actions.onRequestAIFix, testId: "button-request-ai-fix" };
+        if (actions.onRequestAIFix) primaryButtons.push({ label: "Request AI Fix", icon: Sparkles, onClick: actions.onRequestAIFix, testId: "button-request-ai-fix" });
         break;
       case "check-auth":
-        if (actions.onCheckAuth) return { label: "Update Credentials", icon: KeyRound, onClick: actions.onCheckAuth, testId: "button-check-auth" };
+        if (actions.onCheckAuth) primaryButtons.push({ label: "Update Credentials", icon: KeyRound, onClick: actions.onCheckAuth, testId: "button-check-auth" });
         break;
       case "free-memory":
-        if (actions.onFreeMemory) return { label: "Switch to Efficiency Profile", icon: Cpu, onClick: actions.onFreeMemory, testId: "button-free-memory" };
+        if (actions.onFreeMemory) primaryButtons.push({ label: "Switch to Efficiency Profile", icon: Cpu, onClick: actions.onFreeMemory, testId: "button-free-memory" });
         break;
     }
-    return null;
-  })();
+  }
 
-  if (!primary && !canRetry) return null;
+  if (primaryButtons.length === 0 && !canRetry) return null;
 
   return (
     <div className="flex flex-wrap items-center gap-2">
-      {primary && (
-        <Button onClick={primary.onClick} className="gap-2 rounded-lg" data-testid={primary.testId}>
-          <primary.icon className="h-4 w-4" />
-          {primary.label}
+      {primaryButtons.map((b) => (
+        <Button key={b.testId} onClick={b.onClick} className="gap-2 rounded-lg" data-testid={b.testId}>
+          <b.icon className="h-4 w-4" />
+          {b.label}
         </Button>
-      )}
+      ))}
       {canRetry && (
         <Button
-          variant={primary ? "outline" : "default"}
+          variant={primaryButtons.length > 0 ? "outline" : "default"}
           onClick={onRetry}
           disabled={isRetrying}
           className="gap-2 rounded-lg"
@@ -356,6 +369,7 @@ export class EnhancedErrorBoundary extends Component<Props, State> {
             <CardFooter className="gap-2 flex-wrap">
               <RecoveryActionBar
                 hint={classification?.recoveryHint ?? null}
+                errorType={errorType}
                 actions={this.props.recoveryActions}
                 onRetry={this.handleRetry}
                 canRetry={canRetry}
