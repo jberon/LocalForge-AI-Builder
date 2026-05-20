@@ -2,6 +2,7 @@ import { Router } from "express";
 import { storage } from "../storage";
 import { LLM } from "../lib/constants";
 import { ASSIST_PROMPTS } from "../prompts/assistants";
+import { buildPromptPolishSystem } from "../prompts/generation";
 import { 
   createLLMClient, 
   checkConnection, 
@@ -264,27 +265,7 @@ router.post("/polish-prompt", enhancePromptRateLimit, asyncHandler(async (req, r
     temperature: LLM_DEFAULTS.temperature.creative,
   });
 
-  const dimensionGuidance = weakDimensions.map(d => {
-    switch (d) {
-      case "concise": return "- Make it more concise and direct, removing vague language";
-      case "logical": return "- Add clear structure: what to build, how it should work, what it should look like";
-      case "explicit": return "- Add specific component names, colors, sizes, or data types";
-      case "adaptive": return "- Reference existing project context where relevant";
-      case "reflective": return "- Consider edge cases: error states, loading states, empty states, responsive behavior";
-      default: return "";
-    }
-  }).filter(Boolean).join("\n");
-
-  const systemPrompt = `You are a prompt improvement assistant. Rewrite the user's prompt to be clearer and more effective for an AI code generator. Preserve the user's original intent completely.
-
-Focus on improving these weak areas:
-${dimensionGuidance}
-
-Rules:
-- Return ONLY the improved prompt text, no explanations or preamble
-- Keep the same general request but make it more specific and actionable
-- Do not add features the user didn't ask for
-- Keep it under 200 words`;
+  const systemPrompt = buildPromptPolishSystem(weakDimensions);
 
   const response = await openai.chat.completions.create({
     model: isCloud ? (settings.model || "gpt-4o-mini") : (settings.model || "local-model"),
