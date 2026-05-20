@@ -25,7 +25,15 @@ import { z } from "zod";
 import { llmRateLimiter } from "../middleware/rate-limit";
 import { enhancePromptRateLimit } from "../middleware/rate-limiter";
 import logger from "../lib/logger";
-import { PERFORMANCE_PROFILES, type PerformanceProfile, getPerformanceProfileConfig, applyPerformanceProfile } from "../lib/m4-pro-config";
+import {
+  PERFORMANCE_PROFILES,
+  type PerformanceProfile,
+  getPerformanceProfileConfig,
+  applyPerformanceProfile,
+  getActivePerformanceProfile,
+  setActivePerformanceProfile,
+  getRecommendedPerformanceProfile,
+} from "../lib/m4-pro-config";
 import { asyncHandler } from "../lib/async-handler";
 import { getErrorMessage } from "../lib/errors";
 import {
@@ -176,11 +184,28 @@ router.get("/memory-pressure", asyncHandler(async (_req, res) => {
 }));
 
 router.get("/performance-profiles", asyncHandler(async (_req, res) => {
+  const previewBase = getOptimalConfig(undefined, { skipActiveProfile: true });
   res.json({
-    profiles: Object.entries(PERFORMANCE_PROFILES).map(([key, config]) => ({
-      id: key,
-      ...config,
-    })),
+    active: getActivePerformanceProfile(),
+    recommended: getRecommendedPerformanceProfile(),
+    profiles: Object.entries(PERFORMANCE_PROFILES).map(([key, config]) => {
+      const applied = applyPerformanceProfile(previewBase, key as PerformanceProfile);
+      return {
+        id: key,
+        ...config,
+        preview: {
+          contextLength: applied.lmStudio.contextLength,
+          batchSize: applied.lmStudio.batchSize,
+          threads: applied.lmStudio.threads,
+          gpuOffloadPercent: applied.lmStudio.gpuOffloadPercent,
+          maxConcurrentRequests: applied.connection.maxConcurrentRequests,
+          maxParallelTasks: applied.performance.maxParallelTasks,
+          qualityBoostEnabled: applied.qualityBoost.enabled,
+          cacheMaxSizeMB: applied.performance.cacheMaxSizeMB,
+          llmPoolSizeMB: applied.memory.llmPoolSizeMB,
+        },
+      };
+    }),
   });
 }));
 
@@ -192,11 +217,13 @@ router.post("/performance-profiles/apply", asyncHandler(async (req, res) => {
   }
 
   const profile = parsed.data.profile as PerformanceProfile;
+  setActivePerformanceProfile(profile);
   const profileConfig = getPerformanceProfileConfig(profile);
-  const applied = applyPerformanceProfile(M4_PRO_OPTIMIZED, profile);
+  const applied = getOptimalConfig();
 
   res.json({
     profile,
+    active: getActivePerformanceProfile(),
     config: profileConfig,
     applied: {
       contextLength: applied.lmStudio.contextLength,

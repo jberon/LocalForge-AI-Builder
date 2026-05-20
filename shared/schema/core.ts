@@ -143,6 +143,7 @@ export const llmSettingsSchema = z.object({
   webSearchEnabled: z.boolean().default(false),
   serperApiKey: z.string().default(""),
   productionMode: z.boolean().default(true),
+  performanceProfile: z.enum(["efficiency", "balanced", "performance"]).default("balanced"),
 });
 
 export const modelConfigSchema = z.object({

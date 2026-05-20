@@ -2,6 +2,7 @@ import OpenAI from "openai";
 import { llmCircuitBreaker, CircuitOpenError } from "./lib/circuit-breaker";
 import { getErrorMessage } from "./lib/errors";
 import { TIMING, LIMITS, LLM } from "./lib/constants";
+import { getOptimalConfig } from "./lib/m4-pro-config";
 
 interface LLMClientConfig {
   endpoint: string;
@@ -253,10 +254,19 @@ interface QueuedRequest<T> {
   reject: (error: Error) => void;
 }
 
+function getDynamicMaxConcurrent(fallback: number): number {
+  try {
+    const cfg = getOptimalConfig();
+    const v = cfg?.connection?.maxConcurrentRequests;
+    if (typeof v === "number" && v > 0) return v;
+  } catch {}
+  return fallback;
+}
+
 class RequestQueue {
   private queue: QueuedRequest<unknown>[] = [];
   private activeRequests = 0;
-  private readonly maxConcurrent: number;
+  private maxConcurrent: number;
   private readonly maxQueueSize: number;
 
   constructor(maxConcurrent = LLM_CONFIG.maxConcurrent, maxQueueSize = LLM_CONFIG.maxQueueSize) {
@@ -281,23 +291,22 @@ class RequestQueue {
   }
 
   private async processQueue(): Promise<void> {
-    if (this.activeRequests >= this.maxConcurrent || this.queue.length === 0) {
-      return;
-    }
-
-    const request = this.queue.shift();
-    if (!request) return;
-
-    this.activeRequests++;
-
-    try {
-      const result = await request.execute();
-      request.resolve(result);
-    } catch (error) {
-      request.reject(error instanceof Error ? error : new Error(getErrorMessage(error)));
-    } finally {
-      this.activeRequests--;
-      this.processQueue();
+    this.maxConcurrent = getDynamicMaxConcurrent(this.maxConcurrent);
+    while (this.activeRequests < this.maxConcurrent && this.queue.length > 0) {
+      const request = this.queue.shift();
+      if (!request) break;
+      this.activeRequests++;
+      void (async () => {
+        try {
+          const result = await request.execute();
+          request.resolve(result);
+        } catch (error) {
+          request.reject(error instanceof Error ? error : new Error(getErrorMessage(error)));
+        } finally {
+          this.activeRequests--;
+          this.processQueue();
+        }
+      })();
     }
   }
 

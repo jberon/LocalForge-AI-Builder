@@ -166,10 +166,24 @@ function ModelCard({ model, role, isRecommended, matchedId }: { model: ModelInfo
 
 type PerformanceProfileId = "efficiency" | "balanced" | "performance";
 
-interface PerformanceProfileInfo {
+interface PerformanceProfileEntry {
   id: PerformanceProfileId;
   label: string;
   description: string;
+  preview: {
+    contextLength: number;
+    batchSize: number;
+    maxConcurrentRequests: number;
+    maxParallelTasks: number;
+    qualityBoostEnabled: boolean;
+    cacheMaxSizeMB: number;
+  };
+}
+
+interface PerformanceProfilesResponse {
+  active: PerformanceProfileId;
+  recommended: PerformanceProfileId;
+  profiles: PerformanceProfileEntry[];
 }
 
 const PROFILE_ICONS: Record<PerformanceProfileId, typeof Gauge> = {
@@ -185,6 +199,18 @@ export function HardwareTab({ endpoint, onApplyRecommended }: HardwareTabProps) 
   });
   const { toast } = useToast();
 
+  const { data: profilesData } = useQuery<PerformanceProfilesResponse>({
+    queryKey: ["/api/llm/performance-profiles"],
+    staleTime: 60_000,
+  });
+
+  useEffect(() => {
+    if (profilesData?.active && profilesData.active !== activeProfile) {
+      setActiveProfile(profilesData.active);
+      localStorage.setItem("localforge-perf-profile", profilesData.active);
+    }
+  }, [profilesData?.active]);
+
   const profileMutation = useMutation({
     mutationFn: async (profile: PerformanceProfileId) => {
       const res = await apiRequest("POST", "/api/llm/performance-profiles/apply", { profile });
@@ -194,6 +220,7 @@ export function HardwareTab({ endpoint, onApplyRecommended }: HardwareTabProps) 
       setActiveProfile(profile);
       localStorage.setItem("localforge-perf-profile", profile);
       queryClient.invalidateQueries({ queryKey: ["/api/llm/hardware"] });
+      queryClient.invalidateQueries({ queryKey: ["/api/llm/performance-profiles"] });
       toast({ title: "Profile applied", description: `Switched to ${profile} mode.` });
     },
   });
@@ -518,6 +545,12 @@ export function HardwareTab({ endpoint, onApplyRecommended }: HardwareTabProps) 
           </CardTitle>
           <CardDescription>
             Choose how LocalForge uses your hardware. Persisted across sessions.
+            {profilesData?.recommended && (
+              <span className="ml-1">
+                Recommended for your hardware:{" "}
+                <strong className="text-foreground capitalize">{profilesData.recommended}</strong>.
+              </span>
+            )}
           </CardDescription>
         </CardHeader>
         <CardContent>
@@ -525,6 +558,8 @@ export function HardwareTab({ endpoint, onApplyRecommended }: HardwareTabProps) 
             {(["efficiency", "balanced", "performance"] as const).map((profileId) => {
               const Icon = PROFILE_ICONS[profileId];
               const isActive = activeProfile === profileId;
+              const isRecommended = profilesData?.recommended === profileId;
+              const entry = profilesData?.profiles.find((p) => p.id === profileId);
               const labels: Record<PerformanceProfileId, string> = {
                 efficiency: "Efficiency",
                 balanced: "Balanced",
@@ -547,16 +582,42 @@ export function HardwareTab({ endpoint, onApplyRecommended }: HardwareTabProps) 
                   }`}
                   data-testid={`button-profile-${profileId}`}
                 >
-                  <div className="flex items-center gap-2">
+                  <div className="flex items-center gap-2 flex-wrap">
                     <Icon className={`w-4 h-4 ${isActive ? "text-primary" : "text-muted-foreground"}`} />
                     <span className={`text-sm font-medium ${isActive ? "text-primary" : ""}`}>{labels[profileId]}</span>
                     {isActive && (
-                      <Badge variant="outline" className="text-xs border-primary/30 text-primary">
+                      <Badge variant="outline" className="text-xs border-primary/30 text-primary" data-testid={`badge-profile-active-${profileId}`}>
                         Active
+                      </Badge>
+                    )}
+                    {isRecommended && !isActive && (
+                      <Badge variant="outline" className="text-xs border-emerald-500/40 text-emerald-600" data-testid={`badge-profile-recommended-${profileId}`}>
+                        <Sparkles className="w-3 h-3 mr-1" />
+                        Recommended
                       </Badge>
                     )}
                   </div>
                   <p className="text-xs text-muted-foreground">{descriptions[profileId]}</p>
+                  {entry && (
+                    <div className="mt-2 w-full space-y-1 text-xs text-muted-foreground" data-testid={`preview-profile-${profileId}`}>
+                      <div className="flex justify-between gap-2">
+                        <span>Context</span>
+                        <span className="font-mono text-foreground">{entry.preview.contextLength.toLocaleString()}</span>
+                      </div>
+                      <div className="flex justify-between gap-2">
+                        <span>Batch size</span>
+                        <span className="font-mono text-foreground">{entry.preview.batchSize}</span>
+                      </div>
+                      <div className="flex justify-between gap-2">
+                        <span>Parallel tasks</span>
+                        <span className="font-mono text-foreground">{entry.preview.maxParallelTasks}</span>
+                      </div>
+                      <div className="flex justify-between gap-2">
+                        <span>Quality boost</span>
+                        <span className="font-mono text-foreground">{entry.preview.qualityBoostEnabled ? "On" : "Off"}</span>
+                      </div>
+                    </div>
+                  )}
                 </button>
               );
             })}

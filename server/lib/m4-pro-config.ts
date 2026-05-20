@@ -1,4 +1,6 @@
 import os from "os";
+import fs from "fs";
+import path from "path";
 import { TIMING, LIMITS } from "./constants";
 
 interface DetectedHardware {
@@ -402,7 +404,11 @@ export function matchLoadedModels(loadedModelIds: string[]): {
   };
 }
 
-export function getOptimalConfig(availableMemoryGB?: number) {
+function applyActiveProfile<T extends typeof M4_PRO_OPTIMIZED>(cfg: T): T {
+  return applyPerformanceProfile(cfg as typeof M4_PRO_OPTIMIZED, activePerformanceProfile) as T;
+}
+
+export function getOptimalConfig(availableMemoryGB?: number, options?: { skipActiveProfile?: boolean }) {
   const memGB = availableMemoryGB ?? detectedHardware.totalMemoryGB;
   const { planner, builder } = getRecommendedModels(memGB);
 
@@ -417,8 +423,9 @@ export function getOptimalConfig(availableMemoryGB?: number) {
     builderContextLength: 32768,
   };
 
+  let result: typeof M4_PRO_OPTIMIZED;
   if (memGB >= 64) {
-    return {
+    result = {
       ...M4_PRO_OPTIMIZED,
       memory: {
         ...M4_PRO_OPTIMIZED.memory,
@@ -439,7 +446,7 @@ export function getOptimalConfig(availableMemoryGB?: number) {
       },
     };
   } else if (memGB >= 48) {
-    return {
+    result = {
       ...M4_PRO_OPTIMIZED,
       memory: {
         ...M4_PRO_OPTIMIZED.memory,
@@ -460,12 +467,12 @@ export function getOptimalConfig(availableMemoryGB?: number) {
       },
     };
   } else if (memGB >= 36) {
-    return {
+    result = {
       ...M4_PRO_OPTIMIZED,
       recommended: baseRecommended,
     };
   } else if (memGB >= 24) {
-    return {
+    result = {
       ...M4_PRO_OPTIMIZED,
       recommended: {
         ...baseRecommended,
@@ -479,7 +486,7 @@ export function getOptimalConfig(availableMemoryGB?: number) {
       },
     };
   } else if (memGB >= 16) {
-    return {
+    result = {
       ...M4_PRO_OPTIMIZED,
       recommended: {
         ...baseRecommended,
@@ -495,7 +502,7 @@ export function getOptimalConfig(availableMemoryGB?: number) {
       },
     };
   } else {
-    return {
+    result = {
       ...M4_PRO_OPTIMIZED,
       recommended: {
         ...baseRecommended,
@@ -511,6 +518,8 @@ export function getOptimalConfig(availableMemoryGB?: number) {
       },
     };
   }
+
+  return options?.skipActiveProfile ? result : applyActiveProfile(result);
 }
 
 export type PerformanceProfile = "efficiency" | "balanced" | "performance";
@@ -527,7 +536,13 @@ export interface PerformanceProfileConfig {
   cacheMaxSizeFactor: number;
 }
 
-const PERFORMANCE_PROFILES: Record<PerformanceProfile, PerformanceProfileConfig> = {
+export interface PerformanceProfileTuning {
+  gpuOffloadPercent: number;
+  threadFactor: number;
+  memoryPoolFactor: number;
+}
+
+const PERFORMANCE_PROFILES: Record<PerformanceProfile, PerformanceProfileConfig & PerformanceProfileTuning> = {
   efficiency: {
     label: "Efficiency",
     description: "Lower resource usage, faster responses. Best for constrained hardware or simple tasks.",
@@ -538,6 +553,9 @@ const PERFORMANCE_PROFILES: Record<PerformanceProfile, PerformanceProfileConfig>
     qualityBoostEnabled: false,
     maxParallelTasks: 1,
     cacheMaxSizeFactor: 0.5,
+    gpuOffloadPercent: 75,
+    threadFactor: 0.6,
+    memoryPoolFactor: 0.6,
   },
   balanced: {
     label: "Balanced",
@@ -549,6 +567,9 @@ const PERFORMANCE_PROFILES: Record<PerformanceProfile, PerformanceProfileConfig>
     qualityBoostEnabled: false,
     maxParallelTasks: 1,
     cacheMaxSizeFactor: 1.0,
+    gpuOffloadPercent: 100,
+    threadFactor: 1.0,
+    memoryPoolFactor: 1.0,
   },
   performance: {
     label: "Performance",
@@ -560,6 +581,9 @@ const PERFORMANCE_PROFILES: Record<PerformanceProfile, PerformanceProfileConfig>
     qualityBoostEnabled: true,
     maxParallelTasks: 2,
     cacheMaxSizeFactor: 1.5,
+    gpuOffloadPercent: 100,
+    threadFactor: 1.1,
+    memoryPoolFactor: 1.15,
   },
 };
 
@@ -570,12 +594,42 @@ export function applyPerformanceProfile(
   profile: PerformanceProfile
 ): typeof M4_PRO_OPTIMIZED {
   const p = PERFORMANCE_PROFILES[profile];
+  const baseThreads = baseConfig.lmStudio.threads;
+  const tunedThreads = Math.max(1, Math.min(detectedHardware.cpuCores, Math.round(baseThreads * p.threadFactor)));
+  const tunedPool = Math.max(
+    1024,
+    Math.min(
+      detectedHardware.totalMemoryGB * 1024,
+      Math.round(baseConfig.memory.llmPoolSizeMB * p.memoryPoolFactor),
+    ),
+  );
+  const tunedMaxModel = Math.max(
+    1024,
+    Math.min(
+      detectedHardware.totalMemoryGB * 1024,
+      Math.round(baseConfig.memory.maxModelSizeMB * p.memoryPoolFactor),
+    ),
+  );
+
   return {
     ...baseConfig,
     lmStudio: {
       ...baseConfig.lmStudio,
-      contextLength: Math.round(baseConfig.lmStudio.contextLength * p.contextLengthMultiplier),
-      batchSize: Math.round(baseConfig.lmStudio.batchSize * p.batchSizeMultiplier),
+      contextLength: Math.max(
+        2048,
+        Math.min(262144, Math.round(baseConfig.lmStudio.contextLength * p.contextLengthMultiplier)),
+      ),
+      batchSize: Math.max(
+        64,
+        Math.min(8192, Math.round(baseConfig.lmStudio.batchSize * p.batchSizeMultiplier)),
+      ),
+      threads: tunedThreads,
+      gpuOffloadPercent: p.gpuOffloadPercent,
+    },
+    memory: {
+      ...baseConfig.memory,
+      llmPoolSizeMB: tunedPool,
+      maxModelSizeMB: tunedMaxModel,
     },
     connection: {
       ...baseConfig.connection,
@@ -595,6 +649,45 @@ export function applyPerformanceProfile(
 
 export function getPerformanceProfileConfig(profile: PerformanceProfile): PerformanceProfileConfig {
   return PERFORMANCE_PROFILES[profile];
+}
+
+const PERF_PROFILE_FILE = path.join(process.cwd(), ".data", "perf-profile.json");
+
+function loadActiveProfileFromDisk(): PerformanceProfile {
+  try {
+    if (fs.existsSync(PERF_PROFILE_FILE)) {
+      const raw = JSON.parse(fs.readFileSync(PERF_PROFILE_FILE, "utf8"));
+      if (raw?.profile === "efficiency" || raw?.profile === "balanced" || raw?.profile === "performance") {
+        return raw.profile;
+      }
+    }
+  } catch {
+    // ignore — fall back to default
+  }
+  return "balanced";
+}
+
+let activePerformanceProfile: PerformanceProfile = loadActiveProfileFromDisk();
+
+export function getActivePerformanceProfile(): PerformanceProfile {
+  return activePerformanceProfile;
+}
+
+export function setActivePerformanceProfile(profile: PerformanceProfile): void {
+  activePerformanceProfile = profile;
+  try {
+    fs.mkdirSync(path.dirname(PERF_PROFILE_FILE), { recursive: true });
+    fs.writeFileSync(PERF_PROFILE_FILE, JSON.stringify({ profile, updatedAt: Date.now() }, null, 2));
+  } catch {
+    // ignore disk persistence errors — in-memory value still applies
+  }
+}
+
+export function getRecommendedPerformanceProfile(): PerformanceProfile {
+  const t = getHardwareTier();
+  if (t === "low") return "efficiency";
+  if (t === "mid") return "balanced";
+  return "performance";
 }
 
 export type M4ProConfig = typeof M4_PRO_OPTIMIZED;
