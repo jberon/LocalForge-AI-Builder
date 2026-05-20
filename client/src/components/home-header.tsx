@@ -79,7 +79,7 @@ export function HomeHeader() {
         <DropdownMenu>
           <DropdownMenuTrigger asChild>
             <button className={`flex items-center gap-2 min-w-0 hover-elevate rounded-lg ${isMobile ? 'px-2.5 py-2 min-h-[36px]' : 'px-2.5 py-1.5'} transition-colors duration-200`} data-testid="button-project-selector">
-              <span className={`font-semibold truncate ${isMobile ? 'text-base' : 'text-[15px]'} tracking-tight`} data-testid="text-chat-project-name">
+              <span className="text-page-title text-foreground truncate" data-testid="text-chat-project-name">
                 {activeProject?.name || "New Project"}
               </span>
               <ChevronDown className="h-3.5 w-3.5 text-muted-foreground/60 shrink-0" />

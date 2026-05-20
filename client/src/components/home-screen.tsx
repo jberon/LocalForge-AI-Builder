@@ -6,6 +6,7 @@ import { Badge } from "@/components/ui/badge";
 import { ThemeToggle } from "@/components/theme-toggle";
 import { PrivacyBadge } from "@/components/privacy-badge";
 import { ConnectionPill } from "@/components/connection-pill";
+import { useWorkspace } from "@/contexts/workspace-context";
 import { SidebarProvider } from "@/components/ui/sidebar";
 import { DocumentationPage } from "@/components/documentation-page";
 import { GitPublishingPanel } from "@/components/git-publishing-panel";
@@ -250,12 +251,7 @@ export function HomeScreen({
           ) : (
             <div className="flex flex-col items-center pt-12 pb-16 px-4 min-h-full relative">
               <div className="absolute top-3 right-3 flex items-center gap-2">
-                <ConnectionPill
-                  isConnected={isConnected}
-                  testModeActive={testModeActive}
-                  testModeConnected={testModeConnected}
-                  onOpenSettings={onOpenSettings}
-                />
+                <HomeConnectionPill onOpenSettings={onOpenSettings} />
                 <PrivacyBadge />
                 <ThemeToggle />
               </div>
@@ -716,5 +712,21 @@ function AutopilotView({ projects, onSelectProject, onSessionChange }: { project
         <ContinuousWorkPanel projectId={selectedProjectId} onSessionChange={onSessionChange} />
       )}
     </div>
+  );
+}
+
+function HomeConnectionPill({ onOpenSettings }: { onOpenSettings?: () => void }) {
+  const w = useWorkspace();
+  return (
+    <ConnectionPill
+      state={w.connectionState}
+      provider={w.activeProvider}
+      testModeActive={w.testModeActive}
+      testModeConnected={w.testModeConnected}
+      loadedModel={w.loadedModel}
+      endpoint={w.settings?.endpoint ?? null}
+      tokensPerSecond={w.telemetry?.lastTokensPerSecond ?? null}
+      onOpenSettings={onOpenSettings}
+    />
   );
 }

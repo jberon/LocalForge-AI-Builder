@@ -7,26 +7,45 @@ import {
   PopoverTrigger,
 } from "@/components/ui/popover";
 import { cn } from "@/lib/utils";
+import type { ConnectionState, ActiveProvider } from "@/hooks/use-llm-connection";
 
 interface ConnectionPillProps {
-  isConnected: boolean | null | undefined;
+  /** Authoritative connection state from the LLM connection hook. */
+  state: ConnectionState;
+  /** Authoritative provider from the LLM connection hook. */
+  provider: ActiveProvider;
+  /** True when test-mode (cloud) is active. Used for icon/label only. */
   testModeActive?: boolean;
   testModeConnected?: boolean;
   loadedModel?: string | null;
   endpoint?: string | null;
-  state?: "connected" | "disconnected" | "reconnecting" | "checking";
+  /** Optional throughput indicator (tokens per second). Rendered as the
+   *  "Speed" row; if absent the row is omitted. */
+  tokensPerSecond?: number | null;
+  /** Optional measured latency in ms — preferred over tokensPerSecond when
+   *  both are present. */
+  latencyMs?: number | null;
   onOpenSettings?: () => void;
   className?: string;
   size?: "sm" | "md";
 }
 
+function providerLabel(provider: ActiveProvider, testModeActive: boolean): string {
+  if (testModeActive) return "Cloud AI";
+  if (provider === "cloud") return "Cloud AI";
+  if (provider === "local") return "LM Studio";
+  return "AI";
+}
+
 export function ConnectionPill({
-  isConnected,
+  state,
+  provider,
   testModeActive = false,
   testModeConnected = false,
   loadedModel,
   endpoint,
-  state,
+  tokensPerSecond,
+  latencyMs,
   onOpenSettings,
   className,
   size = "md",
@@ -34,22 +53,22 @@ export function ConnectionPill({
   const [, navigate] = useLocation();
   const [open, setOpen] = useState(false);
 
-  const effectiveState: "connected" | "disconnected" | "reconnecting" | "checking" =
-    state ??
-    (isConnected === null || isConnected === undefined
-      ? "checking"
-      : isConnected
-        ? "connected"
-        : "disconnected");
+  const label =
+    state === "connected"
+      ? providerLabel(provider, testModeActive)
+      : state === "reconnecting"
+        ? "Reconnecting"
+        : state === "checking"
+          ? "Checking"
+          : "Offline";
 
-  const isCloud = testModeActive || (effectiveState === "connected" && !endpoint);
-  const provider = testModeActive ? "Cloud AI" : isCloud ? "Cloud AI" : "LM Studio";
-  const Icon = testModeActive ? FlaskConical : isCloud ? Cloud : Cpu;
+  const Icon =
+    testModeActive ? FlaskConical : provider === "cloud" ? Cloud : Cpu;
 
   const tone =
-    effectiveState === "connected"
+    state === "connected"
       ? "ok"
-      : effectiveState === "reconnecting" || effectiveState === "checking"
+      : state === "reconnecting" || state === "checking"
         ? "warn"
         : "bad";
 
@@ -65,14 +84,10 @@ export function ConnectionPill({
     bad: "bg-rose-500",
   }[tone];
 
-  const label =
-    effectiveState === "connected"
-      ? provider
-      : effectiveState === "reconnecting"
-        ? "Reconnecting"
-        : effectiveState === "checking"
-          ? "Checking"
-          : "Offline";
+  const sizing =
+    size === "sm"
+      ? "h-6 px-2 text-[11px] gap-1.5"
+      : "h-7 px-2.5 text-xs gap-1.5";
 
   const handleChange = () => {
     setOpen(false);
@@ -83,10 +98,9 @@ export function ConnectionPill({
     }
   };
 
-  const sizing =
-    size === "sm"
-      ? "h-6 px-2 text-[11px] gap-1.5"
-      : "h-7 px-2.5 text-xs gap-1.5";
+  const detailProvider = providerLabel(provider, testModeActive);
+  const showLatency = typeof latencyMs === "number" && latencyMs >= 0;
+  const showSpeed = !showLatency && typeof tokensPerSecond === "number" && tokensPerSecond > 0;
 
   return (
     <Popover open={open} onOpenChange={setOpen}>
@@ -104,9 +118,9 @@ export function ConnectionPill({
           data-testid="connection-pill"
         >
           <span className="relative flex items-center justify-center">
-            {effectiveState === "reconnecting" || effectiveState === "checking" ? (
+            {state === "reconnecting" || state === "checking" ? (
               <Loader2 className="h-3 w-3 animate-spin text-amber-500" />
-            ) : effectiveState === "disconnected" ? (
+            ) : state === "disconnected" ? (
               <WifiOff className="h-3 w-3 text-rose-500" />
             ) : (
               <>
@@ -132,44 +146,53 @@ export function ConnectionPill({
       >
         <div>
           <div className="px-4 pt-3.5 pb-3 border-b border-border/40">
-                <div className="flex items-center gap-2">
-                  <span className={cn("h-1.5 w-1.5 rounded-full", dotClass)} />
-                  <span className="text-sm font-medium text-foreground">
-                    {effectiveState === "connected"
-                      ? `Connected to ${provider}`
-                      : effectiveState === "disconnected"
-                        ? `${provider} is offline`
-                        : `${effectiveState === "reconnecting" ? "Reconnecting" : "Checking"} ${provider}`}
-                  </span>
-                </div>
-                {effectiveState === "disconnected" && (
-                  <p className="mt-1.5 text-xs text-muted-foreground leading-relaxed">
-                    AI features are unavailable until the connection is restored.
-                  </p>
-                )}
-              </div>
-              <div className="px-4 py-3 space-y-2 text-xs">
-                <Row label="Provider" value={provider} />
-                {loadedModel && <Row label="Model" value={loadedModel} mono />}
-                {endpoint && !testModeActive && (
-                  <Row label="Endpoint" value={endpoint} mono truncate />
-                )}
-                {testModeActive && (
-                  <Row
-                    label="Mode"
-                    value={testModeConnected ? "Test mode (active)" : "Test mode (initializing)"}
-                  />
-                )}
-              </div>
-              <button
-                type="button"
-                onClick={handleChange}
-                className="flex items-center justify-between w-full px-4 py-2.5 text-xs font-medium text-foreground/80 hover:text-foreground hover:bg-muted/60 transition-colors border-t border-border/40"
-                data-testid="button-connection-pill-change"
-              >
-                <span>Change AI provider</span>
-                <ExternalLink className="h-3 w-3 opacity-60" />
-              </button>
+            <div className="flex items-center gap-2">
+              <span className={cn("h-1.5 w-1.5 rounded-full", dotClass)} />
+              <span className="text-sm font-medium text-foreground">
+                {state === "connected"
+                  ? `Connected to ${detailProvider}`
+                  : state === "disconnected"
+                    ? `${detailProvider} is offline`
+                    : `${state === "reconnecting" ? "Reconnecting" : "Checking"} ${detailProvider}`}
+              </span>
+            </div>
+            {state === "disconnected" && (
+              <p className="mt-1.5 text-xs text-muted-foreground leading-relaxed">
+                AI features are unavailable until the connection is restored.
+              </p>
+            )}
+          </div>
+          <div className="px-4 py-3 space-y-2 text-xs">
+            <Row label="Provider" value={detailProvider} />
+            {loadedModel && <Row label="Model" value={loadedModel} mono />}
+            {endpoint && !testModeActive && (
+              <Row label="Endpoint" value={endpoint} mono truncate />
+            )}
+            {showLatency && (
+              <Row label="Latency" value={`${Math.round(latencyMs!)} ms`} />
+            )}
+            {showSpeed && (
+              <Row
+                label="Speed"
+                value={`${tokensPerSecond!.toFixed(tokensPerSecond! < 10 ? 1 : 0)} tok/s`}
+              />
+            )}
+            {testModeActive && (
+              <Row
+                label="Mode"
+                value={testModeConnected ? "Test mode (active)" : "Test mode (initializing)"}
+              />
+            )}
+          </div>
+          <button
+            type="button"
+            onClick={handleChange}
+            className="flex items-center justify-between w-full px-4 py-2.5 text-xs font-medium text-foreground/80 hover:text-foreground hover:bg-muted/60 transition-colors border-t border-border/40"
+            data-testid="button-connection-pill-change"
+          >
+            <span>Change AI provider</span>
+            <ExternalLink className="h-3 w-3 opacity-60" />
+          </button>
         </div>
       </PopoverContent>
     </Popover>

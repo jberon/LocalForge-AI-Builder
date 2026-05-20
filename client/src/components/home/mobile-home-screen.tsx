@@ -15,6 +15,7 @@ import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import { ThemeToggle } from "@/components/theme-toggle";
 import { ConnectionPill } from "@/components/connection-pill";
+import { useWorkspace } from "@/contexts/workspace-context";
 import { AgentControlCenter } from "@/components/agent-control-center";
 import { ProjectCompare } from "@/components/project-compare";
 import type { Project } from "@shared/schema";
@@ -128,12 +129,7 @@ export function MobileHomeScreen({
           <span className="font-semibold text-sm text-foreground">LocalForge</span>
         </div>
         <div className="flex items-center gap-1.5">
-          <ConnectionPill
-            isConnected={isConnected}
-            testModeActive={testModeActive}
-            testModeConnected={testModeConnected}
-            size="sm"
-          />
+          <MobileConnectionPill />
           <ThemeToggle />
           <Button variant="ghost" size="icon" onClick={() => navigate("/settings")} data-testid="button-mobile-settings">
             <Settings className="h-4 w-4" />
@@ -303,5 +299,21 @@ export function MobileHomeScreen({
         </div>
       </div>
     </div>
+  );
+}
+
+function MobileConnectionPill() {
+  const w = useWorkspace();
+  return (
+    <ConnectionPill
+      state={w.connectionState}
+      provider={w.activeProvider}
+      testModeActive={w.testModeActive}
+      testModeConnected={w.testModeConnected}
+      loadedModel={w.loadedModel}
+      endpoint={w.settings?.endpoint ?? null}
+      tokensPerSecond={w.telemetry?.lastTokensPerSecond ?? null}
+      size="sm"
+    />
   );
 }

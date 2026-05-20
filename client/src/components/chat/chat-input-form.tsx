@@ -11,6 +11,8 @@ import { PlanBuildModeToggle, type AgentMode } from "../plan-build-mode-toggle";
 import { DesignKeywordPicker, type DesignKeyword } from "../design-keyword-picker";
 import { IntegrationsPanel, getEnabledIntegrationPrompt } from "../integrations-panel";
 import { usePromptQueueSafe, type QueueItem, type BuildModeOverride } from "@/contexts/prompt-queue-context";
+import { AnimatePresence, motion } from "framer-motion";
+import { listItem, springs } from "@/lib/motion";
 
 interface QueueStatus {
   pending: number;
@@ -601,9 +603,16 @@ function PromptQueuePanel({ queue, expanded, onToggleExpanded }: PromptQueuePane
             </div>
           )}
 
+          <AnimatePresence initial={false}>
           {pendingItems.map((item, index) => (
-            <div
+            <motion.div
               key={item.id}
+              layout
+              variants={listItem}
+              initial="initial"
+              animate="animate"
+              exit="exit"
+              transition={springs.gentle}
               draggable
               onDragStart={() => handleDragStart(index)}
               onDragOver={(e) => handleDragOver(e, index)}
@@ -672,8 +681,9 @@ function PromptQueuePanel({ queue, expanded, onToggleExpanded }: PromptQueuePane
                   </Button>
                 </div>
               )}
-            </div>
+            </motion.div>
           ))}
+          </AnimatePresence>
 
           {visibleItems.filter(i => i.status === "completed").map((item) => (
             <div key={item.id} className="flex items-start gap-2 px-3 py-2 border-b border-border/20 last:border-b-0 opacity-60" data-testid={`queue-item-${item.id}`}>
