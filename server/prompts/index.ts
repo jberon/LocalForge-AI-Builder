@@ -278,6 +278,7 @@ export {
   buildPromptPolishSystem,
   buildErrorFixUserPrompt,
   buildPlanRequestUserPrompt,
+  buildAttemptCodeFixUserPrompt,
   type PromptPolishDimension,
 } from "./generation";
 export { ASSIST_PROMPTS } from "./assistants";

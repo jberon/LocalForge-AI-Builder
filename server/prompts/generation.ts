@@ -173,6 +173,19 @@ export function buildPlanRequestUserPrompt(prompt: string): string {
   return `Create an implementation plan for: ${prompt}`;
 }
 
+export function buildAttemptCodeFixUserPrompt(currentCode: string, currentErrors: string[]): string {
+  const errorContext = currentErrors.join('\n- ');
+  return `The following code has errors that need to be fixed:
+
+ERRORS:
+- ${errorContext}
+
+CODE TO FIX:
+${currentCode}
+
+Please provide the complete fixed code with all errors resolved.`;
+}
+
 export function buildPromptPolishSystem(weakDimensions: PromptPolishDimension[]): string {
   const dimensionGuidance = weakDimensions.map(d => {
     switch (d) {

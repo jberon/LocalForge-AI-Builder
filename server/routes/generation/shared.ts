@@ -3,7 +3,7 @@ import { LLM_DEFAULTS, getActiveLLMClient } from "../../llm-client";
 import { llmSettingsSchema, LLMSettings } from "@shared/schema";
 import logger from "../../lib/logger";
 import { LLM } from "../../lib/constants";
-import { ERROR_FIX_SYSTEM_DETAILED as ERROR_FIX_SYSTEM_PROMPT, SIMPLE_PLANNING_SYSTEM } from "../../prompts/generation";
+import { ERROR_FIX_SYSTEM_DETAILED as ERROR_FIX_SYSTEM_PROMPT, SIMPLE_PLANNING_SYSTEM, buildAttemptCodeFixUserPrompt } from "../../prompts/generation";
 
 export const MAX_AUTO_RETRY = 2;
 
@@ -120,16 +120,7 @@ export async function attemptCodeFix(
         temperature: 0.2,
       });
       
-      const errorContext = currentErrors.join('\n- ');
-      const fixPrompt = `The following code has errors that need to be fixed:
-
-ERRORS:
-- ${errorContext}
-
-CODE TO FIX:
-${currentCode}
-
-Please provide the complete fixed code with all errors resolved.`;
+      const fixPrompt = buildAttemptCodeFixUserPrompt(currentCode, currentErrors);
       
       const response = await openai.chat.completions.create({
         model: isCloud ? (modelConfig.model || "gpt-4o-mini") : (modelConfig.model || "local-model"),
