@@ -112,6 +112,7 @@ export default function SettingsPage() {
   const [activeTab, setActiveTab] = useState<string>("connection");
   const [searchQuery, setSearchQuery] = useState<string>("");
   const contentRef = useRef<HTMLDivElement | null>(null);
+  const matchedElsRef = useRef<HTMLElement[]>([]);
   const [settings, setSettings] = useState<LLMSettings>(loadSettings);
   const [dualModel, setDualModel] = useState<DualModelSettingsType>(loadDualModelSettings);
   const [cloudSettings, setCloudSettings] = useState<CloudSettings>(loadCloudSettings);
@@ -278,11 +279,10 @@ export default function SettingsPage() {
     const root = contentRef.current;
     if (!root) return;
     const clear = () => {
-      root.querySelectorAll<HTMLElement>("[data-settings-match='true']").forEach(el => {
-        el.removeAttribute("data-settings-match");
-        el.style.removeProperty("box-shadow");
-        el.style.removeProperty("border-radius");
-      });
+      for (const el of matchedElsRef.current) {
+        el.classList.remove("settings-match");
+      }
+      matchedElsRef.current = [];
     };
     clear();
     const q = searchQuery.trim().toLowerCase();
@@ -290,15 +290,16 @@ export default function SettingsPage() {
     const t = setTimeout(() => {
       const candidates = root.querySelectorAll<HTMLElement>("[data-field-label], label, .text-base");
       let firstMatch: HTMLElement | null = null;
+      const matched: HTMLElement[] = [];
       candidates.forEach(el => {
         const txt = (el.textContent || "") + " " + (el.getAttribute("data-field-label") || "");
         if (txt.toLowerCase().includes(q)) {
-          el.setAttribute("data-settings-match", "true");
-          el.style.boxShadow = "0 0 0 2px hsl(var(--primary) / 0.5)";
-          el.style.borderRadius = "0.375rem";
+          el.classList.add("settings-match");
+          matched.push(el);
           if (!firstMatch) firstMatch = el;
         }
       });
+      matchedElsRef.current = matched;
       if (firstMatch) (firstMatch as HTMLElement).scrollIntoView({ behavior: "smooth", block: "center" });
     }, 80);
     return () => {
