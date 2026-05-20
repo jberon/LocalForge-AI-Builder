@@ -21,7 +21,9 @@
  */
 import { storage } from "../storage";
 import { LLM_DEFAULTS, getActiveLLMClient } from "../llm-client";
-import { CODE_GENERATION_SYSTEM as SYSTEM_PROMPT, REFINEMENT_SYSTEM } from "../prompts/generation";
+import { CODE_GENERATION_SYSTEM as SYSTEM_PROMPT, REFINEMENT_SYSTEM, FULLSTACK_PATTERNS } from "../prompts/generation";
+import { classifyAppType } from "./app-classifier.service";
+import { getBlueprintGuidance } from "../lib/app-blueprints";
 import { searchWeb, formatSearchResultsForContext } from "./web-search.service";
 import { shouldUseWebSearch, decideWebSearchAction } from "./web-search-classifier.service";
 import { codeSnippetRAGService } from "./code-snippet-rag.service";
@@ -1402,6 +1404,25 @@ export class ChatGenerationService extends BaseService {
     let baseSystemMessage = webSearchUsed && webSearchContext
       ? `${SYSTEM_PROMPT}\n\n${webSearchContext}`
       : SYSTEM_PROMPT;
+
+    try {
+      const detectedAppType = classifyAppType(content);
+      if (detectedAppType !== "generic") {
+        const blueprint = getBlueprintGuidance(detectedAppType);
+        if (blueprint) {
+          baseSystemMessage += `\n\n${blueprint}`;
+          logger.info("[blueprint] Injected app blueprint", { appType: detectedAppType });
+        }
+      }
+
+      const fullStackPattern = /\b(database|schema|api|backend|server|auth|authentication|login|signup|register|crud|rest|endpoint|drizzle|postgres|sql|session|jwt|bcrypt)\b/i;
+      if (fullStackPattern.test(content)) {
+        baseSystemMessage += `\n\n${FULLSTACK_PATTERNS}`;
+        logger.info("[blueprint] Injected full-stack patterns");
+      }
+    } catch (bpErr: unknown) {
+      logger.error("[blueprint] Failed to inject blueprint", { message: getErrorMessage(bpErr) });
+    }
 
     try {
       baseSystemMessage = codeSnippetRAGService.augmentSystemPrompt(baseSystemMessage, content);
