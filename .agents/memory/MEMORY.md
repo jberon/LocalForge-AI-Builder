@@ -1,2 +1,3 @@
 - [Test suite execution](test-suite-execution.md) — large client vitest suite times out if run whole alongside dev workflow; run sharded/targeted; tsc/build need 4GB heap.
 - [Business Hub parallel dispatch](business-hub-parallel-dispatch.md) — phase executive LLM calls run in parallel, but result/budget processing must stay sequential to avoid budget races.
+- [tsc type-check debt](tsc-typecheck-debt.md) — `npm run check` shows hundreds of errors but build/runtime (tsx+esbuild) ignore types; not a release blocker; keep a tsconfig `target`.
