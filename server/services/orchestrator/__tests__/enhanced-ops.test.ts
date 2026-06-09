@@ -50,10 +50,17 @@ vi.mock("../../uiux-agent.service", () => ({
 }));
 
 vi.mock("../../../lib/logger", () => ({
+  default: {
+    error: vi.fn(),
+    warn: vi.fn(),
+    info: vi.fn(),
+    debug: vi.fn(),
+  },
   logger: {
     error: vi.fn(),
     warn: vi.fn(),
     info: vi.fn(),
+    debug: vi.fn(),
   },
 }));
 

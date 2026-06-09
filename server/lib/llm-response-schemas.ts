@@ -354,7 +354,10 @@ export const llmCodeReviewFindingSchema = z.object({
 export const llmCodeReviewResponseSchema = z.object({
   findings: z.array(llmCodeReviewFindingSchema).default([]),
   summary: z.string().default("Review completed."),
-  score: z.number().nullable().optional(),
+  score: z.preprocess(
+    (v) => (typeof v === "number" ? v : null),
+    z.number().nullable(),
+  ),
 });
 
 export type LLMCodeReviewFinding = z.infer<typeof llmCodeReviewFindingSchema>;

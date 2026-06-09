@@ -395,7 +395,7 @@ export async function streamCompletion(
   // Queue the request to enforce concurrency limits (M4 Pro optimization)
   return llmRequestQueue.enqueue(async () => {
     return llmCircuitBreaker.execute(async () => {
-      const client = createLLMClient(config);
+      const { client, isCloud } = getActiveLLMClient(config);
       const startTime = Date.now();
     
       const requestedMaxTokens = options.maxTokens || LLM_DEFAULTS.maxTokens.fullStack;
@@ -403,7 +403,7 @@ export async function streamCompletion(
         try { return getOptimalConfig().lmStudio.contextLength; } catch { return 0; }
       })();
       const profileBudget = profileCtx > 0 ? Math.max(1024, Math.floor(profileCtx / 2)) : requestedMaxTokens;
-      const maxTokens = Math.min(requestedMaxTokens, profileBudget);
+      const maxTokens = isCloud ? requestedMaxTokens : Math.min(requestedMaxTokens, profileBudget);
 
       const timeoutController = new AbortController();
       const timeoutId = setTimeout(() => {
@@ -415,7 +415,7 @@ export async function streamCompletion(
       
       try {
         const stream = await client.chat.completions.create({
-          model: config.model || "local-model",
+          model: isCloud ? (getCloudSettings().model || "gpt-4o-mini") : (config.model || "local-model"),
           messages: [
             { role: "system", content: options.systemPrompt },
             ...options.messages,
@@ -480,17 +480,19 @@ export async function generateCompletion(
   // Queue the request to enforce concurrency limits (M4 Pro optimization)
   return llmRequestQueue.enqueue(async () => {
     return llmCircuitBreaker.execute(async () => {
-      const client = createLLMClient(config);
+      const { client, isCloud } = getActiveLLMClient(config);
       const startTime = Date.now();
 
       const profileCtx2 = (() => {
         try { return getOptimalConfig().lmStudio.contextLength; } catch { return 0; }
       })();
-      const cappedMaxTokens = profileCtx2 > 0
-        ? Math.min(maxTokens, Math.max(1024, Math.floor(profileCtx2 / 2)))
-        : maxTokens;
+      const cappedMaxTokens = isCloud
+        ? maxTokens
+        : (profileCtx2 > 0
+          ? Math.min(maxTokens, Math.max(1024, Math.floor(profileCtx2 / 2)))
+          : maxTokens);
       const response = await client.chat.completions.create({
-        model: config.model || "local-model",
+        model: isCloud ? (getCloudSettings().model || "gpt-4o-mini") : (config.model || "local-model"),
         messages: [
           { role: "system", content: systemPrompt },
           { role: "user", content: userPrompt },

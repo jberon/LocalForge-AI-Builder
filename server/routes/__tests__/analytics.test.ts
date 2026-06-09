@@ -32,6 +32,8 @@ vi.mock("../../storage", () => ({ storage: mockStorage }));
 vi.mock("../../analytics-storage", () => ({ analyticsStorage: mockAnalyticsStorage }));
 vi.mock("../../llm-client", () => ({
   createLLMClient: ((arg0: any, arg1: any, arg2: any) => mockCreateLLMClient(arg0, arg1, arg2)) as any,
+  getActiveLLMClient: ((arg0: any) => ({ client: mockCreateLLMClient(arg0), isCloud: false })) as any,
+  getCloudSettings: (() => ({ provider: "none", model: "gpt-4o-mini", temperature: 0.7 })) as any,
   LLM_DEFAULTS: { temperature: { builder: 0.3, planner: 0.2 } },
 }));
 vi.mock("../../lib/constants", () => ({

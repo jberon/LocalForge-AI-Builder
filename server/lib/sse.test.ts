@@ -33,6 +33,7 @@ function mockReqRes(ip = "127.0.0.1") {
     write: vi.fn((data: string) => written.push(data)),
     end: vi.fn(),
     flushHeaders: vi.fn(),
+    on: vi.fn(),
     _written: written,
   } as any;
 

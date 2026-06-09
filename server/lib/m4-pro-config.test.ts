@@ -209,9 +209,9 @@ describe("matchLoadedModels", () => {
 
 describe("getOptimalConfig", () => {
   it("returns high-end config for 48+ GB", () => {
-    const config = getOptimalConfig(64);
-    expect(config.memory.totalAvailableMB).toBe(49152);
-    expect(config.memory.llmPoolSizeMB).toBe(36864);
+    const config = getOptimalConfig(64, { skipActiveProfile: true });
+    expect(config.memory.totalAvailableMB).toBe(65536);
+    expect(config.memory.llmPoolSizeMB).toBe(49152);
     expect(config.lmStudio.contextLength).toBe(65536);
     expect(config.recommended.builderContextLength).toBe(65536);
   });
@@ -265,6 +265,7 @@ describe("APPLE_SILICON_CHIPS completeness", () => {
     "m2", "m2-pro", "m2-max", "m2-ultra",
     "m3", "m3-pro", "m3-max",
     "m4", "m4-pro", "m4-max",
+    "m5", "m5-pro", "m5-max", "m5-ultra",
   ];
 
   it("contains ALL expected chip variants", () => {

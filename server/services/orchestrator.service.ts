@@ -1,4 +1,4 @@
-import { createLLMClient, LLM_DEFAULTS, generateCompletion } from "../llm-client";
+import { createLLMClient, getActiveLLMClient, getCloudSettings, isCloudProviderActive, LLM_DEFAULTS, generateCompletion } from "../llm-client";
 import { LLM } from "../lib/constants";
 import { searchWeb, formatSearchResultsForContext } from "./web-search.service";
 import { createDreamTeamService, type DreamTeamService } from "./dream-team.service";
@@ -70,6 +70,9 @@ export class AIOrchestrator extends BaseOrchestrator<OrchestratorEvent> {
   
   // Check if reasoning model is available, fallback to builder if not
   private async checkModelAvailability(): Promise<boolean> {
+    if (isCloudProviderActive()) {
+      return true;
+    }
     try {
       const plannerConfig = this.getPlannerConfig();
       if (!plannerConfig.model) return false;
@@ -1079,7 +1082,7 @@ export class AIOrchestrator extends BaseOrchestrator<OrchestratorEvent> {
     if (overrides?.model) {
       config.model = overrides.model;
     }
-    const client = createLLMClient(config);
+    const { client, isCloud } = getActiveLLMClient(config);
 
     // v2.0.0: Apply V2 optimizations for enhanced local LLM performance
     const messagesForV2 = this.state.messages.map(m => ({ role: m.role, content: m.content }));
@@ -1243,7 +1246,7 @@ export class AIOrchestrator extends BaseOrchestrator<OrchestratorEvent> {
     logger.info("[Intelligence] Prompt complexity", { complexity: complexity.complexity, componentCount: complexity.componentCount });
 
     const stream = await client.chat.completions.create({
-      model: overrides?.model || v2Result?.selectedModel || config.model || "local-model",
+      model: isCloud ? (getCloudSettings().model || "gpt-4o-mini") : (overrides?.model || v2Result?.selectedModel || config.model || "local-model"),
       messages: [
         { role: "system", content: optimized.systemPrompt },
         { role: "user", content: enhancedUserPrompt },

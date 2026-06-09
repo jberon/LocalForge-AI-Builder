@@ -18,7 +18,7 @@ export interface ErrorClassification {
 export function classifyError(error: string): ErrorClassification {
   const lowerErr = error.toLowerCase();
 
-  if (lowerErr.includes("econnrefused") || lowerErr.includes("network") || lowerErr.includes("fetch") || lowerErr.includes("connection refused")) {
+  if (lowerErr.includes("econnrefused") || lowerErr.includes("network") || lowerErr.includes("fetch") || lowerErr.includes("connection")) {
     return {
       type: "Connection Error",
       icon: "wifi-off",

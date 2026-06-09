@@ -199,7 +199,7 @@ describe("Review Routes", () => {
       const res = await fetch(`${baseUrl}/api/projects/p1/review`, { method: "POST" });
       const body = await res.text();
       expect(body).toContain("event: review_error");
-      expect(body).toContain("Failed to parse AI response as JSON");
+      expect(body).toContain("Failed to parse AI review response");
     });
 
     it("sends review_error SSE when LLM call throws", async () => {

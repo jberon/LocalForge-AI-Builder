@@ -64,7 +64,7 @@ export function ProjectSidebar({
           </div>
           <span className="font-semibold text-base">LocalForge</span>
           {(generationStatuses?.activeCount ?? 0) > 0 && (
-            <Badge variant="secondary" className="bg-blue-500/10 text-blue-600 dark:text-blue-400 border-blue-500/20 border text-[10px] gap-0.5 ml-auto" data-testid="badge-sidebar-active-count">
+            <Badge variant="secondary" className="bg-blue-500/10 text-blue-600 dark:text-blue-400 border-blue-500/20 border text-xs gap-0.5 ml-auto" data-testid="badge-sidebar-active-count">
               <Activity className="h-2.5 w-2.5 animate-pulse" />
               {generationStatuses?.activeCount}
             </Badge>

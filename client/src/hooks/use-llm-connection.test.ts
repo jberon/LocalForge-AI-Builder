@@ -1,6 +1,25 @@
+// @vitest-environment jsdom
 import { describe, it, expect, vi, beforeEach } from "vitest";
 import { renderHook, waitFor } from "@testing-library/react";
 import { useLLMConnection } from "./use-llm-connection";
+import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
+import { getQueryFn } from "@/lib/queryClient";
+import { createElement, type ReactNode } from "react";
+
+function createWrapper() {
+  const qc = new QueryClient({
+    defaultOptions: {
+      queries: {
+        queryFn: getQueryFn({ on401: "throw" }),
+        retry: false,
+        refetchInterval: false,
+        staleTime: 0,
+      },
+    },
+  });
+  return ({ children }: { children: ReactNode }) =>
+    createElement(QueryClientProvider, { client: qc }, children);
+}
 
 describe("useLLMConnection", () => {
   beforeEach(() => {
@@ -17,8 +36,9 @@ describe("useLLMConnection", () => {
       new Response(JSON.stringify({ active: false }))
     );
 
-    const { result } = renderHook(() =>
-      useLLMConnection({ endpoint: "http://localhost:1234", pollInterval: 60000 })
+    const { result } = renderHook(
+      () => useLLMConnection({ endpoint: "http://localhost:1234", pollInterval: 60000 }),
+      { wrapper: createWrapper() }
     );
     expect(result.current.isConnected).toBeNull();
     expect(result.current.loadedModel).toBeNull();
@@ -34,8 +54,9 @@ describe("useLLMConnection", () => {
       })));
 
     vi.useRealTimers();
-    const { result } = renderHook(() =>
-      useLLMConnection({ endpoint: "http://localhost:1234", pollInterval: 60000 })
+    const { result } = renderHook(
+      () => useLLMConnection({ endpoint: "http://localhost:1234", pollInterval: 60000 }),
+      { wrapper: createWrapper() }
     );
 
     await waitFor(() => {
@@ -49,8 +70,9 @@ describe("useLLMConnection", () => {
     vi.spyOn(globalThis, "fetch").mockRejectedValue(new Error("network error"));
 
     vi.useRealTimers();
-    const { result } = renderHook(() =>
-      useLLMConnection({ endpoint: "http://localhost:1234", pollInterval: 60000 })
+    const { result } = renderHook(
+      () => useLLMConnection({ endpoint: "http://localhost:1234", pollInterval: 60000 }),
+      { wrapper: createWrapper() }
     );
 
     await waitFor(() => {
@@ -64,8 +86,9 @@ describe("useLLMConnection", () => {
     );
 
     vi.useRealTimers();
-    const { result } = renderHook(() =>
-      useLLMConnection({ endpoint: "http://localhost:1234", pollInterval: 60000 })
+    const { result } = renderHook(
+      () => useLLMConnection({ endpoint: "http://localhost:1234", pollInterval: 60000 }),
+      { wrapper: createWrapper() }
     );
 
     await waitFor(() => {
@@ -81,8 +104,9 @@ describe("useLLMConnection", () => {
       new Response(JSON.stringify({ active: false }))
     );
 
-    const { result } = renderHook(() =>
-      useLLMConnection({ endpoint: "http://localhost:1234" })
+    const { result } = renderHook(
+      () => useLLMConnection({ endpoint: "http://localhost:1234" }),
+      { wrapper: createWrapper() }
     );
     expect(typeof result.current.checkConnection).toBe("function");
   });

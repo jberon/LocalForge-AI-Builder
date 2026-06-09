@@ -1,7 +1,7 @@
 import { Router } from "express";
 import { storage } from "../storage";
 import { analyticsStorage } from "../analytics-storage";
-import { createLLMClient, LLM_DEFAULTS } from "../llm-client";
+import { getActiveLLMClient, getCloudSettings, LLM_DEFAULTS } from "../llm-client";
 import { llmSettingsSchema, analyticsEventTypes } from "@shared/schema";
 import type { AnalyticsEventType } from "@shared/schema";
 import { z } from "zod";
@@ -99,7 +99,7 @@ router.post("/generate-insights", asyncHandler(async (req, res) => {
   const recentFeedbacks = await analyticsStorage.getFeedbacks(50);
   const positivePrompts = await analyticsStorage.getPositiveFeedbacks();
   
-  const openai = createLLMClient({
+  const { client: openai, isCloud } = getActiveLLMClient({
     endpoint: settings.endpoint || LLM.DEFAULT_ENDPOINT,
     model: settings.model,
     temperature: LLM_DEFAULTS.temperature.builder,
@@ -118,7 +118,7 @@ router.post("/generate-insights", asyncHandler(async (req, res) => {
   });
 
   const response = await openai.chat.completions.create({
-    model: settings.model || "local-model",
+    model: isCloud ? (getCloudSettings().model || "gpt-4o-mini") : (settings.model || "local-model"),
     messages: [
       { role: "system", content: ANALYTICS_SYSTEM },
       { role: "user", content: analysisPrompt },
@@ -173,7 +173,7 @@ router.post("/query", asyncHandler(async (req, res) => {
   
   const overview = await analyticsStorage.getOverview();
   
-  const openai = createLLMClient({
+  const { client: openai, isCloud } = getActiveLLMClient({
     endpoint: settings.endpoint || LLM.DEFAULT_ENDPOINT,
     model: settings.model,
     temperature: LLM_DEFAULTS.temperature.planner,
@@ -191,7 +191,7 @@ router.post("/query", asyncHandler(async (req, res) => {
   });
 
   const response = await openai.chat.completions.create({
-    model: settings.model || "local-model",
+    model: isCloud ? (getCloudSettings().model || "gpt-4o-mini") : (settings.model || "local-model"),
     messages: [
       { role: "system", content: ANALYTICS_QUERY_SYSTEM },
       { role: "user", content: queryPrompt },

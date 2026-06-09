@@ -1,1 +1,2 @@
-- [safeParseJSON input type](zod-safeparse-input-type.md) — parsed LLM `.data` is zod INPUT type, so `.default()` fields read as optional; fix by `??`-defaulting with the schema's own default value (type-only, runtime no-op).
+- [Cloud vs local LLM provider](llm-provider-cloud-vs-local.md) — `createLLMClient` is ALWAYS local; cloud only via `getActiveLLMClient`/`createCloudLLMClient`; how to avoid silent breaks in Test Mode.
+- [Vitest runner quirk](vitest-runner-quirk.md) — orphaned forks hang the suite; run foreground to a file; needs big node heap; tsc too.

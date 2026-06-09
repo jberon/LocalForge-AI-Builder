@@ -193,6 +193,7 @@ export function createSSEConnection(req: Request, res: Response, label?: string)
     closeCallbacks.forEach((cb) => cb());
   };
 
+  req.on("close", handleClose);
   res.on("close", handleClose);
 
   return {
