@@ -40,6 +40,7 @@ export interface ContinuousSessionState {
   error?: string;
   _nextBuildPrompt?: string;
   _nextActionType?: string;
+  _lastValidationScore?: number;
 }
 
 const PACE_DELAYS: Record<Pace, number> = {
@@ -347,6 +348,8 @@ Provide a brief quality assessment in this JSON format:
     const summary = parsed?.summary || "Code reviewed";
     const issues = parsed?.issues || [];
 
+    session._lastValidationScore = score;
+
     this.addLogEntry(session, "validating", `Quality score: ${score}/10`, `${summary}. ${issues.length} issues found.`, "kent", Date.now() - startTime);
     this.broadcast(projectId, "validation_complete", { score, issues, summary, iteration: session.iteration });
   }
@@ -363,6 +366,13 @@ Provide a brief quality assessment in this JSON format:
     const project = await storage.getProject(projectId);
     if (!project?.generatedCode) {
       this.addLogEntry(session, "documenting", "Documentation skipped", "No code to document", "ben");
+      return;
+    }
+
+    const validationScore = session._lastValidationScore;
+    if (validationScore !== undefined && validationScore < 5) {
+      this.addLogEntry(session, "documenting", "Documentation skipped", `Code quality too low (score ${validationScore}/10) — holding off on documentation until issues are resolved`, "ben");
+      this.broadcast(projectId, "documentation_skipped", { reason: "low_quality", score: validationScore, iteration: session.iteration });
       return;
     }
 

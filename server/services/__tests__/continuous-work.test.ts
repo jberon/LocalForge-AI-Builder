@@ -169,4 +169,49 @@ describe("ContinuousWorkService", () => {
       expect(svc.getSession("p2")).toBeUndefined();
     });
   });
+
+  describe("runDocumentPhase quality gate", () => {
+    type DocSession = {
+      config: { focusAreas: string[] };
+      phase: string;
+      iteration: number;
+      workLog: Array<{ action: string; result: string }>;
+      _lastValidationScore?: number;
+    };
+
+    function makeSession(overrides: Partial<DocSession>): DocSession {
+      return {
+        config: { focusAreas: ["documentation"] },
+        phase: "validating",
+        iteration: 3,
+        workLog: [],
+        ...overrides,
+      };
+    }
+
+    it("skips documentation when validation score is below threshold", async () => {
+      getProjectMock.mockResolvedValue({ id: "p1", name: "P", generatedCode: "x".repeat(200) });
+      const internal = svc as unknown as {
+        runDocumentPhase: (p: string, s: DocSession, sig: AbortSignal) => Promise<void>;
+      };
+      const session = makeSession({ _lastValidationScore: 3 });
+      await internal.runDocumentPhase("p1", session, new AbortController().signal);
+
+      expect(updateProjectMock).not.toHaveBeenCalled();
+      const skipped = session.workLog.find(e => e.result.includes("Code quality too low"));
+      expect(skipped).toBeTruthy();
+    });
+
+    it("does not block documentation when the validation score is healthy", async () => {
+      getProjectMock.mockResolvedValue({ id: "p1", name: "P", generatedCode: "x".repeat(200) });
+      const internal = svc as unknown as {
+        runDocumentPhase: (p: string, s: DocSession, sig: AbortSignal) => Promise<void>;
+      };
+      const session = makeSession({ _lastValidationScore: 8, iteration: 1 });
+      await internal.runDocumentPhase("p1", session, new AbortController().signal);
+
+      const blocked = session.workLog.find(e => e.result.includes("Code quality too low"));
+      expect(blocked).toBeFalsy();
+    });
+  });
 });

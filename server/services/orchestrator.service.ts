@@ -95,6 +95,10 @@ export class AIOrchestrator extends BaseOrchestrator<OrchestratorEvent> {
       return isAvailable;
     } catch (error) {
       logger.warn("Model availability check failed", {}, error as Error);
+      this.emit({
+        type: "status",
+        message: `Could not reach the model server to verify the reasoning model (${getErrorMessage(error)}). Falling back to the builder model — check your endpoint/connection if this is unexpected.`,
+      });
       return false;
     }
   }

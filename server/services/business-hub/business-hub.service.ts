@@ -63,6 +63,12 @@ class BusinessHubService extends BaseService {
     this.sessionCleanupTimer = setInterval(() => this.cleanupStaleSessions(), 60_000);
   }
   protected async doShutdown(): Promise<void> {
+    const activeHubIds = Array.from(this.sessions.values()).map(s => s.hubId);
+    await Promise.all(activeHubIds.map(hubId =>
+      storage.updateBusinessHub(hubId, { status: "paused" }).catch(err => {
+        logger.debug("[business-hub] Failed to persist paused status on shutdown", { hubId, error: String(err) });
+      })
+    ));
     this.destroy();
   }
 
@@ -329,9 +335,7 @@ class BusinessHubService extends BaseService {
       }
     }
 
-    for (const execId of executiveIds) {
-      if (session.abortController.signal.aborted) break;
-
+    const dispatched = executiveIds.map(execId => {
       const persona = getExecutivePersona(execId);
       this.broadcast(session, "executive_working", {
         executiveId: execId,
@@ -346,8 +350,28 @@ class BusinessHubService extends BaseService {
       );
 
       session.lastActivityAt = Date.now();
-      const response = await this.callLLM(prompt, persona.systemPrompt, session.abortController.signal);
-      session.lastActivityAt = Date.now();
+      return this.callLLM(prompt, persona.systemPrompt, session.abortController.signal)
+        .then(response => ({ execId, persona, response: response as string | null, error: null as unknown }))
+        .catch(error => ({ execId, persona, response: null as string | null, error: error as unknown }));
+    });
+
+    const phaseResults = await Promise.all(dispatched);
+    session.lastActivityAt = Date.now();
+
+    for (const { execId, persona, response, error } of phaseResults) {
+      if (session.abortController.signal.aborted) break;
+
+      if (error || response === null) {
+        logger.warn("Executive LLM call failed during business hub phase", { phase, executiveId: execId, error: String(error) });
+        this.broadcast(session, "executive_complete", {
+          executiveId: execId,
+          phase,
+          action: "Analysis could not be completed",
+          summary: "",
+        });
+        continue;
+      }
+
       const parsed = this.parseJSON(response);
 
       if (parsed) {

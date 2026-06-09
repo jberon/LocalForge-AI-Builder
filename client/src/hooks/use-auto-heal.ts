@@ -121,6 +121,7 @@ export function useAutoHeal({
     }
     const abortController = new AbortController();
     abortControllerRef.current = abortController;
+    const codeAtHealStart = lastCodeRef.current;
 
     healCountRef.current += 1;
     isHealingRef.current = true;
@@ -180,6 +181,13 @@ export function useAutoHeal({
               break;
             case "fixed_code":
               if (event.code) {
+                if (lastCodeRef.current !== codeAtHealStart) {
+                  setState(prev => ({
+                    ...prev,
+                    status: "Skipped fix — your edits changed the code during healing",
+                  }));
+                  break;
+                }
                 lastHealedAtRef.current = Date.now();
                 setState(prev => ({
                   ...prev,
