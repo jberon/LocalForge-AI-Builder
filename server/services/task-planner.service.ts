@@ -1,5 +1,5 @@
 import { BaseService } from "../lib/base-service";
-import { getActiveLLMClient, LLM_DEFAULTS } from "../llm-client";
+import { getActiveLLMClient, getCloudSettings, LLM_DEFAULTS } from "../llm-client";
 import { storage } from "../storage";
 import { getErrorMessage } from "../lib/errors";
 import { safeParseJSON } from "./orchestrator/json-parser";
@@ -235,7 +235,7 @@ class TaskPlannerService extends BaseService {
     this.broadcast(projectId, "planning_started", { taskId, title: task.title });
 
     try {
-      const { client: llmClient } = getActiveLLMClient();
+      const { client: llmClient, isCloud } = getActiveLLMClient();
       if (!llmClient) {
         throw new Error("No LLM client available");
       }
@@ -245,7 +245,7 @@ class TaskPlannerService extends BaseService {
 
       this.logger.info("Starting LLM planning", { taskId, lowPriority });
       const response = await llmClient.chat.completions.create({
-        model: "local-model",
+        model: isCloud ? (getCloudSettings().model || "gpt-4o-mini") : "local-model",
         messages: [
           { role: "system", content: TASK_PLANNER_SYSTEM },
           { role: "user", content: userPrompt },

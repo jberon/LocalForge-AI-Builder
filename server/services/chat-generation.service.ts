@@ -20,7 +20,7 @@
  *   6. Result Handling    — save, record state, fire hooks
  */
 import { storage } from "../storage";
-import { LLM_DEFAULTS, getActiveLLMClient } from "../llm-client";
+import { LLM_DEFAULTS, getActiveLLMClient, getCloudSettings } from "../llm-client";
 import { CODE_GENERATION_SYSTEM as SYSTEM_PROMPT, REFINEMENT_SYSTEM, FULLSTACK_PATTERNS } from "../prompts/generation";
 import { classifyAppType } from "./app-classifier.service";
 import { getBlueprintGuidance } from "../lib/app-blueprints";
@@ -2163,7 +2163,7 @@ export class ChatGenerationService extends BaseService {
     viewportWidth: number;
     viewportHeight: number;
   }): Promise<{ code: string }> {
-    const { client: openai } = getActiveLLMClient({
+    const { client: openai, isCloud } = getActiveLLMClient({
       endpoint: LLM.DEFAULT_ENDPOINT,
       temperature: 0.7,
     });
@@ -2180,7 +2180,7 @@ Rules:
 - The design should be self-contained in a single HTML file.`;
 
     const response = await openai.chat.completions.create({
-      model: "local-model",
+      model: isCloud ? (getCloudSettings().model || "gpt-4o-mini") : "local-model",
       messages: [
         { role: "system", content: systemPrompt },
         { role: "user", content: opts.prompt },

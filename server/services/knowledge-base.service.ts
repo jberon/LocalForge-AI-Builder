@@ -1,7 +1,7 @@
 import { BaseService } from "../lib/base-service";
 import { lazyService } from "../lib/lazy-service";
 import { storage } from "../storage";
-import { getActiveLLMClient } from "../llm-client";
+import { getActiveLLMClient, getCloudSettings } from "../llm-client";
 import { searchWeb, formatSearchResultsForContext } from "./web-search.service";
 import { logger } from "../lib/logger";
 import { getErrorMessage } from "../lib/errors";
@@ -135,14 +135,14 @@ class KnowledgeBaseService extends BaseService {
     const project = await storage.getProject(projectId);
     if (!project) throw new Error("Project not found");
 
-    const { client } = getActiveLLMClient();
+    const { client, isCloud } = getActiveLLMClient();
     if (!client) {
       return this.getDefaultTopics(project.description || project.name);
     }
 
     try {
       const response = await client.chat.completions.create({
-        model: "local-model",
+        model: isCloud ? (getCloudSettings().model || "gpt-4o-mini") : "local-model",
         temperature: 0.7,
         max_tokens: 500,
         messages: [
@@ -335,14 +335,14 @@ class KnowledgeBaseService extends BaseService {
     project: { name: string; description?: string },
     count: number
   ): Promise<string[]> {
-    const { client } = getActiveLLMClient();
+    const { client, isCloud } = getActiveLLMClient();
     if (!client) {
       return [`${topic} best practices ${project.name}`];
     }
 
     try {
       const response = await client.chat.completions.create({
-        model: "local-model",
+        model: isCloud ? (getCloudSettings().model || "gpt-4o-mini") : "local-model",
         temperature: 0.5,
         max_tokens: 300,
         messages: [
@@ -380,7 +380,7 @@ class KnowledgeBaseService extends BaseService {
     knowledgeBaseId: string,
     maxResults: number
   ): Promise<KBResearchEntry[]> {
-    const { client } = getActiveLLMClient();
+    const { client, isCloud } = getActiveLLMClient();
     const entries: KBResearchEntry[] = [];
 
     const resultsToProcess = results.slice(0, maxResults);
@@ -411,7 +411,7 @@ class KnowledgeBaseService extends BaseService {
         .join("\n\n");
 
       const response = await client.chat.completions.create({
-        model: "local-model",
+        model: isCloud ? (getCloudSettings().model || "gpt-4o-mini") : "local-model",
         temperature: 0.3,
         max_tokens: 2000,
         messages: [
