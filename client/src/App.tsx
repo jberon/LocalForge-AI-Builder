@@ -42,6 +42,7 @@ function AnalyticsWrapper() {
     webSearchEnabled: false,
     serperApiKey: "",
     productionMode: true,
+    performanceProfile: "balanced",
   });
 
   useEffect(() => {

@@ -146,6 +146,7 @@ function getStoredSettings(): LLMSettings {
     webSearchEnabled: false,
     serperApiKey: "",
     productionMode: true,
+    performanceProfile: "balanced",
   };
 }
 

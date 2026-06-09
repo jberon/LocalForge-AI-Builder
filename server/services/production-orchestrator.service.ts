@@ -275,13 +275,13 @@ export class ProductionOrchestrator extends BaseOrchestrator<ProductionEvent> {
       architecture: parsed.architecture || `React with TypeScript - ${template.stateManagement}`,
       qualityProfile: (parsed.qualityProfile as QualityProfile) || "demo",
       designNotes: parsed.designNotes,
-      files: parsed.files.map((f) => ({
+      files: (parsed.files ?? []).map((f) => ({
         path: f.path,
-        purpose: f.purpose,
-        type: f.type || "component",
-        dependencies: f.dependencies,
+        purpose: f.purpose ?? "",
+        type: (f.type || "component") as "style" | "component" | "config" | "hook" | "test" | "service" | "readme",
+        dependencies: f.dependencies ?? [],
       })),
-      testPlan: parsed.testPlan,
+      testPlan: parsed.testPlan ?? [],
       searchQueries: parsed.searchNeeded ? (parsed.searchQueries || []) : [],
     };
   }

@@ -109,7 +109,10 @@ class DesignCanvasService extends BaseService {
     return DesignCanvasService.instance;
   }
 
+  destroy(): void {}
+
   async getFrames(projectId: string): Promise<DesignCanvasFrame[]> {
+    if (!db) throw new Error("Database not available");
     const rows = await db
       .select()
       .from(designCanvasFrames)
@@ -118,6 +121,7 @@ class DesignCanvasService extends BaseService {
   }
 
   async getFrame(projectId: string, frameId: string): Promise<DesignCanvasFrame | undefined> {
+    if (!db) throw new Error("Database not available");
     const [row] = await db
       .select()
       .from(designCanvasFrames)
@@ -126,6 +130,7 @@ class DesignCanvasService extends BaseService {
   }
 
   async createFrame(data: CreateFrameInput): Promise<DesignCanvasFrame> {
+    if (!db) throw new Error("Database not available");
     const now = Date.now();
     const id = randomUUID();
 
@@ -165,6 +170,7 @@ class DesignCanvasService extends BaseService {
     frameId: string,
     updates: UpdateFrameInput
   ): Promise<DesignCanvasFrame | undefined> {
+    if (!db) throw new Error("Database not available");
     const setValues: Record<string, unknown> = { updatedAt: Date.now() };
     if (updates.label !== undefined) setValues.label = updates.label;
     if (updates.prompt !== undefined) setValues.prompt = updates.prompt;
@@ -188,6 +194,7 @@ class DesignCanvasService extends BaseService {
   }
 
   async deleteFrame(projectId: string, frameId: string): Promise<boolean> {
+    if (!db) throw new Error("Database not available");
     await db
       .delete(designCanvasFrames)
       .where(and(eq(designCanvasFrames.id, frameId), eq(designCanvasFrames.projectId, projectId)));
@@ -199,6 +206,7 @@ class DesignCanvasService extends BaseService {
   }
 
   async getAnnotations(projectId: string): Promise<DesignCanvasAnnotation[]> {
+    if (!db) throw new Error("Database not available");
     const rows = await db
       .select()
       .from(designCanvasAnnotations)
@@ -207,6 +215,7 @@ class DesignCanvasService extends BaseService {
   }
 
   async createAnnotation(data: CreateAnnotationInput): Promise<DesignCanvasAnnotation> {
+    if (!db) throw new Error("Database not available");
     const id = randomUUID();
     const [row] = await db
       .insert(designCanvasAnnotations)
@@ -233,6 +242,7 @@ class DesignCanvasService extends BaseService {
     annotationId: string,
     updates: UpdateAnnotationInput
   ): Promise<DesignCanvasAnnotation | undefined> {
+    if (!db) throw new Error("Database not available");
     const setValues: Record<string, unknown> = {};
     if (updates.content !== undefined) setValues.content = updates.content;
     if (updates.posX !== undefined) setValues.posX = updates.posX;
@@ -252,6 +262,7 @@ class DesignCanvasService extends BaseService {
   }
 
   async deleteAnnotation(projectId: string, annotationId: string): Promise<boolean> {
+    if (!db) throw new Error("Database not available");
     await db
       .delete(designCanvasAnnotations)
       .where(and(eq(designCanvasAnnotations.id, annotationId), eq(designCanvasAnnotations.projectId, projectId)));
@@ -270,6 +281,7 @@ class DesignCanvasService extends BaseService {
   }
 
   async deleteAllForProject(projectId: string): Promise<void> {
+    if (!db) throw new Error("Database not available");
     await Promise.all([
       db.delete(designCanvasFrames).where(eq(designCanvasFrames.projectId, projectId)),
       db.delete(designCanvasAnnotations).where(eq(designCanvasAnnotations.projectId, projectId)),

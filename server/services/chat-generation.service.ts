@@ -377,7 +377,7 @@ function isEntryFile(path: string): boolean {
 interface CodeProcessingResult {
   cleanedCode: string;
   limitations: string[];
-  qualityReport: { overallScore: number; totalIssuesFixed: number; fixedCode: string; passResults: Array<{ issuesFound: Array<{ fixed: boolean; message: string }> }>; summary: string };
+  qualityReport: { overallScore: number; totalIssuesFixed: number; fixedCode: string; passResults: Array<{ issuesFound: Array<{ fixed: boolean; message: string }> }>; summary: string } | null;
   wasAutoFixed: boolean;
   retryCount: number;
   isValid: boolean;
@@ -1710,8 +1710,8 @@ export class ChatGenerationService extends BaseService {
 
       const generator = async (_prompt: string, sysMsg: string, temperature: number): Promise<string> => {
         const genMessages = [
-          { role: "system", content: sysMsg },
-          { role: "user", content: effectiveUserPrompt },
+          { role: "system" as const, content: sysMsg },
+          { role: "user" as const, content: effectiveUserPrompt },
         ];
         const result = await openai.chat.completions.create({
           model: isCloud ? (builderConfig.model || "gpt-4o-mini") : (builderConfig.model || "local-model"),
@@ -1725,8 +1725,8 @@ export class ChatGenerationService extends BaseService {
       const analyzer = async (code: string) => {
         const validation = validateCodeSyntax(code);
         return {
-          overallScore: validation.isValid ? 75 : 30,
-          syntaxValid: validation.isValid,
+          overallScore: validation.valid ? 75 : 30,
+          syntaxValid: validation.valid,
           issues: validation.errors,
         };
       };
@@ -1768,8 +1768,8 @@ export class ChatGenerationService extends BaseService {
 
       const generateFn = async (sysPrompt: string, userPrompt: string): Promise<string> => {
         const genMessages = [
-          { role: "system", content: sysPrompt },
-          { role: "user", content: userPrompt },
+          { role: "system" as const, content: sysPrompt },
+          { role: "user" as const, content: userPrompt },
         ];
         const result = await openai.chat.completions.create({
           model: isCloud ? (builderConfig.model || "gpt-4o-mini") : (builderConfig.model || "local-model"),
@@ -1813,7 +1813,7 @@ export class ChatGenerationService extends BaseService {
     if (routingDecision) {
       try {
         const validation = validateCodeSyntax(fullContent);
-        smartModelRoutingService.recordOutcome(content, validation.isValid, validation.isValid ? 80 : 30);
+        smartModelRoutingService.recordOutcome(content, validation.valid, validation.valid ? 80 : 30);
       } catch (routingErr) {
         logger.warn("[model-routing] recordOutcome failed (non-blocking)", { error: getErrorMessage(routingErr) });
       }
@@ -2165,7 +2165,6 @@ export class ChatGenerationService extends BaseService {
   }): Promise<{ code: string }> {
     const { client: openai } = getActiveLLMClient({
       endpoint: LLM.DEFAULT_ENDPOINT,
-      model: LLM_DEFAULTS.model,
       temperature: 0.7,
     });
 
@@ -2181,7 +2180,7 @@ Rules:
 - The design should be self-contained in a single HTML file.`;
 
     const response = await openai.chat.completions.create({
-      model: LLM_DEFAULTS.model,
+      model: "local-model",
       messages: [
         { role: "system", content: systemPrompt },
         { role: "user", content: opts.prompt },

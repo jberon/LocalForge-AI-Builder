@@ -57,6 +57,10 @@ class ComponentMemoryService extends BaseService {
     return ComponentMemoryService.instance;
   }
 
+  destroy(): void {
+    this.idfCache.clear();
+  }
+
   async trackComponent(params: {
     name: string;
     filePath: string;

@@ -83,6 +83,7 @@ export function useProjectWorkspace() {
     webSearchEnabled: false,
     serperApiKey: "",
     productionMode: true,
+    performanceProfile: "balanced",
   });
 
   const planBuild = usePlanBuild();
@@ -524,6 +525,8 @@ export function useProjectWorkspace() {
     llmConnected,
     connectionState,
     activeProvider,
+    loadedModel,
+    telemetry,
     queueStatus,
     health,
     testModeActive,

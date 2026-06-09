@@ -100,17 +100,17 @@ router.post("/:id/review", asyncHandler(async (req, res) => {
     }
     const parsed = parseResult.data;
 
-    const findings: ReviewFinding[] = parsed.findings.map((f) => ({
+    const findings: ReviewFinding[] = (parsed.findings ?? []).map((f) => ({
       id: randomUUID(),
-      severity: f.severity,
-      category: f.category,
-      title: f.title,
-      description: f.description,
+      severity: f.severity ?? "suggestion",
+      category: f.category ?? "best-practice",
+      title: f.title ?? "Untitled finding",
+      description: f.description ?? "",
       file: f.file ?? undefined,
       line: f.line ?? undefined,
       codeSnippet: f.codeSnippet ?? undefined,
       suggestion: f.suggestion ?? undefined,
-      autoFixAvailable: f.autoFixAvailable,
+      autoFixAvailable: f.autoFixAvailable ?? false,
     }));
 
     const updatedReview = await storage.updateCodeReview(review.id, {

@@ -1,5 +1,6 @@
 import { Router } from "express";
 import path from "path";
+import { randomUUID } from "crypto";
 import { storage } from "../storage";
 import { insertProjectSchema, publishedApps as publishedAppsTable } from "@shared/schema";
 import { z } from "zod";
@@ -129,8 +130,10 @@ router.post("/import", asyncHandler(async (req, res) => {
       name: parsed.data.name,
       description: parsed.data.description || `Imported project with ${sanitizedFiles.length} files`,
       messages: [{
-        role: "system" as const,
+        id: randomUUID(),
+        role: "assistant" as const,
         content: `Project imported with ${sanitizedFiles.length} files: ${sanitizedFiles.map(f => f.path).join(", ")}`,
+        timestamp: Date.now(),
       }],
     });
 

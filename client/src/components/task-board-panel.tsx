@@ -112,7 +112,7 @@ function getTaskNumber(task: ProjectTaskItem, allTasks: ProjectTaskItem[]): numb
 
 function isTaskArchived(task: ProjectTaskItem): boolean {
   if (!task.aiInstructions) return false;
-  const instructions = task.aiInstructions as Record<string, unknown>;
+  const instructions = task.aiInstructions as unknown as Record<string, unknown>;
   return instructions.archived === true;
 }
 

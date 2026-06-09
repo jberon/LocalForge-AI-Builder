@@ -9,6 +9,8 @@ export class GenerationMetricsService extends BaseService {
     super("GenerationMetricsService");
   }
 
+  destroy(): void {}
+
   async record(data: {
     projectId: string;
     promptLength: number;
@@ -20,6 +22,7 @@ export class GenerationMetricsService extends BaseService {
     success?: boolean;
     errorMessage?: string;
   }): Promise<void> {
+    if (!db) return;
     try {
       await db.insert(generationMetrics).values({
         id: uuid(),
@@ -35,11 +38,12 @@ export class GenerationMetricsService extends BaseService {
         createdAt: Date.now(),
       });
     } catch (err) {
-      this.logError("Failed to record generation metric", err);
+      this.logError("Failed to record generation metric", { error: err });
     }
   }
 
   async getByProject(projectId: string, limit = 50) {
+    if (!db) return [];
     return db
       .select()
       .from(generationMetrics)
@@ -49,6 +53,7 @@ export class GenerationMetricsService extends BaseService {
   }
 
   async getRecent(limit = 100) {
+    if (!db) return [];
     return db
       .select()
       .from(generationMetrics)

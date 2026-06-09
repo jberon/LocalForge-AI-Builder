@@ -86,7 +86,7 @@ class SSEConnectionManager {
   closeAll(): void {
     for (const [id, conn] of Array.from(this.connections.entries())) {
       try { conn.close(); } catch (err) {
-        logger.debug(`SSE close failed for connection ${id} (non-blocking)`, err);
+        logger.debug(`SSE close failed for connection ${id} (non-blocking)`, { error: err });
       }
     }
     this.connections.clear();
@@ -107,7 +107,7 @@ class SSEConnectionManager {
       if (now - conn.lastActivity > STALE_THRESHOLD_MS) {
         logger.info(`SSE cleaning up stale connection ${id} (label: ${conn.label})`);
         try { conn.close(); } catch (err) {
-          logger.debug(`SSE close failed for stale connection ${id} (non-blocking)`, err);
+          logger.debug(`SSE close failed for stale connection ${id} (non-blocking)`, { error: err });
         }
         staleIds.push(id);
       }

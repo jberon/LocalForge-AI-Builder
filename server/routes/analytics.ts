@@ -139,11 +139,11 @@ router.post("/generate-insights", asyncHandler(async (req, res) => {
   for (const insight of parsedInsights) {
     if (insight.title && insight.description) {
       const saved = await analyticsStorage.saveInsight({
-        type: insight.type,
+        type: insight.type as "pattern" | "recommendation" | "trend" | "warning",
         title: insight.title,
         description: insight.description,
-        actionable: insight.actionable,
-        priority: insight.priority,
+        actionable: insight.actionable ?? true,
+        priority: insight.priority as "low" | "medium" | "high",
         data: { source: "llm_analysis" },
         generatedAt: Date.now(),
         expiresAt: Date.now() + (7 * 24 * 60 * 60 * 1000),

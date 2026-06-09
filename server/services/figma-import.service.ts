@@ -142,6 +142,7 @@ class FigmaImportService extends BaseService {
         id,
         fileName: "",
         frameNames: [],
+        framePrompts: [],
         structuredPrompt: "",
         nodeTree: [],
         colors: [],

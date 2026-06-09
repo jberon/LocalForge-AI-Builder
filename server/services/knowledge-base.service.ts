@@ -1,7 +1,7 @@
 import { BaseService } from "../lib/base-service";
 import { lazyService } from "../lib/lazy-service";
 import { storage } from "../storage";
-import { getActiveLLMClient, LLM_DEFAULTS } from "../llm-client";
+import { getActiveLLMClient } from "../llm-client";
 import { searchWeb, formatSearchResultsForContext } from "./web-search.service";
 import { logger } from "../lib/logger";
 import { getErrorMessage } from "../lib/errors";
@@ -135,14 +135,14 @@ class KnowledgeBaseService extends BaseService {
     const project = await storage.getProject(projectId);
     if (!project) throw new Error("Project not found");
 
-    const client = getActiveLLMClient();
+    const { client } = getActiveLLMClient();
     if (!client) {
       return this.getDefaultTopics(project.description || project.name);
     }
 
     try {
       const response = await client.chat.completions.create({
-        model: LLM_DEFAULTS.model,
+        model: "local-model",
         temperature: 0.7,
         max_tokens: 500,
         messages: [
@@ -335,14 +335,14 @@ class KnowledgeBaseService extends BaseService {
     project: { name: string; description?: string },
     count: number
   ): Promise<string[]> {
-    const client = getActiveLLMClient();
+    const { client } = getActiveLLMClient();
     if (!client) {
       return [`${topic} best practices ${project.name}`];
     }
 
     try {
       const response = await client.chat.completions.create({
-        model: LLM_DEFAULTS.model,
+        model: "local-model",
         temperature: 0.5,
         max_tokens: 300,
         messages: [
@@ -380,7 +380,7 @@ class KnowledgeBaseService extends BaseService {
     knowledgeBaseId: string,
     maxResults: number
   ): Promise<KBResearchEntry[]> {
-    const client = getActiveLLMClient();
+    const { client } = getActiveLLMClient();
     const entries: KBResearchEntry[] = [];
 
     const resultsToProcess = results.slice(0, maxResults);
@@ -411,7 +411,7 @@ class KnowledgeBaseService extends BaseService {
         .join("\n\n");
 
       const response = await client.chat.completions.create({
-        model: LLM_DEFAULTS.model,
+        model: "local-model",
         temperature: 0.3,
         max_tokens: 2000,
         messages: [
@@ -431,6 +431,7 @@ class KnowledgeBaseService extends BaseService {
       if (parseResult.success) {
           for (const item of parseResult.data) {
             if (!item.title || !item.content) continue;
+            const itemExtra = item as { category?: string; tags?: unknown };
             const sourceResult = resultsToProcess.find(
               (r) =>
                 item.title?.includes(r.title?.substring(0, 20)) ||
@@ -445,8 +446,8 @@ class KnowledgeBaseService extends BaseService {
               summary: String(item.summary || item.content.substring(0, 200)),
               sourceUrl: sourceResult?.url || resultsToProcess[0]?.url || null,
               sourceType: "web",
-              category: String(item.category || this.categorizeTopic(topic)),
-              tags: Array.isArray(item.tags) ? item.tags.map(String) : this.extractTags(topic, item.title),
+              category: String(itemExtra.category || this.categorizeTopic(topic)),
+              tags: Array.isArray(itemExtra.tags) ? itemExtra.tags.map(String) : this.extractTags(topic, item.title),
               relevanceScore: typeof item.relevanceScore === "number" ? Math.min(100, Math.max(1, item.relevanceScore)) : 50,
               metadata: { topic },
             });

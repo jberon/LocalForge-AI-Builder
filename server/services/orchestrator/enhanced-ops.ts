@@ -97,7 +97,7 @@ export async function executeParallelDecomposition(
               id: s.id,
               title: s.title,
               type: subtaskTypeToOrchestratorType(s.type),
-              status: s.status === "blocked" ? "pending" as const : s.status,
+              status: (s.status === "blocked" ? "pending" : s.status) as "pending" | "in_progress" | "completed" | "failed",
               description: s.description,
             })),
             completedCount: event.progress.completed,
@@ -130,7 +130,7 @@ export async function executeParallelDecomposition(
 
 export async function getParallelDAGState(
   taskId: string
-): ReturnType<typeof taskDecompositionService.getDAGVisualization> {
+): Promise<ReturnType<typeof taskDecompositionService.getDAGVisualization>> {
   return taskDecompositionService.getDAGVisualization(taskId);
 }
 

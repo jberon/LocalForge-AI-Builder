@@ -308,7 +308,7 @@ router.post("/discuss", dreamTeamRateLimit, asyncHandler(async (req, res) => {
 
   const parseResult = safeParseJSON(content, llmDiscussionMessagesSchema);
   if (parseResult.success && parseResult.data.length > 0) {
-    messages = parseResult.data;
+    messages = parseResult.data.map((m) => ({ ...m, type: m.type ?? "message" }));
     const lastMsg = messages[messages.length - 1];
     if (lastMsg && (lastMsg.type === "suggestion" || lastMsg.content.toLowerCase().includes("recommend"))) {
       recommendation = lastMsg.content;

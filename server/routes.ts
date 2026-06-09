@@ -85,7 +85,7 @@ export async function registerRoutes(
     })));
   });
   app.get("/api/component-templates/:category", apiRateLimiter, (req, res) => {
-    const templates = componentTemplateRegistryService.getTemplatesByCategory(req.params.category);
+    const templates = componentTemplateRegistryService.getTemplatesByCategory(req.params.category as string);
     res.json(templates.map(t => ({
       id: t.id, name: t.name, category: t.category, description: t.description,
       tags: t.tags, complexity: t.complexity, successRate: t.successRate,
@@ -119,7 +119,7 @@ export async function registerRoutes(
   });
 
   app.get("/api/error-profiles/:modelId", apiRateLimiter, (req, res) => {
-    const profile = errorPatternLearningService.getModelProfile(req.params.modelId);
+    const profile = errorPatternLearningService.getModelProfile(req.params.modelId as string);
     if (!profile) {
       res.status(404).json({ error: "No profile found for this model" });
       return;
@@ -230,7 +230,7 @@ export async function registerRoutes(
     res.json(metrics);
   });
   app.get("/api/generation-metrics/:projectId", apiRateLimiter, async (req, res) => {
-    const metrics = await generationMetricsService.getByProject(req.params.projectId, 50);
+    const metrics = await generationMetricsService.getByProject(req.params.projectId as string, 50);
     res.json(metrics);
   });
 

@@ -123,7 +123,7 @@ class SpeculativeDecodingService extends BaseService {
   ): Promise<GenerationResult> {
     if (!this.isEnabled()) {
       const { generateCompletion } = await import("../llm-client");
-      const content = await generateCompletion(systemPrompt, userPrompt);
+      const content = await generateCompletion({ endpoint: "http://localhost:1234/v1", model: this.config.primaryModel }, systemPrompt, userPrompt);
       return { content: content || "", usedSpeculative: false, speedup: 1.0 };
     }
 
@@ -135,10 +135,10 @@ class SpeculativeDecodingService extends BaseService {
     let draftContent: string;
 
     try {
-      draftContent = await generateCompletion(systemPrompt, userPrompt) || "";
+      draftContent = await generateCompletion({ endpoint: "http://localhost:1234/v1", model: this.config.draftModel }, systemPrompt, userPrompt) || "";
     } catch {
       try {
-        const fallback = await generateCompletion(systemPrompt, userPrompt) || "";
+        const fallback = await generateCompletion({ endpoint: "http://localhost:1234/v1", model: this.config.draftModel }, systemPrompt, userPrompt) || "";
         return { content: fallback, usedSpeculative: false, speedup: 1.0 };
       } catch {
         return { content: "", usedSpeculative: false, speedup: 1.0 };
@@ -153,7 +153,7 @@ class SpeculativeDecodingService extends BaseService {
     let verifiedContent: string;
 
     try {
-      verifiedContent = await generateCompletion(systemPrompt, userPrompt) || "";
+      verifiedContent = await generateCompletion({ endpoint: "http://localhost:1234/v1", model: this.config.primaryModel }, systemPrompt, userPrompt) || "";
     } catch {
       return {
         content: draftContent,

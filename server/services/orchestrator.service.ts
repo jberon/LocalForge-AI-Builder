@@ -272,7 +272,12 @@ export class AIOrchestrator extends BaseOrchestrator<OrchestratorEvent> {
     _prompt: string,
     _taskType: "planning" | "coding" | "review" | "general",
     _messages?: Array<{ role: string; content: string }>
-  ): Promise<null> {
+  ): Promise<{
+    metrics?: { recommendedMaxTokens?: number };
+    patterns?: string[];
+    semanticContext?: string[];
+    selectedModel?: string;
+  } | null> {
     return null;
   }
 
@@ -412,11 +417,10 @@ export class AIOrchestrator extends BaseOrchestrator<OrchestratorEvent> {
           (e) => this.emit(e),
           async (subtask) => {
             const startTime = Date.now();
-            const client = createLLMClient(builderConfig);
             const systemPrompt = "You are a code generation assistant. Generate clean, functional code for the given subtask.";
             const subtaskPrompt = `Generate code for the following subtask:\n\nTitle: ${subtask.title}\nDescription: ${subtask.description}\nType: ${subtask.type}\n\nUser Request Context: ${userRequest}\n\n${existingCode ? `Existing Code:\n${existingCode.slice(0, 2000)}\n\n` : ""}Output only the code.`;
 
-            const output = await generateCompletion(client, systemPrompt, subtaskPrompt);
+            const output = await generateCompletion(builderConfig, systemPrompt, subtaskPrompt);
             const tokensUsed = output.length;
 
             return {

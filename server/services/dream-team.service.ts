@@ -176,7 +176,7 @@ export class DreamTeamService {
           avatar: specialistAvatars[i % specialistAvatars.length],
           color: specialistColors[i % specialistColors.length],
           expertise: spec.expertise || [],
-          personality: spec.personality,
+          personality: spec.personality ?? "",
           catchphrase: spec.catchphrase,
           isCore: false,
           createdForProject: projectId,
@@ -203,7 +203,7 @@ export class DreamTeamService {
       await this.logActivity(projectId, {
         member: marty,
         action: "collaborating",
-        content: result.teamStrategy,
+        content: result.teamStrategy ?? "",
       });
 
       return specialists;
@@ -260,15 +260,15 @@ export class DreamTeamService {
         id: randomUUID(),
         projectId,
         version: 1,
-        appName: parsed.appName,
+        appName: parsed.appName ?? "",
         tagline: parsed.tagline || undefined,
         problemStatement: parsed.problemStatement || userRequest,
-        targetAudience: parsed.targetAudience,
-        valueProposition: parsed.valueProposition,
+        targetAudience: parsed.targetAudience ?? "",
+        valueProposition: parsed.valueProposition ?? "",
         industry: parsed.industry,
         competitors: parsed.competitors,
         differentiators: parsed.differentiators,
-        coreFeatures: parsed.coreFeatures,
+        coreFeatures: parsed.coreFeatures as unknown as BusinessCase["coreFeatures"],
         futureFeatures: parsed.futureFeatures,
         techStack: parsed.techStack,
         integrations: [],

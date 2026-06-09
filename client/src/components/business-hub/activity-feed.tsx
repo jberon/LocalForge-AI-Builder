@@ -104,7 +104,7 @@ function LiveEventItem({ event }: { event: BusinessHubEvent }) {
         <span className="text-base shrink-0">{EXEC_EMOJIS[data.executiveId as string] || "🤖"}</span>
         <div className="flex-1 min-w-0">
           <p className="text-sm">{data.action as string}</p>
-          {data.summary && (
+          {!!data.summary && (
             <p className="text-xs text-muted-foreground mt-0.5 line-clamp-2">{data.summary as string}</p>
           )}
         </div>

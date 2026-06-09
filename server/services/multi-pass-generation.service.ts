@@ -442,7 +442,13 @@ ${findingsText}`;
     if (!result.success) {
       return null;
     }
-    return result.data;
+    return {
+      components: result.data.components ?? [],
+      stateManagement: result.data.stateManagement ?? "",
+      dataFlow: result.data.dataFlow ?? "",
+      uiStructure: result.data.uiStructure ?? "",
+      keyFeatures: result.data.keyFeatures ?? [],
+    };
   }
 
   parseReviewJSON(output: string): ReviewResult | null {
@@ -452,9 +458,9 @@ ${findingsText}`;
     }
     const { findings, overallScore } = result.data;
     return {
-      findings,
-      overallScore,
-      passesMinimumQuality: overallScore >= 60,
+      findings: (findings ?? []) as ReviewFinding[],
+      overallScore: overallScore ?? 0,
+      passesMinimumQuality: (overallScore ?? 0) >= 60,
     };
   }
 

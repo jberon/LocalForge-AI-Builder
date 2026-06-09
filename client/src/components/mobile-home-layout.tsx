@@ -204,21 +204,7 @@ export function MobileHomeLayout({
 
   return (
     <div className="flex flex-col h-[100dvh] w-full" data-testid="mobile-layout">
-      <HomeHeader
-        activeProject={activeProject}
-        activeProjectId={activeProjectId}
-        projects={projects}
-        testModeActive={testModeActive}
-        testModeConnected={testModeConnected}
-        llmConnected={llmConnected}
-        isGenerating={isGenerating}
-        isPlanning={isPlanning}
-        isBuilding={isBuilding}
-        onCreateProject={() => createProject()}
-        onSelectProject={(id) => setActiveProjectId(id)}
-        onOpenShortcuts={() => setShortcutsDialogOpen(true)}
-        isMobile
-      />
+      <HomeHeader />
       <ConnectionStatusBanner
         connectionState={w.connectionState}
         activeProvider={w.activeProvider}

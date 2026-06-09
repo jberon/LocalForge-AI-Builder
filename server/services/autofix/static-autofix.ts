@@ -25,6 +25,8 @@ export interface StaticFixResult {
   warningsFound: number;
   modelUsed?: string;
   filePath?: string;
+  strategies?: string[];
+  errorCategories?: string[];
   durationMs: number;
 }
 

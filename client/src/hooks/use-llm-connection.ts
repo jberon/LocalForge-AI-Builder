@@ -94,8 +94,8 @@ export function useLLMConnection(options?: Partial<UseLLMConnectionOptions>): Us
       }
       prevConnectedRef.current = true;
       setIsConnected(true);
-      setLoadedModel(testModeData.model || "gpt-4o-mini");
-      setAvailableModels([testModeData.model || "gpt-4o-mini"]);
+      setLoadedModel(testModeData?.model || "gpt-4o-mini");
+      setAvailableModels([testModeData?.model || "gpt-4o-mini"]);
       setQueueStatus(null);
       setHealth({ isHealthy: true, consecutiveFailures: 0 });
       setTelemetry(null);

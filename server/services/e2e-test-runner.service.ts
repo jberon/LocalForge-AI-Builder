@@ -326,10 +326,9 @@ class E2ETestRunnerService extends BaseService {
 
         eventBus.emit("e2e:fix-iteration", {
           projectId,
-          suiteId: sessionId,
           iteration: i,
           maxIterations,
-          failedCount: result.failed,
+          failedTests: result.failed,
         });
 
         const fixContext: E2ETestFixContext = {

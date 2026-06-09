@@ -52,6 +52,7 @@ const defaultSettings: LLMSettings = {
   webSearchEnabled: false,
   serperApiKey: "",
   productionMode: true,
+  performanceProfile: "balanced",
 };
 
 const defaultDualModelSettings: DualModelSettingsType = {

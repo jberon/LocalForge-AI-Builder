@@ -48,6 +48,8 @@ class GenerationRetryService extends BaseService {
     return GenerationRetryService.instance;
   }
 
+  destroy(): void {}
+
   get maxRetries(): number {
     return MAX_AUTO_RETRIES;
   }

@@ -245,7 +245,7 @@ class TaskPlannerService extends BaseService {
 
       this.logger.info("Starting LLM planning", { taskId, lowPriority });
       const response = await llmClient.chat.completions.create({
-        model: LLM_DEFAULTS.model,
+        model: "local-model",
         messages: [
           { role: "system", content: TASK_PLANNER_SYSTEM },
           { role: "user", content: userPrompt },

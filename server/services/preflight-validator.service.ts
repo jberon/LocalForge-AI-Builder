@@ -93,6 +93,8 @@ class PreflightValidatorService extends BaseService {
     super("PreflightValidatorService");
   }
 
+  destroy(): void {}
+
   private getWorkerScriptPath(): string {
     if (this.workerScriptPath && fs.existsSync(this.workerScriptPath)) {
       return this.workerScriptPath;

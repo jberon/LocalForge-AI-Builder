@@ -2,7 +2,7 @@ import { BaseService, ManagedMap } from "../lib/base-service";
 import type { PressureReliefCapable } from "../lib/service-registry";
 import { lazyService } from "../lib/lazy-service";
 
-interface ErrorRiskPattern {
+export interface ErrorRiskPattern {
   id: string;
   name: string;
   description: string;
@@ -16,7 +16,7 @@ interface ErrorRiskPattern {
   lastSeen: number;
 }
 
-interface PromptRiskAssessment {
+export interface PromptRiskAssessment {
   overallRisk: number;
   riskLevel: 'low' | 'medium' | 'high' | 'critical';
   matchedPatterns: Array<{

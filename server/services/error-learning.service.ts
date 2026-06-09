@@ -2,7 +2,7 @@ import { BaseService, ManagedMap } from "../lib/base-service";
 import { lazyService } from "../lib/lazy-service";
 import { storage } from "../storage";
 
-interface ErrorPattern {
+export interface ErrorPattern {
   id: string;
   pattern: string;
   regex: RegExp;
@@ -14,7 +14,7 @@ interface ErrorPattern {
   modelFamily?: string;
 }
 
-interface ErrorOccurrence {
+export interface ErrorOccurrence {
   errorMessage: string;
   code: string;
   filePath?: string;
@@ -24,7 +24,7 @@ interface ErrorOccurrence {
   modelUsed?: string;
 }
 
-interface LearningInsight {
+export interface LearningInsight {
   category: string;
   commonPatterns: string[];
   preventionTips: string[];

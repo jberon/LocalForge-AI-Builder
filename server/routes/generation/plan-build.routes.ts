@@ -94,6 +94,7 @@ export function registerPlanBuildRoutes(router: Router): void {
         webSearchEnabled: false,
         serperApiKey: "",
         productionMode: true,
+        performanceProfile: "balanced" as const,
       };
 
       const plannerConfig = getModelForPhase(settings, "planner");

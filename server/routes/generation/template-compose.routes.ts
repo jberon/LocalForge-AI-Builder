@@ -76,7 +76,6 @@ export function registerTemplateComposeRoutes(router: Router): void {
         {
           path: "App.jsx",
           content: result.composedCode,
-          language: "jsx",
         },
       ],
     });

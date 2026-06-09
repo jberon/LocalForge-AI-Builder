@@ -404,6 +404,18 @@ export function matchLoadedModels(loadedModelIds: string[]): {
   };
 }
 
+type DeepWiden<T> = T extends (infer U)[]
+  ? DeepWiden<U>[]
+  : T extends object
+    ? { -readonly [K in keyof T]: DeepWiden<T[K]> }
+    : T extends number
+      ? number
+      : T extends string
+        ? string
+        : T extends boolean
+          ? boolean
+          : T;
+
 function applyActiveProfile<T extends typeof M4_PRO_OPTIMIZED>(cfg: T): T {
   return applyPerformanceProfile(cfg as typeof M4_PRO_OPTIMIZED, activePerformanceProfile) as T;
 }
@@ -423,7 +435,7 @@ export function getOptimalConfig(availableMemoryGB?: number, options?: { skipAct
     builderContextLength: 32768,
   };
 
-  let result: typeof M4_PRO_OPTIMIZED;
+  let result: DeepWiden<typeof M4_PRO_OPTIMIZED>;
   if (memGB >= 64) {
     result = {
       ...M4_PRO_OPTIMIZED,
@@ -519,7 +531,9 @@ export function getOptimalConfig(availableMemoryGB?: number, options?: { skipAct
     };
   }
 
-  return options?.skipActiveProfile ? result : applyActiveProfile(result);
+  return options?.skipActiveProfile
+    ? (result as typeof M4_PRO_OPTIMIZED)
+    : applyActiveProfile(result as typeof M4_PRO_OPTIMIZED);
 }
 
 export type PerformanceProfile = "efficiency" | "balanced" | "performance";

@@ -418,7 +418,7 @@ export class MemoryStorage implements IStorage {
   }
   async createHubDeliverable(data: InsertHubDeliverable): Promise<HubDeliverable> {
     const now = Date.now();
-    const d: HubDeliverable = { id: randomUUID(), ...data, status: data.status ?? "draft", createdAt: now, updatedAt: now };
+    const d: HubDeliverable = { id: randomUUID(), ...data, status: data.status ?? "draft", sources: data.sources ?? [], dataOrigin: data.dataOrigin ?? "ai-only", createdAt: now, updatedAt: now };
     this.memHubDeliverables.set(d.id, d);
     return d;
   }

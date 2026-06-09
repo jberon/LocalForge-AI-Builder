@@ -11,7 +11,7 @@ interface ErrorPattern {
   occurrences: number;
 }
 
-type ErrorCategory = 
+export type ErrorCategory = 
   | "type-error"
   | "null-reference"
   | "async-issue"
@@ -21,7 +21,7 @@ type ErrorCategory =
   | "security"
   | "performance";
 
-interface PotentialError {
+export interface PotentialError {
   pattern: ErrorPattern;
   location: { line: number; column: number };
   codeSnippet: string;
@@ -29,14 +29,14 @@ interface PotentialError {
   confidence: number;
 }
 
-interface PreventionResult {
+export interface PreventionResult {
   potentialErrors: PotentialError[];
   riskScore: number;
   recommendations: string[];
   safePatterns: string[];
 }
 
-interface HistoricalError {
+export interface HistoricalError {
   error: string;
   filePath: string;
   timestamp: number;
