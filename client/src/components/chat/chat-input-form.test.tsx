@@ -1,6 +1,7 @@
 import { render, screen, fireEvent } from "@testing-library/react";
 import { describe, it, expect, vi, beforeEach } from "vitest";
 import { ChatInputForm } from "./chat-input-form";
+import { PromptQueueProvider } from "@/contexts/prompt-queue-context";
 
 vi.mock("@/hooks/use-speech-recognition", () => ({
   useSpeechRecognition: () => ({
@@ -106,8 +107,38 @@ describe("ChatInputForm", () => {
     expect(screen.getByTestId("text-queue-warning")).toBeInTheDocument();
   });
 
-  it("disables input when loading", () => {
+  it("keeps input enabled while loading so prompts can be queued", () => {
     render(<ChatInputForm {...defaultProps} isLoading={true} />);
+    expect(screen.getByTestId("input-chat")).not.toBeDisabled();
+  });
+
+  it("disables input when the disabled prop is set", () => {
+    render(<ChatInputForm {...defaultProps} disabled={true} />);
     expect(screen.getByTestId("input-chat")).toBeDisabled();
+  });
+
+  it("enqueues instead of sending when a generation is already running", () => {
+    const onSendMessage = vi.fn();
+    const { rerender } = render(
+      <PromptQueueProvider>
+        <ChatInputForm {...defaultProps} onSendMessage={onSendMessage} isLoading={false} />
+      </PromptQueueProvider>
+    );
+
+    const input = screen.getByTestId("input-chat");
+    fireEvent.change(input, { target: { value: "Queued follow-up" } });
+
+    rerender(
+      <PromptQueueProvider>
+        <ChatInputForm {...defaultProps} onSendMessage={onSendMessage} isLoading={true} />
+      </PromptQueueProvider>
+    );
+
+    fireEvent.click(screen.getByTestId("button-send"));
+
+    expect(onSendMessage).not.toHaveBeenCalled();
+    expect(input).toHaveValue("");
+    expect(screen.getByTestId("badge-queue-count")).toHaveTextContent("1 queued");
+    expect(screen.getByTestId("panel-prompt-queue")).toBeInTheDocument();
   });
 });

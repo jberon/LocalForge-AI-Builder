@@ -1,0 +1,1 @@
+- [Test suite execution](test-suite-execution.md) — large client vitest suite times out if run whole alongside dev workflow; run sharded/targeted; tsc/build need 4GB heap.

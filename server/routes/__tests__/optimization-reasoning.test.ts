@@ -220,7 +220,7 @@ describe("reasoning routes", () => {
       vi.mocked(extendedThinkingService.addStep).mockReturnValue({ id: "step1" } as any);
 
       const res = await request(app).post("/thinking/sessions/s1/steps").send({
-        type: "analysis",
+        type: "analyze",
         content: "Analyzing requirements",
       });
       expect(res.status).toBe(200);

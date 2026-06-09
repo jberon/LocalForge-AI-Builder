@@ -25,6 +25,10 @@ async function buildAll() {
       "process.env.NODE_ENV": '"production"',
       "process.env.APP_VERSION": JSON.stringify(version),
     },
+    // Playwright (loaded lazily by the E2E test runner) ships native browser
+    // binaries and optional deps like chromium-bidi that cannot be bundled.
+    // Keep it external so it is resolved from node_modules at runtime.
+    external: ["playwright", "playwright-core", "@playwright/test", "chromium-bidi"],
     minify: true,
     logLevel: "info",
   });
