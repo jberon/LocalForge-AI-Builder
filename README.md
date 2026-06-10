@@ -10,13 +10,12 @@ No command-line know-how needed — just two one-time installs, then double-clic
 
 1. **Install Node.js** — download the **LTS** installer from [nodejs.org](https://nodejs.org) and run it.
 2. **Install PostgreSQL** — on a Mac the simplest option is [Postgres.app](https://postgresapp.com): download it, drag it to Applications, open it, and click **Initialize**.
-3. **Double-click `Start LocalForge.command`** in the project folder.
-   - The first time, it sets everything up for you (dependencies, settings, database) — a few minutes.
-   - Every time after, it just launches the app and opens it in your browser at **http://localhost:5000**.
+3. **First time only — double-click `Start LocalForge.command`.** It sets everything up for you (dependencies, settings, database) — a few minutes, shown in a small window — and unlocks the app icon.
+4. **From then on, double-click the `LocalForge` app** (the one with the orange icon) whenever you want to use it. Your browser opens automatically at **http://localhost:5000**.
 
-> On the very first launch macOS may say the file is from an unidentified developer. Right-click the file → **Open** → **Open** to allow it (only needed once). Keep the small black window open while you use LocalForge — closing it stops the app.
+> The very first time, macOS may block it because it isn't from the App Store. Right-click **`Start LocalForge.command`** → **Open** → **Open**. If macOS still refuses (macOS Sequoia / 15 and newer), open **System Settings → Privacy & Security**, scroll down, and click **Open Anyway**, then try once more. You only do this once. Keep the small window that appears open while you use LocalForge — closing it stops the app.
 
-Prefer the terminal — or did double-click do nothing (this can happen after unzipping, which may drop the file's "run" permission), or are you on Windows? Run `bash setup.sh` once, then `npm run dev`. The full manual walkthrough is below.
+Prefer the terminal, or on Windows? Run `bash setup.sh` once, then `npm run dev`. (Running `bash setup.sh` also clears the macOS block so the app icon works.) The full manual walkthrough is below.
 
 ## Running locally (macOS / Linux / Windows)
 

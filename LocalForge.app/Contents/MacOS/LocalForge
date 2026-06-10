@@ -1,0 +1,18 @@
+#!/bin/bash
+# Launcher for the LocalForge.app bundle. Finds the project folder (the folder
+# this .app lives in) and starts LocalForge in a Terminal window so setup
+# progress is visible and closing the window stops the app.
+
+PROJECT="$(cd "$(dirname "$0")/../../.." && pwd)"
+CMD="$PROJECT/Start LocalForge.command"
+
+# If the project can't be found, the app was almost certainly launched straight
+# from a download (macOS runs unsigned apps from a temporary copy until they're
+# unlocked). The one-time fix is to run the .command once.
+if [ ! -f "$CMD" ]; then
+  osascript -e 'display dialog "First-time setup needed. In your LocalForge folder, double-click \"Start LocalForge.command\" once - it sets things up and unlocks this app. After that, this icon opens LocalForge every time." buttons {"OK"} default button "OK" with icon caution with title "LocalForge"'
+  exit 1
+fi
+
+chmod +x "$CMD" 2>/dev/null
+open "$CMD"

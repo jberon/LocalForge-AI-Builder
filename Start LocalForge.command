@@ -5,6 +5,12 @@ cd "$(dirname "$0")"
 
 export DOTENV_CONFIG_QUIET=true
 
+# Clear the macOS download quarantine on this folder (incl. the app icon) so it
+# launches cleanly from now on (no-op on non-macOS).
+if command -v xattr >/dev/null 2>&1; then
+  xattr -dr com.apple.quarantine . >/dev/null 2>&1 || true
+fi
+
 # Make Postgres.app command-line tools available if installed (macOS)
 PGAPP="/Applications/Postgres.app/Contents/Versions/latest/bin"
 [ -d "$PGAPP" ] && export PATH="$PGAPP:$PATH"

@@ -6,6 +6,12 @@ cd "$(dirname "$0")"
 
 export DOTENV_CONFIG_QUIET=true
 
+# Clear the macOS download quarantine on this folder so the app icon launches
+# without Gatekeeper friction or path randomization (no-op on non-macOS).
+if command -v xattr >/dev/null 2>&1; then
+  xattr -dr com.apple.quarantine . >/dev/null 2>&1 || true
+fi
+
 bold() { printf "\033[1m%s\033[0m\n" "$1"; }
 ok()   { printf "  \033[32m\xE2\x9C\x93\033[0m %s\n" "$1"; }
 info() { printf "  \033[36m-\033[0m %s\n" "$1"; }
@@ -92,6 +98,9 @@ fi
 info "Preparing the database tables..."
 npm run db:push
 ok "Database ready"
+
+# make the app + launcher runnable (in case unzipping dropped the run bit)
+chmod +x "Start LocalForge.command" "LocalForge.app/Contents/MacOS/LocalForge" 2>/dev/null || true
 
 # mark setup as complete so the launcher can skip it next time
 date > .localforge-setup-done

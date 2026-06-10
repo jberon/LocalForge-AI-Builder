@@ -6,3 +6,4 @@
 - [safeParseJSON input type](zod-safeparse-input-type.md) — parse helpers type `.data` as zod INPUT type, so `.default()` fields read as optional/undefined; how to fix the resulting tsc errors safely.
 - [Business Hub parallel dispatch](business-hub-parallel-dispatch.md) — per-phase executive LLM calls dispatch in parallel (`Promise.all`) but results MUST be processed sequentially.
 - [Deployment config](deployment-config.md) — Reserved VM (long SSE/bg loops); prod run MUST set NODE_ENV=production or UI is blank; `npm run build` OOMs without `--max-old-space-size=4096`.
+- [macOS app launcher](macos-app-launcher.md) — unsigned .app unzipped is App-Translocated (breaks $0 path); bootstrap via .command + `xattr` quarantine clear; macOS 15 killed right-click->Open.
