@@ -1,2 +1,7 @@
 - [Cloud vs local LLM provider](llm-provider-cloud-vs-local.md) — `createLLMClient` is ALWAYS local; cloud only via `getActiveLLMClient`/`createCloudLLMClient`; how to avoid silent breaks in Test Mode.
-- [Vitest runner quirk](vitest-runner-quirk.md) — orphaned forks hang the suite; run foreground to a file; needs big node heap; tsc too.
+- [Vitest runner quirk](vitest-runner-quirk.md) — kill orphan forks; big node heap; STOP the dev server during full/sharded runs or it OOMs; integration api-endpoints test needs live :5000.
+- [Test suite execution](test-suite-execution.md) — client suite ~170+ files times out if run all at once; shard / run server+client configs separately.
+- [tsc type-check vs runtime](tsc-typecheck-debt.md) — tsc exits 0 with 6144 heap; OOMs (134) without; build/runtime are independent of tsc (esbuild/tsx never typecheck).
+- [Dependency audit upgrades](dependency-audit-upgrades.md) — `npm audit fix` first (lockfile only); drizzle-orm ^0.45.2 clears a HIGH; pin drizzle-zod ^0.7.1 on zod v3 (0.8.x breaks tsc); 2 moderate (dompurify in monaco) accepted.
+- [safeParseJSON input type](zod-safeparse-input-type.md) — parse helpers type `.data` as zod INPUT type, so `.default()` fields read as optional/undefined; how to fix the resulting tsc errors safely.
+- [Business Hub parallel dispatch](business-hub-parallel-dispatch.md) — per-phase executive LLM calls dispatch in parallel (`Promise.all`) but results MUST be processed sequentially.
