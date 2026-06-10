@@ -72,17 +72,35 @@ else
 fi
 
 # 4) Settings file (.env) with an auto-generated secret
+# Port 5000 is taken on many Macs by AirPlay Receiver. Use it if free, else 5050,
+# so the app can start without a clash.
+choose_port() {
+  if command -v lsof >/dev/null 2>&1 && lsof -nP -iTCP:5000 -sTCP:LISTEN >/dev/null 2>&1; then
+    echo 5050
+  else
+    echo 5000
+  fi
+}
 if [ ! -f .env ]; then
   info "Creating your settings file (.env)..."
   SECRET=$(node -e "console.log(require('crypto').randomBytes(48).toString('hex'))")
   DBUSER=$(whoami)
+  APP_PORT=$(choose_port)
   cat > .env <<EOF
 # LocalForge settings - created automatically.
 DATABASE_URL=postgres://$DBUSER@localhost:5432/localforge
 SESSION_SECRET=$SECRET
+PORT=$APP_PORT
 EOF
+  [ "$APP_PORT" != "5000" ] && info "Port 5000 was busy (often macOS AirPlay) - using $APP_PORT instead."
   ok "Settings file created"
 else
+  # Repair an older .env that has no PORT line if 5000 is now occupied.
+  if ! grep -qE '^PORT=' .env; then
+    APP_PORT=$(choose_port)
+    printf "PORT=%s\n" "$APP_PORT" >> .env
+    [ "$APP_PORT" != "5000" ] && info "Port 5000 was busy (often macOS AirPlay) - using $APP_PORT."
+  fi
   ok "Settings file already exists"
 fi
 

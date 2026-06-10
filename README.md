@@ -190,5 +190,5 @@ remote preview URL. Specs are plain TypeScript files matching
 - **`relation "..." does not exist`** — you forgot to run `npm run db:push`.
 - **`SESSION_SECRET` errors** — make sure `.env` is populated and the dev server was restarted after editing it.
 - **`Connection error.` in the LLM status banner** — LM Studio isn't running or the endpoint is wrong. Either start LM Studio or switch to Test Mode / a cloud provider in Settings.
-- **Port 5000 already in use** — set `PORT=5050` (or any free port) in `.env`.
+- **Port 5000 already in use / blank page at `localhost:5000`** — macOS's **AirPlay Receiver** listens on port 5000. `setup.sh` now auto-switches LocalForge to 5050 when 5000 is busy and writes `PORT` into `.env` (and `Start LocalForge.command` opens whichever port `.env` specifies). You can also set `PORT=5050` (or any free port) in `.env` yourself, or turn off **System Settings → General → AirDrop & Handoff → AirPlay Receiver**.
 - **`npm run build` runs out of memory** (`Reached heap limit Allocation failed`) — give Node a bigger heap: `NODE_OPTIONS=--max-old-space-size=4096 npm run build`. Only the production build needs this; `npm run dev` does not.

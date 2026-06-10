@@ -9,3 +9,4 @@
 - [macOS app launcher](macos-app-launcher.md) — unsigned .app unzipped is App-Translocated (breaks $0 path); bootstrap via .command + `xattr` quarantine clear; macOS 15 killed right-click->Open.
 - [Playwright install hang](playwright-install-hang.md) — playwright in deps downloads ~1GB browsers on `npm install`; setup must set `PLAYWRIGHT_SKIP_BROWSER_DOWNLOAD=1` or it looks frozen.
 - [Replit lockfile firewall URLs](replit-export-package-lock-firewall.md) — exported package-lock.json resolves to package-firewall.replit.local; off-platform `npm install` ENOTFOUNDs; rewrite host to registry.npmjs.org at setup time.
+- [macOS port 5000 / AirPlay](macos-port-5000-airplay.md) — AirPlay Receiver holds 5000 → EADDRINUSE + blank localhost; local setup auto-uses 5050 via .env PORT (don't change global default; Replit needs 5000).
