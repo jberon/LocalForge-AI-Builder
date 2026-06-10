@@ -19,7 +19,13 @@ echo "Starting LocalForge - your browser will open in a few seconds."
 echo "Keep this window open while you use the app. Close it to stop."
 echo ""
 
-# Open the browser shortly after the server boots (macOS)
-( sleep 4; command -v open >/dev/null 2>&1 && open http://localhost:5000 >/dev/null 2>&1 ) &
+# Open the browser once the server is actually responding (macOS), not before
+(
+  for _ in $(seq 1 60); do
+    curl -s -o /dev/null "http://localhost:5000" && break
+    sleep 1
+  done
+  command -v open >/dev/null 2>&1 && open http://localhost:5000 >/dev/null 2>&1
+) &
 
 npm run dev
