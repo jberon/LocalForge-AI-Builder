@@ -1,7 +1,7 @@
 import OpenAI from "openai";
 import { llmCircuitBreaker, CircuitOpenError } from "./lib/circuit-breaker";
 import { getErrorMessage } from "./lib/errors";
-import { TIMING, LIMITS, LLM } from "./lib/constants";
+import { TIMING, LIMITS, LLM, normalizeLocalEndpoint } from "./lib/constants";
 import { getOptimalConfig } from "./lib/m4-pro-config";
 
 interface LLMClientConfig {
@@ -358,7 +358,7 @@ export function updateConnectionHealth(success: boolean, error?: string): void {
 }
 
 export function createLLMClient(config: LLMClientConfig): OpenAI {
-  const endpoint = config.endpoint || DEFAULT_ENDPOINT;
+  const endpoint = normalizeLocalEndpoint(config.endpoint || DEFAULT_ENDPOINT);
   
   if (clientCache.has(endpoint)) {
     return clientCache.get(endpoint)!;

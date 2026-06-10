@@ -3,7 +3,7 @@ import { checkConnection, isCloudProviderActive, checkCloudConnection, getCloudS
 import { db } from "../db";
 import { sql } from "drizzle-orm";
 import { healthAlertsService } from "../services/health-alerts.service";
-import { TIMING, LLM } from "../lib/constants";
+import { TIMING, LLM, normalizeLocalEndpoint } from "../lib/constants";
 import { resilienceService } from "../services/resilience.service";
 import { contextPruningService } from "../services/context-manager.service";
 import { heapMonitorService } from "../services/heap-monitor.service";
@@ -45,7 +45,7 @@ async function checkLmStudio(endpointOverride?: string): Promise<{ connected: bo
         ...(cloudResult.error && { error: cloudResult.error }),
       };
     }
-    const endpoint = endpointOverride || process.env.LM_STUDIO_ENDPOINT || LLM.DEFAULT_ENDPOINT;
+    const endpoint = normalizeLocalEndpoint(endpointOverride || process.env.LM_STUDIO_ENDPOINT || LLM.DEFAULT_ENDPOINT);
     const controller = new AbortController();
     const timeout = setTimeout(() => controller.abort(), TIMING.HEALTH_CHECK_TIMEOUT_MS);
     try {

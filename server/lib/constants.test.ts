@@ -1,5 +1,5 @@
 import { describe, it, expect } from "vitest";
-import { TIMING, LLM, LIMITS } from "./constants";
+import { TIMING, LLM, LIMITS, normalizeLocalEndpoint } from "./constants";
 
 describe("TIMING", () => {
   it("exports expected timing constants", () => {
@@ -38,6 +38,40 @@ describe("TIMING", () => {
 describe("LLM", () => {
   it("has DEFAULT_ENDPOINT", () => {
     expect(LLM.DEFAULT_ENDPOINT).toBe("http://localhost:1234/v1");
+  });
+});
+
+describe("normalizeLocalEndpoint", () => {
+  it("appends /v1 to a bare host (the LM Studio 'wrong endpoint' bug)", () => {
+    expect(normalizeLocalEndpoint("http://localhost:1234")).toBe("http://localhost:1234/v1");
+  });
+
+  it("appends /v1 to a bare host with a trailing slash", () => {
+    expect(normalizeLocalEndpoint("http://localhost:1234/")).toBe("http://localhost:1234/v1");
+  });
+
+  it("leaves an endpoint that already includes /v1 unchanged", () => {
+    expect(normalizeLocalEndpoint("http://localhost:1234/v1")).toBe("http://localhost:1234/v1");
+  });
+
+  it("trims a trailing slash from an endpoint that already includes /v1", () => {
+    expect(normalizeLocalEndpoint("http://localhost:1234/v1/")).toBe("http://localhost:1234/v1");
+  });
+
+  it("preserves a non-/v1 versioned or api path (conservative, idempotent)", () => {
+    expect(normalizeLocalEndpoint("http://localhost:1234/api/v0")).toBe("http://localhost:1234/api/v0");
+    expect(normalizeLocalEndpoint("http://localhost:11434/v1")).toBe("http://localhost:11434/v1");
+  });
+
+  it("falls back to the default endpoint for empty or whitespace input", () => {
+    expect(normalizeLocalEndpoint("")).toBe(LLM.DEFAULT_ENDPOINT);
+    expect(normalizeLocalEndpoint("   ")).toBe(LLM.DEFAULT_ENDPOINT);
+    expect(normalizeLocalEndpoint(undefined)).toBe(LLM.DEFAULT_ENDPOINT);
+    expect(normalizeLocalEndpoint(null)).toBe(LLM.DEFAULT_ENDPOINT);
+  });
+
+  it("trims surrounding whitespace before normalizing", () => {
+    expect(normalizeLocalEndpoint("  http://localhost:1234  ")).toBe("http://localhost:1234/v1");
   });
 });
 

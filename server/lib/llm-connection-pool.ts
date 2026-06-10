@@ -1,4 +1,5 @@
 import OpenAI from "openai";
+import { normalizeLocalEndpoint } from "./constants";
 
 interface PoolEntry {
   client: OpenAI;
@@ -39,7 +40,7 @@ export class LLMConnectionPool {
   private createNew(endpoint: string, apiKey: string, key: string): OpenAI {
     const timeoutMs = parseInt(process.env.LLM_REQUEST_TIMEOUT_MS || "300000", 10);
     const client = new OpenAI({
-      baseURL: endpoint,
+      baseURL: normalizeLocalEndpoint(endpoint),
       apiKey,
       timeout: timeoutMs,
       maxRetries: 2,

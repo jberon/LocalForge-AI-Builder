@@ -2,6 +2,7 @@ import OpenAI from "openai";
 import type { LLMSettings } from "@shared/schema";
 import { logger } from "../lib/logger";
 import { getErrorMessage } from "../lib/errors";
+import { normalizeLocalEndpoint } from "../lib/constants";
 
 const CLASSIFIER_PROMPT = `You are a classifier that decides whether a user question requires fresh information from the internet.
 
@@ -28,7 +29,7 @@ export async function shouldUseWebSearch(
     logger.info("Classifying web search need", { message: userMessage.substring(0, 100) });
 
     const client = new OpenAI({
-      baseURL: settings.endpoint,
+      baseURL: normalizeLocalEndpoint(settings.endpoint),
       apiKey: "lm-studio",
       timeout: 30000,
     });

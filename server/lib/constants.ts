@@ -27,6 +27,35 @@ export const LLM = {
   DEFAULT_ENDPOINT: "http://localhost:1234/v1",
 } as const;
 
+/**
+ * Normalize a local OpenAI-compatible endpoint (LM Studio, Ollama, etc.) so it
+ * includes the required `/v1` base path.
+ *
+ * LM Studio only serves its OpenAI-compatible API under `/v1/*`. A bare host
+ * like `http://localhost:1234` makes the OpenAI SDK call `/chat/completions`
+ * and `/models`, which LM Studio answers with "Unexpected endpoint ... Returning
+ * 200 anyway" — an empty 200 that silently breaks code generation. Users
+ * routinely paste the bare server address shown in LM Studio, so we repair it
+ * here instead of failing silently.
+ *
+ * Idempotent: endpoints that already carry a path (e.g. `/v1`, `/api/v1`) are
+ * returned unchanged apart from trailing-slash trimming.
+ */
+export function normalizeLocalEndpoint(endpoint?: string | null): string {
+  const raw = (endpoint ?? "").trim();
+  if (!raw) return LLM.DEFAULT_ENDPOINT;
+  try {
+    const url = new URL(raw);
+    const path = url.pathname.replace(/\/+$/, "");
+    url.pathname = path === "" || path === "/" ? "/v1" : path;
+    return url.toString().replace(/\/+$/, "");
+  } catch {
+    // Not a parseable absolute URL — best-effort string handling.
+    const trimmed = raw.replace(/\/+$/, "");
+    return /\/(v\d+|api)(\/|$)/i.test(trimmed) ? trimmed : `${trimmed}/v1`;
+  }
+}
+
 export const LIMITS = {
   MAX_RETRIES: 5,
   MAX_CACHE_ENTRIES: 1_000,          // max entries for managed maps / caches
