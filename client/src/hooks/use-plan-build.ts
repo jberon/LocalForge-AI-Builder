@@ -5,7 +5,7 @@ import type { TaskItem } from "@/components/task-progress-panel";
 import type { RequestIntent } from "@/lib/request-classifier";
 
 export function usePlanBuild() {
-  const [agentMode, setAgentMode] = useState<AgentMode>("plan");
+  const [agentMode, setAgentMode] = useState<AgentMode>("build");
   const [planTasks, setPlanTasks] = useState<PlanTask[]>([]);
   const [planSummary, setPlanSummary] = useState<string>("");
   const [planArchitecture, setPlanArchitecture] = useState<string>("");

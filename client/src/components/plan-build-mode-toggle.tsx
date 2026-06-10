@@ -87,7 +87,7 @@ export function ModeIndicator({ mode, className }: ModeIndicatorProps) {
     <Badge
       variant="outline"
       className={cn(
-        "gap-1 text-[10px] font-medium",
+        "gap-1 text-xs font-medium",
         c.border, c.bg, c.text,
         className
       )}

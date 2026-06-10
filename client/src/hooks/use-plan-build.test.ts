@@ -6,7 +6,7 @@ import { usePlanBuild } from "./use-plan-build";
 describe("usePlanBuild", () => {
   it("returns initial state", () => {
     const { result } = renderHook(() => usePlanBuild());
-    expect(result.current.agentMode).toBe("plan");
+    expect(result.current.agentMode).toBe("build");
     expect(result.current.planTasks).toEqual([]);
     expect(result.current.planSummary).toBe("");
     expect(result.current.planArchitecture).toBe("");

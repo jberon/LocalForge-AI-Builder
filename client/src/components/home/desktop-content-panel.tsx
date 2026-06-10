@@ -5,7 +5,6 @@ import { PlanReviewPanel } from "@/components/plan-review-panel";
 import { DreamTeamFullPanel } from "@/components/dream-team-full-panel";
 import { LivePreviewIndicator } from "@/components/live-preview-indicator";
 import { DeepBuildDashboard } from "@/components/deep-build-dashboard";
-import { PlanModeInfo, DiscussModeInfo } from "@/components/plan-build-mode-toggle";
 import { TargetedPatchPreview } from "@/components/chat/targeted-patch-preview";
 import { Terminal, Loader2, Users } from "lucide-react";
 import { queryClient } from "@/lib/queryClient";
@@ -105,16 +104,6 @@ export function DesktopContentPanel() {
       <div className="flex-1 overflow-hidden">
         {isEmpty ? (
           <div className="h-full flex flex-col">
-            {agentMode === "plan" && (
-              <div className="p-4 mx-auto max-w-2xl w-full">
-                <PlanModeInfo />
-              </div>
-            )}
-            {agentMode === "discuss" && (
-              <div className="p-4 mx-auto max-w-2xl w-full">
-                <DiscussModeInfo />
-              </div>
-            )}
             <GenerationWizard
               onGenerate={handleIntelligentGenerate}
               isGenerating={isGenerating || isPlanning}

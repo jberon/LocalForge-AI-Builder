@@ -21,7 +21,9 @@ import {
   Bookmark,
   Cloud,
   Package,
+  ChevronDown,
 } from "lucide-react";
+import { cn } from "@/lib/utils";
 
 const IDEA_STARTERS = [
   { label: "Personal finance tracker with budget categories", icon: DollarSign },
@@ -58,6 +60,7 @@ export function TemplateSelector({
   const [selectedIdea, setSelectedIdea] = useState("");
   const [searchQuery, setSearchQuery] = useState("");
   const [categoryFilter, setCategoryFilter] = useState<CategoryFilter>("all");
+  const [showTemplates, setShowTemplates] = useState(false);
 
   const filteredQuickTemplates = useMemo(() => {
     if (categoryFilter === "production") return [];
@@ -128,6 +131,22 @@ export function TemplateSelector({
       </div>
 
       <div className="space-y-4">
+        <div className="flex justify-center">
+          <Button
+            variant="ghost"
+            size="sm"
+            onClick={() => setShowTemplates((v) => !v)}
+            className="gap-1.5 text-muted-foreground"
+            data-testid="button-toggle-templates"
+          >
+            <Layers className="h-4 w-4" />
+            {showTemplates ? "Hide templates" : "Browse templates"}
+            <ChevronDown className={cn("h-4 w-4 transition-transform duration-200", showTemplates && "rotate-180")} />
+          </Button>
+        </div>
+
+        {showTemplates && (
+        <div className="space-y-4 animate-in fade-in slide-in-from-top-2 duration-200">
         <div className="flex flex-col sm:flex-row items-center gap-3">
           <div className="relative flex-1 w-full">
             <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
@@ -263,6 +282,8 @@ export function TemplateSelector({
             <Search className="h-8 w-8 mx-auto mb-2 opacity-50" />
             <p className="text-sm">No templates match your search.</p>
           </div>
+        )}
+        </div>
         )}
       </div>
     </div>

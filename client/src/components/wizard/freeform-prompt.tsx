@@ -95,7 +95,7 @@ export function FreeformPrompt({
         {llmConnected === false ? (
           <div className="flex flex-col items-center gap-3 p-4 rounded-lg bg-muted/50 border border-dashed animate-in fade-in duration-300">
             <p className="text-sm text-muted-foreground text-center">
-              Start LM Studio on your Mac to begin creating
+              Connect a model to begin — start LM Studio, or enable a cloud provider or Test Mode in Settings.
             </p>
             <Button
               type="button"

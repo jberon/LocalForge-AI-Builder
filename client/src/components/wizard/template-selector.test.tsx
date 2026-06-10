@@ -1,5 +1,5 @@
 import { describe, it, expect, vi, beforeEach } from "vitest";
-import { render, screen } from "@testing-library/react";
+import { render, screen, fireEvent } from "@testing-library/react";
 import { TemplateSelector } from "./template-selector";
 
 describe("TemplateSelector", () => {
@@ -99,6 +99,7 @@ describe("TemplateSelector", () => {
       />
     );
 
+    fireEvent.click(screen.getByTestId("button-toggle-templates"));
     expect(screen.getByTestId("button-filter-quick")).toBeInTheDocument();
   });
 
@@ -114,6 +115,7 @@ describe("TemplateSelector", () => {
       />
     );
 
+    fireEvent.click(screen.getByTestId("button-toggle-templates"));
     expect(screen.getByTestId("button-filter-production")).toBeInTheDocument();
   });
 
@@ -129,6 +131,7 @@ describe("TemplateSelector", () => {
       />
     );
 
+    fireEvent.click(screen.getByTestId("button-toggle-templates"));
     expect(screen.getByPlaceholderText(/Search templates/i)).toBeInTheDocument();
   });
 
@@ -144,6 +147,7 @@ describe("TemplateSelector", () => {
       />
     );
 
+    fireEvent.click(screen.getByTestId("button-toggle-templates"));
     expect(screen.getByText(/All/i)).toBeInTheDocument();
   });
 

@@ -36,7 +36,7 @@ interface UseHomeHandlersParams {
   setPlanArchitecture: (v: string) => void;
   setDetectedIntent: (v: RequestIntent | null) => void;
   setPendingGeneration: (v: { content: string; dataModel?: DataModel; usePlanner: boolean } | null) => void;
-  handleSendMessage: (content: string, dataModel?: DataModel, attachments?: Attachment[], templateTemperature?: number, overrideSettings?: LLMSettings) => Promise<void>;
+  handleSendMessage: (content: string, dataModel?: DataModel, attachments?: Attachment[], templateTemperature?: number, overrideSettings?: LLMSettings, skipDedup?: boolean, projectIdOverride?: string) => Promise<void>;
   handleCreatePlan: (content: string, dataModel?: DataModel) => Promise<void>;
   handleStartBuildingFromPlan: (tasks: PlanTask[], projectId?: string) => void;
   startDreamTeamDiscussion: (title: string, context: string) => Promise<void>;
@@ -121,6 +121,7 @@ export function useHomeHandlers({
       let buffer = "";
       let planChunks = "";
       let finalTasks: PlanTask[] = [];
+      let streamError: string | null = null;
 
       while (true) {
         const { done, value } = await reader.read();
@@ -131,42 +132,44 @@ export function useHomeHandlers({
         buffer = lines.pop() || "";
 
         for (const line of lines) {
-          if (line.startsWith("data: ")) {
-            try {
-              const data = JSON.parse(line.slice(6));
-              
-              if (data.type === "chunk") {
-                planChunks += data.content;
-                setStreamingPlan(planChunks);
-              } else if (data.type === "plan") {
-                const plan = data.plan;
-                
-                if (plan.steps && Array.isArray(plan.steps)) {
-                  finalTasks = plan.steps.map((step: any) => ({
-                    id: step.id || `task-${step.id}`,
-                    title: step.title || step.description || `Step ${step.id}`,
-                    description: step.description,
-                    fileTarget: step.fileTarget,
-                    type: step.type || "build",
-                    selected: true,
-                  }));
-                  setPlanTasks(finalTasks);
-                }
+          if (!line.startsWith("data: ")) continue;
 
-                if (plan.summary) {
-                  setPlanSummary(plan.summary);
-                }
+          let data: any;
+          try {
+            data = JSON.parse(line.slice(6));
+          } catch {
+            continue;
+          }
 
-                if (plan.architecture) {
-                  setPlanArchitecture(plan.architecture);
-                }
-              } else if (data.type === "error") {
-                throw new Error(data.error);
-              } else if (data.type === "done") {
-                setGenerationPhase(null);
-              }
-            } catch (parseError) {
+          if (data.type === "chunk") {
+            planChunks += data.content;
+            setStreamingPlan(planChunks);
+          } else if (data.type === "plan") {
+            const plan = data.plan;
+
+            if (plan.steps && Array.isArray(plan.steps)) {
+              finalTasks = plan.steps.map((step: any) => ({
+                id: step.id || `task-${step.id}`,
+                title: step.title || step.description || `Step ${step.id}`,
+                description: step.description,
+                fileTarget: step.fileTarget,
+                type: step.type || "build",
+                selected: true,
+              }));
+              setPlanTasks(finalTasks);
             }
+
+            if (plan.summary) {
+              setPlanSummary(plan.summary);
+            }
+
+            if (plan.architecture) {
+              setPlanArchitecture(plan.architecture);
+            }
+          } else if (data.type === "error") {
+            streamError = data.error || "Failed to generate plan";
+          } else if (data.type === "done") {
+            setGenerationPhase(null);
           }
         }
       }
@@ -174,24 +177,36 @@ export function useHomeHandlers({
       setIsPlanning(false);
       setGenerationPhase(null);
 
+      if (streamError) {
+        throw new Error(streamError);
+      }
+
       if (finalTasks.length > 0) {
         toast({
           title: "Plan Ready",
           description: "Auto-starting build with all tasks...",
         });
         handleStartBuildingFromPlan(finalTasks, projectId || undefined);
+      } else {
+        toast({
+          title: "Building your app",
+          description: "Creating it directly...",
+        });
+        await handleSendMessage(content, undefined, undefined, undefined, undefined, undefined, projectId || undefined);
       }
     } catch (error: unknown) {
+      const message = getErrorMessage(error) || "Failed to generate plan";
+      setLastError({ message, prompt: content });
       toast({
         title: "Planning Error",
-        description: getErrorMessage(error) || "Failed to generate plan",
+        description: message,
         variant: "destructive",
       });
     } finally {
       setIsPlanning(false);
       setGenerationPhase(null);
     }
-  }, [activeProjectId, settings, toast, handleStartBuildingFromPlan]);
+  }, [activeProjectId, settings, toast, handleStartBuildingFromPlan, handleSendMessage, setLastError]);
 
   const handleIntelligentGenerate = useCallback(
     async (content: string, dataModel?: DataModel, attachments?: Attachment[], templateTemperature?: number) => {

@@ -1,4 +1,5 @@
 - [Cloud vs local LLM provider](llm-provider-cloud-vs-local.md) — `createLLMClient` is ALWAYS local; cloud only via `getActiveLLMClient`/`createCloudLLMClient`; how to avoid silent breaks in Test Mode.
+- [Landing generation & project creation](landing-generation-project-creation.md) — never pre-create a project in generation entry points; pass `projectIdOverride` when chaining handlers (in-closure `activeProjectId` is stale → double-project race).
 - [Vitest runner quirk](vitest-runner-quirk.md) — kill orphan forks; big node heap; STOP the dev server during full/sharded runs or it OOMs; integration api-endpoints test needs live :5000.
 - [Test suite execution](test-suite-execution.md) — client suite ~170+ files times out if run all at once; shard / run server+client configs separately.
 - [tsc type-check vs runtime](tsc-typecheck-debt.md) — tsc exits 0 with 6144 heap; OOMs (134) without; build/runtime are independent of tsc (esbuild/tsx never typecheck).

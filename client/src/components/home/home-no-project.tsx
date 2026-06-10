@@ -90,14 +90,8 @@ export function HomeNoProject({
         projects={projects}
         onCreateProject={createProject}
         onSelectProject={(id) => setActiveProjectId(id)}
-        onGenerate={(prompt, mode) => {
-          if (mode === "design") {
-            setAgentMode("plan");
-          }
-          createProject();
-          setTimeout(() => {
-            handleIntelligentGenerate(prompt);
-          }, 200);
+        onGenerate={(prompt) => {
+          handleIntelligentGenerate(prompt);
         }}
         isGenerating={isGenerating || isPlanning}
         isConnected={llmConnected || testModeConnected}
