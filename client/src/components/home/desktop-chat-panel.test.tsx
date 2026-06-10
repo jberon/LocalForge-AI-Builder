@@ -1,13 +1,25 @@
 import { render, screen } from "@testing-library/react";
 import { describe, it, expect, vi } from "vitest";
+import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { DesktopChatPanel } from "./desktop-chat-panel";
+
+function renderPanel(props: any) {
+  const queryClient = new QueryClient({
+    defaultOptions: { queries: { retry: false } },
+  });
+  return render(
+    <QueryClientProvider client={queryClient}>
+      <DesktopChatPanel {...props} />
+    </QueryClientProvider>,
+  );
+}
 
 vi.mock("@/components/chat-panel", () => ({
   ChatPanel: () => <div data-testid="chat-panel" />,
 }));
 
-vi.mock("@/components/error-recovery", () => ({
-  ErrorRecovery: ({ error }: any) => <div data-testid="error-recovery">{error}</div>,
+vi.mock("@/components/smart-error-recovery", () => ({
+  SmartErrorRecovery: ({ error }: any) => <div data-testid="error-recovery">{error}</div>,
 }));
 
 vi.mock("@/components/ai-thinking-panel", () => ({
@@ -73,33 +85,33 @@ describe("DesktopChatPanel", () => {
   };
 
   it("renders chat header", () => {
-    render(<DesktopChatPanel {...defaultProps} />);
+    renderPanel(defaultProps);
     expect(screen.getByText("Chat")).toBeInTheDocument();
   });
 
   it("renders chat panel", () => {
-    render(<DesktopChatPanel {...defaultProps} />);
+    renderPanel(defaultProps);
     expect(screen.getByTestId("chat-panel")).toBeInTheDocument();
   });
 
   it("shows error recovery when lastError is set", () => {
-    render(<DesktopChatPanel {...defaultProps} lastError={{ message: "Error occurred" }} />);
+    renderPanel({ ...defaultProps, lastError: { message: "Error occurred" } });
     expect(screen.getByTestId("error-recovery")).toBeInTheDocument();
   });
 
   it("hides error when generating", () => {
-    render(<DesktopChatPanel {...defaultProps} lastError={{ message: "Error" }} isGenerating={true} />);
+    renderPanel({ ...defaultProps, lastError: { message: "Error" }, isGenerating: true });
     expect(screen.queryByTestId("error-recovery")).not.toBeInTheDocument();
   });
 
   it("shows history and copy buttons", () => {
-    render(<DesktopChatPanel {...defaultProps} />);
+    renderPanel(defaultProps);
     expect(screen.getByTestId("button-chat-history")).toBeInTheDocument();
     expect(screen.getByTestId("button-chat-copy")).toBeInTheDocument();
   });
 
   it("shows plan mode info when in plan mode with no tasks", () => {
-    render(<DesktopChatPanel {...defaultProps} agentMode="plan" />);
+    renderPanel({ ...defaultProps, agentMode: "plan" });
     expect(screen.getByTestId("plan-mode-info")).toBeInTheDocument();
   });
 });

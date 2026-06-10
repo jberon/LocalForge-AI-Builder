@@ -12,3 +12,4 @@
 - [Playwright install hang](playwright-install-hang.md) — playwright in deps downloads ~1GB browsers on `npm install`; setup must set `PLAYWRIGHT_SKIP_BROWSER_DOWNLOAD=1` or it looks frozen.
 - [Replit lockfile firewall URLs](replit-export-package-lock-firewall.md) — exported package-lock.json resolves to package-firewall.replit.local; off-platform `npm install` ENOTFOUNDs; rewrite host to registry.npmjs.org at setup time.
 - [macOS port 5000 / AirPlay](macos-port-5000-airplay.md) — AirPlay Receiver holds 5000 → EADDRINUSE + blank localhost; local setup auto-uses 5050 via .env PORT (don't change global default; Replit needs 5000).
+- [Thinking-panel reset trap](ai-thinking-panel-reset-trap.md) — AIThinkingPanel/DreamTeamThinkingTab wipe history when isActive flips false; toggle detail via hidden class, never unmount.

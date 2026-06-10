@@ -4,7 +4,6 @@ import { GenerationWizard } from "@/components/generation-wizard";
 import { PlanReviewPanel } from "@/components/plan-review-panel";
 import { DreamTeamFullPanel } from "@/components/dream-team-full-panel";
 import { LivePreviewIndicator } from "@/components/live-preview-indicator";
-import { DeepBuildDashboard } from "@/components/deep-build-dashboard";
 import { TargetedPatchPreview } from "@/components/chat/targeted-patch-preview";
 import { Terminal, Loader2, Users } from "lucide-react";
 import { queryClient } from "@/lib/queryClient";
@@ -129,14 +128,8 @@ export function DesktopContentPanel() {
             <Loader2 className="h-8 w-8 animate-spin text-muted-foreground mb-4" />
             <p className="text-sm font-medium text-foreground" data-testid="text-app-starting">Your app is starting</p>
             {generationPhase && (
-              <p className="text-xs text-muted-foreground mt-2">{generationPhase}</p>
+              <p className="text-xs text-muted-foreground mt-2 text-center">{generationPhase}</p>
             )}
-            <div className="w-full mt-4">
-              <DeepBuildDashboard
-                generationPhase={generationPhase || null}
-                isGenerating={isGenerating}
-              />
-            </div>
           </div>
         ) : centerTab === "preview" ? (
           <div className="relative w-full h-full">

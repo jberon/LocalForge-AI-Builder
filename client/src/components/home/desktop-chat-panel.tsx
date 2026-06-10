@@ -3,22 +3,18 @@ import { useMutation, useQuery } from "@tanstack/react-query";
 import { Button } from "@/components/ui/button";
 import { ChatPanel } from "@/components/chat-panel";
 import { SmartErrorRecovery } from "@/components/smart-error-recovery";
-import { AIThinkingPanel } from "@/components/ai-thinking-panel";
-import { DreamTeamThinkingTab } from "@/components/dream-team-thinking-tab";
-import { TaskProgressPanel, type TaskItem } from "@/components/task-progress-panel";
-import { ParallelDAGView } from "@/components/parallel/parallel-dag-view";
+import { BuildActivity } from "@/components/home/build-activity";
+import { type TaskItem } from "@/components/task-progress-panel";
 import type { ParallelDAGState } from "@/components/parallel/types";
 import { PlanModeTaskList, PlanProgress, type PlanTask } from "@/components/plan-mode-task-list";
 import { PlanModeInfo, DiscussModeInfo, type AgentMode } from "@/components/plan-build-mode-toggle";
 import type { DreamTeamSettings as DreamTeamSettingsType, DreamTeamDiscussion } from "@shared/schema";
 import type { Action } from "@/components/action-group-row";
-import { History, Copy, Loader2 } from "lucide-react";
+import { History, Copy } from "lucide-react";
 import { queryClient, apiRequest } from "@/lib/queryClient";
 import { useToast } from "@/hooks/use-toast";
 
 const MemoizedChatPanel = memo(ChatPanel);
-const MemoizedAIThinkingPanel = memo(AIThinkingPanel);
-const MemoizedDreamTeamThinkingTab = memo(DreamTeamThinkingTab);
 
 interface DesktopChatPanelProps {
   activeProject: {
@@ -150,15 +146,6 @@ export function DesktopChatPanel({
         </div>
       </div>
       
-      {activePlanningJobs.length > 0 && (
-        <div className="flex items-center gap-2 px-4 py-2 border-b border-border/40 bg-muted/30 shrink-0" data-testid="indicator-background-planning">
-          <Loader2 className="h-3 w-3 animate-spin text-muted-foreground" />
-          <span className="text-xs text-muted-foreground">
-            Planning {activePlanningJobs.length} background {activePlanningJobs.length === 1 ? "task" : "tasks"}
-          </span>
-        </div>
-      )}
-
       {lastError && !isGenerating && (
         <div className="p-3 border-b shrink-0">
           <SmartErrorRecovery
@@ -170,47 +157,21 @@ export function DesktopChatPanel({
         </div>
       )}
       
-      {isFeatureVisible("dream-team") && settings.useDualModels && (
-        <div className="px-2 py-2 shrink-0">
-          <MemoizedDreamTeamThinkingTab
-            thinking={orchestratorThinking}
-            phase={orchestratorPhase}
-            isActive={isGenerating || isPlanning}
-            isExpanded={dreamTeamExpanded}
-            onToggleExpand={() => setDreamTeamExpanded(prev => !prev)}
-          />
-        </div>
-      )}
-      
-      {!settings.useDualModels && (isGenerating || isPlanning) && (
-        <div className="px-2 py-2 shrink-0">
-          <MemoizedAIThinkingPanel
-            phase={orchestratorPhase}
-            thinking={orchestratorThinking}
-            generationPhase={generationPhase}
-            isActive={isGenerating || isPlanning}
-            streamingCode={streamingCode}
-          />
-        </div>
-      )}
-      
-      {orchestratorTasks.tasks.length > 0 && (
-        <div className="px-2 pb-2 shrink-0">
-          <TaskProgressPanel
-            tasks={orchestratorTasks.tasks}
-            completedCount={orchestratorTasks.completedCount}
-            totalCount={orchestratorTasks.totalCount}
-            isVisible={true}
-          />
-        </div>
-      )}
-      
-      {parallelDAGState && parallelDAGState.nodes.length > 0 && (
-        <div className="px-2 pb-2 shrink-0" data-testid="parallel-dag-container">
-          <ParallelDAGView dagState={parallelDAGState} />
-        </div>
-      )}
-      
+      <BuildActivity
+        isGenerating={isGenerating}
+        isPlanning={isPlanning}
+        isBuilding={isBuilding}
+        isFeatureVisible={isFeatureVisible}
+        settings={settings}
+        orchestratorThinking={orchestratorThinking}
+        orchestratorPhase={orchestratorPhase}
+        generationPhase={generationPhase}
+        streamingCode={streamingCode}
+        orchestratorTasks={orchestratorTasks}
+        parallelDAGState={parallelDAGState}
+        planningJobCount={activePlanningJobs.length}
+      />
+
       {isFeatureVisible("plan-build-mode") && planTasks.length > 0 && !isBuilding && (
         <div className="p-3 border-b bg-muted/30 shrink-0">
           <PlanModeTaskList

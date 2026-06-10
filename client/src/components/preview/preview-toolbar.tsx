@@ -1,10 +1,18 @@
 import { Button } from "@/components/ui/button";
 import { Tabs, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { Badge } from "@/components/ui/badge";
-import { Eye, Copy, Check, RefreshCw, Maximize2, Minimize2, FolderTree, Download, Play, Terminal, Search, Package, Wrench, ChevronDown, ExternalLink, Loader2, Zap, Hammer, Square, RotateCcw, MousePointer2, AlertTriangle, ShieldCheck, Beaker } from "lucide-react";
+import { Eye, Copy, Check, RefreshCw, Maximize2, Minimize2, FolderTree, Download, Play, Terminal, Search, Package, Wrench, ChevronDown, ExternalLink, Loader2, Zap, Hammer, Square, RotateCcw, MousePointer2, AlertTriangle, ShieldCheck, Beaker, MoreHorizontal } from "lucide-react";
 import type { ConsoleLog } from "../console-panel";
 import type { GeneratedFile } from "@shared/schema";
 import { SnapshotTimeline } from "../snapshot-timeline";
+import {
+  DropdownMenu,
+  DropdownMenuTrigger,
+  DropdownMenuContent,
+  DropdownMenuItem,
+  DropdownMenuCheckboxItem,
+  DropdownMenuSeparator,
+} from "@/components/ui/dropdown-menu";
 
 export interface PreviewToolbarProps {
   activeTab: "preview" | "files" | "publish" | "console" | "search" | "e2e";
@@ -158,16 +166,6 @@ export function PreviewToolbar({
             )}
           </TabsList>
         </Tabs>
-        {isGenerating && (
-          <div className="flex items-center gap-2 px-2 py-1 bg-primary/10 rounded-full animate-in fade-in duration-300">
-            <div className="flex gap-0.5">
-              <div className="w-1.5 h-1.5 bg-primary rounded-full animate-bounce" style={{ animationDelay: '0ms' }} />
-              <div className="w-1.5 h-1.5 bg-primary rounded-full animate-bounce" style={{ animationDelay: '150ms' }} />
-              <div className="w-1.5 h-1.5 bg-primary rounded-full animate-bounce" style={{ animationDelay: '300ms' }} />
-            </div>
-            <span className="text-sm font-medium text-primary">Building your app...</span>
-          </div>
-        )}
         {!isGenerating && hasFullStackProject && (
           <div className="flex items-center gap-2">
             {isCompiling ? (
@@ -190,7 +188,65 @@ export function PreviewToolbar({
         )}
       </div>
 
-      <div className="flex items-center gap-1.5 flex-shrink-0">
+      <div className="flex items-center gap-1 flex-shrink-0">
+        {/* Contextual: live/quick preview mode toggle (only with a dev server) */}
+        {activeTab === "preview" && hasFullStackProject && projectId && devServerUrl && setPreviewMode && (
+          <div className="flex items-center border rounded-md overflow-hidden mr-0.5" data-testid="preview-mode-toggle">
+            <Button
+              size="sm"
+              variant={previewMode === "live-server" ? "default" : "ghost"}
+              onClick={() => setPreviewMode("live-server")}
+              className="gap-1 rounded-none h-7 text-xs px-2"
+              title="Live dev server preview"
+              data-testid="button-mode-live-server"
+            >
+              <div className="h-1.5 w-1.5 rounded-full bg-green-500" />
+              Live
+            </Button>
+            <Button
+              size="sm"
+              variant={previewMode === "quick-preview" ? "default" : "ghost"}
+              onClick={() => setPreviewMode("quick-preview")}
+              className="gap-1 rounded-none h-7 text-xs px-2"
+              title="Quick in-browser preview"
+              data-testid="button-mode-quick-preview"
+            >
+              <Zap className="h-3 w-3" />
+              Quick
+            </Button>
+          </div>
+        )}
+
+        {/* Contextual: local build status */}
+        {activeTab === "preview" && hasFullStackProject && projectId && localBuildStatus === "running" && localBuildPort && (
+          <Button
+            size="sm"
+            variant="outline"
+            onClick={() => window.open(`http://localhost:${localBuildPort}`, "_blank")}
+            className="gap-1 text-green-600 border-green-600"
+            title={`Open localhost:${localBuildPort}`}
+            data-testid="button-open-local-build"
+          >
+            <ExternalLink className="h-3 w-3" />
+            :{localBuildPort}
+          </Button>
+        )}
+        {activeTab === "preview" && hasFullStackProject && projectId && ["writing", "installing", "building"].includes(localBuildStatus) && (
+          <Badge variant="secondary" className="gap-1.5 text-xs animate-pulse">
+            <Loader2 className="h-3 w-3 animate-spin" />
+            {localBuildStatus === "writing" ? "Writing..." : localBuildStatus === "installing" ? "Installing..." : "Building..."}
+          </Badge>
+        )}
+
+        {/* Contextual: test progress (only while running) */}
+        {isTestRunning && (
+          <Badge variant="secondary" className="gap-1.5 text-xs animate-pulse" data-testid="badge-test-progress">
+            <Loader2 className="h-3 w-3 animate-spin" />
+            {testProgress ? `${testProgress.current}/${testProgress.total}` : "Testing..."}
+          </Badge>
+        )}
+
+        {/* Primary: Visual Editor + Refresh */}
         {activeTab === "preview" && (code || hasFullStackProject) && (
           <>
             <Button
@@ -212,181 +268,122 @@ export function PreviewToolbar({
             >
               <RefreshCw className="h-4 w-4" />
             </Button>
-            <Button
-              size="icon"
-              variant={autoHealEnabled ? "default" : "ghost"}
-              onClick={() => setAutoHealEnabled(!autoHealEnabled)}
-              title={autoHealEnabled ? "Auto-heal ON - click to disable" : "Auto-heal OFF - click to enable"}
-              data-testid="button-toggle-auto-heal"
-              className={isHealing ? "animate-pulse" : ""}
-            >
-              <Zap className={`h-4 w-4 ${autoHealEnabled ? "" : "text-muted-foreground"}`} />
-            </Button>
-            <Button
-              size="icon"
-              variant={isTestRunning ? "default" : "ghost"}
-              onClick={onRunTests || (() => setShowTestPreview(true))}
-              disabled={isTestRunning || !code}
-              title={isTestRunning
-                ? `Testing: ${testProgress?.scenarioName || ""} (${testProgress?.current}/${testProgress?.total})`
-                : lastTestResult
-                  ? `Last run: ${lastTestResult.totalPassed} passed, ${lastTestResult.totalFailed} failed`
-                  : "Run Self-Tests"
-              }
-              data-testid="button-test-preview"
-              className={isTestRunning ? "animate-pulse" : ""}
-            >
-              {isTestRunning ? <Loader2 className="h-4 w-4 animate-spin" /> : <Play className="h-4 w-4" />}
-            </Button>
-            {onVerify && (
-              <Button
-                size="icon"
-                variant={isVerifying ? "default" : "ghost"}
-                onClick={onVerify}
-                disabled={isVerifying || isGenerating || (!code && !hasFullStackProject)}
-                title={isVerifying ? "Verifying..." : "Verify & Fix"}
-                data-testid="button-verify-fix"
-                className={isVerifying ? "animate-pulse" : ""}
-              >
-                {isVerifying ? <Loader2 className="h-4 w-4 animate-spin" /> : <ShieldCheck className="h-4 w-4" />}
-              </Button>
-            )}
-            {hasFullStackProject && projectId && (
-              <>
-                {devServerUrl && setPreviewMode && (
-                  <div className="flex items-center border rounded-md overflow-hidden" data-testid="preview-mode-toggle">
-                    <Button
-                      size="sm"
-                      variant={previewMode === "live-server" ? "default" : "ghost"}
-                      onClick={() => setPreviewMode("live-server")}
-                      className="gap-1 rounded-none h-7 text-xs px-2"
-                      title="Live dev server preview"
-                      data-testid="button-mode-live-server"
-                    >
-                      <div className="h-1.5 w-1.5 rounded-full bg-green-500" />
-                      Live
-                    </Button>
-                    <Button
-                      size="sm"
-                      variant={previewMode === "quick-preview" ? "default" : "ghost"}
-                      onClick={() => setPreviewMode("quick-preview")}
-                      className="gap-1 rounded-none h-7 text-xs px-2"
-                      title="Quick in-browser preview"
-                      data-testid="button-mode-quick-preview"
-                    >
-                      <Zap className="h-3 w-3" />
-                      Quick
-                    </Button>
-                  </div>
-                )}
-                {localBuildStatus === "running" && localBuildPort && (
-                  <Button
-                    size="sm"
-                    variant="outline"
-                    onClick={() => window.open(`http://localhost:${localBuildPort}`, "_blank")}
-                    className="gap-1 text-green-600 border-green-600"
-                    title={`Open localhost:${localBuildPort}`}
-                    data-testid="button-open-local-build"
-                  >
-                    <ExternalLink className="h-3 w-3" />
-                    :{localBuildPort}
-                  </Button>
-                )}
-                {!["running", "writing", "installing", "building"].includes(localBuildStatus) && (
-                  <Button
-                    size="sm"
-                    variant="outline"
-                    onClick={handleLocalBuild}
-                    className="gap-1"
-                    title="Build & run locally with npm (supports all packages)"
-                    data-testid="button-local-build"
-                  >
-                    <Hammer className="h-3 w-3" />
-                    Build
-                  </Button>
-                )}
-                {["writing", "installing", "building"].includes(localBuildStatus) && (
-                  <Badge variant="secondary" className="gap-1.5 text-xs animate-pulse">
-                    <Loader2 className="h-3 w-3 animate-spin" />
-                    {localBuildStatus === "writing" ? "Writing..." : localBuildStatus === "installing" ? "Installing..." : "Building..."}
-                  </Badge>
-                )}
-                <Button
-                  size="icon"
-                  variant="ghost"
-                  onClick={() => setShowLocalBuildLogs(!showLocalBuildLogs)}
-                  title="Build logs"
-                  data-testid="button-build-logs"
-                >
-                  <Terminal className="h-4 w-4" />
-                </Button>
-              </>
-            )}
           </>
         )}
+
+        {/* Overflow menu: secondary actions, progressively disclosed */}
         {(code || hasFullStackProject) && (
-          <>
-            {code && (
-              <>
-                <Button
-                  size="icon"
-                  variant="ghost"
-                  onClick={handleCopy}
-                  data-testid="button-copy-code"
-                >
-                  {copied ? <Check className="h-4 w-4 text-green-500" /> : <Copy className="h-4 w-4" />}
-                </Button>
-                <Button
-                  size="icon"
-                  variant="ghost"
-                  onClick={() => setIsFullscreen(!isFullscreen)}
-                  data-testid="button-fullscreen"
-                >
-                  {isFullscreen ? <Minimize2 className="h-4 w-4" /> : <Maximize2 className="h-4 w-4" />}
-                </Button>
-              </>
-            )}
-            {canRegenerate && (
+          <DropdownMenu>
+            <DropdownMenuTrigger asChild>
               <Button
-                size="sm"
-                variant="outline"
-                onClick={handleOpenRegenerate}
-                className="gap-1.5"
-                data-testid="button-regenerate"
-                title="Regenerate project"
+                size="icon"
+                variant="ghost"
+                data-testid="button-toolbar-more"
+                title="More actions"
               >
-                <RotateCcw className="h-4 w-4" />
-                <span className="hidden sm:inline">Regenerate</span>
+                <MoreHorizontal className="h-4 w-4" />
               </Button>
-            )}
-            <Button
-              size="sm"
-              variant="default"
-              onClick={onDownload}
-              className="gap-1.5"
-              data-testid="button-download"
-              title="Download project"
-            >
-              <Download className="h-4 w-4" />
-              <span className="hidden sm:inline">Download</span>
-            </Button>
-            {projectId && (
-              <>
-                <SnapshotTimeline projectId={projectId} />
-                <Button
-                  size="sm"
-                  variant="outline"
-                  onClick={() => window.open(`/preview/${projectId}`, "_blank")}
-                  className="gap-1.5"
-                  data-testid="button-open-browser"
-                  title="View in Browser"
-                >
-                  <ExternalLink className="h-4 w-4" />
-                  <span className="hidden md:inline">View in Browser</span>
-                </Button>
-              </>
-            )}
-          </>
+            </DropdownMenuTrigger>
+            <DropdownMenuContent align="end" className="w-56">
+              {activeTab === "preview" && (code || hasFullStackProject) && (
+                <>
+                  <DropdownMenuCheckboxItem
+                    checked={autoHealEnabled}
+                    onCheckedChange={setAutoHealEnabled}
+                    data-testid="button-toggle-auto-heal"
+                    className={isHealing ? "animate-pulse" : ""}
+                  >
+                    <Zap className="h-4 w-4 mr-2" />
+                    Auto-heal
+                  </DropdownMenuCheckboxItem>
+                  <DropdownMenuItem
+                    onClick={onRunTests || (() => setShowTestPreview(true))}
+                    disabled={isTestRunning || !code}
+                    data-testid="button-test-preview"
+                    title={lastTestResult ? `Last run: ${lastTestResult.totalPassed} passed, ${lastTestResult.totalFailed} failed` : undefined}
+                  >
+                    {isTestRunning ? <Loader2 className="h-4 w-4 mr-2 animate-spin" /> : <Play className="h-4 w-4 mr-2" />}
+                    Run self-tests
+                  </DropdownMenuItem>
+                  {onVerify && (
+                    <DropdownMenuItem
+                      onClick={onVerify}
+                      disabled={isVerifying || isGenerating || (!code && !hasFullStackProject)}
+                      data-testid="button-verify-fix"
+                    >
+                      {isVerifying ? <Loader2 className="h-4 w-4 mr-2 animate-spin" /> : <ShieldCheck className="h-4 w-4 mr-2" />}
+                      Verify &amp; fix
+                    </DropdownMenuItem>
+                  )}
+                  <DropdownMenuSeparator />
+                </>
+              )}
+              {code && (
+                <>
+                  <DropdownMenuItem onClick={handleCopy} data-testid="button-copy-code">
+                    {copied ? <Check className="h-4 w-4 mr-2 text-green-500" /> : <Copy className="h-4 w-4 mr-2" />}
+                    {copied ? "Copied" : "Copy code"}
+                  </DropdownMenuItem>
+                  <DropdownMenuItem onClick={() => setIsFullscreen(!isFullscreen)} data-testid="button-fullscreen">
+                    {isFullscreen ? <Minimize2 className="h-4 w-4 mr-2" /> : <Maximize2 className="h-4 w-4 mr-2" />}
+                    {isFullscreen ? "Exit fullscreen" : "Fullscreen"}
+                  </DropdownMenuItem>
+                </>
+              )}
+              {canRegenerate && (
+                <DropdownMenuItem onClick={handleOpenRegenerate} data-testid="button-regenerate">
+                  <RotateCcw className="h-4 w-4 mr-2" />
+                  Regenerate
+                </DropdownMenuItem>
+              )}
+              {hasFullStackProject && projectId && (
+                <>
+                  <DropdownMenuSeparator />
+                  {!["running", "writing", "installing", "building"].includes(localBuildStatus) && (
+                    <DropdownMenuItem onClick={handleLocalBuild} data-testid="button-local-build">
+                      <Hammer className="h-4 w-4 mr-2" />
+                      Build &amp; run locally
+                    </DropdownMenuItem>
+                  )}
+                  <DropdownMenuItem onClick={() => setShowLocalBuildLogs(!showLocalBuildLogs)} data-testid="button-build-logs">
+                    <Terminal className="h-4 w-4 mr-2" />
+                    Build logs
+                  </DropdownMenuItem>
+                </>
+              )}
+            </DropdownMenuContent>
+          </DropdownMenu>
+        )}
+
+        {/* Primary: version history, download, open in browser */}
+        {(code || hasFullStackProject) && projectId && (
+          <SnapshotTimeline projectId={projectId} />
+        )}
+        {(code || hasFullStackProject) && (
+          <Button
+            size="sm"
+            variant="default"
+            onClick={onDownload}
+            className="gap-1.5"
+            data-testid="button-download"
+            title="Download project"
+          >
+            <Download className="h-4 w-4" />
+            <span className="hidden sm:inline">Download</span>
+          </Button>
+        )}
+        {(code || hasFullStackProject) && projectId && (
+          <Button
+            size="sm"
+            variant="outline"
+            onClick={() => window.open(`/preview/${projectId}`, "_blank")}
+            className="gap-1.5"
+            data-testid="button-open-browser"
+            title="View in Browser"
+          >
+            <ExternalLink className="h-4 w-4" />
+            <span className="hidden md:inline">View in Browser</span>
+          </Button>
         )}
       </div>
     </div>
