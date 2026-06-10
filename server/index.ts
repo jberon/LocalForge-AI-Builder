@@ -1,3 +1,4 @@
+import "dotenv/config";
 import { runStartupChecks } from "./lib/startup-check";
 import { getErrorMessage } from "./lib/errors";
 import express, { type Request, Response, NextFunction } from "express";
