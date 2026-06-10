@@ -181,6 +181,12 @@ remote preview URL. Specs are plain TypeScript files matching
 
 ## Troubleshooting
 
+- **`npm install` hangs or fails with `ENOTFOUND package-firewall.replit.local`** — a copy downloaded from Replit ships a `package-lock.json` whose download URLs point at Replit's internal package mirror, which only works inside Replit. Running `bash setup.sh` (or `Start LocalForge.command`) fixes this automatically. To fix it by hand, repoint the lock file at the public registry and reinstall:
+  ```bash
+  sed -i '' 's#http://package-firewall.replit.local/npm/#https://registry.npmjs.org/#g' package-lock.json   # macOS
+  # GNU/Linux: drop the '' after -i
+  rm -rf node_modules && PLAYWRIGHT_SKIP_BROWSER_DOWNLOAD=1 npm install
+  ```
 - **`relation "..." does not exist`** — you forgot to run `npm run db:push`.
 - **`SESSION_SECRET` errors** — make sure `.env` is populated and the dev server was restarted after editing it.
 - **`Connection error.` in the LLM status banner** — LM Studio isn't running or the endpoint is wrong. Either start LM Studio or switch to Test Mode / a cloud provider in Settings.

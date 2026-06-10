@@ -47,6 +47,22 @@ fi
 # the optional end-to-end testing feature and can be added later with
 # `npm run test:e2e:install`. Leaving it on makes the install look frozen.
 export PLAYWRIGHT_SKIP_BROWSER_DOWNLOAD=1
+
+# Replit packages this project with a package-lock.json whose download URLs
+# point at Replit's internal mirror (package-firewall.replit.local), which is
+# only reachable inside Replit. Off-platform every download fails with ENOTFOUND
+# and npm retries forever. Rewrite those URLs to the public npm registry.
+# (Idempotent: the grep guard skips once no such URLs remain.)
+if [ -f package-lock.json ] && grep -q "package-firewall.replit.local" package-lock.json; then
+  info "Pointing the package list at the public npm registry..."
+  if sed --version >/dev/null 2>&1; then
+    sed -i -e 's#http[s]\{0,1\}://package-firewall.replit.local/npm/#https://registry.npmjs.org/#g' package-lock.json
+  else
+    sed -i '' -e 's#http[s]\{0,1\}://package-firewall.replit.local/npm/#https://registry.npmjs.org/#g' package-lock.json
+  fi
+  ok "Package list updated"
+fi
+
 if [ ! -d node_modules ]; then
   info "Installing dependencies (first time only - a couple of minutes)..."
   npm install
