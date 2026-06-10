@@ -71,6 +71,45 @@ npm start
 
 The compiled bundle lives in `dist/`. The production server reads the same `.env` file.
 
+## Deploying on Replit (optional)
+
+You only need this if you want a **public, always-online** copy of LocalForge at
+a URL. For private use with your local models, run it locally (above) — you don't
+need to deploy and nothing is billed.
+
+> **Local models don't work on a cloud deployment.** A deployed app runs in
+> Replit's cloud, where `localhost` is the cloud server, not your computer, so it
+> can't reach an LM Studio on your machine. In the cloud it uses Replit AI (Test
+> Mode) or a cloud API key instead. Local models only work when you run LocalForge
+> locally.
+
+**Nothing is charged until you click Publish.** The Publish pane shows the exact
+cost before you confirm.
+
+### Choosing a deployment type
+
+| Type | Best for | Tradeoffs |
+| --- | --- | --- |
+| **Reserved VM** | Long **Deep Build** generations (multi-minute SSE streams) and always-on **Autopilot / Business Hub** background loops | Always running, flat monthly cost regardless of traffic |
+| **Autoscale** | Light, bursty use | Usage-based and scales to zero (cheaper), but caps how long a single request can run — long generations can be cut off, and background loops won't run while idle |
+
+### Switching between them
+
+The deployment type lives in `.replit` under `[deployment]`:
+
+```toml
+[deployment]
+deploymentTarget = "vm"          # or "autoscale"
+run   = ["npm", "run", "start"]  # keep this — it sets NODE_ENV=production
+build = ["npm", "run", "build"]
+```
+
+You can also change it from the **Publish** pane → **Advanced** before publishing.
+
+> **Keep the run command as `npm run start`.** The server only serves the built
+> frontend when `NODE_ENV=production`; a bare `node dist/index.cjs` leaves it unset
+> and the live site comes up with a working API but no UI.
+
 ## Migrating data from Replit
 
 If you've been using LocalForge on Replit and want to bring your projects, templates, and other data along:
