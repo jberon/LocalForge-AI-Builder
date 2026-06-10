@@ -29,6 +29,15 @@ No local LM Studio exists in the cloud. `llm-client.ts` auto-enables provider
 are present, so generation works out of the box on the deployment. Local LM Studio
 is only the fallback when no cloud provider is active.
 
+# Production build OOMs at default heap in this workspace
+
+`npm run build` (tsx script/build.ts → vite client build + esbuild server bundle)
+OOMs (`Reached heap limit Allocation failed`, exit 134) in the constrained Replit
+workspace — it dies right after "modules transformed" during chunk rendering at
+~512MB. Re-run with a bigger heap: `NODE_OPTIONS=--max-old-space-size=4096 npm run build`
+(completes in seconds, `dist/index.cjs` ~3.6mb). The build itself is fine; this is
+purely the workspace memory cap. Same family as the tsc/vitest heap quirks.
+
 # Misc
 
 - LocalForge's own server does NOT use express-session / SESSION_SECRET (those

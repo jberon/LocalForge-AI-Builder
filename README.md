@@ -36,7 +36,7 @@ Open `.env` and set:
   ```bash
   node -e "console.log(require('crypto').randomBytes(48).toString('hex'))"
   ```
-- `OPENAI_API_KEY` — only if you want the built-in Test Mode (Cloud AI fallback) without LM Studio.
+- AI model keys do **not** go in `.env`. Local models need no key (you point the app at LM Studio in-app); cloud models (OpenAI / Groq / Together) are entered inside the app under **Settings → Cloud** and stored in the database. The built-in "Test Mode" uses Replit's own AI integration and only works while running on Replit — see the note in step 6.
 
 ### 4. Push the database schema
 
@@ -60,7 +60,7 @@ Open the app → **Settings** → **Connection** tab.
 
 - **Local LM Studio:** point the endpoint at `http://localhost:1234/v1` and select your loaded model.
 - **Cloud providers:** add an API key for OpenAI, Groq, or Together AI.
-- **Test Mode:** flip the Test Mode toggle to use the built-in Replit AI integration (requires `OPENAI_API_KEY`).
+- **Test Mode:** the built-in Replit AI integration. It relies on Replit-provided credentials, so it works **only while running on Replit** — in a local run it's unavailable. Locally, use LM Studio or a cloud key (Settings → Cloud) instead.
 
 ## Production build
 
@@ -168,3 +168,4 @@ remote preview URL. Specs are plain TypeScript files matching
 - **`SESSION_SECRET` errors** — make sure `.env` is populated and the dev server was restarted after editing it.
 - **`Connection error.` in the LLM status banner** — LM Studio isn't running or the endpoint is wrong. Either start LM Studio or switch to Test Mode / a cloud provider in Settings.
 - **Port 5000 already in use** — set `PORT=5050` (or any free port) in `.env`.
+- **`npm run build` runs out of memory** (`Reached heap limit Allocation failed`) — give Node a bigger heap: `NODE_OPTIONS=--max-old-space-size=4096 npm run build`. Only the production build needs this; `npm run dev` does not.

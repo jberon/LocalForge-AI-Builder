@@ -5,4 +5,4 @@
 - [Dependency audit upgrades](dependency-audit-upgrades.md) — `npm audit fix` first (lockfile only); drizzle-orm ^0.45.2 clears a HIGH; pin drizzle-zod ^0.7.1 on zod v3 (0.8.x breaks tsc); 2 moderate (dompurify in monaco) accepted.
 - [safeParseJSON input type](zod-safeparse-input-type.md) — parse helpers type `.data` as zod INPUT type, so `.default()` fields read as optional/undefined; how to fix the resulting tsc errors safely.
 - [Business Hub parallel dispatch](business-hub-parallel-dispatch.md) — per-phase executive LLM calls dispatch in parallel (`Promise.all`) but results MUST be processed sequentially.
-- [Deployment config](deployment-config.md) — deploy as Reserved VM (long SSE + background loops); prod run MUST set NODE_ENV=production (`npm run start`) or the UI serves blank.
+- [Deployment config](deployment-config.md) — Reserved VM (long SSE + background loops); prod run MUST set NODE_ENV=production (`npm run start`) or UI serves blank; `npm run build` OOMs at default heap, use `--max-old-space-size=4096`.
