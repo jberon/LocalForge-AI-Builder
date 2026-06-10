@@ -33,7 +33,10 @@ Prefer the terminal, or on Windows? Run `bash setup.sh` once, then `npm run dev`
 ```bash
 git clone <your-fork-url>
 cd localforge
-npm install
+# Skip Playwright's ~1GB browser download (only needed for the optional E2E
+# tests; add later with `npm run test:e2e:install`). Without this the install
+# can appear frozen for a long time.
+PLAYWRIGHT_SKIP_BROWSER_DOWNLOAD=1 npm install
 ```
 
 ### 3. Configure environment

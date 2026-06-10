@@ -43,6 +43,10 @@ if [ -d "$PGAPP" ]; then
 fi
 
 # 3) Dependencies
+# Skip Playwright's ~1GB browser download during install - it's only needed for
+# the optional end-to-end testing feature and can be added later with
+# `npm run test:e2e:install`. Leaving it on makes the install look frozen.
+export PLAYWRIGHT_SKIP_BROWSER_DOWNLOAD=1
 if [ ! -d node_modules ]; then
   info "Installing dependencies (first time only - a couple of minutes)..."
   npm install

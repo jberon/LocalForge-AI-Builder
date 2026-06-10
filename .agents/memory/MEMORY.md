@@ -7,3 +7,4 @@
 - [Business Hub parallel dispatch](business-hub-parallel-dispatch.md) — per-phase executive LLM calls dispatch in parallel (`Promise.all`) but results MUST be processed sequentially.
 - [Deployment config](deployment-config.md) — Reserved VM (long SSE/bg loops); prod run MUST set NODE_ENV=production or UI is blank; `npm run build` OOMs without `--max-old-space-size=4096`.
 - [macOS app launcher](macos-app-launcher.md) — unsigned .app unzipped is App-Translocated (breaks $0 path); bootstrap via .command + `xattr` quarantine clear; macOS 15 killed right-click->Open.
+- [Playwright install hang](playwright-install-hang.md) — playwright in deps downloads ~1GB browsers on `npm install`; setup must set `PLAYWRIGHT_SKIP_BROWSER_DOWNLOAD=1` or it looks frozen.
