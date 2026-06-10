@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import { useLocation } from "wouter";
 import { useQuery } from "@tanstack/react-query";
-import { Zap, FolderOpen, Briefcase, Search, BookOpen, ExternalLink, Loader2 } from "lucide-react";
+import { Zap, FolderOpen, Briefcase, Search, BookOpen, ExternalLink, Loader2, User, CheckCircle2, UtensilsCrossed, Rocket } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
 import { ThemeToggle } from "@/components/theme-toggle";
 import { PrivacyBadge } from "@/components/privacy-badge";
@@ -27,15 +27,20 @@ import { PromptComposer } from "@/components/home/prompt-composer";
 import { RecentProjectsGrid } from "@/components/home/recent-projects-grid";
 import { FirstRunBanner } from "@/components/home/first-run-banner";
 import { WelcomeOverlay } from "@/components/welcome-overlay";
-import { EmptyState } from "@/components/empty-state";
 import { IdleTipPill } from "@/components/idle-tip-pill";
 import { useGlobalShortcuts } from "@/hooks/use-global-shortcuts";
 import { useSidebar } from "@/components/ui/sidebar";
 import { playClick } from "@/lib/sound";
-import { Sparkles as SparklesIcon } from "lucide-react";
 import type { Project } from "@shared/schema";
 
 type ProjectListItem = Pick<Project, "id" | "name" | "updatedAt"> & { messageCount?: number } & Record<string, any>;
+
+const STARTER_PROMPTS: Array<{ id: string; label: string; icon: typeof User; prompt: string }> = [
+  { id: "portfolio", label: "Portfolio site", icon: User, prompt: "Build a clean personal portfolio site with an about section, a project gallery, and a contact form." },
+  { id: "habits", label: "Habit tracker", icon: CheckCircle2, prompt: "Build a habit tracker where I can add daily habits, check them off each day, and see my streaks." },
+  { id: "recipes", label: "Recipe box", icon: UtensilsCrossed, prompt: "Build a recipe box app where I can save recipes, search them by ingredient, and view step-by-step instructions." },
+  { id: "landing", label: "Landing page", icon: Rocket, prompt: "Build a modern startup landing page with a hero, feature highlights, pricing tiers, and a sign-up call to action." },
+];
 
 interface HomeScreenProps {
   projects: ProjectListItem[];
@@ -84,6 +89,13 @@ export function HomeScreen({
     }
   };
 
+  const handleStarter = (text: string) => {
+    setPrompt(text);
+    requestAnimationFrame(() => {
+      document.querySelector<HTMLTextAreaElement>('[data-testid="textarea-home-prompt"]')?.focus();
+    });
+  };
+
 
 
   const handleTemplateCompose = async (templateIds: string[], projectName: string) => {
@@ -129,6 +141,7 @@ export function HomeScreen({
   const recentProjects = projects
     .filter(p => p.messages && p.messages.length > 0 || p.generatedCode || (p.generatedFiles && p.generatedFiles.length > 0))
     .slice(0, 6);
+  const hasRecent = recentProjects.length > 0;
 
   const SIDEBAR_WIDTH_KEY = "localforge-sidebar-width";
   const SIDEBAR_MIN = 180;
@@ -267,7 +280,7 @@ export function HomeScreen({
               projects={projects.map(p => ({ id: p.id, name: p.name }))}
             />
           ) : (
-            <div className="flex flex-col items-center pt-12 pb-16 px-4 min-h-full relative">
+            <div className={`flex flex-col items-center px-4 min-h-full relative ${hasRecent ? "pt-12 pb-16" : "justify-center pb-16"}`}>
               <div className="absolute top-3 right-3 flex items-center gap-2">
                 <HomeConnectionPill onOpenSettings={onOpenSettings} />
                 <PrivacyBadge />
@@ -324,22 +337,33 @@ export function HomeScreen({
                 onOpenImportUrl={() => setShowImportUrl(true)}
               />
 
+              {isConnected && !prompt.trim() && !hasRecent && (
+                <div
+                  className="w-full max-w-[600px] mt-5 flex flex-wrap items-center justify-center gap-2"
+                  data-testid="starter-prompts"
+                >
+                  {STARTER_PROMPTS.map((s) => {
+                    const Icon = s.icon;
+                    return (
+                      <button
+                        key={s.id}
+                        onClick={() => handleStarter(s.prompt)}
+                        className="group inline-flex items-center gap-1.5 rounded-full border border-border/60 bg-background/60 px-3.5 py-1.5 text-sm text-muted-foreground transition-all duration-200 hover:bg-muted hover:text-foreground hover:border-primary/30"
+                        data-testid={`button-starter-${s.id}`}
+                      >
+                        <Icon className="h-3.5 w-3.5 opacity-60 transition-opacity group-hover:opacity-100" />
+                        {s.label}
+                      </button>
+                    );
+                  })}
+                </div>
+              )}
+
               <RecentProjectsGrid
                 projects={recentProjects}
                 onSelectProject={onSelectProject}
                 onViewAll={() => setActiveNav("Projects")}
               />
-
-              {recentProjects.length === 0 && projects.length === 0 && (
-                <div className="w-full max-w-[600px] mt-12">
-                  <EmptyState
-                    icon={SparklesIcon}
-                    title="A fresh canvas."
-                    description="Type an idea above. Your projects will live here once you start building."
-                    testId="text-no-projects"
-                  />
-                </div>
-              )}
             </div>
           )}
         </main>
