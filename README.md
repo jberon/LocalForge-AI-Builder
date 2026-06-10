@@ -11,9 +11,11 @@ No command-line know-how needed — just two one-time installs, then double-clic
 1. **Install Node.js** — download the **LTS** installer from [nodejs.org](https://nodejs.org) and run it.
 2. **Install PostgreSQL** — on a Mac the simplest option is [Postgres.app](https://postgresapp.com): download it, drag it to Applications, open it, and click **Initialize**.
 3. **First time only — double-click `Start LocalForge.command`.** It sets everything up for you (dependencies, settings, database) — a few minutes, shown in a small window — and unlocks the app icon.
-4. **From then on, double-click the `LocalForge` app** (the one with the orange icon) whenever you want to use it. Your browser opens automatically at **http://localhost:5000**.
+4. **From then on, double-click the `LocalForge` app** (the one with the orange icon) whenever you want to use it. Your browser opens automatically (usually at **http://localhost:5000**, or **5050** if port 5000 is taken by macOS AirPlay).
 
 > The very first time, macOS may block it because it isn't from the App Store. Right-click **`Start LocalForge.command`** → **Open** → **Open**. If macOS still refuses (macOS Sequoia / 15 and newer), open **System Settings → Privacy & Security**, scroll down, and click **Open Anyway**, then try once more. You only do this once. Keep the small window that appears open while you use LocalForge — closing it stops the app.
+
+> **Keep it with your other apps.** Drag the `LocalForge` icon onto your **Dock** for one-click access, or move it into your **Applications** folder (it appears in Launchpad like any normal app). After the first-time setup has run once, the icon remembers where its files live, so it keeps working even from Applications.
 
 Prefer the terminal, or on Windows? Run `bash setup.sh` once, then `npm run dev`. (Running `bash setup.sh` also clears the macOS block so the app icon works.) The full manual walkthrough is below.
 

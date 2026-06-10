@@ -140,6 +140,13 @@ ok "Database ready"
 # make the app + launcher runnable (in case unzipping dropped the run bit)
 chmod +x "Start LocalForge.command" "LocalForge.app/Contents/MacOS/LocalForge" 2>/dev/null || true
 
+# Remember where LocalForge lives so the app icon keeps working even after it's
+# dragged into /Applications, like a normal Mac app (macOS only).
+if [ "$(uname)" = "Darwin" ]; then
+  SUPPORT_DIR="$HOME/Library/Application Support/LocalForge"
+  mkdir -p "$SUPPORT_DIR" 2>/dev/null && pwd > "$SUPPORT_DIR/project_dir" 2>/dev/null || true
+fi
+
 # mark setup as complete so the launcher can skip it next time
 date > .localforge-setup-done
 

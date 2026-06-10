@@ -1,18 +1,38 @@
 #!/bin/bash
-# Launcher for the LocalForge.app bundle. Finds the project folder (the folder
-# this .app lives in) and starts LocalForge in a Terminal window so setup
-# progress is visible and closing the window stops the app.
+# Launcher for the LocalForge.app bundle. Starts LocalForge in a Terminal window
+# so setup progress is visible and closing the window stops the app.
+#
+# Finding the project: normally the .app sits inside the project folder, so we
+# look there first. We also remember the project location in Application Support,
+# so the icon keeps working after you drag it into /Applications (like a normal
+# Mac app). setup.sh records the same path on first run.
 
-PROJECT="$(cd "$(dirname "$0")/../../.." && pwd)"
-CMD="$PROJECT/Start LocalForge.command"
+SUPPORT_DIR="$HOME/Library/Application Support/LocalForge"
+PATHFILE="$SUPPORT_DIR/project_dir"
 
-# If the project can't be found, the app was almost certainly launched straight
-# from a download (macOS runs unsigned apps from a temporary copy until they're
-# unlocked). The one-time fix is to run the .command once.
-if [ ! -f "$CMD" ]; then
-  osascript -e 'display dialog "First-time setup needed. In your LocalForge folder, double-click \"Start LocalForge.command\" once - it sets things up and unlocks this app. After that, this icon opens LocalForge every time." buttons {"OK"} default button "OK" with icon caution with title "LocalForge"'
+PROJECT=""
+
+# 1) The folder this .app lives in (works when the app sits in the project).
+CANDIDATE="$(cd "$(dirname "$0")/../../.." 2>/dev/null && pwd)"
+if [ -n "$CANDIDATE" ] && [ -f "$CANDIDATE/Start LocalForge.command" ]; then
+  PROJECT="$CANDIDATE"
+# 2) Otherwise the saved location (lets the app live in /Applications).
+elif [ -f "$PATHFILE" ]; then
+  SAVED="$(cat "$PATHFILE" 2>/dev/null)"
+  if [ -n "$SAVED" ] && [ -f "$SAVED/Start LocalForge.command" ]; then
+    PROJECT="$SAVED"
+  fi
+fi
+
+# If we still can't find it, setup hasn't been run yet (or the folder moved).
+if [ -z "$PROJECT" ]; then
+  osascript -e 'display dialog "First-time setup needed. In your LocalForge folder, double-click \"Start LocalForge.command\" once - it sets things up and unlocks this app. After that, this icon opens LocalForge every time, even from your Applications folder." buttons {"OK"} default button "OK" with icon caution with title "LocalForge"'
   exit 1
 fi
 
+# Remember the location so the icon keeps working if it's moved to /Applications.
+mkdir -p "$SUPPORT_DIR" 2>/dev/null && printf "%s" "$PROJECT" > "$PATHFILE" 2>/dev/null || true
+
+CMD="$PROJECT/Start LocalForge.command"
 chmod +x "$CMD" 2>/dev/null
 open "$CMD"
