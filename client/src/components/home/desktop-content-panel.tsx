@@ -212,17 +212,11 @@ export function DesktopContentPanel() {
             isGenerating={isDiscussionGenerating}
           />
         ) : (
-          <div className="flex flex-col h-full bg-card">
-            <div className="flex items-center gap-2 px-3 py-2 border-b bg-muted/30">
-              <Terminal className="h-4 w-4 text-muted-foreground" />
-              <span className="text-sm font-medium">Console Output</span>
-            </div>
-            <div className="flex-1 flex items-center justify-center p-4">
-              <div className="text-center">
-                <Terminal className="h-8 w-8 text-muted-foreground/50 mx-auto mb-2" />
-                <p className="text-sm text-muted-foreground">No console output yet</p>
-                <p className="text-xs text-muted-foreground/70 mt-1">Console logs will appear here during generation</p>
-              </div>
+          <div className="flex flex-col items-center justify-center h-full bg-card p-4">
+            <div className="text-center">
+              <Terminal className="h-8 w-8 text-muted-foreground/50 mx-auto mb-2" />
+              <p className="text-sm text-muted-foreground">No console output yet</p>
+              <p className="text-xs text-muted-foreground/70 mt-1">Console logs will appear here during generation</p>
             </div>
           </div>
         )}
