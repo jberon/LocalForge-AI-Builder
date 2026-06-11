@@ -12,6 +12,7 @@ import {
   Sparkles,
   Zap,
   Briefcase,
+  Download,
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import {
@@ -70,9 +71,9 @@ export function HomeSidebar({
             </SidebarTrigger>
           </div>
         </div>
-        <div className="space-y-1 mt-2 group-data-[collapsible=icon]:hidden">
+        <div className="mt-2 group-data-[collapsible=icon]:hidden">
           <Button
-            variant="outline"
+            variant="default"
             size="sm"
             className="w-full justify-start gap-2"
             onClick={onCreateProject}
@@ -81,21 +82,24 @@ export function HomeSidebar({
             <Plus className="h-4 w-4" />
             Create App
           </Button>
-          <SidebarMenuButton
-            className="text-xs text-muted-foreground"
-            onClick={onImportCode}
-            data-testid="button-import"
-          >
-            Import code or design
-          </SidebarMenuButton>
-          <SidebarMenuButton
-            className="text-xs text-muted-foreground"
-            onClick={onTemplateSelect}
-            data-testid="button-template-select"
-          >
-            <Layout className="h-4 w-4" />
-            Start from template
-          </SidebarMenuButton>
+          <div className="mt-2 space-y-0.5">
+            <SidebarMenuButton
+              className="text-xs text-muted-foreground"
+              onClick={onImportCode}
+              data-testid="button-import"
+            >
+              <Download className="h-4 w-4" />
+              Import code or design
+            </SidebarMenuButton>
+            <SidebarMenuButton
+              className="text-xs text-muted-foreground"
+              onClick={onTemplateSelect}
+              data-testid="button-template-select"
+            >
+              <Layout className="h-4 w-4" />
+              Start from template
+            </SidebarMenuButton>
+          </div>
         </div>
       </SidebarHeader>
 

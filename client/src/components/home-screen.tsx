@@ -281,9 +281,11 @@ export function HomeScreen({
             />
           ) : (
             <div className={`flex flex-col items-center px-4 min-h-full relative ${hasRecent ? "pt-12 pb-16" : "justify-center pb-16"}`}>
-              <div className="absolute top-3 right-3 flex items-center gap-2">
+              <div className="absolute top-3 right-3 flex items-center gap-1.5 rounded-full border border-border/50 bg-background/70 px-2 py-1 shadow-sm backdrop-blur-lg">
                 <HomeConnectionPill onOpenSettings={onOpenSettings} />
+                <div className="h-4 w-px bg-border/60" aria-hidden />
                 <PrivacyBadge />
+                <div className="h-4 w-px bg-border/60" aria-hidden />
                 <ThemeToggle />
               </div>
 

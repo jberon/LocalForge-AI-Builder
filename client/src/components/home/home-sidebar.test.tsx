@@ -2,6 +2,10 @@ import { render, screen, fireEvent } from "@testing-library/react";
 import { describe, it, expect, vi } from "vitest";
 import { HomeSidebar } from "./home-sidebar";
 
+vi.mock("@/contexts/experience-level-context", () => ({
+  useExperienceLevel: () => ({ isFeatureVisible: () => true }),
+}));
+
 vi.mock("@/components/ui/sidebar", () => ({
   Sidebar: ({ children, ...props }: any) => <div {...props}>{children}</div>,
   SidebarContent: ({ children }: any) => <div>{children}</div>,
@@ -15,6 +19,9 @@ vi.mock("@/components/ui/sidebar", () => ({
     <button onClick={onClick} {...props}>{children}</button>
   ),
   SidebarMenuItem: ({ children }: any) => <div>{children}</div>,
+  SidebarTrigger: ({ children, ...props }: any) => (
+    <button {...props}>{children}</button>
+  ),
 }));
 
 describe("HomeSidebar", () => {
