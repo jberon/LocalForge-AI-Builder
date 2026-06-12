@@ -13,5 +13,5 @@
 - [Replit lockfile firewall URLs](replit-export-package-lock-firewall.md) — exported package-lock.json resolves to package-firewall.replit.local; off-platform `npm install` ENOTFOUNDs; rewrite host to registry.npmjs.org at setup time.
 - [macOS port 5000 / AirPlay](macos-port-5000-airplay.md) — AirPlay Receiver holds 5000 → EADDRINUSE + blank localhost; local setup auto-uses 5050 via .env PORT (don't change global default; Replit needs 5000).
 - [home/* tests stale after context refactor](home-component-test-context-refactor.md) — some home/*.test.tsx fail "useWorkspace must be used within a WorkspaceProvider" pre-existing (props→context refactor); mock the context, don't revert.
-- [Dual version-history systems](dual-version-history-systems.md) — header menu = server/Postgres IterationTimeline; activity-bar "Versions" = localStorage-only panel; separate stores, don't consolidate without sign-off.
+- [Version history surface](dual-version-history-systems.md) — consolidated to ONE server/Postgres "Versions" panel; header menu re-points to it; legacy localStorage shown read-only; don't add a 2nd canonical store.
 - [Thinking-panel reset trap](ai-thinking-panel-reset-trap.md) — AIThinkingPanel/DreamTeamThinkingTab wipe history when isActive flips false; toggle detail via hidden class, never unmount.

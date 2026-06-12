@@ -5,7 +5,7 @@ import { ScrollArea } from "@/components/ui/scroll-area";
 import { Badge } from "@/components/ui/badge";
 import { GitCompare, FileCode, ChevronDown, ChevronRight } from "lucide-react";
 import { formatDistanceToNow } from "date-fns";
-import type { ProjectVersion } from "./version-history-panel";
+import type { ProjectVersion } from "@shared/schema";
 
 interface VersionCompareDialogProps {
   open: boolean;
@@ -21,12 +21,22 @@ interface DiffLine {
   content: string;
 }
 
+function filesOf(version: ProjectVersion): Array<{ path: string; content: string }> {
+  const files = version.snapshot.generatedFiles;
+  if (files && files.length > 0) {
+    return files.map((f) => ({ path: f.path, content: f.content }));
+  }
+  if (version.snapshot.generatedCode) {
+    return [{ path: "App.tsx", content: version.snapshot.generatedCode }];
+  }
+  return [];
+}
+
 function computeLineDiff(oldText: string, newText: string): DiffLine[] {
   const oldLines = oldText.split("\n");
   const newLines = newText.split("\n");
   const result: DiffLine[] = [];
 
-  const maxLen = Math.max(oldLines.length, newLines.length);
   let oldIdx = 0;
   let newIdx = 0;
 
@@ -206,7 +216,7 @@ export function VersionCompareDialog({
 
   const fileDiffs = useMemo(() => {
     if (!versionA || !versionB) return [];
-    return computeFileDiffs(versionA.files, versionB.files);
+    return computeFileDiffs(filesOf(versionA), filesOf(versionB));
   }, [versionA, versionB]);
 
   const totalAdded = fileDiffs.reduce((s, d) => s + d.addedCount, 0);
@@ -233,7 +243,7 @@ export function VersionCompareDialog({
               <SelectContent>
                 {versions.map((v) => (
                   <SelectItem key={v.id} value={v.id} data-testid={`option-version-a-${v.id}`}>
-                    {v.name} ({formatDistanceToNow(v.timestamp, { addSuffix: true })})
+                    {v.name} ({formatDistanceToNow(v.createdAt, { addSuffix: true })})
                   </SelectItem>
                 ))}
               </SelectContent>
@@ -248,7 +258,7 @@ export function VersionCompareDialog({
               <SelectContent>
                 {versions.map((v) => (
                   <SelectItem key={v.id} value={v.id} data-testid={`option-version-b-${v.id}`}>
-                    {v.name} ({formatDistanceToNow(v.timestamp, { addSuffix: true })})
+                    {v.name} ({formatDistanceToNow(v.createdAt, { addSuffix: true })})
                   </SelectItem>
                 ))}
               </SelectContent>

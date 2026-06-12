@@ -27,7 +27,6 @@ const FEATURE_LEVELS: Record<string, ExperienceLevel> = {
   "component-library": "intermediate",
   "design-system-picker": "intermediate",
   "project-sharing": "intermediate",
-  "iteration-timeline": "intermediate",
   "import-from-url": "advanced",
 
   "intelligence-dashboard": "advanced",

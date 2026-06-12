@@ -446,6 +446,27 @@ export function useProjectWorkspace() {
     }
   }, [activeProjectId, setStreamingCode, toast]);
 
+  const handleRestoreServerVersion = useCallback(async (versionId: string) => {
+    if (!activeProjectId) return;
+    try {
+      const response = await fetch(`/api/projects/${activeProjectId}/versions/${versionId}/restore`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+      });
+      if (response.ok) {
+        const project = await response.json();
+        setStreamingCode(project?.generatedCode ?? "");
+        queryClient.invalidateQueries({ queryKey: ["/api/projects"] });
+        queryClient.invalidateQueries({ queryKey: ["/api/projects", activeProjectId] });
+        toast({ title: "Version restored", description: "Your project was reverted to this version." });
+      } else {
+        toast({ title: "Restore failed", description: "Could not restore the selected version.", variant: "destructive" });
+      }
+    } catch {
+      toast({ title: "Restore failed", description: "Could not restore the selected version.", variant: "destructive" });
+    }
+  }, [activeProjectId, setStreamingCode, toast]);
+
   const handleUseComponentInPrompt = useCallback((ref: string) => {
     toast({ title: "Component reference copied", description: ref });
   }, [toast]);
@@ -560,6 +581,7 @@ export function useProjectWorkspace() {
     handleDismissError,
     handleDismissAllErrors,
     handleRestoreVersion,
+    handleRestoreServerVersion,
     handleUseComponentInPrompt,
   };
 }

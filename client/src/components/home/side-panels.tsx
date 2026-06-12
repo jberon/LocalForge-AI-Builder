@@ -71,6 +71,7 @@ export function SidePanels() {
     handleDismissError,
     handleDismissAllErrors,
     handleRestoreVersion,
+    handleRestoreServerVersion,
     handleUseComponentInPrompt,
   } = w;
   const projects = w.projects;
@@ -242,11 +243,9 @@ export function SidePanels() {
             {activeProjectId && (
               <VersionHistoryPanel
                 projectId={activeProjectId}
-                currentCode={activeProject?.generatedCode || streamingCode || ""}
-                currentFiles={(activeProject?.generatedFiles || []).map(f => ({ path: f.path, content: f.content }))}
-                lastPrompt={activeProject?.lastPrompt || ""}
-                onRestore={handleRestoreVersion}
                 isGenerating={isGenerating}
+                onRestoreServer={handleRestoreServerVersion}
+                onRestoreLegacy={handleRestoreVersion}
               />
             )}
           </PanelBody>

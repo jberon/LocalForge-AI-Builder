@@ -1,10 +1,22 @@
-import { useState, useCallback, useEffect } from "react";
+import { useState, useEffect, useMemo } from "react";
+import { useQuery, useMutation } from "@tanstack/react-query";
+import { apiRequest, queryClient } from "@/lib/queryClient";
+import { useToast } from "@/hooks/use-toast";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
-import { Card } from "@/components/ui/card";
-import { ScrollArea } from "@/components/ui/scroll-area";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
+import { ScrollArea } from "@/components/ui/scroll-area";
+import {
+  AlertDialog,
+  AlertDialogAction,
+  AlertDialogCancel,
+  AlertDialogContent,
+  AlertDialogDescription,
+  AlertDialogFooter,
+  AlertDialogHeader,
+  AlertDialogTitle,
+} from "@/components/ui/alert-dialog";
 import {
   GitBranch,
   Save,
@@ -16,295 +28,487 @@ import {
   ChevronRight,
   Plus,
   Trash2,
+  Loader2,
+  Archive,
+  X,
 } from "lucide-react";
 import { formatDistanceToNow } from "date-fns";
+import type { ProjectVersion } from "@shared/schema";
 import { VersionCompareDialog } from "./version-compare-dialog";
 
-export interface ProjectVersion {
+interface LegacyVersion {
   id: string;
   name: string;
-  description: string;
+  description?: string;
   timestamp: number;
   code: string;
   files: Array<{ path: string; content: string }>;
-  prompt: string;
+  prompt?: string;
 }
 
 interface VersionHistoryPanelProps {
   projectId: string;
-  currentCode: string;
-  currentFiles: Array<{ path: string; content: string }>;
-  lastPrompt: string;
-  onRestore: (code: string, files: Array<{ path: string; content: string }>) => void;
-  isGenerating: boolean;
+  isGenerating?: boolean;
+  onRestoreServer: (versionId: string) => void | Promise<void>;
+  onRestoreLegacy: (code: string, files: Array<{ path: string; content: string }>) => void;
 }
 
-function getStorageKey(projectId: string) {
-  return `localforge-project-versions-${projectId}`;
-}
-
-function loadVersions(projectId: string): ProjectVersion[] {
-  try {
-    const stored = localStorage.getItem(getStorageKey(projectId));
-    if (stored) return JSON.parse(stored);
-  } catch { /* ignore */ }
+function versionFiles(version: ProjectVersion): Array<{ path: string; content: string }> {
+  const files = version.snapshot.generatedFiles;
+  if (files && files.length > 0) {
+    return files.map((f) => ({ path: f.path, content: f.content }));
+  }
+  if (version.snapshot.generatedCode) {
+    return [{ path: "App.tsx", content: version.snapshot.generatedCode }];
+  }
   return [];
-}
-
-function saveVersions(projectId: string, versions: ProjectVersion[]) {
-  try {
-    localStorage.setItem(getStorageKey(projectId), JSON.stringify(versions));
-  } catch { /* ignore full storage */ }
 }
 
 export function VersionHistoryPanel({
   projectId,
-  currentCode,
-  currentFiles,
-  lastPrompt,
-  onRestore,
-  isGenerating,
+  isGenerating = false,
+  onRestoreServer,
+  onRestoreLegacy,
 }: VersionHistoryPanelProps) {
-  const [versions, setVersions] = useState<ProjectVersion[]>(() => loadVersions(projectId));
-  const [showSaveForm, setShowSaveForm] = useState(false);
-  const [saveName, setSaveName] = useState("");
-  const [saveDescription, setSaveDescription] = useState("");
-  const [expandedVersionId, setExpandedVersionId] = useState<string | null>(null);
+  const { toast } = useToast();
+
+  const [showForm, setShowForm] = useState(false);
+  const [name, setName] = useState("");
+  const [description, setDescription] = useState("");
+  const [expanded, setExpanded] = useState<Set<string>>(new Set());
   const [compareOpen, setCompareOpen] = useState(false);
   const [compareInitialId, setCompareInitialId] = useState<string | undefined>(undefined);
+  const [restoreTarget, setRestoreTarget] = useState<
+    { type: "server" | "legacy"; id: string; name: string } | null
+  >(null);
+  const [restoringId, setRestoringId] = useState<string | null>(null);
+  const [legacy, setLegacy] = useState<LegacyVersion[]>([]);
+  const [legacyOpen, setLegacyOpen] = useState(false);
+
+  const legacyKey = `localforge-project-versions-${projectId}`;
 
   useEffect(() => {
-    setVersions(loadVersions(projectId));
-  }, [projectId]);
+    try {
+      const raw = localStorage.getItem(legacyKey);
+      const parsed = raw ? (JSON.parse(raw) as LegacyVersion[]) : [];
+      setLegacy(Array.isArray(parsed) ? parsed : []);
+    } catch {
+      setLegacy([]);
+    }
+  }, [legacyKey]);
 
-  const handleSaveVersion = useCallback(() => {
-    if (!saveName.trim()) return;
+  const { data: versions = [], isLoading } = useQuery<ProjectVersion[]>({
+    queryKey: ["/api/projects", projectId, "versions"],
+    enabled: !!projectId,
+  });
 
-    const newVersion: ProjectVersion = {
-      id: crypto.randomUUID(),
-      name: saveName.trim(),
-      description: saveDescription.trim(),
-      timestamp: Date.now(),
-      code: currentCode,
-      files: currentFiles,
-      prompt: lastPrompt,
-    };
+  const sortedVersions = useMemo(
+    () => [...versions].sort((a, b) => b.createdAt - a.createdAt),
+    [versions]
+  );
 
-    const updated = [newVersion, ...versions];
-    setVersions(updated);
-    saveVersions(projectId, updated);
-    setSaveName("");
-    setSaveDescription("");
-    setShowSaveForm(false);
-  }, [saveName, saveDescription, currentCode, currentFiles, lastPrompt, versions, projectId]);
+  const createMutation = useMutation({
+    mutationFn: async (input: { name: string; description?: string }) => {
+      const res = await apiRequest("POST", `/api/projects/${projectId}/versions`, input);
+      return res.json();
+    },
+    onSuccess: () => {
+      queryClient.invalidateQueries({ queryKey: ["/api/projects", projectId, "versions"] });
+      setShowForm(false);
+      setName("");
+      setDescription("");
+      toast({ title: "Version saved", description: "A snapshot of your project was created." });
+    },
+    onError: () => {
+      toast({ title: "Could not save version", description: "Please try again.", variant: "destructive" });
+    },
+  });
 
-  const handleDeleteVersion = useCallback((id: string) => {
-    const updated = versions.filter((v) => v.id !== id);
-    setVersions(updated);
-    saveVersions(projectId, updated);
-  }, [versions, projectId]);
+  const deleteMutation = useMutation({
+    mutationFn: async (versionId: string) => {
+      await apiRequest("DELETE", `/api/projects/${projectId}/versions/${versionId}`);
+    },
+    onSuccess: () => {
+      queryClient.invalidateQueries({ queryKey: ["/api/projects", projectId, "versions"] });
+    },
+    onError: () => {
+      toast({ title: "Could not delete version", description: "Please try again.", variant: "destructive" });
+    },
+  });
 
-  const handleRestore = useCallback((version: ProjectVersion) => {
-    onRestore(version.code, version.files);
-  }, [onRestore]);
+  const toggleExpanded = (id: string) => {
+    setExpanded((prev) => {
+      const next = new Set(prev);
+      if (next.has(id)) next.delete(id);
+      else next.add(id);
+      return next;
+    });
+  };
 
-  const handleCompare = useCallback((versionId: string) => {
-    setCompareInitialId(versionId);
+  const handleSave = () => {
+    if (!name.trim()) return;
+    createMutation.mutate({ name: name.trim(), description: description.trim() || undefined });
+  };
+
+  const openCompare = (initialId?: string) => {
+    setCompareInitialId(initialId);
     setCompareOpen(true);
-  }, []);
+  };
 
-  const toggleExpanded = useCallback((id: string) => {
-    setExpandedVersionId((prev) => (prev === id ? null : id));
-  }, []);
+  const deleteLegacy = (id: string) => {
+    const next = legacy.filter((v) => v.id !== id);
+    setLegacy(next);
+    try {
+      localStorage.setItem(legacyKey, JSON.stringify(next));
+    } catch {
+      /* no-op */
+    }
+  };
 
-  const sortedVersions = versions;
+  const confirmRestore = async () => {
+    if (!restoreTarget) return;
+    const target = restoreTarget;
+    setRestoreTarget(null);
+    if (target.type === "server") {
+      setRestoringId(target.id);
+      try {
+        await onRestoreServer(target.id);
+      } finally {
+        setRestoringId(null);
+      }
+    } else {
+      const v = legacy.find((l) => l.id === target.id);
+      if (v) onRestoreLegacy(v.code, v.files);
+    }
+  };
 
   return (
     <div className="flex flex-col h-full" data-testid="panel-version-history">
-      <div className="px-4 py-3 border-b flex items-center justify-between gap-2">
+      <div className="flex items-center justify-between gap-2 mb-3">
         <div className="flex items-center gap-2 min-w-0">
           <GitBranch className="w-4 h-4 text-muted-foreground shrink-0" />
           <div className="min-w-0">
-            <h2 className="text-sm font-semibold" data-testid="text-version-history-title">Version History</h2>
-            <p className="text-xs text-muted-foreground mt-0.5">
-              {versions.length} {versions.length === 1 ? "version" : "versions"} saved
+            <p className="text-sm font-medium truncate" data-testid="text-version-history-title">
+              Version History
+            </p>
+            <p className="text-xs text-muted-foreground">
+              {sortedVersions.length} {sortedVersions.length === 1 ? "version" : "versions"} saved
             </p>
           </div>
         </div>
-        <Button
-          size="sm"
-          variant="outline"
-          onClick={() => setShowSaveForm(!showSaveForm)}
-          disabled={isGenerating}
-          data-testid="button-save-version"
-        >
-          <Plus className="w-3.5 h-3.5 mr-1" />
-          Save Version
-        </Button>
+        <div className="flex items-center gap-1.5 shrink-0">
+          <Button
+            variant="outline"
+            size="sm"
+            className="h-8"
+            disabled={sortedVersions.length < 2}
+            onClick={() => openCompare()}
+            data-testid="button-compare-versions"
+          >
+            <GitCompare className="w-3.5 h-3.5 mr-1.5" />
+            Compare
+          </Button>
+          <Button
+            size="sm"
+            className="h-8"
+            disabled={isGenerating}
+            onClick={() => setShowForm((v) => !v)}
+            data-testid="button-save-version"
+          >
+            <Plus className="w-3.5 h-3.5 mr-1.5" />
+            Save
+          </Button>
+        </div>
       </div>
 
-      {showSaveForm && (
-        <div className="px-4 py-3 border-b space-y-2" data-testid="form-save-version">
+      {showForm && (
+        <div className="rounded-xl border bg-muted/30 p-3 mb-3 space-y-2" data-testid="form-save-version">
           <Input
-            placeholder="Version name (e.g. v1.0 - Initial layout)"
-            value={saveName}
-            onChange={(e) => setSaveName(e.target.value)}
+            value={name}
+            onChange={(e) => setName(e.target.value)}
+            placeholder="Version name (e.g. Landing page v2)"
+            className="h-9"
+            autoFocus
             data-testid="input-version-name"
           />
           <Textarea
-            placeholder="Description (optional)"
-            value={saveDescription}
-            onChange={(e) => setSaveDescription(e.target.value)}
-            className="resize-none text-sm"
-            rows={2}
+            value={description}
+            onChange={(e) => setDescription(e.target.value)}
+            placeholder="What changed in this version? (optional)"
+            className="min-h-[60px] resize-none text-sm"
             data-testid="input-version-description"
           />
-          <div className="flex items-center gap-2">
+          <div className="flex items-center justify-end gap-2">
             <Button
-              size="sm"
-              onClick={handleSaveVersion}
-              disabled={!saveName.trim()}
-              data-testid="button-confirm-save-version"
-            >
-              <Save className="w-3.5 h-3.5 mr-1" />
-              Save
-            </Button>
-            <Button
-              size="sm"
               variant="ghost"
+              size="sm"
+              className="h-8"
               onClick={() => {
-                setShowSaveForm(false);
-                setSaveName("");
-                setSaveDescription("");
+                setShowForm(false);
+                setName("");
+                setDescription("");
               }}
               data-testid="button-cancel-save-version"
             >
               Cancel
             </Button>
+            <Button
+              size="sm"
+              className="h-8"
+              disabled={!name.trim() || createMutation.isPending}
+              onClick={handleSave}
+              data-testid="button-confirm-save-version"
+            >
+              {createMutation.isPending ? (
+                <Loader2 className="w-3.5 h-3.5 mr-1.5 animate-spin" />
+              ) : (
+                <Save className="w-3.5 h-3.5 mr-1.5" />
+              )}
+              Save version
+            </Button>
           </div>
         </div>
       )}
 
-      <ScrollArea className="flex-1">
-        <div className="p-3 space-y-2">
-          {sortedVersions.length === 0 ? (
-            <div className="flex flex-col items-center justify-center py-8 text-center" data-testid="text-no-versions">
-              <GitBranch className="w-8 h-8 text-muted-foreground mb-2" />
-              <p className="text-sm text-muted-foreground">No versions saved yet</p>
-              <p className="text-xs text-muted-foreground mt-1">
-                Save a version to create a restore point
-              </p>
-            </div>
-          ) : (
-            sortedVersions.map((version) => {
-              const isExpanded = expandedVersionId === version.id;
+      <ScrollArea className="flex-1 min-h-0 -mx-1 px-1">
+        {isLoading ? (
+          <div className="space-y-2" data-testid="loading-versions">
+            {[0, 1, 2].map((i) => (
+              <div key={i} className="h-16 rounded-xl bg-muted/40 animate-pulse" />
+            ))}
+          </div>
+        ) : sortedVersions.length === 0 ? (
+          <div
+            className="flex flex-col items-center justify-center text-center py-12"
+            data-testid="text-no-versions"
+          >
+            <GitBranch className="w-8 h-8 text-muted-foreground mb-2" />
+            <p className="text-sm text-muted-foreground">No versions saved yet</p>
+            <p className="text-xs text-muted-foreground mt-1">
+              Save a version to capture a snapshot you can restore later.
+            </p>
+          </div>
+        ) : (
+          <div className="space-y-2">
+            {sortedVersions.map((v) => {
+              const isOpen = expanded.has(v.id);
+              const files = versionFiles(v);
+              const isRestoring = restoringId === v.id;
               return (
-                <Card
-                  key={version.id}
-                  className="p-3 hover-elevate"
-                  data-testid={`card-version-${version.id}`}
+                <div
+                  key={v.id}
+                  className="rounded-xl border bg-card overflow-hidden"
+                  data-testid={`card-version-${v.id}`}
                 >
-                  <div className="flex items-start justify-between gap-2">
-                    <button
-                      className="flex-1 min-w-0 text-left"
-                      onClick={() => toggleExpanded(version.id)}
-                      data-testid={`button-toggle-version-${version.id}`}
-                    >
-                      <div className="flex items-center gap-1.5">
-                        {isExpanded ? (
-                          <ChevronDown className="w-3.5 h-3.5 text-muted-foreground shrink-0" />
-                        ) : (
-                          <ChevronRight className="w-3.5 h-3.5 text-muted-foreground shrink-0" />
-                        )}
-                        <span className="text-sm font-medium truncate" data-testid={`text-version-name-${version.id}`}>
-                          {version.name}
+                  <button
+                    className="w-full flex items-start gap-2 px-3 py-2.5 text-left hover-elevate"
+                    onClick={() => toggleExpanded(v.id)}
+                    data-testid={`button-toggle-version-${v.id}`}
+                  >
+                    {isOpen ? (
+                      <ChevronDown className="w-4 h-4 text-muted-foreground shrink-0 mt-0.5" />
+                    ) : (
+                      <ChevronRight className="w-4 h-4 text-muted-foreground shrink-0 mt-0.5" />
+                    )}
+                    <div className="min-w-0 flex-1">
+                      <div className="flex items-center gap-2">
+                        <span className="text-sm font-medium truncate" data-testid={`text-version-name-${v.id}`}>
+                          {v.name}
                         </span>
+                        <Badge variant="secondary" className="text-xs shrink-0">
+                          v{v.version}
+                        </Badge>
+                        {v.isAutoSave && (
+                          <Badge variant="outline" className="text-xs shrink-0">
+                            auto
+                          </Badge>
+                        )}
                       </div>
-                      {version.description && (
-                        <p className="text-xs text-muted-foreground mt-1 ml-5 line-clamp-2" data-testid={`text-version-desc-${version.id}`}>
-                          {version.description}
+                      {v.description && (
+                        <p
+                          className="text-xs text-muted-foreground mt-0.5 line-clamp-2"
+                          data-testid={`text-version-desc-${v.id}`}
+                        >
+                          {v.description}
                         </p>
                       )}
-                      <div className="flex items-center gap-2 mt-1.5 ml-5 flex-wrap">
-                        <span className="flex items-center gap-1 text-xs text-muted-foreground" data-testid={`text-version-time-${version.id}`}>
+                      <div className="flex items-center gap-3 mt-1 text-xs text-muted-foreground">
+                        <span className="flex items-center gap-1" data-testid={`text-version-time-${v.id}`}>
                           <Clock className="w-3 h-3" />
-                          {formatDistanceToNow(version.timestamp, { addSuffix: true })}
+                          {formatDistanceToNow(v.createdAt, { addSuffix: true })}
                         </span>
-                        <Badge variant="secondary" className="text-xs">
-                          <FileCode className="w-3 h-3 mr-1" />
-                          {version.files.length} {version.files.length === 1 ? "file" : "files"}
-                        </Badge>
+                        <span className="flex items-center gap-1">
+                          <FileCode className="w-3 h-3" />
+                          {files.length} {files.length === 1 ? "file" : "files"}
+                        </span>
                       </div>
-                    </button>
-                    <Button
-                      size="icon"
-                      variant="ghost"
-                      onClick={() => handleDeleteVersion(version.id)}
-                      data-testid={`button-delete-version-${version.id}`}
-                    >
-                      <Trash2 className="w-3.5 h-3.5" />
-                    </Button>
-                  </div>
+                    </div>
+                  </button>
 
-                  {isExpanded && (
-                    <div className="mt-3 pt-3 border-t space-y-2" data-testid={`section-version-details-${version.id}`}>
-                      {version.files.length > 0 && (
+                  {isOpen && (
+                    <div className="border-t px-3 py-2.5 space-y-2.5 bg-muted/20">
+                      {files.length > 0 && (
                         <div className="space-y-1">
-                          {version.files.map((file) => (
+                          {files.map((f) => (
                             <div
-                              key={file.path}
-                              className="flex items-center gap-1.5 text-xs text-muted-foreground"
-                              data-testid={`text-version-file-${version.id}-${file.path.replace(/[\/\.]/g, "-")}`}
+                              key={f.path}
+                              className="flex items-center gap-1.5 text-xs text-muted-foreground font-mono"
                             >
                               <FileCode className="w-3 h-3 shrink-0" />
-                              <span className="truncate font-mono">{file.path}</span>
+                              <span className="truncate">{f.path}</span>
                             </div>
                           ))}
                         </div>
                       )}
-                      {version.prompt && (
-                        <p className="text-xs text-muted-foreground italic line-clamp-2" data-testid={`text-version-prompt-${version.id}`}>
-                          Prompt: {version.prompt}
-                        </p>
-                      )}
+                      <div className="flex items-center gap-1.5 flex-wrap">
+                        <Button
+                          size="sm"
+                          variant="default"
+                          className="h-8"
+                          disabled={isRestoring}
+                          onClick={() => setRestoreTarget({ type: "server", id: v.id, name: v.name })}
+                          data-testid={`button-restore-version-${v.id}`}
+                        >
+                          {isRestoring ? (
+                            <Loader2 className="w-3.5 h-3.5 mr-1.5 animate-spin" />
+                          ) : (
+                            <RotateCcw className="w-3.5 h-3.5 mr-1.5" />
+                          )}
+                          Restore
+                        </Button>
+                        <Button
+                          size="sm"
+                          variant="outline"
+                          className="h-8"
+                          disabled={sortedVersions.length < 2}
+                          onClick={() => openCompare(v.id)}
+                          data-testid={`button-compare-version-${v.id}`}
+                        >
+                          <GitCompare className="w-3.5 h-3.5 mr-1.5" />
+                          Compare
+                        </Button>
+                        <Button
+                          size="sm"
+                          variant="ghost"
+                          className="h-8 text-destructive hover:text-destructive ml-auto"
+                          disabled={deleteMutation.isPending}
+                          onClick={() => deleteMutation.mutate(v.id)}
+                          data-testid={`button-delete-version-${v.id}`}
+                        >
+                          <Trash2 className="w-3.5 h-3.5" />
+                        </Button>
+                      </div>
                     </div>
                   )}
-
-                  <div className="flex items-center gap-2 mt-2">
-                    <Button
-                      size="sm"
-                      variant="outline"
-                      onClick={() => handleRestore(version)}
-                      disabled={isGenerating}
-                      data-testid={`button-restore-version-${version.id}`}
-                    >
-                      <RotateCcw className="w-3 h-3 mr-1" />
-                      Restore
-                    </Button>
-                    <Button
-                      size="sm"
-                      variant="outline"
-                      onClick={() => handleCompare(version.id)}
-                      disabled={versions.length < 2}
-                      data-testid={`button-compare-version-${version.id}`}
-                    >
-                      <GitCompare className="w-3 h-3 mr-1" />
-                      Compare
-                    </Button>
-                  </div>
-                </Card>
+                </div>
               );
-            })
-          )}
-        </div>
+            })}
+          </div>
+        )}
+
+        {legacy.length > 0 && (
+          <div className="mt-4 border-t pt-3">
+            <button
+              className="w-full flex items-center gap-2 text-left"
+              onClick={() => setLegacyOpen((v) => !v)}
+              data-testid="button-toggle-legacy"
+            >
+              {legacyOpen ? (
+                <ChevronDown className="w-4 h-4 text-muted-foreground shrink-0" />
+              ) : (
+                <ChevronRight className="w-4 h-4 text-muted-foreground shrink-0" />
+              )}
+              <Archive className="w-3.5 h-3.5 text-muted-foreground shrink-0" />
+              <span className="text-sm font-medium">Saved in this browser</span>
+              <Badge variant="outline" className="text-xs ml-1">
+                {legacy.length}
+              </Badge>
+            </button>
+            {legacyOpen && (
+              <div className="mt-2 space-y-2">
+                <p className="text-xs text-muted-foreground">
+                  These older versions were stored only in this browser. Restore one, then Save it to keep it with your project.
+                </p>
+                {[...legacy]
+                  .sort((a, b) => b.timestamp - a.timestamp)
+                  .map((v) => (
+                    <div
+                      key={v.id}
+                      className="rounded-xl border bg-muted/20 px-3 py-2.5"
+                      data-testid={`card-legacy-version-${v.id}`}
+                    >
+                      <div className="flex items-start gap-2">
+                        <div className="min-w-0 flex-1">
+                          <p className="text-sm font-medium truncate">{v.name}</p>
+                          {v.description && (
+                            <p className="text-xs text-muted-foreground mt-0.5 line-clamp-2">{v.description}</p>
+                          )}
+                          <div className="flex items-center gap-3 mt-1 text-xs text-muted-foreground">
+                            <span className="flex items-center gap-1">
+                              <Clock className="w-3 h-3" />
+                              {formatDistanceToNow(v.timestamp, { addSuffix: true })}
+                            </span>
+                            <span className="flex items-center gap-1">
+                              <FileCode className="w-3 h-3" />
+                              {(v.files?.length || 0)} {(v.files?.length || 0) === 1 ? "file" : "files"}
+                            </span>
+                          </div>
+                        </div>
+                        <div className="flex items-center gap-1 shrink-0">
+                          <Button
+                            size="sm"
+                            variant="outline"
+                            className="h-8"
+                            onClick={() => setRestoreTarget({ type: "legacy", id: v.id, name: v.name })}
+                            data-testid={`button-restore-legacy-${v.id}`}
+                          >
+                            <RotateCcw className="w-3.5 h-3.5 mr-1.5" />
+                            Restore
+                          </Button>
+                          <Button
+                            size="sm"
+                            variant="ghost"
+                            className="h-8 text-destructive hover:text-destructive"
+                            onClick={() => deleteLegacy(v.id)}
+                            data-testid={`button-delete-legacy-${v.id}`}
+                          >
+                            <X className="w-3.5 h-3.5" />
+                          </Button>
+                        </div>
+                      </div>
+                    </div>
+                  ))}
+              </div>
+            )}
+          </div>
+        )}
       </ScrollArea>
 
       <VersionCompareDialog
         open={compareOpen}
         onOpenChange={setCompareOpen}
-        versions={versions}
+        versions={sortedVersions}
         initialVersionId={compareInitialId}
       />
+
+      <AlertDialog open={!!restoreTarget} onOpenChange={(open) => !open && setRestoreTarget(null)}>
+        <AlertDialogContent data-testid="dialog-restore-confirm">
+          <AlertDialogHeader>
+            <AlertDialogTitle>Restore "{restoreTarget?.name}"?</AlertDialogTitle>
+            <AlertDialogDescription>
+              {restoreTarget?.type === "server"
+                ? "Your current code and chat history will be replaced with this version. Save the current state first if you want to keep it."
+                : "Your current code will be replaced with this version."}
+            </AlertDialogDescription>
+          </AlertDialogHeader>
+          <AlertDialogFooter>
+            <AlertDialogCancel data-testid="button-cancel-restore">Cancel</AlertDialogCancel>
+            <AlertDialogAction onClick={confirmRestore} data-testid="button-confirm-restore">
+              Restore
+            </AlertDialogAction>
+          </AlertDialogFooter>
+        </AlertDialogContent>
+      </AlertDialog>
     </div>
   );
 }

@@ -6,7 +6,6 @@ import { DeployStatusBadge } from "@/components/publishing/deploy-status-badge";
 import { ChevronDown, FlaskConical, Plus, GraduationCap, ShieldCheck, Cloud, ShieldOff, HelpCircle, Settings, Download, GitFork, History, Share2, MoreHorizontal, BookOpen, Shield, ShieldAlert, Bookmark } from "lucide-react";
 import { ProjectForkDialog } from "@/components/project-fork-dialog";
 import { SaveAsTemplateDialog } from "@/components/save-as-template-dialog";
-import { IterationTimeline } from "@/components/iteration-timeline";
 import { ShareDialog } from "@/components/share-dialog";
 import { Link, useLocation } from "wouter";
 import {
@@ -42,7 +41,6 @@ export function HomeHeader() {
   const { level, setLevel } = useExperienceLevel();
   const { toast } = useToast();
   const [showFork, setShowFork] = useState(false);
-  const [showTimeline, setShowTimeline] = useState(false);
   const [showShare, setShowShare] = useState(false);
   const [showSaveTemplate, setShowSaveTemplate] = useState(false);
 
@@ -243,7 +241,7 @@ export function HomeHeader() {
                 <Bookmark className="h-4 w-4 mr-2" />
                 Save as Template
               </DropdownMenuItem>
-              <DropdownMenuItem onClick={() => setShowTimeline(true)} data-testid="menu-iteration-timeline">
+              <DropdownMenuItem onClick={() => w.panels.setPanel('showVersionHistory', true)} data-testid="menu-version-history">
                 <History className="h-4 w-4 mr-2" />
                 Version History
               </DropdownMenuItem>
@@ -278,13 +276,6 @@ export function HomeHeader() {
           onOpenChange={setShowSaveTemplate}
           projectId={activeProject.id}
           projectName={activeProject.name}
-        />
-      )}
-      {activeProjectId && (
-        <IterationTimeline
-          open={showTimeline}
-          onOpenChange={setShowTimeline}
-          projectId={activeProjectId}
         />
       )}
       {activeProject && (
