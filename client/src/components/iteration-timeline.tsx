@@ -123,7 +123,7 @@ export function IterationTimeline({ open, onOpenChange, projectId }: IterationTi
                           <span className="text-sm font-medium text-foreground truncate" data-testid={`text-version-name-${version.id}`}>
                             {version.name}
                           </span>
-                          <Badge variant="secondary" className="text-[10px] px-1.5 py-0 flex-shrink-0" data-testid={`badge-version-number-${version.id}`}>
+                          <Badge variant="secondary" className="text-xs px-1.5 py-0 flex-shrink-0" data-testid={`badge-version-number-${version.id}`}>
                             v{version.version}
                           </Badge>
                         </div>
@@ -133,12 +133,12 @@ export function IterationTimeline({ open, onOpenChange, projectId }: IterationTi
                           </p>
                         )}
                         <div className="flex items-center justify-between gap-2">
-                          <span className="text-[10px] text-muted-foreground" data-testid={`text-version-time-${version.id}`}>
+                          <span className="text-xs text-muted-foreground" data-testid={`text-version-time-${version.id}`}>
                             {formatDate(version.createdAt)}
                           </span>
                           <div className="flex items-center gap-1">
                             {version.isAutoSave && (
-                              <Badge variant="secondary" className="text-[9px] px-1 py-0">auto</Badge>
+                              <Badge variant="secondary" className="text-xs px-1 py-0">auto</Badge>
                             )}
                             <Button
                               variant="ghost"
