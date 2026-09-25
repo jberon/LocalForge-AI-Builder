@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
@@ -23,13 +23,15 @@ import {
   Palette,
   TestTube
 } from "lucide-react";
-import type { Plan, PlanStep } from "@shared/schema";
+import type { Plan, PlanStep, ProductBrief } from "@shared/schema";
+import { apiRequest, queryClient } from "@/lib/queryClient";
 
 interface PlanReviewPanelProps {
   plan: Plan | null;
-  onApprove: () => void;
+  projectId?: string | null;
+  onApprove: (plan?: Plan) => void;
   onReject: () => void;
-  onBuild: () => void;
+  onBuild: (plan?: Plan) => void;
   isApproving?: boolean;
   isBuilding?: boolean;
 }
@@ -62,6 +64,7 @@ const statusColors: Record<string, string> = {
 
 export function PlanReviewPanel({
   plan,
+  projectId,
   onApprove,
   onReject,
   onBuild,
@@ -69,6 +72,34 @@ export function PlanReviewPanel({
   isBuilding,
 }: PlanReviewPanelProps) {
   const [expandedSteps, setExpandedSteps] = useState<Set<string>>(new Set());
+  const [editing, setEditing] = useState(false);
+  const [brief, setBrief] = useState<ProductBrief | null>(plan?.brief || null);
+  const [saving, setSaving] = useState(false);
+  const [saveError, setSaveError] = useState("");
+  useEffect(() => {
+    setBrief(plan?.brief || null);
+    setEditing(false);
+    setSaveError("");
+  }, [plan?.id, plan?.brief?.version]);
+
+  const saveBrief = async () => {
+    if (!plan?.brief || !brief || !projectId) return;
+    setSaving(true);
+    setSaveError("");
+    try {
+      const { version, ...body } = brief;
+      await apiRequest("PUT", `/api/projects/${projectId}/plan/brief`, {
+        planId: plan.id, expectedVersion: plan.brief.version, brief: body,
+      });
+      await queryClient.invalidateQueries({ queryKey: ["/api/projects"] });
+      setEditing(false);
+    } catch (error) {
+      setSaveError(error instanceof Error ? error.message : "Could not save brief");
+    } finally {
+      setSaving(false);
+    }
+  };
+  const updateBrief = (change: Partial<ProductBrief>) => setBrief(prev => prev ? { ...prev, ...change } : prev);
 
   if (!plan) {
     return (
@@ -94,7 +125,7 @@ export function PlanReviewPanel({
     });
   };
 
-  const canApprove = plan.status === "draft";
+  const canApprove = plan.status === "draft" || (plan.status === "failed" && !!plan.brief);
   const canBuild = plan.status === "approved";
   const isInProgress = plan.status === "building";
 
@@ -115,6 +146,98 @@ export function PlanReviewPanel({
 
       <ScrollArea className="flex-1">
         <div className="p-4 space-y-4">
+          {brief && (
+            <Card className="p-4 space-y-4" data-testid="product-brief">
+              <div className="flex items-center justify-between gap-3">
+                <div>
+                  <h3 className="font-semibold">Product brief · revision {brief.version}</h3>
+                  <p className="text-sm text-muted-foreground">
+                    Review assumptions and answer only questions that change the product. Acceptance is pending until verified.
+                  </p>
+                </div>
+                {!editing && plan.status !== "building" && (
+                  <Button variant="outline" size="sm" onClick={() => setEditing(true)}>Revise brief</Button>
+                )}
+              </div>
+              {([
+                ["goal", "Goal"], ["targetUsers", "Target users"], ["workflows", "Primary workflows"],
+                ["screens", "Screens"], ["dataNeeds", "Data needs"], ["nonGoals", "Non-goals"],
+                ["assumptions", "Assumptions (confirm or correct)"], ["questions", "Consequential open questions"],
+              ] as const).map(([key, label]) => (
+                <label key={key} className="block text-sm font-medium space-y-1">
+                  <span>{label}</span>
+                  {editing ? (
+                    <textarea
+                      className="w-full min-h-16 rounded-lg border bg-background p-2 text-sm"
+                      aria-label={label}
+                      value={key === "goal" ? brief.goal : brief[key].join("\n")}
+                      onChange={event => updateBrief(key === "goal"
+                        ? { goal: event.target.value }
+                        : { [key]: event.target.value.split("\n").map(s => s.trim()).filter(Boolean) })}
+                    />
+                  ) : <p className="font-normal text-muted-foreground whitespace-pre-wrap">
+                    {key === "goal" ? brief.goal : brief[key].join("\n") || "Not specified"}
+                  </p>}
+                </label>
+              ))}
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                {(["empty", "loading", "error", "success"] as const).map(key => (
+                  <label key={key} className="block text-sm font-medium space-y-1">
+                    <span>{key[0].toUpperCase() + key.slice(1)} state</span>
+                    {editing ? <textarea className="w-full min-h-14 rounded-lg border bg-background p-2 text-sm"
+                      aria-label={`${key} state`} value={brief.states[key]}
+                      onChange={event => updateBrief({ states: { ...brief.states, [key]: event.target.value } })} />
+                    : <p className="font-normal text-muted-foreground">{brief.states[key] || "Not specified"}</p>}
+                  </label>
+                ))}
+              </div>
+              <div className="space-y-2">
+                <h4 className="text-sm font-semibold">Acceptance criteria</h4>
+                {brief.criteria.map((criterion, index) => (
+                  <div key={criterion.id} className="rounded-lg border p-2 text-sm space-y-2">
+                    <p className="text-xs text-muted-foreground">{criterion.id} · {criterion.progress}</p>
+                    {editing ? <>
+                      <textarea aria-label={`Outcome ${criterion.id}`} className="w-full min-h-14 rounded-lg border bg-background p-2"
+                        value={criterion.outcome} onChange={event => updateBrief({ criteria: brief.criteria.map((c, i) =>
+                          i === index ? { ...c, outcome: event.target.value } : c) })} />
+                      <select aria-label={`Verification ${criterion.id}`} className="rounded-lg border bg-background p-2"
+                        value={criterion.verification} onChange={event => updateBrief({ criteria: brief.criteria.map((c, i) =>
+                          i === index ? { ...c, verification: event.target.value as "machine" | "manual" } : c) })}>
+                        <option value="manual">Manual judgment</option><option value="machine">Machine-checkable</option>
+                      </select>
+                      <Button variant="ghost" size="sm" onClick={() => updateBrief({ criteria: brief.criteria.filter((_, i) => i !== index) })}>Remove</Button>
+                    </> : <p>{criterion.outcome} <span className="text-muted-foreground">({criterion.verification})</span></p>}
+                  </div>
+                ))}
+                {editing && <Button variant="outline" size="sm" onClick={() => updateBrief({
+                  criteria: [...brief.criteria, { id: `new-${crypto.randomUUID()}`, outcome: "", verification: "manual", progress: "pending" }],
+                })}>Add criterion</Button>}
+              </div>
+              {plan.buildRun && <p className="text-xs text-muted-foreground">
+                Last build: {plan.buildRun.id} · brief revision {plan.buildRun.briefVersion}
+              </p>}
+              {!!plan.briefHistory?.length && (
+                <details className="text-sm">
+                  <summary className="cursor-pointer">Earlier approved revisions ({plan.briefHistory.length})</summary>
+                  <ul className="mt-2 space-y-2">
+                    {plan.briefHistory.map(entry => (
+                      <li key={entry.brief.version} className="rounded-lg border p-2">
+                        Revision {entry.brief.version} · {entry.brief.goal}
+                        {entry.buildRun && <p className="text-xs text-muted-foreground">
+                          Build {entry.buildRun.id}
+                        </p>}
+                      </li>
+                    ))}
+                  </ul>
+                </details>
+              )}
+              {saveError && <p role="alert" className="text-sm text-destructive">{saveError}</p>}
+              {editing && <div className="flex gap-2">
+                <Button onClick={saveBrief} disabled={saving}>{saving ? "Saving…" : "Save revision"}</Button>
+                <Button variant="outline" onClick={() => { setBrief(plan.brief || null); setEditing(false); setSaveError(""); }}>Cancel</Button>
+              </div>}
+            </Card>
+          )}
           <Card>
             <CardHeader className="pb-3">
               <CardTitle className="text-base flex items-center gap-2">
@@ -280,8 +403,8 @@ export function PlanReviewPanel({
             </Button>
             <Button
               className="flex-1"
-              onClick={onApprove}
-              disabled={isApproving}
+              onClick={() => onApprove(plan)}
+              disabled={isApproving || editing}
               data-testid="button-approve-plan"
             >
               {isApproving ? (
@@ -297,8 +420,8 @@ export function PlanReviewPanel({
         {canBuild && (
           <Button
             className="w-full"
-            onClick={onBuild}
-            disabled={isBuilding}
+            onClick={() => onBuild(plan)}
+            disabled={isBuilding || editing}
             data-testid="button-start-build"
           >
             {isBuilding ? (
@@ -335,9 +458,9 @@ export function PlanReviewPanel({
               <AlertCircle className="w-4 h-4" />
               Build failed
             </div>
-            <Button variant="outline" size="sm" onClick={onBuild} data-testid="button-retry-build">
+            <Button variant="outline" size="sm" onClick={() => plan.brief ? onApprove(plan) : onBuild(plan)} data-testid="button-retry-build">
               <Edit2 className="w-3 h-3 mr-2" />
-              Retry Build
+              {plan.brief ? "Reapprove to retry" : "Retry Build"}
             </Button>
           </div>
         )}

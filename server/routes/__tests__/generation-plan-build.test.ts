@@ -42,6 +42,7 @@ const mockStorage = {
   getProject: vi.fn(),
   updateProject: vi.fn(),
   addMessage: vi.fn(),
+  withProjectTransaction: vi.fn(async (_id: string, work: (store: any) => Promise<unknown>) => work(mockStorage)),
 };
 
 vi.mock("../../storage", () => ({
@@ -226,6 +227,97 @@ describe("Plan-Build Routes", () => {
       expect(res.body.plan.status).toBe("approved");
       expect(res.body.plan.approvedAt).toBeDefined();
     });
+
+    it("rejects stale approval and leaves the draft unchanged", async () => {
+      const { initialProductBrief } = await import("../../services/product-brief.service");
+      const brief = initialProductBrief({ summary: "Build app", steps: [], assumptions: [] });
+      mockStorage.getProject.mockResolvedValue({ id: "proj1", plan: {
+        id: "plan1", status: "draft", brief: { ...brief, version: 3 },
+      } });
+      const res = await request(app).post("/api/projects/proj1/plan/approve")
+        .send({ planId: "plan1", expectedVersion: 2 });
+      expect(res.status).toBe(409);
+      expect(mockStorage.updateProject).not.toHaveBeenCalled();
+    });
+
+    it("approves a complete current brief with immutable revision reference", async () => {
+      const { initialProductBrief, briefDigest } = await import("../../services/product-brief.service");
+      const brief = initialProductBrief({ summary: "Records", steps: [{
+        id: "1", title: "List records", description: "Shows saved rows",
+        type: "component", status: "pending",
+      }], assumptions: [] });
+      Object.assign(brief, {
+        targetUsers: ["Operator"], workflows: ["Save record"], screens: ["Records"],
+        dataNeeds: ["Store records locally"], nonGoals: ["Payments"], questions: [],
+        states: { empty: "Show empty", loading: "Show progress", error: "Show retry", success: "Show saved" },
+      });
+      mockStorage.getProject.mockResolvedValue({ id: "proj1", plan: {
+        id: "plan1", status: "draft", brief,
+      } });
+      const res = await request(app).post("/api/projects/proj1/plan/approve")
+        .send({ planId: "plan1", expectedVersion: 1 });
+      expect(res.status).toBe(200);
+      expect(res.body.plan.approvedBriefVersion).toBe(1);
+      expect(res.body.plan.approvedBriefDigest).toBe(briefDigest(brief));
+    });
+  });
+
+  describe("PUT /:id/plan/brief", () => {
+    it("revises a completed brief while retaining its approved revision and run", async () => {
+      const { initialProductBrief, briefDigest } = await import("../../services/product-brief.service");
+      const brief = initialProductBrief({ summary: "Invoice tool", assumptions: [], steps: [] });
+      const run = { id: "run-1", briefVersion: 1, briefDigest: briefDigest(brief), startedAt: 10 };
+      mockStorage.getProject.mockResolvedValue({ id: "proj1", plan: {
+        id: "plan1", status: "completed", brief, approvedAt: 9,
+        approvedBriefVersion: 1, approvedBriefDigest: run.briefDigest, buildRun: run,
+      } });
+      const { version, ...body } = brief;
+      const res = await request(app).put("/api/projects/proj1/plan/brief")
+        .send({ planId: "plan1", expectedVersion: 1, brief: { ...body, workflows: ["Review invoices"] } });
+      expect(res.status).toBe(200);
+      expect(res.body.plan).toMatchObject({
+        status: "draft", brief: { version: 2 },
+        briefHistory: [{ brief: { version: 1 }, buildRun: run }],
+      });
+      expect(res.body.plan.buildRun).toBeUndefined();
+    });
+
+    it("rejects editing from a stale tab before changing the plan", async () => {
+      const { initialProductBrief } = await import("../../services/product-brief.service");
+      const brief = initialProductBrief({ summary: "Records", steps: [], assumptions: [] });
+      mockStorage.getProject.mockResolvedValue({ id: "proj1", plan: {
+        id: "plan1", status: "draft", brief: { ...brief, version: 2 },
+      } });
+      const { version, ...body } = brief;
+      const res = await request(app).put("/api/projects/proj1/plan/brief")
+        .send({ planId: "plan1", expectedVersion: 1, brief: body });
+      expect(res.status).toBe(409);
+      expect(mockStorage.updateProject).not.toHaveBeenCalled();
+    });
+
+    it("saves an incremented draft and invalidates the old approval", async () => {
+      const { initialProductBrief } = await import("../../services/product-brief.service");
+      const brief = initialProductBrief({ summary: "Records", steps: [], assumptions: [] });
+      mockStorage.getProject.mockResolvedValue({ id: "proj1", plan: {
+        id: "plan1", status: "approved", brief, approvedAt: 123,
+        approvedBriefVersion: 1, approvedBriefDigest: "old",
+      } });
+      const { version, ...body } = brief;
+      const res = await request(app).put("/api/projects/proj1/plan/brief")
+        .send({ planId: "plan1", expectedVersion: 1, brief: {
+          ...body, targetUsers: ["Bookkeeper"], workflows: ["Add an invoice"],
+          criteria: [{ id: "new-row", outcome: "Invoice appears in list", verification: "manual", progress: "passed" }],
+        } });
+      expect(res.status).toBe(200);
+      expect(res.body.plan.brief.version).toBe(2);
+      expect(res.body.plan.status).toBe("draft");
+      expect(res.body.plan.approvedBriefDigest).toBeUndefined();
+      expect(res.body.plan.briefHistory).toHaveLength(1);
+      expect(res.body.plan.briefHistory[0]).toMatchObject({
+        brief: { version: 1 }, digest: "old",
+      });
+      expect(res.body.plan.brief.criteria[0].progress).toBe("pending");
+    });
   });
 
   describe("POST /:id/build", () => {
@@ -263,6 +355,18 @@ describe("Plan-Build Routes", () => {
 
       expect(res.status).toBe(400);
       expect(res.body.error).toBe("Plan must be approved before building.");
+    });
+
+    it("does not start a reliable build from a stale approved brief", async () => {
+      const { initialProductBrief } = await import("../../services/product-brief.service");
+      const brief = initialProductBrief({ summary: "Records", steps: [], assumptions: [] });
+      mockStorage.getProject.mockResolvedValue({ id: "proj1", plan: {
+        id: "plan1", status: "approved", brief, approvedBriefVersion: 1, approvedBriefDigest: "obsolete",
+      } });
+      const res = await request(app).post("/api/projects/proj1/build")
+        .send({ planId: "plan1", briefVersion: 1, briefDigest: "obsolete" });
+      expect(res.status).toBe(409);
+      expect(mockStorage.updateProject).not.toHaveBeenCalled();
     });
   });
 

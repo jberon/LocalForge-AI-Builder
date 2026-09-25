@@ -92,6 +92,21 @@ describe("DesktopContentPanel", () => {
     expect(screen.getByTestId("preview-panel")).toBeInTheDocument();
   });
 
+  it("keeps a completed brief reachable without hiding the working preview by default", () => {
+    mockWorkspace.displayCode = "working code";
+    mockWorkspace.activeProjectId = "proj-1";
+    mockWorkspace.activeProject = {
+      id: "proj-1",
+      plan: { id: "plan-1", status: "completed", brief: { version: 1 } },
+    };
+    render(<DesktopContentPanel />);
+    expect(screen.getByTestId("preview-panel")).toBeInTheDocument();
+    fireEvent.click(screen.getByRole("button", { name: "Review brief" }));
+    expect(screen.getByTestId("plan-review")).toBeInTheDocument();
+    fireEvent.click(screen.getByRole("button", { name: "Preview existing app" }));
+    expect(screen.getByTestId("preview-panel")).toBeInTheDocument();
+  });
+
   it("switches tabs on click", () => {
     render(<DesktopContentPanel />);
     fireEvent.click(screen.getByTestId("button-tab-console"));

@@ -92,6 +92,39 @@ export const planStepSchema = z.object({
   status: z.enum(["pending", "in_progress", "completed", "skipped"]).default("pending"),
 });
 
+// Product brief v1 contract (stored inside the existing projects.plan JSONB).
+// Migration: absence means a legacy plan, still approved/built by its legacy
+// rules. Newly generated plans include a draft revision. Editing increments
+// version; approval records both version and canonical scope digest; buildRun
+// references the exact approved revision. Superseded approvals are copied into
+// briefHistory before a material edit. Project-version snapshots already
+// include plan JSON, so restores retain or remove the brief with the plan.
+// Progress is evidence, not an approval scope change. New criteria receive
+// server-generated IDs; no destructive SQL migration is required.
+export const productBriefSchema = z.object({
+  version: z.number().int().positive(),
+  goal: z.string().max(4000),
+  targetUsers: z.array(z.string().max(500)).max(20),
+  workflows: z.array(z.string().max(1000)).max(30),
+  screens: z.array(z.string().max(500)).max(30),
+  dataNeeds: z.array(z.string().max(1000)).max(30),
+  nonGoals: z.array(z.string().max(1000)).max(30),
+  states: z.object({
+    empty: z.string().max(1000),
+    loading: z.string().max(1000),
+    error: z.string().max(1000),
+    success: z.string().max(1000),
+  }),
+  assumptions: z.array(z.string().max(1000)).max(30),
+  questions: z.array(z.string().max(1000)).max(10),
+  criteria: z.array(z.object({
+    id: z.string().min(1).max(100),
+    outcome: z.string().min(1).max(1000),
+    verification: z.enum(["machine", "manual"]),
+    progress: z.enum(["pending", "passed", "failed", "blocked"]).default("pending"),
+  })).max(50),
+});
+
 export const planSchema = z.object({
   id: z.string(),
   summary: z.string(),
@@ -108,6 +141,26 @@ export const planSchema = z.object({
   status: z.enum(["draft", "approved", "building", "completed", "failed"]).default("draft"),
   createdAt: z.number(),
   approvedAt: z.number().optional(),
+  brief: productBriefSchema.optional(),
+  approvedBriefVersion: z.number().int().positive().optional(),
+  approvedBriefDigest: z.string().optional(),
+  buildRun: z.object({
+    id: z.string(),
+    briefVersion: z.number().int().positive(),
+    briefDigest: z.string(),
+    startedAt: z.number(),
+  }).optional(),
+  briefHistory: z.array(z.object({
+    brief: productBriefSchema,
+    approvedAt: z.number(),
+    digest: z.string(),
+    buildRun: z.object({
+      id: z.string(),
+      briefVersion: z.number().int().positive(),
+      briefDigest: z.string(),
+      startedAt: z.number(),
+    }).optional(),
+  })).optional(),
 });
 
 export const projectSchema = z.object({
@@ -351,6 +404,7 @@ export type ModelConfig = z.infer<typeof modelConfigSchema>;
 export type DualModelSettings = z.infer<typeof dualModelSettingsSchema>;
 export type PlanStep = z.infer<typeof planStepSchema>;
 export type Plan = z.infer<typeof planSchema>;
+export type ProductBrief = z.infer<typeof productBriefSchema>;
 export type DataField = z.infer<typeof dataFieldSchema>;
 export type DataEntity = z.infer<typeof dataEntitySchema>;
 export type DataModel = z.infer<typeof dataModelSchema>;

@@ -1,4 +1,4 @@
-import { render, screen } from "@testing-library/react";
+import { fireEvent, render, screen } from "@testing-library/react";
 import { describe, it, expect, vi } from "vitest";
 import { MobilePreviewView } from "./mobile-preview-view";
 
@@ -57,6 +57,18 @@ describe("MobilePreviewView", () => {
 
   it("shows preview panel when code exists", () => {
     render(<MobilePreviewView {...defaultProps} displayCode="<html></html>" />);
+    expect(screen.getByTestId("preview-panel")).toBeInTheDocument();
+  });
+
+  it("opens a completed brief on demand and returns to the working preview", () => {
+    render(<MobilePreviewView {...defaultProps} displayCode="working code" activeProject={{
+      id: "proj-1",
+      plan: { id: "plan-1", status: "completed", brief: { version: 1 } },
+    }} />);
+    expect(screen.getByTestId("preview-panel")).toBeInTheDocument();
+    fireEvent.click(screen.getByRole("button", { name: "Review brief" }));
+    expect(screen.getByTestId("plan-review")).toBeInTheDocument();
+    fireEvent.click(screen.getByRole("button", { name: "Preview existing app" }));
     expect(screen.getByTestId("preview-panel")).toBeInTheDocument();
   });
 });

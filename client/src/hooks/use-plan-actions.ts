@@ -8,7 +8,7 @@ import { getErrorMessage } from "@/lib/errors";
 import type { Action } from "@/components/action-group-row";
 import type { MobileTab } from "@/components/mobile-tab-bar";
 import type { RequestIntent } from "@/lib/request-classifier";
-import type { LLMSettings, DataModel, DualModelSettings as DualModelSettingsType } from "@shared/schema";
+import type { LLMSettings, DataModel, Plan, DualModelSettings as DualModelSettingsType } from "@shared/schema";
 import type { AgentMode } from "@/components/plan-build-mode-toggle";
 
 export interface UsePlanActionsOptions {
@@ -120,20 +120,20 @@ export function usePlanActions(options: UsePlanActionsOptions) {
 
         for (const line of lines) {
           if (line.startsWith("data: ")) {
+            let data: { type: string; content?: string; error?: string };
             try {
-              const data = JSON.parse(line.slice(6));
-              if (data.type === "chunk") {
-                setStreamingPlan((prev: string) => prev + data.content);
-              } else if (data.type === "plan") {
-                await queryClient.invalidateQueries({ queryKey: ["/api/projects"] });
-                toast({
-                  title: "Plan Created",
-                  description: "Review the plan and approve it to start building.",
-                });
-              } else if (data.type === "error") {
-                throw new Error(data.error);
-              }
-            } catch (parseError) {
+              data = JSON.parse(line.slice(6));
+            } catch { continue; }
+            if (data.type === "chunk") {
+              setStreamingPlan((prev: string) => prev + data.content);
+            } else if (data.type === "plan") {
+              await queryClient.invalidateQueries({ queryKey: ["/api/projects"] });
+              toast({
+                title: "Plan Created",
+                description: "Review the plan and approve it to start building.",
+              });
+            } else if (data.type === "error") {
+              throw new Error(data.error || "Planning failed");
             }
           }
         }
@@ -151,12 +151,13 @@ export function usePlanActions(options: UsePlanActionsOptions) {
     }
   }, [activeProjectId, dualModelSettings.planner, toast, setActiveProjectId, setIsPlanning, setStreamingPlan, setGenerationPhase]);
 
-  const handleApprovePlan = useCallback(async () => {
+  const handleApprovePlan = useCallback(async (plan?: Plan) => {
     if (!activeProjectId) return;
 
     setIsApproving(true);
     try {
-      await apiRequest("POST", `/api/projects/${activeProjectId}/plan/approve`);
+      await apiRequest("POST", `/api/projects/${activeProjectId}/plan/approve`,
+        plan?.brief ? { planId: plan.id, expectedVersion: plan.brief.version } : {});
       await queryClient.invalidateQueries({ queryKey: ["/api/projects"] });
       toast({
         title: "Plan Approved",
@@ -193,7 +194,7 @@ export function usePlanActions(options: UsePlanActionsOptions) {
     }
   }, [activeProjectId, toast, setDetectedIntent]);
 
-  const handleStartBuild = useCallback(async () => {
+  const handleStartBuild = useCallback(async (plan?: Plan) => {
     if (!activeProjectId) return;
 
     setIsBuilding(true);
@@ -206,6 +207,11 @@ export function usePlanActions(options: UsePlanActionsOptions) {
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
           builderSettings: dualModelSettings.builder,
+          ...(plan?.brief ? {
+            planId: plan.id,
+            briefVersion: plan.brief.version,
+            briefDigest: plan.approvedBriefDigest,
+          } : {}),
         }),
       });
 
@@ -230,27 +236,27 @@ export function usePlanActions(options: UsePlanActionsOptions) {
 
         for (const line of lines) {
           if (line.startsWith("data: ")) {
+            let data: { type: string; content?: string; error?: string };
             try {
-              const data = JSON.parse(line.slice(6));
-              if (data.type === "chunk") {
-                accumulatedBuildCode += data.content;
-                setStreamingCode(accumulatedBuildCode);
-              } else if (data.type === "done") {
-                await queryClient.invalidateQueries({ queryKey: ["/api/projects"] });
-                setShowCelebration(true);
-                setPanel('showQuickUndo', true);
-                if (isMobile) {
-                  setPreviewReady(true);
-                  handleMobileTabChange("preview");
-                }
-                toast({
-                  title: "Build Complete!",
-                  description: "Your app has been generated successfully.",
-                });
-              } else if (data.type === "error") {
-                throw new Error(data.error);
+              data = JSON.parse(line.slice(6));
+            } catch { continue; }
+            if (data.type === "chunk") {
+              accumulatedBuildCode += data.content || "";
+              setStreamingCode(accumulatedBuildCode);
+            } else if (data.type === "done") {
+              await queryClient.invalidateQueries({ queryKey: ["/api/projects"] });
+              setShowCelebration(true);
+              setPanel('showQuickUndo', true);
+              if (isMobile) {
+                setPreviewReady(true);
+                handleMobileTabChange("preview");
               }
-            } catch (parseError) {
+              toast({
+                title: "Build Complete!",
+                description: "Your app has been generated successfully.",
+              });
+            } else if (data.type === "error") {
+              throw new Error(data.error || "Build failed");
             }
           }
         }

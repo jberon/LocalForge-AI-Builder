@@ -1,8 +1,9 @@
 import { Router } from "express";
+import { createHash } from "node:crypto";
 import { z } from "zod";
 import { storage } from "../../storage";
 import { LLM_DEFAULTS, getActiveLLMClient } from "../../llm-client";
-import { llmSettingsSchema, dataModelSchema } from "@shared/schema";
+import { llmSettingsSchema, dataModelSchema, productBriefSchema, type Plan } from "@shared/schema";
 import { generateFullStackProject } from "../../code-generator";
 import { validateGeneratedCode } from "../../generators/validator";
 import { asyncHandler } from "../../lib/async-handler";
@@ -25,12 +26,17 @@ import { logger } from "../../lib/logger";
 import { getErrorMessage } from "../../lib/errors";
 import { createSSEConnection } from "../../lib/sse";
 import { LLM } from "../../lib/constants";
+import { briefDigest, hasCurrentBriefApproval, initialProductBrief, validateBriefForApproval } from "../../services/product-brief.service";
 
 const generateRequestSchema = z.object({
   projectName: z.string().min(1),
   dataModel: dataModelSchema,
   prompt: z.string().optional(),
 });
+
+function workingCodeDigest(code: string | undefined, files: unknown): string {
+  return createHash("sha256").update(JSON.stringify([code ?? null, files ?? null])).digest("hex");
+}
 
 export function registerPlanBuildRoutes(router: Router): void {
   router.post("/:id/generate-fullstack", generateRateLimit, asyncHandler(async (req, res) => {
@@ -78,6 +84,7 @@ export function registerPlanBuildRoutes(router: Router): void {
       if (!project) {
         return res.status(404).json({ error: "Project not found" });
       }
+      const startingPlanId = project.plan?.id;
 
       const rawSettings = baseSettings || plannerSettings;
       const parsedSettings = llmSettingsSchema.safeParse(rawSettings);
@@ -120,6 +127,7 @@ export function registerPlanBuildRoutes(router: Router): void {
         } catch (enhanceErr: unknown) {
           logger.error("[intelligence] Plan enhancement failed", { message: getErrorMessage(enhanceErr) });
         }
+        planSystemPrompt += `\n\nAlso include a "productBrief" JSON object with arrays targetUsers, workflows, screens, dataNeeds, nonGoals and acceptanceOutcomes, and a states object with empty, loading, error, success strings. Only state user-confirmed facts if explicit in the request. Phrase inferred workflows, screens, data and UI states as proposals to confirm; do not invent integrations, permissions or persistence requirements. Omit uncertain fields rather than presenting guesses as facts. Keep outcomes user-observable.`;
 
         const stream = await openai.chat.completions.create({
           model: isCloud ? (plannerConfig.model || "gpt-4o-mini") : (plannerConfig.model || "local-model"),
@@ -162,7 +170,7 @@ export function registerPlanBuildRoutes(router: Router): void {
           };
         }
 
-        const fullPlan = {
+         const fullPlan: Plan = {
           id: crypto.randomUUID(),
           summary: plan.summary || prompt,
           assumptions: plan.assumptions || [],
@@ -179,9 +187,32 @@ export function registerPlanBuildRoutes(router: Router): void {
           risks: plan.risks || [],
           status: "draft" as const,
           createdAt: Date.now(),
+           brief: initialProductBrief({
+             summary: plan.summary || prompt,
+             steps: (plan.steps || []).map((s: any, i: number) => ({
+               id: s.id || String(i + 1),
+               title: s.title || `Step ${i + 1}`,
+               description: s.description || "",
+               type: s.type || "component",
+               status: "pending",
+             })),
+             assumptions: plan.assumptions || [],
+             filePlan: plan.filePlan,
+             dataModel: plan.dataModel,
+           }, prompt, plan.productBrief),
         };
 
-        await storage.updateProject(id, { plan: fullPlan });
+         const saved = await storage.withProjectTransaction(id, async store => {
+           const latest = await store.getProject(id);
+           if (!latest || latest.plan?.id !== startingPlanId) return false;
+           await store.updateProject(id, { plan: fullPlan, lastPrompt: prompt });
+           return true;
+         });
+         if (!saved) {
+           sse.sendData({ type: "error", error: "Plan changed while drafting. Reload before trying again." });
+           sse.close();
+           return;
+         }
 
         sse.sendData({ type: "plan", plan: fullPlan });
         sse.sendData({ type: "done" });
@@ -197,26 +228,77 @@ export function registerPlanBuildRoutes(router: Router): void {
     }
   }));
 
+  router.put("/:id/plan/brief", asyncHandler(async (req, res) => {
+    const { id } = req.params as { id: string };
+    const input = z.object({
+      planId: z.string(),
+      expectedVersion: z.number().int().positive(),
+      brief: productBriefSchema.omit({ version: true }),
+    }).safeParse(req.body);
+    if (!input.success) return res.status(400).json({ error: "Invalid brief", details: input.error.errors });
+    const result = await storage.withProjectTransaction(id, async store => {
+      const project = await store.getProject(id);
+      if (!project) return { status: 404, error: "Project not found" };
+      const plan = project.plan;
+      if (!plan || plan.id !== input.data.planId || !plan.brief || plan.brief.version !== input.data.expectedVersion) {
+        return { status: 409, error: "Brief changed. Reload before saving." };
+      }
+      if (plan.status === "building") return { status: 409, error: "Cannot edit while building" };
+      // IDs are server-owned: edits preserve existing IDs and new rows receive
+      // new unique IDs, never recycled after a deletion.
+      const known = new Map(plan.brief.criteria.map(c => [c.id, c]));
+      const ids = new Set<string>();
+      const criteria = input.data.brief.criteria.map(c => {
+        const id = known.has(c.id) && !ids.has(c.id) ? c.id : crypto.randomUUID();
+        ids.add(id);
+        return { ...c, id, progress: "pending" as const };
+      });
+      const brief = { ...input.data.brief, criteria, version: plan.brief.version + 1 };
+      if (briefDigest(brief) === briefDigest(plan.brief)) return { status: 200, plan };
+      if ((plan.briefHistory?.length || 0) >= 100) {
+        return { status: 409, error: "Brief history limit reached. Export this project before starting another revision." };
+      }
+      const updated: Plan = {
+        ...plan, brief, status: "draft", approvedAt: undefined,
+        approvedBriefVersion: undefined, approvedBriefDigest: undefined, buildRun: undefined,
+        briefHistory: plan.approvedAt && plan.approvedBriefDigest
+          ? [...(plan.briefHistory || []), {
+            brief: plan.brief, approvedAt: plan.approvedAt,
+            digest: plan.approvedBriefDigest, buildRun: plan.buildRun,
+          }] : plan.briefHistory,
+      };
+      await store.updateProject(id, { plan: updated });
+      return { status: 200, plan: updated };
+    });
+    if ("error" in result) return res.status(result.status).json({ error: result.error });
+    res.json({ plan: result.plan });
+  }));
+
   router.post("/:id/plan/approve", asyncHandler(async (req, res) => {
     const { id } = req.params as { id: string };
-    const project = await storage.getProject(id);
-    
-    if (!project) {
-      return res.status(404).json({ error: "Project not found" });
-    }
-
-    if (!project.plan) {
-      return res.status(400).json({ error: "No plan to approve" });
-    }
-
-    const approvedPlan = {
-      ...project.plan,
-      status: "approved" as const,
-      approvedAt: Date.now(),
-    };
-
-    await storage.updateProject(id, { plan: approvedPlan });
-    res.json({ success: true, plan: approvedPlan });
+    const result = await storage.withProjectTransaction(id, async store => {
+      const project = await store.getProject(id);
+      if (!project) return { status: 404, error: "Project not found" };
+      if (!project.plan) return { status: 400, error: "No plan to approve" };
+      const plan = project.plan;
+      if (plan.brief && (req.body?.planId !== plan.id || req.body?.expectedVersion !== plan.brief.version)) {
+        return { status: 409, error: "Brief changed. Reload before approving." };
+      }
+      if (plan.brief) {
+        const error = validateBriefForApproval(plan.brief);
+        if (error) return { status: 400, error };
+      }
+      if (plan.status !== "draft" && plan.status !== "failed") return { status: 409, error: "Only a draft or failed plan can be approved" };
+      const approvedPlan: Plan = {
+        ...plan, status: "approved", approvedAt: Date.now(),
+        approvedBriefVersion: plan.brief?.version,
+        approvedBriefDigest: plan.brief ? briefDigest(plan.brief) : undefined,
+      };
+      await store.updateProject(id, { plan: approvedPlan });
+      return { status: 200, plan: approvedPlan };
+    });
+    if ("error" in result) return res.status(result.status).json({ error: result.error });
+    res.json({ success: true, plan: result.plan });
   }));
 
   router.post("/:id/build", asyncHandler(async (req, res) => {
@@ -236,6 +318,14 @@ export function registerPlanBuildRoutes(router: Router): void {
       if (project.plan.status !== "approved") {
         return res.status(400).json({ error: "Plan must be approved before building." });
       }
+      const reliable = !!project.plan.brief;
+      const startingCodeDigest = workingCodeDigest(project.generatedCode, project.generatedFiles);
+      if (reliable && (req.body?.planId !== project.plan.id ||
+          req.body?.briefVersion !== project.plan.brief?.version ||
+          !hasCurrentBriefApproval(project.plan) ||
+          req.body?.briefDigest !== project.plan.approvedBriefDigest)) {
+        return res.status(409).json({ error: "Approved brief changed. Reload before building." });
+      }
 
       const settings = builderSettings || {
         endpoint: LLM.DEFAULT_ENDPOINT,
@@ -249,9 +339,26 @@ export function registerPlanBuildRoutes(router: Router): void {
         temperature: settings.temperature,
       });
 
-      await storage.updateProject(id, { 
-        plan: { ...project.plan, status: "building" as const }
+      const runId = crypto.randomUUID();
+      const started = await storage.withProjectTransaction(id, async store => {
+        const latest = await store.getProject(id);
+        if (!latest?.plan || latest.plan.id !== project.plan!.id || latest.plan.status !== "approved" ||
+            workingCodeDigest(latest.generatedCode, latest.generatedFiles) !== startingCodeDigest ||
+            (reliable && (!hasCurrentBriefApproval(latest.plan) ||
+              latest.plan.brief?.version !== req.body?.briefVersion ||
+              latest.plan.approvedBriefDigest !== req.body?.briefDigest))) return false;
+        await store.updateProject(id, {
+          plan: {
+            ...latest.plan, status: "building",
+            buildRun: reliable ? {
+              id: runId, briefVersion: latest.plan.brief!.version,
+              briefDigest: latest.plan.approvedBriefDigest!, startedAt: Date.now(),
+            } : undefined,
+          },
+        });
+        return true;
       });
+      if (!started) return res.status(409).json({ error: "Plan changed before build started. Reload and try again." });
 
       const sse = createSSEConnection(req, res, "build");
       const abortController = new AbortController();
@@ -264,6 +371,10 @@ export function registerPlanBuildRoutes(router: Router): void {
 
 PLAN:
 ${JSON.stringify(project.plan, null, 2)}
+
+${reliable ? `APPROVED PRODUCT BRIEF (version ${project.plan.brief!.version}):
+${JSON.stringify(project.plan.brief, null, 2)}
+Only implement approved scope; acceptance progress is pending until verified.` : ""}
 
 ORIGINAL REQUEST: ${project.lastPrompt || project.plan.summary}
 
@@ -306,6 +417,16 @@ Generate complete, working code that implements this plan. Follow the file struc
             sse.sendData({ type: "chunk", content });
           }
         }
+        if (abortController.signal.aborted || !sse.isConnected()) {
+          await storage.withProjectTransaction(id, async store => {
+            const latest = await store.getProject(id);
+            if (latest?.plan?.id === project.plan!.id && latest.plan.status === "building" &&
+                (!reliable || latest.plan.buildRun?.id === runId)) {
+              await store.updateProject(id, { plan: { ...latest.plan, status: "failed" } });
+            }
+          });
+          return;
+        }
         
         const generatedCode = codeChunks.join("");
 
@@ -321,11 +442,32 @@ Generate complete, working code that implements this plan. Follow the file struc
 
         const validation = validateGeneratedCode([{ path: "App.jsx", content: cleanedCode }]);
 
-        await storage.updateProject(id, {
-          generatedCode: cleanedCode,
-          validation,
-          plan: { ...project.plan, status: "completed" as const },
+        const promoted = await storage.withProjectTransaction(id, async store => {
+          const latest = await store.getProject(id);
+          if (abortController.signal.aborted || !sse.isConnected() ||
+              !latest?.plan || latest.plan.id !== project.plan!.id ||
+              latest.plan.status !== "building" ||
+              workingCodeDigest(latest.generatedCode, latest.generatedFiles) !== startingCodeDigest ||
+              (reliable && (latest.plan.buildRun?.id !== runId || !hasCurrentBriefApproval(latest.plan)))) return false;
+          await store.updateProject(id, {
+            generatedCode: cleanedCode,
+            validation,
+            plan: { ...latest.plan, status: "completed" },
+          });
+          return true;
         });
+        if (!promoted) {
+          await storage.withProjectTransaction(id, async store => {
+            const latest = await store.getProject(id);
+            if (latest?.plan?.id === project.plan!.id && latest.plan.status === "building" &&
+                (!reliable || latest.plan.buildRun?.id === runId)) {
+              await store.updateProject(id, { plan: { ...latest.plan, status: "failed" } });
+            }
+          });
+          sse.sendData({ type: "error", error: "Build is stale; working project was not overwritten." });
+          sse.close();
+          return;
+        }
 
         let buildMessage = "Build completed! Your app is ready in the preview.";
         if (limitations.length > 0) {
@@ -363,8 +505,12 @@ Generate complete, working code that implements this plan. Follow the file struc
         sse.close();
 
       } catch (error: unknown) {
-        await storage.updateProject(id, { 
-          plan: { ...project.plan, status: "failed" as const }
+        await storage.withProjectTransaction(id, async store => {
+          const latest = await store.getProject(id);
+          if (latest?.plan?.status === "building" && latest.plan.id === project.plan!.id &&
+              (!reliable || latest.plan.buildRun?.id === runId)) {
+            await store.updateProject(id, { plan: { ...latest.plan, status: "failed" } });
+          }
         });
         sse.sendData({ type: "error", error: getErrorMessage(error) });
         sse.close();

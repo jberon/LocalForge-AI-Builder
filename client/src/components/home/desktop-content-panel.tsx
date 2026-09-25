@@ -1,4 +1,4 @@
-import { memo } from "react";
+import { memo, useEffect, useState } from "react";
 import { PreviewPanel } from "@/components/preview-panel";
 import { GenerationWizard } from "@/components/generation-wizard";
 import { PlanReviewPanel } from "@/components/plan-review-panel";
@@ -6,6 +6,7 @@ import { DreamTeamFullPanel } from "@/components/dream-team-full-panel";
 import { LivePreviewIndicator } from "@/components/live-preview-indicator";
 import { TargetedPatchPreview } from "@/components/chat/targeted-patch-preview";
 import { Terminal, Loader2, Users } from "lucide-react";
+import { Button } from "@/components/ui/button";
 import { queryClient } from "@/lib/queryClient";
 import { useWorkspace } from "@/contexts/workspace-context";
 
@@ -13,6 +14,7 @@ const MemoizedPreviewPanel = memo(PreviewPanel);
 
 export function DesktopContentPanel() {
   const w = useWorkspace();
+  const [showPreviousPreview, setShowPreviousPreview] = useState(false);
   const {
     centerTab,
     setCenterTab,
@@ -47,14 +49,25 @@ export function DesktopContentPanel() {
     targetedPatch,
     setTargetedPatch,
   } = w;
+  useEffect(() => setShowPreviousPreview(false), [activeProjectId, activeProject?.plan?.id, activeProject?.plan?.brief?.version]);
 
   const isEmpty = !displayCode && !isGenerating && !isPlanning && (!activeProject?.messages || activeProject.messages.length === 0) && !activeProject?.plan && (!activeProject?.generatedFiles || activeProject.generatedFiles.length === 0);
-  const showPlanReview = activeProject?.plan && !displayCode && !isBuilding;
+  const showPlanReview = activeProject?.plan && !isBuilding &&
+    (!displayCode || (activeProject.plan.brief &&
+      (activeProject.plan.status === "completed"
+        ? showPreviousPreview
+        : !showPreviousPreview && ["draft", "approved", "failed"].includes(activeProject.plan.status))));
   const showLoading = !displayCode && isGenerating;
 
   return (
     <div className="flex flex-col h-full">
       <div className="flex min-w-0 items-center gap-1.5 px-3 h-11 min-h-[44px] overflow-x-auto border-b border-border/40 bg-muted/20 backdrop-blur-sm shrink-0" aria-label="Workspace views">
+        {!!displayCode && !!activeProject?.plan?.brief &&
+          ["draft", "approved", "failed", "completed"].includes(activeProject.plan.status) && (
+          <Button variant="outline" size="sm" onClick={() => setShowPreviousPreview(value => !value)}>
+            {(activeProject.plan.status === "completed") === showPreviousPreview ? "Preview existing app" : "Review brief"}
+          </Button>
+        )}
         <button
           onClick={() => setCenterTab("preview")}
           className={`flex items-center gap-1.5 px-3 py-1 text-xs font-medium rounded-md transition-colors ${
@@ -116,6 +129,7 @@ export function DesktopContentPanel() {
           <div className="h-full max-w-3xl mx-auto">
             <PlanReviewPanel
               plan={activeProject!.plan!}
+              projectId={activeProjectId}
               onApprove={handleApprovePlan}
               onReject={handleRejectPlan}
               onBuild={handleStartBuild}

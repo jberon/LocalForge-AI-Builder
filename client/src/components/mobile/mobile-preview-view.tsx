@@ -1,9 +1,10 @@
-import { memo } from "react";
+import { memo, useEffect, useState } from "react";
 import { PreviewPanel } from "@/components/preview-panel";
 import { PlanReviewPanel } from "@/components/plan-review-panel";
 import { queryClient } from "@/lib/queryClient";
 import { Loader2, Eye } from "lucide-react";
-import type { Project, LLMSettings, DataModel } from "@shared/schema";
+import { Button } from "@/components/ui/button";
+import type { Project, LLMSettings, DataModel, Plan } from "@shared/schema";
 
 const MemoizedPreviewPanel = memo(PreviewPanel);
 
@@ -20,9 +21,9 @@ export interface MobilePreviewViewProps {
   setStreamingCode: (code: string) => void;
   settings: LLMSettings;
   handleSendMessage: (content: string, dataModel?: DataModel) => void;
-  handleApprovePlan: () => void;
+  handleApprovePlan: (plan?: Plan) => void;
   handleRejectPlan: () => void;
-  handleStartBuild: () => void;
+  handleStartBuild: (plan?: Plan) => void;
   handleDownload: () => void;
 }
 
@@ -44,18 +45,32 @@ export function MobilePreviewView({
   handleStartBuild,
   handleDownload,
 }: MobilePreviewViewProps) {
+  const [showPreviousPreview, setShowPreviousPreview] = useState(false);
+  useEffect(() => setShowPreviousPreview(false), [activeProjectId, activeProject?.plan?.id, activeProject?.plan?.brief?.version]);
   return (
     <div className="flex flex-col h-full" data-testid="mobile-preview-view">
+      {!!displayCode && !!activeProject?.plan?.brief &&
+        ["draft", "approved", "failed", "completed"].includes(activeProject.plan.status) && (
+        <Button variant="outline" size="sm" className="m-2 shrink-0"
+          onClick={() => setShowPreviousPreview(value => !value)}>
+          {(activeProject.plan.status === "completed") === showPreviousPreview ? "Preview existing app" : "Review brief"}
+        </Button>
+      )}
       {!displayCode && !isGenerating && !isPlanning && (!activeProject?.messages || activeProject.messages.length === 0) && !activeProject?.plan && (!activeProject?.generatedFiles || activeProject.generatedFiles.length === 0) ? (
         <div className="h-full flex flex-col items-center justify-center p-6 text-center">
           <Eye className="h-10 w-10 text-muted-foreground/40 mb-3" />
           <p className="text-sm text-muted-foreground">No preview yet</p>
           <p className="text-xs text-muted-foreground/70 mt-1">Start a conversation in Chat to generate your app</p>
         </div>
-      ) : activeProject?.plan && !displayCode && !isBuilding ? (
+      ) : activeProject?.plan && !isBuilding &&
+        (!displayCode || (activeProject.plan.brief &&
+          (activeProject.plan.status === "completed"
+            ? showPreviousPreview
+            : !showPreviousPreview && ["draft", "approved", "failed"].includes(activeProject.plan.status)))) ? (
         <div className="h-full max-w-lg mx-auto p-4 overflow-y-auto">
           <PlanReviewPanel
             plan={activeProject.plan}
+            projectId={activeProjectId}
             onApprove={handleApprovePlan}
             onReject={handleRejectPlan}
             onBuild={handleStartBuild}
