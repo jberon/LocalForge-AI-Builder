@@ -322,8 +322,11 @@ export function SnapshotTimeline({ projectId, onRestore }: SnapshotTimelineProps
           <DialogHeader>
             <DialogTitle>Restore Snapshot?</DialogTitle>
             <DialogDescription>
-              This will restore your project to snapshot #{restoreConfirm?.snapshotNumber} ({restoreConfirm?.label}).
-              A new "Restored" snapshot will be created so you can undo this action.
+              This will restore snapshot #{restoreConfirm?.snapshotNumber} ({restoreConfirm?.label}).{" "}
+              {restoreConfirm?.fileDiff.checkpoint
+                ? "Files, generated code, messages, plan, and data model will be replaced with the saved checkpoint."
+                : "This older snapshot restores file contents and generated code only. Your current messages, plan, and data model will be kept."}{" "}
+              Your current state will be saved before restoring so you can undo this action.
             </DialogDescription>
           </DialogHeader>
           <DialogFooter>

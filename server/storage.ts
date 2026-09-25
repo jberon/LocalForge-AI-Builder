@@ -4,6 +4,7 @@ import { projects, projectVersions, promptTemplates, designPresets, componentEnt
 import type { Project, Message, InsertProject, DataModel, GeneratedFile, ValidationResult, ProjectVersion, Plan, PromptTemplate, DesignPreset, ComponentEntry, ShareToken, ImportJob, CodeReview, ReviewFinding, BusinessHub, InsertBusinessHub, HubActivity, InsertHubActivity, HubDeliverable, InsertHubDeliverable, HubGoal, InsertHubGoal, KnowledgeBase, InsertKnowledgeBase, KBResearchEntry, InsertKBResearchEntry, AutofixHistoryEntry, InsertAutofixHistoryEntry, ProjectTask, InsertProjectTask, ProjectSnapshot, FileDiff, SnapshotTrigger, SecurityFinding, InsertSecurityFinding, ProjectTemplate, InsertProjectTemplate } from "@shared/schema";
 import { eq, desc, sql, and, isNull, gt, lt } from "drizzle-orm";
 import { randomUUID, randomBytes } from "crypto";
+import { AsyncLocalStorage } from "node:async_hooks";
 
 export type ProjectSummary = Pick<Project, "id" | "name" | "description" | "createdAt" | "updatedAt"> & {
   messageCount: number;
@@ -12,6 +13,7 @@ export type ProjectSummary = Pick<Project, "id" | "name" | "description" | "crea
 };
 
 export interface IStorage {
+  withProjectTransaction<T>(projectId: string, work: (store: IStorage) => Promise<T>): Promise<T>;
   getProjects(): Promise<Project[]>;
   getProjectSummaries(): Promise<ProjectSummary[]>;
   getProject(id: string): Promise<Project | undefined>;
@@ -127,11 +129,39 @@ function dbToProject(row: typeof projects.$inferSelect): Project {
 }
 
 export class MemoryStorage implements IStorage {
+  private transactionContext = new AsyncLocalStorage<string>();
+  private projectLocks = new Map<string, Promise<void>>();
+
+  async withProjectTransaction<T>(projectId: string, work: (store: IStorage) => Promise<T>): Promise<T> {
+    if (this.transactionContext.getStore() === projectId) return work(this);
+    const previous = this.projectLocks.get(projectId) ?? Promise.resolve();
+    let release!: () => void;
+    const lock = new Promise<void>(resolve => { release = resolve; });
+    this.projectLocks.set(projectId, lock);
+    await previous;
+    const project = structuredClone(this.projects.get(projectId));
+    const snapshots = structuredClone([...this.memSnapshots.values()].filter(s => s.projectId === projectId));
+    const versions = structuredClone([...this.versions.values()].filter(v => v.projectId === projectId));
+    try {
+      return await this.transactionContext.run(projectId, () => work(this));
+    } catch (error) {
+      if (project) this.projects.set(projectId, project);
+      else this.projects.delete(projectId);
+      for (const [id, s] of this.memSnapshots) if (s.projectId === projectId) this.memSnapshots.delete(id);
+      for (const s of snapshots) this.memSnapshots.set(s.id, s);
+      for (const [id, v] of this.versions) if (v.projectId === projectId) this.versions.delete(id);
+      for (const v of versions) this.versions.set(v.id, v);
+      throw error;
+    } finally {
+      release();
+      if (this.projectLocks.get(projectId) === lock) this.projectLocks.delete(projectId);
+    }
+  }
   private projects: Map<string, Project> = new Map();
   private versions: Map<string, ProjectVersion> = new Map();
 
   async getProjects(): Promise<Project[]> {
-    return Array.from(this.projects.values()).sort((a, b) => b.updatedAt - a.updatedAt);
+    return structuredClone(Array.from(this.projects.values()).sort((a, b) => b.updatedAt - a.updatedAt));
   }
 
   async getProjectSummaries(): Promise<ProjectSummary[]> {
@@ -150,7 +180,7 @@ export class MemoryStorage implements IStorage {
   }
 
   async getProject(id: string): Promise<Project | undefined> {
-    return this.projects.get(id);
+    return structuredClone(this.projects.get(id));
   }
 
   async createProject(insertProject: InsertProject): Promise<Project> {
@@ -167,42 +197,46 @@ export class MemoryStorage implements IStorage {
       createdAt: now,
       updatedAt: now,
     };
-    this.projects.set(id, project);
-    return project;
+    this.projects.set(id, structuredClone(project));
+    return structuredClone(project);
   }
 
   async updateProject(id: string, updates: Partial<Project>): Promise<Project | undefined> {
+    if (this.transactionContext.getStore() !== id) return this.withProjectTransaction(id, s => s.updateProject(id, updates));
     const existing = this.projects.get(id);
     if (!existing) return undefined;
-    const updated = { ...existing, ...updates, updatedAt: Date.now() };
+    const updated = { ...existing, ...structuredClone(updates), updatedAt: Date.now() };
     this.projects.set(id, updated);
-    return updated;
+    return structuredClone(updated);
   }
 
   async deleteProject(id: string): Promise<boolean> {
+    if (this.transactionContext.getStore() !== id) return this.withProjectTransaction(id, s => s.deleteProject(id));
     return this.projects.delete(id);
   }
 
   async addMessage(projectId: string, message: Omit<Message, "id" | "timestamp">): Promise<Message | undefined> {
+    if (this.transactionContext.getStore() !== projectId) return this.withProjectTransaction(projectId, s => s.addMessage(projectId, message));
     const project = this.projects.get(projectId);
     if (!project) return undefined;
-    const newMessage: Message = { ...message, id: randomUUID(), timestamp: Date.now() };
+    const newMessage: Message = { ...structuredClone(message), id: randomUUID(), timestamp: Date.now() };
     project.messages = [...project.messages, newMessage];
     project.updatedAt = Date.now();
-    return newMessage;
+    return structuredClone(newMessage);
   }
 
   async getProjectVersions(projectId: string): Promise<ProjectVersion[]> {
-    return Array.from(this.versions.values())
+    return structuredClone(Array.from(this.versions.values())
       .filter(v => v.projectId === projectId)
-      .sort((a, b) => b.version - a.version);
+      .sort((a, b) => b.version - a.version));
   }
 
   async createVersion(projectId: string, name: string, description?: string, isAutoSave = false): Promise<ProjectVersion | undefined> {
+    if (this.transactionContext.getStore() !== projectId) return this.withProjectTransaction(projectId, s => s.createVersion(projectId, name, description, isAutoSave));
     const project = this.projects.get(projectId);
     if (!project) return undefined;
     const versions = await this.getProjectVersions(projectId);
-    const nextVersion = versions.length > 0 ? Math.max(...versions.map(v => v.version)) + 1 : 1;
+    const nextVersion = versions.reduce((max, v) => Math.max(max, v.version), 0) + 1;
     const version: ProjectVersion = {
       id: randomUUID(),
       projectId,
@@ -220,10 +254,11 @@ export class MemoryStorage implements IStorage {
       isAutoSave,
     };
     this.versions.set(version.id, version);
-    return version;
+    return structuredClone(version);
   }
 
   async restoreVersion(projectId: string, versionId: string): Promise<Project | undefined> {
+    if (this.transactionContext.getStore() !== projectId) return this.withProjectTransaction(projectId, s => s.restoreVersion(projectId, versionId));
     const version = this.versions.get(versionId);
     if (!version || version.projectId !== projectId) return undefined;
     const project = this.projects.get(projectId);
@@ -238,10 +273,11 @@ export class MemoryStorage implements IStorage {
       updatedAt: Date.now(),
     };
     this.projects.set(projectId, restored);
-    return restored;
+    return structuredClone(restored);
   }
 
   async deleteVersion(projectId: string, versionId: string): Promise<boolean> {
+    if (this.transactionContext.getStore() !== projectId) return this.withProjectTransaction(projectId, s => s.deleteVersion(projectId, versionId));
     if (this.versions.get(versionId)?.projectId !== projectId) return false;
     return this.versions.delete(versionId);
   }
@@ -613,37 +649,43 @@ export class MemoryStorage implements IStorage {
   private memSnapshots = new Map<string, ProjectSnapshot>();
 
   async getProjectSnapshots(projectId: string, limit = 50, offset = 0): Promise<ProjectSnapshot[]> {
-    return Array.from(this.memSnapshots.values())
+    return structuredClone(Array.from(this.memSnapshots.values())
       .filter(s => s.projectId === projectId)
       .sort((a, b) => b.snapshotNumber - a.snapshotNumber)
-      .slice(offset, offset + limit);
+      .slice(offset, offset + limit));
   }
 
   async getProjectSnapshot(id: string): Promise<ProjectSnapshot | undefined> {
-    return this.memSnapshots.get(id);
+    return structuredClone(this.memSnapshots.get(id));
   }
 
   async createProjectSnapshot(data: { projectId: string; label: string; trigger: SnapshotTrigger; fileDiff: FileDiff }): Promise<ProjectSnapshot> {
+    if (this.transactionContext.getStore() !== data.projectId) return this.withProjectTransaction(data.projectId, s => s.createProjectSnapshot(data));
     const existing = Array.from(this.memSnapshots.values()).filter(s => s.projectId === data.projectId);
-    const nextNumber = existing.length > 0 ? Math.max(...existing.map(s => s.snapshotNumber)) + 1 : 1;
+    if (!this.projects.has(data.projectId)) throw new Error("Project not found");
+    const nextNumber = existing.reduce((max, s) => Math.max(max, s.snapshotNumber), 0) + 1;
     const snapshot: ProjectSnapshot = {
       id: randomUUID(),
       projectId: data.projectId,
       snapshotNumber: nextNumber,
       label: data.label,
       trigger: data.trigger,
-      fileDiff: data.fileDiff,
+      fileDiff: structuredClone(data.fileDiff),
       createdAt: Date.now(),
     };
     this.memSnapshots.set(snapshot.id, snapshot);
-    return snapshot;
+    return structuredClone(snapshot);
   }
 
   async deleteProjectSnapshot(id: string): Promise<boolean> {
+    const snapshot = this.memSnapshots.get(id);
+    if (!snapshot) return false;
+    if (this.transactionContext.getStore() !== snapshot.projectId) return this.withProjectTransaction(snapshot.projectId, s => s.deleteProjectSnapshot(id));
     return this.memSnapshots.delete(id);
   }
 
   async deleteProjectSnapshotsBefore(projectId: string, cutoffTimestamp: number): Promise<number> {
+    if (this.transactionContext.getStore() !== projectId) return this.withProjectTransaction(projectId, s => s.deleteProjectSnapshotsBefore(projectId, cutoffTimestamp));
     let count = 0;
     for (const [id, s] of this.memSnapshots) {
       if (s.projectId === projectId && s.createdAt < cutoffTimestamp) {
@@ -775,7 +817,18 @@ export class MemoryStorage implements IStorage {
 }
 
 export class DatabaseStorage implements IStorage {
+  constructor(private connection = db, private lockedProjectId?: string) {}
+
+  async withProjectTransaction<T>(projectId: string, work: (store: IStorage) => Promise<T>): Promise<T> {
+    if (this.lockedProjectId === projectId) return work(this);
+    return this.connection!.transaction(async tx => {
+      // All project writes contend on this row, including ordinary UPDATE/DELETE.
+      await tx.select({ id: projects.id }).from(projects).where(eq(projects.id, projectId)).for("update");
+      return work(new DatabaseStorage(tx as unknown as NonNullable<typeof db>, projectId));
+    });
+  }
   async getProjects(): Promise<Project[]> {
+    const db = this.connection;
     const rows = await db!.select().from(projects).orderBy(projects.updatedAt);
     return rows.map(dbToProject).reverse();
   }
@@ -805,11 +858,13 @@ export class DatabaseStorage implements IStorage {
   }
 
   async getProject(id: string): Promise<Project | undefined> {
+    const db = this.connection;
     const [row] = await db!.select().from(projects).where(eq(projects.id, id));
     return row ? dbToProject(row) : undefined;
   }
 
   async createProject(insertProject: InsertProject): Promise<Project> {
+    const db = this.connection;
     const id = randomUUID();
     const now = Date.now();
     
@@ -829,6 +884,8 @@ export class DatabaseStorage implements IStorage {
   }
 
   async updateProject(id: string, updates: Partial<Project>): Promise<Project | undefined> {
+    if (this.lockedProjectId !== id) return this.withProjectTransaction(id, s => s.updateProject(id, updates));
+    const db = this.connection;
     const existing = await this.getProject(id);
     if (!existing) return undefined;
     
@@ -844,6 +901,10 @@ export class DatabaseStorage implements IStorage {
     if (updates.dataModel !== undefined) updateData.dataModel = updates.dataModel;
     if (updates.lastPrompt !== undefined) updateData.lastPrompt = updates.lastPrompt;
     if (updates.validation !== undefined) updateData.validation = updates.validation;
+    if ("generatedCode" in updates) updateData.generatedCode = updates.generatedCode ?? null;
+    if ("generatedFiles" in updates) updateData.generatedFiles = updates.generatedFiles ?? null;
+    if ("dataModel" in updates) updateData.dataModel = updates.dataModel ?? null;
+    if ("plan" in updates) updateData.plan = updates.plan ?? null;
     
     const [row] = await db!.update(projects)
       .set(updateData)
@@ -854,11 +915,14 @@ export class DatabaseStorage implements IStorage {
   }
 
   async deleteProject(id: string): Promise<boolean> {
+    const db = this.connection;
     const result = await db!.delete(projects).where(eq(projects.id, id)).returning();
     return result.length > 0;
   }
 
   async addMessage(projectId: string, message: Omit<Message, "id" | "timestamp">): Promise<Message | undefined> {
+    if (this.lockedProjectId !== projectId) return this.withProjectTransaction(projectId, s => s.addMessage(projectId, message));
+    const db = this.connection;
     const project = await this.getProject(projectId);
     if (!project) return undefined;
     
@@ -881,6 +945,7 @@ export class DatabaseStorage implements IStorage {
   }
 
   async getProjectVersions(projectId: string): Promise<ProjectVersion[]> {
+    const db = this.connection;
     const rows = await db!.select()
       .from(projectVersions)
       .where(eq(projectVersions.projectId, projectId))
@@ -899,11 +964,14 @@ export class DatabaseStorage implements IStorage {
   }
 
   async createVersion(projectId: string, name: string, description?: string, isAutoSave = false): Promise<ProjectVersion | undefined> {
+    if (this.lockedProjectId !== projectId) return this.withProjectTransaction(projectId, s => s.createVersion(projectId, name, description, isAutoSave));
+    const db = this.connection;
     const project = await this.getProject(projectId);
     if (!project) return undefined;
 
-    const versions = await this.getProjectVersions(projectId);
-    const nextVersion = versions.length > 0 ? Math.max(...versions.map(v => v.version)) + 1 : 1;
+    const [maximum] = await db!.select({ value: sql<number>`coalesce(max(${projectVersions.version}), 0)` })
+      .from(projectVersions).where(eq(projectVersions.projectId, projectId));
+    const nextVersion = Number(maximum.value) + 1;
 
     const id = randomUUID();
     const now = Date.now();
@@ -940,6 +1008,8 @@ export class DatabaseStorage implements IStorage {
   }
 
   async restoreVersion(projectId: string, versionId: string): Promise<Project | undefined> {
+    if (this.lockedProjectId !== projectId) return this.withProjectTransaction(projectId, s => s.restoreVersion(projectId, versionId));
+    const db = this.connection;
     const [versionRow] = await db!.select()
       .from(projectVersions)
       .where(eq(projectVersions.id, versionId));
@@ -964,6 +1034,7 @@ export class DatabaseStorage implements IStorage {
   }
 
   async deleteVersion(projectId: string, versionId: string): Promise<boolean> {
+    const db = this.connection;
     const result = await db!.delete(projectVersions)
       .where(and(eq(projectVersions.id, versionId), eq(projectVersions.projectId, projectId)))
       .returning();
@@ -1600,6 +1671,7 @@ export class DatabaseStorage implements IStorage {
   }
 
   async getProjectSnapshots(projectId: string, limit = 50, offset = 0): Promise<ProjectSnapshot[]> {
+    const db = this.connection;
     const rows = await db!.select()
       .from(projectSnapshots)
       .where(eq(projectSnapshots.projectId, projectId))
@@ -1618,6 +1690,7 @@ export class DatabaseStorage implements IStorage {
   }
 
   async getProjectSnapshot(id: string): Promise<ProjectSnapshot | undefined> {
+    const db = this.connection;
     const [row] = await db!.select().from(projectSnapshots).where(eq(projectSnapshots.id, id));
     if (!row) return undefined;
     return {
@@ -1632,47 +1705,47 @@ export class DatabaseStorage implements IStorage {
   }
 
   async createProjectSnapshot(data: { projectId: string; label: string; trigger: SnapshotTrigger; fileDiff: FileDiff }): Promise<ProjectSnapshot> {
-    const maxRetries = 3;
-    for (let attempt = 0; attempt < maxRetries; attempt++) {
-      try {
-        const existing = await db!.select({ max: sql<number>`coalesce(max(${projectSnapshots.snapshotNumber}), 0)` })
-          .from(projectSnapshots)
-          .where(eq(projectSnapshots.projectId, data.projectId));
-        const nextNumber = (existing[0]?.max ?? 0) + 1;
-        const id = randomUUID();
-        const now = Date.now();
-        const [row] = await db!.insert(projectSnapshots).values({
-          id,
-          projectId: data.projectId,
-          snapshotNumber: nextNumber,
-          label: data.label,
-          trigger: data.trigger,
-          fileDiff: data.fileDiff,
-          createdAt: now,
-        }).returning();
-        return {
-          id: row.id,
-          projectId: row.projectId,
-          snapshotNumber: row.snapshotNumber,
-          label: row.label,
-          trigger: row.trigger as SnapshotTrigger,
-          fileDiff: row.fileDiff as FileDiff,
-          createdAt: row.createdAt,
-        };
-      } catch (err: unknown) {
-        const isUniqueViolation = err instanceof Error && err.message.includes("unique");
-        if (!isUniqueViolation || attempt >= maxRetries - 1) throw err;
-      }
-    }
-    throw new Error("Failed to create snapshot after retries");
+    if (this.lockedProjectId !== data.projectId) return this.withProjectTransaction(data.projectId, s => s.createProjectSnapshot(data));
+    const db = this.connection;
+    if (!await this.getProject(data.projectId)) throw new Error("Project not found");
+    const existing = await db!.select({ max: sql<number>`coalesce(max(${projectSnapshots.snapshotNumber}), 0)` })
+      .from(projectSnapshots)
+      .where(eq(projectSnapshots.projectId, data.projectId));
+    const nextNumber = Number(existing[0]?.max ?? 0) + 1;
+    const id = randomUUID();
+    const now = Date.now();
+    const [row] = await db!.insert(projectSnapshots).values({
+      id,
+      projectId: data.projectId,
+      snapshotNumber: nextNumber,
+      label: data.label,
+      trigger: data.trigger,
+      fileDiff: data.fileDiff,
+      createdAt: now,
+    }).returning();
+    return {
+      id: row.id,
+      projectId: row.projectId,
+      snapshotNumber: row.snapshotNumber,
+      label: row.label,
+      trigger: row.trigger as SnapshotTrigger,
+      fileDiff: row.fileDiff as FileDiff,
+      createdAt: row.createdAt,
+    };
   }
 
   async deleteProjectSnapshot(id: string): Promise<boolean> {
+    const snapshot = await this.getProjectSnapshot(id);
+    if (!snapshot) return false;
+    if (this.lockedProjectId !== snapshot.projectId) return this.withProjectTransaction(snapshot.projectId, s => s.deleteProjectSnapshot(id));
+    const db = this.connection;
     const result = await db!.delete(projectSnapshots).where(eq(projectSnapshots.id, id)).returning();
     return result.length > 0;
   }
 
   async deleteProjectSnapshotsBefore(projectId: string, cutoffTimestamp: number): Promise<number> {
+    if (this.lockedProjectId !== projectId) return this.withProjectTransaction(projectId, s => s.deleteProjectSnapshotsBefore(projectId, cutoffTimestamp));
+    const db = this.connection;
     const result = await db!.delete(projectSnapshots)
       .where(and(eq(projectSnapshots.projectId, projectId), lt(projectSnapshots.createdAt, cutoffTimestamp)))
       .returning();

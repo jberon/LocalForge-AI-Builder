@@ -289,6 +289,8 @@ export const projectSnapshots = pgTable("project_snapshots", {
 ]);
 
 export const fileDiffSchema = z.object({
+  // Stored in the existing JSON column; no database migration is required.
+  checkpoint: projectVersionSchema.shape.snapshot.extend({ formatVersion: z.literal(1) }).optional(),
   added: z.array(z.object({ path: z.string(), content: z.string() })).default([]),
   modified: z.array(z.object({ path: z.string(), content: z.string(), previousContent: z.string() })).default([]),
   deleted: z.array(z.object({ path: z.string(), previousContent: z.string() })).default([]),

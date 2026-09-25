@@ -1,7 +1,8 @@
 import { BaseService } from "../lib/base-service";
-import { storage } from "../storage";
+import { storage, type IStorage } from "../storage";
 import { eventBus } from "../lib/event-bus";
-import type { GeneratedFile, FileDiff, SnapshotTrigger, ProjectSnapshot } from "@shared/schema";
+import type { GeneratedFile, FileDiff, SnapshotTrigger, ProjectSnapshot, Project } from "@shared/schema";
+import { isDeepStrictEqual } from "node:util";
 
 const SINGLE_FILE_PATH = "App.tsx";
 
@@ -46,30 +47,53 @@ class SnapshotService extends BaseService {
     return [];
   }
 
+  private checkpoint(project: Pick<Project, "messages" | "generatedCode" | "generatedFiles" | "dataModel" | "plan">): NonNullable<FileDiff["checkpoint"]> {
+    return structuredClone({
+      formatVersion: 1 as const,
+      messages: project.messages,
+      generatedCode: project.generatedCode,
+      generatedFiles: project.generatedFiles,
+      dataModel: project.dataModel,
+      plan: project.plan,
+    });
+  }
+
+  private async history(store: IStorage, projectId: string): Promise<ProjectSnapshot[]> {
+    const snapshots: ProjectSnapshot[] = [];
+    const pageSize = 1000;
+    for (let offset = 0; ; offset += pageSize) {
+      const page = await store.getProjectSnapshots(projectId, pageSize, offset);
+      snapshots.push(...page);
+      if (page.length < pageSize) return snapshots;
+    }
+  }
+
   async captureSnapshot(
     projectId: string,
     trigger: SnapshotTrigger,
     label: string
   ): Promise<ProjectSnapshot | null> {
-    try {
-      const project = await storage.getProject(projectId);
+    return storage.withProjectTransaction(projectId, async store => {
+      const project = await store.getProject(projectId);
       if (!project) return null;
 
       const currentFiles = this.getProjectFiles(project);
 
-      const allSnapshots = await storage.getProjectSnapshots(projectId, 100000);
+      const allSnapshots = await this.history(store, projectId);
       const previousFiles = this.replaySnapshots(allSnapshots);
       const diff = this.computeDiff(previousFiles, currentFiles);
 
-      if (diff.added.length === 0 && diff.modified.length === 0 && diff.deleted.length === 0) {
+      const checkpoint = this.checkpoint(project);
+      const latest = allSnapshots[0]?.fileDiff.checkpoint;
+      if (latest && isDeepStrictEqual(this.checkpoint(latest), checkpoint)) {
         return null;
       }
 
-      const snapshot = await storage.createProjectSnapshot({
+      const snapshot = await store.createProjectSnapshot({
         projectId,
         label,
         trigger,
-        fileDiff: diff,
+        fileDiff: { ...diff, checkpoint },
       });
 
       this.log("Snapshot created", {
@@ -82,10 +106,7 @@ class SnapshotService extends BaseService {
       });
 
       return snapshot;
-    } catch (err) {
-      this.logError("Failed to capture snapshot", { error: String(err), projectId });
-      return null;
-    }
+    });
   }
 
   computeDiff(
@@ -121,77 +142,85 @@ class SnapshotService extends BaseService {
     if (snapshots.length === 0) return [];
 
     const sorted = [...snapshots].sort((a, b) => a.snapshotNumber - b.snapshotNumber);
-    const fileMap = new Map<string, string>();
+    const fileMap = new Map<string, GeneratedFile>();
 
     for (const snapshot of sorted) {
       const diff = snapshot.fileDiff;
+      if (diff.checkpoint) {
+        if (diff.checkpoint.formatVersion !== 1) throw new Error("Unsupported snapshot checkpoint format");
+        fileMap.clear();
+        for (const file of this.getProjectFiles(diff.checkpoint)) fileMap.set(file.path, structuredClone(file));
+        continue;
+      }
       for (const added of diff.added) {
-        fileMap.set(added.path, added.content);
+        fileMap.set(added.path, { ...added });
       }
       for (const mod of diff.modified) {
-        fileMap.set(mod.path, mod.content);
+        fileMap.set(mod.path, { ...fileMap.get(mod.path), path: mod.path, content: mod.content });
       }
       for (const del of diff.deleted) {
         fileMap.delete(del.path);
       }
     }
 
-    return Array.from(fileMap.entries()).map(([path, content]) => ({ path, content }));
+    return Array.from(fileMap.values());
   }
 
   async restoreSnapshot(
     projectId: string,
     snapshotId: string
   ): Promise<{ success: boolean; restoredFiles: GeneratedFile[] } | null> {
-    const targetSnapshot = await storage.getProjectSnapshot(snapshotId);
-    if (!targetSnapshot || targetSnapshot.projectId !== projectId) return null;
+    return storage.withProjectTransaction(projectId, async store => {
+      const targetSnapshot = await store.getProjectSnapshot(snapshotId);
+      if (!targetSnapshot || targetSnapshot.projectId !== projectId) return null;
 
-    const project = await storage.getProject(projectId);
-    if (!project) return null;
+      const project = await store.getProject(projectId);
+      if (!project) return null;
 
-    const currentFiles = this.getProjectFiles(project);
+      const currentFiles = this.getProjectFiles(project);
+      const allSnapshots = await this.history(store, projectId);
+      if (!allSnapshots.some(s => s.id === snapshotId)) throw new Error("Snapshot is missing from project history");
+      const checkpoint = targetSnapshot.fileDiff.checkpoint;
+      if (checkpoint && checkpoint.formatVersion !== 1) throw new Error("Unsupported snapshot checkpoint format");
+      const restoredFiles = checkpoint
+        ? structuredClone(checkpoint.generatedFiles ?? [])
+        : this.replaySnapshots(allSnapshots.filter(s => s.snapshotNumber <= targetSnapshot.snapshotNumber));
 
-    const allSnapshots = await storage.getProjectSnapshots(projectId, 100000);
-    const sortedSnapshots = allSnapshots.sort((a, b) => a.snapshotNumber - b.snapshotNumber);
-
-    const fileMap = new Map<string, string>();
-    for (const snapshot of sortedSnapshots) {
-      if (snapshot.snapshotNumber > targetSnapshot.snapshotNumber) break;
-
-      const diff = snapshot.fileDiff;
-      for (const added of diff.added) {
-        fileMap.set(added.path, added.content);
-      }
-      for (const mod of diff.modified) {
-        fileMap.set(mod.path, mod.content);
-      }
-      for (const del of diff.deleted) {
-        fileMap.delete(del.path);
-      }
-    }
-
-    const restoredFiles: GeneratedFile[] = Array.from(fileMap.entries()).map(([path, content]) => ({ path, content }));
-
-    const restoreDiff = this.computeDiff(currentFiles, restoredFiles);
-    if (restoreDiff.added.length > 0 || restoreDiff.modified.length > 0 || restoreDiff.deleted.length > 0) {
-      await storage.createProjectSnapshot({
+      const entryFile = restoredFiles.find(f => f.path === SINGLE_FILE_PATH) || restoredFiles[0];
+      const updatePayload: Partial<Project> = checkpoint ? {
+        messages: structuredClone(checkpoint.messages),
+        generatedCode: checkpoint.generatedCode,
+        generatedFiles: structuredClone(checkpoint.generatedFiles),
+        dataModel: structuredClone(checkpoint.dataModel),
+        plan: structuredClone(checkpoint.plan),
+      } : {
+        generatedFiles: restoredFiles,
+        generatedCode: entryFile?.content ?? "",
+      };
+      // Save unsnapshotted work too: this checkpoint is the restore's undo target.
+      await store.createProjectSnapshot({
+        projectId,
+        label: `Before restoring snapshot #${targetSnapshot.snapshotNumber}`,
+        trigger: "restore",
+        fileDiff: {
+          ...this.computeDiff(this.replaySnapshots(allSnapshots), currentFiles),
+          checkpoint: this.checkpoint(project),
+        },
+      });
+      const updated = await store.updateProject(projectId, updatePayload);
+      if (!updated) throw new Error("Project disappeared during snapshot restore");
+      await store.createProjectSnapshot({
         projectId,
         label: `Restored to snapshot #${targetSnapshot.snapshotNumber}`,
         trigger: "restore",
-        fileDiff: restoreDiff,
+        fileDiff: {
+          ...this.computeDiff(currentFiles, this.getProjectFiles(updated)),
+          checkpoint: this.checkpoint(updated),
+        },
       });
-    }
 
-    const updatePayload: Record<string, unknown> = { generatedFiles: restoredFiles };
-    const entryFile = restoredFiles.find(f => f.path === SINGLE_FILE_PATH) || restoredFiles[0];
-    if (entryFile) {
-      updatePayload.generatedCode = entryFile.content;
-    } else {
-      updatePayload.generatedCode = "";
-    }
-    await storage.updateProject(projectId, updatePayload);
-
-    return { success: true, restoredFiles };
+      return { success: true, restoredFiles };
+    });
   }
 
   async getTimeline(projectId: string, limit = 50, offset = 0): Promise<ProjectSnapshot[]> {

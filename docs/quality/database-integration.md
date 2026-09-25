@@ -2,9 +2,29 @@
 
 Run `bash scripts/quality-db.sh` from this checkout. The script unsets inherited PostgreSQL connection settings, creates a fresh private directory under `/tmp/quality-db.*`, runs PostgreSQL 16 with a Unix socket only (no TCP listener), confirms the connected data directory and listener configuration, creates a database named `quality` in **that cluster**, and applies the repository migrations using `quality-db.drizzle.config.ts`. The config refuses to run without the private-socket marker. An EXIT trap stops PostgreSQL and removes the entire temporary cluster even if a command fails. Never substitute an application `DATABASE_URL` or run migrations against a persistent database for this qualification.
 
-The separate `vitest.quality-db.config.ts` runs only `server/__tests__/quality-db/version-history.test.ts`, one worker. It mounts production version and snapshot routers on an ephemeral in-process Express app via Supertest; it neither calls the normal running app nor starts an HTTP listener. In the first test process it exercises real `DatabaseStorage`, creates two projects, writes two generated files and a data model, saves a full version, changes project state, checks that cross-project version restore/delete and snapshot read/restore return 404 without changing the target, restores the version including messages/files/model/plan, and captures a snapshot. The test seeds `plan` via an isolated direct Drizzle update because `DatabaseStorage.updateProject` does not update that field. The second test process runs **after a clean PostgreSQL stop/start**; it reconnects with a new pool, finds persisted project/version/snapshot rows, restores the snapshot files and full version, then deletes the version and verifies it is gone.
+The separate `vitest.quality-db.config.ts` includes only `server/__tests__/quality-db/**/*.test.ts`, one worker. It mounts production version and snapshot routers on an ephemeral in-process Express app via Supertest; it neither calls the normal running app nor starts an HTTP listener. The initial route journey saves a full version, changes project state, checks cross-project version restore/delete and snapshot read/restore return 404 without changing the target, restores messages/files/code/model/plan, and captures a full-state snapshot.
 
-## Results (2026-09-25, local qualification run)
+Task65 additions exercise:
+
+- Real PostgreSQL `AFTER INSERT` and `AFTER UPDATE` trigger failures during snapshot capture/restore. Assertions compare the complete project row and history before/after each failed operation, then prove recovery after removing the trigger.
+- Eighteen concurrent version writers using three storage instances, three independent single-connection pools and verified distinct backend PIDs. Existing duplicate version numbers remain unchanged by ID, while new numbers form a contiguous unique sequence above the legacy maximum.
+- Concurrent snapshot capture/restore requests: every persisted checkpoint must equal one complete state, numbering stays unique/contiguous, and the unsaved pre-restore state remains recoverable.
+- Legacy diff-only snapshot restore preserves the current messages, plan and data model.
+- A second test process **after a real clean PostgreSQL stop/start** compares the complete persisted snapshot (including ID, number, trigger, label, timestamp, diff and full checkpoint) with its pre-restart JSON saved inside the disposable directory. Restoring it must recover all five checkpoint fields exactly, followed by full-version restore and deletion.
+
+No schema migration is added for checkpoints; new snapshot state resides in the existing `fileDiff` JSON column. The initial journey still seeds the plan column directly for continuity with the earlier test; subsequent cases use the expanded storage update API.
+
+## Task65 verified results
+
+One full `bash scripts/quality-db.sh` run after the core implementation was ready:
+
+- Migrations applied successfully to the private Unix-socket PostgreSQL cluster.
+- Prepare phase: **6/6 passed**, including rollback at capture insertion, pre-restore insertion, project update, and post-restore insertion; separate-connection concurrent version allocation with legacy duplicates; capture/restore races; and legacy diff-only restoration.
+- Verify phase after PostgreSQL stop/start: **1/1 passed**, including exact persisted snapshot metadata/checkpoint equality and full-state restoration.
+- The unchanged bounded measurement completed **24 sequential update/read pairs in 146.4 ms**. This is one local warm synthetic sample, not a throughput or latency guarantee.
+- No expectation adjustments or implementation fixes were required by this run. The script exited successfully and its EXIT cleanup stopped and removed the disposable cluster. No application database, global test suite, browser, or running application was used.
+
+## Earlier results (2026-09-25, before Task65 additions)
 
 - Migrations: applied successfully to the disposable PostgreSQL 16 cluster.
 - Prepare phase: 2/2 tests passed; verify-after-restart phase: 1/1 passed. All phase runs used `--maxWorkers=1`. Initial smoke run also passed both phases.
@@ -13,7 +33,7 @@ The separate `vitest.quality-db.config.ts` runs only `server/__tests__/quality-d
 
 ## Remaining risks
 
-This is not an exercise of the full application lifecycle or its normal deployed database. No external credentials or running app were used. Snapshot restore is file-only, not a full project checkpoint; non-file metadata survives from the current project rather than reverting. History capture/restore is not transactional with project changes, and version creation's read/max/insert numbering can race. The test checks restart persistence at the database/process boundary, not application deployment or browser preview refresh. For the pure mock/in-memory regression suite and wider limitations, see `data-safety.md`.
+This is not an exercise of the full application lifecycle or its normal deployed database. No external credentials or running app are used. Legacy diff-only snapshots remain file-only by design. Row-lock serialization requires writers to use the storage transaction contract; direct SQL and outside services are not qualified. Bounded concurrency checks are regression tests, not distributed-load or throughput measurements. The test checks restart persistence at the database/process boundary, not application deployment or browser preview refresh. For the pure mock/in-memory regression suite and wider limitations, see `data-safety.md`.
 
 ## Browser qualification fixture — prepared, **not launched**
 

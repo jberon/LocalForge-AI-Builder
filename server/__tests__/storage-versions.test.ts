@@ -8,6 +8,20 @@ vi.mock("../lib/logger", () => ({
 import { MemoryStorage } from "../storage";
 
 describe("version storage isolation and fidelity", () => {
+  it("serializes concurrent version allocation and rolls back failed snapshot transactions", async () => {
+    const storage = new MemoryStorage();
+    const project = await storage.createProject({ name: "A", messages: [] });
+    const versions = await Promise.all(Array.from({ length: 30 }, () => storage.createVersion(project.id, "save")));
+    expect(versions.map(v => v!.version)).toEqual(Array.from({ length: 30 }, (_, i) => i + 1));
+    await expect(storage.withProjectTransaction(project.id, async store => {
+      await store.updateProject(project.id, { generatedCode: "partial" });
+      await store.createProjectSnapshot({ projectId: project.id, trigger: "manual", label: "partial", fileDiff: { added: [], modified: [], deleted: [] } });
+      throw new Error("failed");
+    })).rejects.toThrow("failed");
+    expect((await storage.getProject(project.id))!.generatedCode).toBeUndefined();
+    expect(await storage.getProjectSnapshots(project.id)).toEqual([]);
+    expect(await storage.createVersion(project.id, "after rollback")).toMatchObject({ version: 31 });
+  });
   it("restores deep captured state, including the plan, without sharing mutable references", async () => {
     const storage = new MemoryStorage();
     const a = await storage.createProject({ name: "A", messages: [], generatedFiles: [] });
