@@ -6,6 +6,7 @@ import { join } from "node:path";
 // not an end-to-end test. No API request or external request may reach the network.
 const base = "http://127.0.0.1:5000";
 const desktopZoom = process.argv[2] === "desktop-zoom";
+const populatedOnly = process.argv[2] === "populated";
 const secondaryOnly = process.argv[2] === "secondary";
 const secondaryScope = process.argv[3] || "all";
 const secondaryWidth = Number(process.argv[4]) || 0;
@@ -83,6 +84,8 @@ const interactions = [];
 const secondary = [];
 try {
   const context = await browser.newContext({ viewport: desktopZoom ? null : sizes[0], serviceWorkers: "block" });
+  // Block websocket API/provider traffic too; HTTP routing does not cover it.
+  await context.routeWebSocket("**/*", socket => socket.close());
   await context.route("**/*", async (route) => {
     const req = route.request();
     const url = new URL(req.url());
@@ -101,7 +104,11 @@ try {
     const { checkDesktopZoom } = await import("./quality-desktop-zoom.mjs");
     await checkDesktopZoom(context, base, output);
   }
-  if (!secondaryOnly && !desktopZoom) {
+  if (populatedOnly) {
+    const { runPopulated } = await import("./quality-ui-populated.mjs");
+    await runPopulated({ context, base, output, fallbackFixtures: fixtures });
+  }
+  if (!secondaryOnly && !desktopZoom && !populatedOnly) {
   for (const size of sizes) {
     await context.setDefaultTimeout(4000);
     const page = await context.newPage();
@@ -525,7 +532,7 @@ try {
 } finally {
   await browser.close();
 }
-if (!secondaryOnly && !desktopZoom) {
+if (!secondaryOnly && !desktopZoom && !populatedOnly) {
   writeFileSync(join(output, `ui-layout-${phase}.json`), JSON.stringify(observations, null, 2) + "\n");
   writeFileSync(join(output, `ui-layout-${phase}-interactions.json`), JSON.stringify(interactions, null, 2) + "\n");
 }
@@ -539,7 +546,7 @@ for (const x of secondary) {
     || (x.floatingLeft !== null && (x.floatingLeft < -2 || x.floatingRight > x.viewport + 2))
     || (x.dialogLeft !== null && (x.dialogLeft < -2 || x.dialogRight > x.viewport + 2 || x.dialogTop < -2 || x.dialogBottom > x.viewportHeight + 2))) failures.push(x);
 }
-console.log(`Visual fixture: ${observations.length} route/viewport visits, ${interactions.length} state visits, ${secondary.length} secondary visits; ${failures.length} overflow/errors`);
+if (!populatedOnly) console.log(`Visual fixture: ${observations.length} route/viewport visits, ${interactions.length} state visits, ${secondary.length} secondary visits; ${failures.length} overflow/errors`);
 if (failures.length) {
   for (const x of failures) console.error(`${x.path || x.surface} ${x.width || x.size?.width}px ${x.tab || ""}: ${x.error || `document ${x.documentWidth}>${x.viewport}`}`);
   process.exitCode = 1;

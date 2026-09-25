@@ -6,6 +6,52 @@ This pass addresses cramped text, off-screen controls and accidental horizontal 
 
 ## Coverage and results
 
+
+### Populated and error-heavy extension (2026-09-25)
+
+Run `node scripts/quality-ui-layout.mjs populated` against the already-running
+development preview. Optional focused runs: `populated data 320` or
+`populated states 768` (supported widths: 320, 768, 1440). This mode extends the
+original fixture through `scripts/quality-ui-populated*.mjs`; it does not replace
+the original route/secondary checks.
+
+**Result: 30 named visits, 25 passing and 5 detected layout failures.** The command
+intentionally exits **1** while these product findings remain. No assertions were
+relaxed to convert the findings to passes. This is completed detection coverage,
+not a claim that the populated UI is layout-clean.
+
+| Previously missing state | New semantic coverage and result |
+| --- | --- |
+| Two-project comparison | Both eligible long-name projects selected through the UI; both code panels show distinct north/south contents, similarity badge exists, panels do not overlap, selectors are reachable. Pass at all three widths. Narrow comparison code wraps heavily; the screenshot is not a claim of desktop-like readability. |
+| Populated analytics/charts | Dashboard has seven nonzero trend marks, populated template/success/failure bars and expected totals; Insights has two actual cards; Explorer has three events and the expected event label; Portfolio has two projects, two language bars and 330 lines. Content assertions pass at all widths. **All four tabs fail document bounds at 320px: 442px document width**, with the shared Quick Insights long template identifier visibly escaping its container. 768/1440 pass. |
+| Model inventory | Five loaded model badges plus matching planner/builder recommendations from a synthetic model-detection GET. **Fails at 320px: 585px document width**, caused by long unbroken loaded-model names. 768/1440 pass. No local model server is contacted. |
+| Long messages and URLs | Actual persisted-message shapes load user and assistant paragraphs and a long source URL into the workspace. Text retention and user-message bounds are asserted after scrolling into view. Pass at all widths. Initial auto-scroll can hide parts of long messages; this is not a native scrolling qualification. |
+| Long validation errors | A failed agent's expanded details contain the complete synthetic validation error and long destination URL. Screenshots show wrapping at 320px. This is a **GET-fed domain validation failure**, not a backend validation request or successful form submission. |
+| Provider-independent running/error states | Concurrent running and failed jobs with realistic resources/stats; active count and running phase asserted, failed details expanded. Pass at all widths. SSE is intentionally unavailable, so “Reconnecting…” is expected; live streaming transitions are not qualified. |
+| Unsaved input and empty search feedback | Long endpoint value is retained and an unmatched search produces the expected local feedback. No settings are saved. Pass at all widths; unmatched search is not mislabeled as server validation. |
+
+Evidence: `docs/quality/evidence/ui-layout-populated-all.json` contains per-state
+semantic assertion status, geometry, failures, screenshots and interception
+counts. `ui-layout-populated-*.jpg` captures all 30 states; representative 320px
+comparison, analytics, inventory, chat and expanded validation-error screenshots
+were inspected. Full-page screenshots of overflowing pages include the offscreen
+area and therefore appear wider than the viewport: rely on the JSON width as well
+as the image. No generated application is run; comparison code is displayed as
+text only.
+
+All API GETs are fulfilled or rejected locally, all API mutations are denied,
+external HTTP requests are aborted, service workers disabled, and WebSockets
+closed before connection. The observed denied POST `/api/llm/status` did **not**
+reach a provider. The JSON GET counter includes unknown endpoints answered with
+404, not just successful fixtures. Browser interception is not OS-level outbound
+isolation of the already-running development server.
+
+The historical **B** claims below for comparison, populated analytics, inventory,
+and generic running/error text are superseded **only for these named synthetic
+states**. Real model inventories, actual server validation, authenticated secrets,
+live job/SSE transitions, generated dependencies, real project writes and backend
+integration remain unqualified. Native phone/browser zoom remains separate.
+
 Legend: **V** = rendered using synthetic GET fixtures and inspected with viewport metrics and selected screenshots; **F** = corrected and retested; **B** = genuinely unavailable in this fixture, with the reason stated. The original fixture passed **60 route visits** and **60 read-only state visits** at 320, 390, 768, 1024 and 1440 CSS px plus 768×360. The extended, **same intercepted fixture** passed **162 additional secondary-state visits** at selected 320, 768, 1024 and 1440 widths, including 320×360 sheets, with zero detected document-width or inspected dialog/menu bounds failures. Tests are browser emulation, not real iPhone/native rendering, touch, or actual desktop zoom.
 
 | Surface / state | Evidence and disposition |
