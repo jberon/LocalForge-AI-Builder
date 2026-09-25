@@ -6,6 +6,29 @@
 
 ## Readiness scorecard
 
+### Qualification update — 2026-09-25
+
+The full qualification is **still blocked and unfinished**, not promoted to a
+release pass. New evidence supplements (does not rerun or replace) the historical
+5,305-test combined baseline:
+
+- [Integrated journey preflight and acceptance matrix](journey-qualification.md):
+  the prepared browser fixture successfully migrated/seeded its private database,
+  refused app startup, and was cleaned up. App/browser outbound-deny isolation
+  could not be established. Actual create/import/edit/build/preview/save/compare/
+  restore/export/reload and multi-tab journeys remain blocked.
+- [Disposable DB load qualification](load-qualification.md): prepare **4/4** and
+  restart verification **2/2** passed. A 160-file, eight-version, 40-iteration
+  bounded load check passed its explicit budgets (update p95 **25.1 ms**,
+  read/summary p95 **8.0 ms**). Its **945.1 ms** loop is not a long endurance soak
+  or browser performance result.
+- [Accessibility/native matrix](accessibility-native.md): guarded client
+  **176 files / 994 tests passed**. This is jsdom evidence only. All three
+  experience modes and secondary controls are mapped for execution, not certified.
+  Manual screen-reader, browser WCAG and native macOS/Windows gates remain blocked.
+- Sanitized run output/summary excerpts are in `evidence/`. No live-provider
+  spending, normal project mutations, or claim of exhaustive source review.
+
 | Dimension | Evidence to date | Readiness |
 | --- | --- | --- |
 | Inventory and traceability | `inventory.json` accounts for eligible first-party source, routes and secondary UI; counts change with the working tree. Mechanical `reviewed`/`test-linked` labels do **not** imply complete review or test execution. | **Accounting only**, not validation. |
@@ -13,7 +36,7 @@
 | Coverage/CI | Final V8 statement/branch/function/line totals: client 20.05/16.86/17.25/21.02%, server 54.53/43.40/58.49/55.32%, shared 81.00/76.00/9.61/81.52%. All configured floors passed. | **Floors passed**, low coverage remains; hosted CI on a final release artifact not established here. |
 | Data safety | In-process/mock regression tests and a **real disposable socket-only PostgreSQL 16** migration → write → restart → read/restore test passed (prepare 2/2, verify 1/1). `database-integration.md`, `data-safety.md`. | **Narrow persistence proof**; snapshot atomicity, concurrent version numbering, full lifecycle remain open. |
 | Browser UX | `browser.md` records one intercepted, synthetic-data desktop/mobile Home/Settings pass including keyboard traversal; no real API mutation/provider access. Project version UI **not reached**. | **Partial mock-only pass**; end-to-end project/generation/version journey not verified. |
-| Accessibility/performance/native | Only limited browser keyboard/overflow observations and a bounded sequential DB timing sample; no full WCAG/screen-reader audit, Web Vitals/budgets, soak or concurrency, native OS qualification. | **Incomplete/not run**. |
+| Accessibility/performance/native | `accessibility-native.md` records fresh guarded jsdom checks and blocked WCAG/AT/native gates; `load-qualification.md` records bounded DB load budgets/results; `journey-qualification.md` defines unmeasured browser budgets. | **Partial DB/client evidence; full qualification blocked**. No browser metrics, endurance soak or native pass. |
 | AI quality | Versioned offline prompts/rubrics in `ai-evaluations.json`; zero benchmark provider calls or scored results. | **Not run**; no live-provider or full AI-generation journey qualification. |
 | Local boundary / database | Without `REPL_ID`, Express defaults to `127.0.0.1`; Host and Origin/Fetch Metadata policy blocks many hostile browser requests before routing. DB viewer now uses a real same-connection read-only PostgreSQL transaction and timeout (`local-private.md`, `local-final-review.md`, `database-query.md`). | **Scoped local hardening verified** by source review and mocked tests, not an authentication/sandbox guarantee. `REPL_ID` preview mode is not private access control. |
 | Dependencies | Updated compatible packages; final npm audit: production **0 high/critical, 6 moderate, 2 low**; entire tree **0 high/critical, 6 moderate, 3 low** (`dependencies.md`, `baseline.md`). `scans.json` is older pre-fix evidence. | **High/critical gate passed** at final audit; remaining advisories and clean install on other platforms need attention. |

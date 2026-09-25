@@ -4,6 +4,19 @@ Regenerate the machine-readable inventory with `node scripts/generate-quality-in
 
 ## Evidence and boundaries
 
+**2026-09-25 qualification delta:** `journey-qualification.md` maps the complete
+create/import/generate/edit/build/preview/save/compare/restore/export/reload and
+project-switch/multi-tab acceptance sequence. The browser fixture was actually
+prepared and cleaned up, but app/browser outbound isolation is unavailable;
+those integrated rows remain **blocked**, not covered by existing mock tests.
+`load-qualification.md` records a fresh isolated PostgreSQL prepare 4/4 and
+restart verify 2/2 pass plus bounded large-project timing budgets/results.
+`accessibility-native.md` maps all three experience levels, secondary controls,
+WCAG and native/AT gates and records a fresh 994-test guarded client pass.
+Neither that jsdom run nor the sub-second DB soak establishes full accessibility,
+UI reliability, endurance or platform support. Historical combined baseline
+counts below are not a new combined run. Inventory labels were not upgraded.
+
 | Area | Source / features to inspect | Existing evidence | Current disposition |
 | --- | --- | --- | --- |
 | Project CRUD, files, version history, snapshots, import/export | `server/routes/{projects,files,versions,snapshots,package,native-export}.ts`, `server/storage.ts`, `server/services/snapshot.service.ts`, client preview/version/file explorer UI | `data-safety.md` reviews version/snapshot safeguards; `database-integration.md` records disposable real PostgreSQL restart/restore tests; `browser.md` records mock UI pass | DB restart verification passed in isolation; browser project/version UI not reached. Snapshot restore consistency remains open. |
@@ -19,7 +32,7 @@ Regenerate the machine-readable inventory with `node scripts/generate-quality-in
 | --- | --- | --- |
 | UX flows | On a disposable project, traverse home → generation → preview → edit/save → versions; separately exercise mobile tabs, settings, agents, import/export and error recovery, including empty/loading/error states | **Partially run (mock-only)**: intercepted desktop/mobile Home and Settings (`browser.md`); version UI not reached and no real project/generation journey. |
 | Accessibility | Keyboard-only navigation and focus restoration across dialogs/sheets, accessible names and error announcements, contrast at light/dark/mobile widths; automated axe scan plus manual screen-reader checks on every page and major secondary panel | **Partial keyboard observations only** on mock mobile Home (`browser.md`); full WCAG/automated plus manual screen-reader audit not run. |
-| Performance | Measure cold/warm bundle transfer, route navigation, preview startup, generation streaming latency and long-list rendering under controlled hardware/data; record Web Vitals and budgets before accepting regressions | **Not run** as a performance qualification. `database-integration.md` includes only a bounded sequential DB sample; no Web Vitals, soak or concurrency thresholds. |
+| Performance | Measure cold/warm bundle transfer, route navigation, preview startup, generation streaming latency and long-list rendering under controlled hardware/data; record Web Vitals and budgets before accepting regressions | **Partial DB-only pass**: `load-qualification.md` supplies bounded 160-file load/restart evidence and budgets. Browser/Web Vitals/30-minute soak budgets in `journey-qualification.md` are proposed, unmeasured and blocked; no concurrency qualification. |
 | Delivery/type/build | `npm run check`, `npm run check:tests`, `npm run build`, guarded unit coverage and package/export checks on a disposable environment; record artifacts and command exit codes | **Final combined recorded passes** for source/test typechecks, build and 5,305-test coverage run with floors (`baseline.md`); native OS builds and hosted CI on final candidate not verified. |
 | Live integration/E2E | Only against an isolated disposable server/storage, after reviewing side effects; see `test-infrastructure.md` | **Blocked for ordinary preview/user data**: hardcoded localhost:5000 tests mutate state. Separate real disposable PostgreSQL tests passed; intercepted browser pass did not reach versions or execute live integration/E2E. |
 | AI quality | Pin model/version and settings; run the frozen prompts and score rubric in `docs/quality/ai-evaluations.json`; archive raw responses, failures and costs with consent | **Not run**: no live calls, scores or model quality claims. |
