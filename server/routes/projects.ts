@@ -697,6 +697,16 @@ router.post("/:id/publish", asyncHandler(async (req, res) => {
 
     const files = project.generatedFiles || [];
     const generatedCode = project.generatedCode;
+    // Published pages are served in an opaque sandbox. Unlike an exported
+    // package, they cannot use localStorage and have no preview storage bridge.
+    // Reject at the server even when a client bypasses the disabled UI.
+    if (files.some(file => file.path === "localforge-starter.json"
+      && file.content.includes('"browser-localStorage"'))
+      || generatedCode?.includes("__LOCALFORGE_PREVIEW_STORE__")) {
+      return res.status(400).json({
+        error: "Browser-local starters cannot be published here: published pages have no localStorage or private preview storage bridge. Download the package and host it on your own origin instead.",
+      });
+    }
     if (files.length === 0 && !generatedCode) {
       return res.status(400).json({ error: "No code to publish. Generate some code first." });
     }

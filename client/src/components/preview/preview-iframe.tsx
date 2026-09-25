@@ -16,6 +16,7 @@ export interface PreviewIframeProps {
   iframeKey: number;
   previewIframeRef: React.RefObject<HTMLIFrameElement | null> | React.MutableRefObject<HTMLIFrameElement | null>;
   previewDataUrl: string;
+  previewStorageCapability?: string;
   isFullscreen: boolean;
   setIsFullscreen: (v: boolean) => void;
   visualEditorEnabled: boolean;
@@ -45,6 +46,7 @@ export function PreviewIframe({
   iframeKey,
   previewIframeRef,
   previewDataUrl,
+  previewStorageCapability,
   isFullscreen,
   setIsFullscreen,
   visualEditorEnabled,
@@ -66,13 +68,13 @@ export function PreviewIframe({
   previewMode = "live-server",
 }: PreviewIframeProps) {
   const bridgeCleanup = useRef<() => void>(() => {});
-  useEffect(() => () => bridgeCleanup.current(), [projectId, iframeKey, previewMode, previewDataUrl]);
+  useEffect(() => () => bridgeCleanup.current(), [projectId, iframeKey, previewMode, previewDataUrl, previewStorageCapability]);
   const starter = safeGeneratedFiles.some(file => file.path === "localforge-starter.json"
     && file.content.includes('"provenance": "localforge-first-party"'));
   const connectStarterFrame = (event: React.SyntheticEvent<HTMLIFrameElement>) => {
     bridgeCleanup.current();
-    bridgeCleanup.current = projectId && starter
-      ? attachStarterStorageBridge(event.currentTarget, projectId)
+    bridgeCleanup.current = projectId && starter && previewStorageCapability
+      ? attachStarterStorageBridge(event.currentTarget, projectId, previewStorageCapability)
       : () => {};
   };
   if (devServerUrl && previewMode === "live-server" && hasFullStackProject && !isGenerating) {

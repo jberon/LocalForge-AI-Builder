@@ -363,6 +363,29 @@ describe("GET /projects/:id/download", () => {
 });
 
 describe("POST /projects/:id/publish", () => {
+  it("rejects browser-local starters before bundling or inserting a published app", async () => {
+    mockStorage.getProject.mockResolvedValue({
+      id: "private-starter",
+      generatedCode: 'window.__LOCALFORGE_PREVIEW_STORE__.read()',
+      generatedFiles: [{ path: "localforge-starter.json", content: '{"storage":"browser-localStorage"}' }],
+    });
+    mockDb.insert.mockClear();
+    const res = createMockRes();
+    await getHandler("post", "/:id/publish")(createMockReq({ params: { id: "private-starter" } }), res);
+    expect(res.status).toHaveBeenCalledWith(400);
+    expect(res._json.error).toContain("published pages have no localStorage");
+    expect(mockDb.insert).not.toHaveBeenCalled();
+  });
+
+  it("rejects browser-local preview code even when its manifest is missing", async () => {
+    mockStorage.getProject.mockResolvedValue({
+      id: "private-code", generatedCode: 'window.__LOCALFORGE_PREVIEW_STORE__.read()', generatedFiles: [],
+    });
+    const res = createMockRes();
+    await getHandler("post", "/:id/publish")(createMockReq({ params: { id: "private-code" } }), res);
+    expect(res.status).toHaveBeenCalledWith(400);
+  });
+
   it("returns 404 when project not found", async () => {
     mockStorage.getProject.mockResolvedValue(undefined);
     const req = createMockReq({ params: { id: "missing" } });

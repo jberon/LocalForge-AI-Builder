@@ -117,6 +117,8 @@ export function PublishingPanel({ projectId, projectName, generatedFiles, isFull
                   projectId={projectId}
                   projectName={projectName}
                   hasFiles={fileCount > 0}
+                  isBrowserLocalStarter={generatedFiles.some(file => file.path === "localforge-starter.json"
+                    && file.content.includes('"browser-localStorage"'))}
                 />
               </TabsContent>
             </div>

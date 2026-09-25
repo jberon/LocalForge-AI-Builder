@@ -25,6 +25,7 @@ import {
 } from "lucide-react";
 import type { Plan, PlanStep, ProductBrief } from "@shared/schema";
 import { apiRequest, queryClient } from "@/lib/queryClient";
+import { ScopedBuildPanel } from "./scoped-build-panel";
 
 interface PlanReviewPanelProps {
   plan: Plan | null;
@@ -146,6 +147,9 @@ export function PlanReviewPanel({
 
       <ScrollArea className="flex-1">
         <div className="p-4 space-y-4">
+          {plan.brief && projectId && (plan.status === "approved" || !!plan.scopedBuild) && (
+            <ScopedBuildPanel projectId={projectId} plan={plan} />
+          )}
           {brief && (
             <Card className="p-4 space-y-4" data-testid="product-brief">
               <div className="flex items-center justify-between gap-3">

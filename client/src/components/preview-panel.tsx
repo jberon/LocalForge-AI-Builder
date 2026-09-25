@@ -153,7 +153,7 @@ export function PreviewPanel({
 
   const isFirstPartyStarter = safeGeneratedFiles.some(file => file.path === "localforge-starter.json"
     && file.content.includes('"provenance": "localforge-first-party"'));
-  const previewDataUrl = usePreviewDataUrl(localCode, nonceRef.current, isFirstPartyStarter);
+  const { previewDataUrl, previewStorageCapability } = usePreviewDataUrl(localCode, nonceRef.current, isFirstPartyStarter);
 
   const {
     selectedFile,
@@ -457,6 +457,7 @@ export function PreviewPanel({
                 iframeKey={iframeKey}
                 previewIframeRef={previewIframeRef}
                 previewDataUrl={previewDataUrl}
+                previewStorageCapability={previewStorageCapability}
                 isFullscreen={isFullscreen}
                 setIsFullscreen={setIsFullscreen}
                 visualEditorEnabled={visualEditorEnabled}

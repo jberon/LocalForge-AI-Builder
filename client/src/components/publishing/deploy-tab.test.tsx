@@ -52,4 +52,9 @@ describe("DeployTab", () => {
     const btn = await screen.findByTestId("button-publish");
     expect(btn).toBeDisabled();
   });
+  it("explains why browser-local starters cannot be self-hosted here", async () => {
+    renderWithQuery(<DeployTab projectId="private-starter" hasFiles isBrowserLocalStarter />);
+    expect(screen.getByRole("status")).toHaveTextContent("published pages have no localStorage");
+    expect(await screen.findByTestId("button-publish")).toBeDisabled();
+  });
 });

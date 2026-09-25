@@ -22,6 +22,7 @@ interface PreviewContentProps {
   iframeKey: number;
   previewIframeRef: React.MutableRefObject<HTMLIFrameElement | null>;
   previewDataUrl: string;
+  previewStorageCapability?: string;
   isFullscreen: boolean;
   setIsFullscreen: (v: boolean) => void;
   visualEditorEnabled: boolean;
@@ -60,6 +61,7 @@ export function PreviewContent({
   iframeKey,
   previewIframeRef,
   previewDataUrl,
+  previewStorageCapability,
   isFullscreen,
   setIsFullscreen,
   visualEditorEnabled,
@@ -163,6 +165,7 @@ export function PreviewContent({
           iframeKey={iframeKey}
           previewIframeRef={previewIframeRef}
           previewDataUrl={previewDataUrl}
+          previewStorageCapability={previewStorageCapability}
           isFullscreen={isFullscreen}
           setIsFullscreen={setIsFullscreen}
           visualEditorEnabled={visualEditorEnabled}

@@ -39,6 +39,7 @@ interface DeployTabProps {
   projectId?: number | string;
   projectName?: string;
   hasFiles?: boolean;
+  isBrowserLocalStarter?: boolean;
 }
 
 type DeployProvider = "netlify" | "railway";
@@ -119,7 +120,7 @@ const STATUS_CONFIG: Record<DeployStatus, { label: string; color: string; icon: 
   failed: { label: "Failed", color: "text-red-500", icon: AlertCircle },
 };
 
-export function DeployTab({ projectId, projectName, hasFiles }: DeployTabProps) {
+export function DeployTab({ projectId, projectName, hasFiles, isBrowserLocalStarter = false }: DeployTabProps) {
   const { toast } = useToast();
   const queryClient = useQueryClient();
   const [copied, setCopied] = useState<string | null>(null);
@@ -171,6 +172,7 @@ export function DeployTab({ projectId, projectName, hasFiles }: DeployTabProps) 
 
   const publishMutation = useMutation({
     mutationFn: async () => {
+      if (isBrowserLocalStarter) throw new Error("Browser-local starters cannot be published here. Download the package and host it on your own origin instead.");
       const res = await apiRequest("POST", `/api/projects/${projectId}/publish`);
       return res.json();
     },
@@ -243,6 +245,10 @@ export function DeployTab({ projectId, projectName, hasFiles }: DeployTabProps) 
           </CardDescription>
         </CardHeader>
         <CardContent className="space-y-4">
+          {isBrowserLocalStarter && <p role="status" className="text-sm text-amber-700 dark:text-amber-400">
+            Browser-local starters cannot be published here: published pages have no localStorage or private preview storage bridge.
+            Download the package and host it on your own origin instead.
+          </p>}
           {isStatusLoading ? (
             <div className="flex items-center justify-center py-6">
               <Loader2 className="h-5 w-5 animate-spin text-muted-foreground" />
@@ -283,7 +289,7 @@ export function DeployTab({ projectId, projectName, hasFiles }: DeployTabProps) 
                 <Button
                   variant="outline"
                   onClick={() => publishMutation.mutate()}
-                  disabled={publishMutation.isPending}
+                  disabled={publishMutation.isPending || isBrowserLocalStarter}
                   data-testid="button-republish"
                 >
                   {publishMutation.isPending ? <Loader2 className="h-4 w-4 animate-spin" /> : <RefreshCw className="h-4 w-4" />}
@@ -305,7 +311,7 @@ export function DeployTab({ projectId, projectName, hasFiles }: DeployTabProps) 
               </p>
               <Button
                 onClick={() => publishMutation.mutate()}
-                disabled={publishMutation.isPending || !projectId || !hasFiles}
+                disabled={publishMutation.isPending || !projectId || !hasFiles || isBrowserLocalStarter}
                 className="w-full"
                 size="lg"
                 data-testid="button-publish"

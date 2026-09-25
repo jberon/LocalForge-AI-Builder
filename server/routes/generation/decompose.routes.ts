@@ -4,6 +4,7 @@ import { asyncHandler } from "../../lib/async-handler";
 import { storage } from "../../storage";
 import { promptDecompositionPipelineService } from "../../services/prompt-decomposition-pipeline.service";
 import logger from "../../lib/logger";
+import { beginScopedBuild, cancelScopedBuild, executeScopedStep, getScopedBuild, retryScopedBuild, ScopedBuildError } from "../../services/scoped-build.service";
 
 const decomposeRequestSchema = z.object({
   prompt: z.string().min(1, "Prompt is required"),
@@ -16,6 +17,39 @@ const executeStepSchema = z.object({
 const planStore = new Map<string, { projectId: string; plan: any }>();
 
 export function registerDecomposeRoutes(router: Router): void {
+  const fail = (res: import("express").Response, error: unknown) =>
+    res.status(error instanceof ScopedBuildError ? error.status : 500)
+      .json({ error: error instanceof Error ? error.message : "Scoped build failed" });
+  router.post("/:id/scoped-build", asyncHandler(async (req, res) => {
+    const parsed = z.object({
+      starterId: z.enum(["internal-records", "project-tracker", "workflow-dashboard"]).optional(),
+      starterEntryPath: z.string().optional(),
+      endpoint: z.string().min(1), model: z.string().min(1),
+      maxContextTokens: z.number().int().min(2048).max(32768),
+      mappings: z.array(z.object({
+        stepId: z.string(), file: z.string(), criteria: z.array(z.string()),
+      })).optional(),
+    }).safeParse(req.body);
+    if (!parsed.success) return res.status(400).json({ error: "Choose a local model, budget and optional starter" });
+    try { return res.json(await beginScopedBuild(String(req.params.id), parsed.data)); }
+    catch (error) { return fail(res, error); }
+  }));
+  router.get("/:id/scoped-build", asyncHandler(async (req, res) => {
+    try { return res.json({ run: await getScopedBuild(String(req.params.id)) }); }
+    catch (error) { return fail(res, error); }
+  }));
+  router.post("/:id/scoped-build/:runId/step", asyncHandler(async (req, res) => {
+    try { return res.json(await executeScopedStep(String(req.params.id), String(req.params.runId))); }
+    catch (error) { return fail(res, error); }
+  }));
+  router.post("/:id/scoped-build/:runId/cancel", asyncHandler(async (req, res) => {
+    try { return res.json(await cancelScopedBuild(String(req.params.id), String(req.params.runId))); }
+    catch (error) { return fail(res, error); }
+  }));
+  router.post("/:id/scoped-build/:runId/retry", asyncHandler(async (req, res) => {
+    try { return res.json(await retryScopedBuild(String(req.params.id), String(req.params.runId))); }
+    catch (error) { return fail(res, error); }
+  }));
   router.post("/:id/decompose", asyncHandler(async (req, res) => {
     const projectId = String(req.params.id);
     const project = await storage.getProject(projectId);

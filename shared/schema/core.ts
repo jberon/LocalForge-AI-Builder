@@ -125,6 +125,38 @@ export const productBriefSchema = z.object({
   })).max(50),
 });
 
+// Reliable-build candidates live in the canonical plan JSON until a separate
+// verifier explicitly promotes them. No generated project files are changed here.
+export const scopedBuildSchema = z.object({
+  schemaVersion: z.literal(1),
+  id: z.string().uuid(),
+  planId: z.string(),
+  briefVersion: z.number().int().positive(),
+  briefDigest: z.string(),
+  scopeDigest: z.string(),
+  baseDigest: z.string(),
+  starter: z.object({ id: z.string(), version: z.string(), releaseSha256: z.string(), entryPath: z.string() }).optional(),
+  model: z.string(),
+  endpoint: z.string(),
+  maxContextTokens: z.number().int(),
+  maxOutputTokens: z.number().int(),
+  createdAt: z.number(),
+  status: z.enum(["ready", "running", "paused", "cancelled", "failed", "awaiting_verification"]),
+  error: z.string().optional(),
+  candidateFiles: z.array(generatedFileSchema),
+  steps: z.array(z.object({
+    id: z.string(),
+    title: z.string(),
+    requirementIds: z.array(z.string()),
+    allowedFiles: z.array(z.string()),
+    description: z.string(),
+    dependencies: z.array(z.string()),
+    contextTokens: z.number().int(),
+    status: z.enum(["pending", "running", "completed", "failed"]),
+    error: z.string().optional(),
+  })),
+});
+
 export const planSchema = z.object({
   id: z.string(),
   summary: z.string(),
@@ -142,6 +174,7 @@ export const planSchema = z.object({
   createdAt: z.number(),
   approvedAt: z.number().optional(),
   brief: productBriefSchema.optional(),
+  scopedBuild: scopedBuildSchema.optional(),
   approvedBriefVersion: z.number().int().positive().optional(),
   approvedBriefDigest: z.string().optional(),
   buildRun: z.object({

@@ -97,7 +97,10 @@ function buildConsoleInterceptor(nonce: string): string {
     `;
 }
 
-export function usePreviewDataUrl(localCode: string, nonce: string, isFirstPartyStarter = false): string {
+export function usePreviewDataUrl(localCode: string, nonce: string, isFirstPartyStarter = false): {
+  previewDataUrl: string;
+  previewStorageCapability: string;
+} {
   const previewBlobUrlRef = useRef<string>("");
 
   useEffect(() => {
@@ -114,8 +117,11 @@ export function usePreviewDataUrl(localCode: string, nonce: string, isFirstParty
       URL.revokeObjectURL(previewBlobUrlRef.current);
       previewBlobUrlRef.current = "";
     }
-    if (!localCode) return "";
+    if (!localCode) return { previewDataUrl: "", previewStorageCapability: "" };
 
+    // New secret for each generated document, distinct from the console nonce.
+    // Never send it in a window message or in the candidate port grant.
+    const previewStorageCapability = isFirstPartyStarter ? crypto.randomUUID() : "";
     const consoleInterceptor = buildConsoleInterceptor(nonce);
     const previewCode = processCodeForPreview(localCode);
 
@@ -142,7 +148,7 @@ ${previewCode}
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   ${PREVIEW_CSP_META}
-  ${isFirstPartyStarter ? `<script>${starterStorageBootstrap.replace(/<\/script>/gi, '<\\/script>')}</script>` : ""}
+  ${isFirstPartyStarter ? `<script>${starterStorageBootstrap(previewStorageCapability).replace(/<\/script>/gi, '<\\/script>')}</script>` : ""}
   <script>${safeConsole}</script>
   <script src="https://cdn.tailwindcss.com"></script>
   <script src="https://unpkg.com/react@18/umd/react.development.js"></script>
@@ -176,7 +182,7 @@ ${previewCode}
     const blob = new Blob([htmlDoc], { type: 'text/html' });
     const url = URL.createObjectURL(blob);
     previewBlobUrlRef.current = url;
-    return url;
+    return { previewDataUrl: url, previewStorageCapability };
   }, [localCode, nonce, isFirstPartyStarter]);
 
   return previewDataUrl;
