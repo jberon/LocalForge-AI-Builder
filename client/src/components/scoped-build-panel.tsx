@@ -11,7 +11,7 @@ const starterOptions = [
   ["workflow-dashboard", "Workflow dashboard"],
 ];
 
-/** Opt-in staging only. Verification and promotion happen in a separate step. */
+/** Candidate staging, explicit evidence, and guarded promotion. */
 export function ScopedBuildPanel({ projectId, plan }: { projectId: string; plan: Plan }) {
   const [run, setRun] = useState<Run | null>(plan.scopedBuild ?? null);
   const [starterId, setStarterId] = useState("");
@@ -42,6 +42,16 @@ export function ScopedBuildPanel({ projectId, plan }: { projectId: string; plan:
       const response = await apiRequest("POST", `/api/projects/${projectId}/scoped-build${path}`, payload ?? {});
       setRun(await response.json());
     } catch (e) { setError(e instanceof Error ? e.message : "Build failed"); }
+    finally { setBusy(false); }
+  }
+  async function verifyAction(path: string, payload?: object) {
+    setBusy(true); setError("");
+    try {
+      await apiRequest("POST", `/api/projects/${projectId}/scoped-build${path}`, payload ?? {});
+      const response = await fetch(`/api/projects/${projectId}/scoped-build`);
+      if (!response.ok) throw new Error(`Cannot load candidate (${response.status})`);
+      setRun((await response.json()).run);
+    } catch (e) { setError(e instanceof Error ? e.message : "Verification failed"); }
     finally { setBusy(false); }
   }
   const canStart = !run || ["cancelled", "failed", "awaiting_verification"].includes(run.status);
@@ -118,7 +128,36 @@ export function ScopedBuildPanel({ projectId, plan }: { projectId: string; plan:
           {["ready", "paused"].includes(run.status) && <Button disabled={busy} onClick={() => void act(`/${run.id}/step`)}>{run.steps.some(s => s.status === "completed") ? "Resume next step" : "Run first step"}</Button>}
           {run.status === "failed" && <Button disabled={busy} onClick={() => void act(`/${run.id}/retry`)}>Retry failed step</Button>}
           {["ready", "running", "paused"].includes(run.status) && <Button variant="outline" onClick={() => void act(`/${run.id}/cancel`)}>Cancel staged build</Button>}
-          {run.status === "awaiting_verification" && <p>Candidate staged. Verification and promotion are not yet available; the working app remains unchanged.</p>}
+           {run.status === "awaiting_verification" && <>
+             <p>Candidate staged separately from working files. Verification is bound to this candidate revision, approved brief and working base.</p>
+             {!run.verification?.promotedVersionId && <Button disabled={busy || run.verification?.status === "running"} onClick={() => void verifyAction(`/${run.id}/verify`)}>Verify candidate</Button>}
+             {(busy || run.verification?.status === "running") && <Button variant="outline"
+               onClick={() => void apiRequest("POST", `/api/projects/${projectId}/scoped-build/${run.id}/verify/cancel`, {})
+                 .catch(e => setError(e instanceof Error ? e.message : "Cancellation failed"))}>Cancel verification/repair</Button>}
+             {run.verification && <div className="space-y-2 rounded-lg border p-3">
+               <p className="font-medium">Verification: {run.verification.status} · candidate {run.verification.candidateDigest.slice(0, 12)}{run.verification.status === "running" ? " · checks in progress (not passing evidence)" : ""}</p>
+               <ul className="space-y-1">{run.verification.checks.map(c =>
+                 <li key={c.id}>{c.id}: <strong>{c.status}</strong> — {c.message}</li>)}</ul>
+               {run.verification.status === "failed" && !run.verification.promotedVersionId && <div className="space-y-2">
+                 <p>Repair is limited to two attempts per step; each patch requires a fresh verification.</p>
+                 {run.steps.map(s => <Button key={s.id} variant="outline" disabled={busy || (run.repairAttempts?.[s.id] ?? 0) >= 2}
+                   onClick={() => void verifyAction(`/${run.id}/repair`, { stepId: s.id })}>
+                   Repair {s.title} ({run.repairAttempts?.[s.id] ?? 0}/2)
+                 </Button>)}
+               </div>}
+               {run.verification.status === "passed" && !run.verification.promotedVersionId &&
+                 <Button disabled={busy} onClick={() => void verifyAction(`/${run.id}/promote`, { candidateDigest: run.verification!.candidateDigest })}>
+                   Promote exactly verified candidate
+                 </Button>}
+               {run.verification.promotedVersionId && <div className="space-y-2">
+                 <p>Promoted version {run.verification.promotedVersionId}. Recovery checkpoint {run.verification.preVersionId}.</p>
+                 <Button variant="outline" disabled={busy || !run.verification.promotedWorkingDigest}
+                   onClick={() => void verifyAction(`/${run.id}/recover`, { expectedWorkingDigest: run.verification!.promotedWorkingDigest })}>
+                   Restore pre-promotion version if working files are unchanged
+                 </Button>
+               </div>}
+             </div>}
+           </>}
         </div>
       )}
       {error && <p role="alert" className="text-sm text-destructive">{error}</p>}

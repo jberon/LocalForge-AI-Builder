@@ -5,6 +5,7 @@ import { storage } from "../../storage";
 import { promptDecompositionPipelineService } from "../../services/prompt-decomposition-pipeline.service";
 import logger from "../../lib/logger";
 import { beginScopedBuild, cancelScopedBuild, executeScopedStep, getScopedBuild, retryScopedBuild, ScopedBuildError } from "../../services/scoped-build.service";
+import { verifyScopedCandidate, promoteScopedCandidate, recoverScopedBuild, repairScopedCandidate, cancelScopedVerification, interruptStaleVerification } from "../../services/scoped-verification.service";
 
 const decomposeRequestSchema = z.object({
   prompt: z.string().min(1, "Prompt is required"),
@@ -20,6 +21,31 @@ export function registerDecomposeRoutes(router: Router): void {
   const fail = (res: import("express").Response, error: unknown) =>
     res.status(error instanceof ScopedBuildError ? error.status : 500)
       .json({ error: error instanceof Error ? error.message : "Scoped build failed" });
+  router.post("/:id/scoped-build/:runId/verify", asyncHandler(async (req, res) => {
+    try { return res.json(await verifyScopedCandidate(String(req.params.id), String(req.params.runId))); }
+    catch (error) { return fail(res, error); }
+  }));
+  router.post("/:id/scoped-build/:runId/verify/cancel", asyncHandler(async (req, res) => {
+    return res.json({ cancelled: cancelScopedVerification(String(req.params.runId)) });
+  }));
+  router.post("/:id/scoped-build/:runId/promote", asyncHandler(async (req, res) => {
+    const parsed = z.object({ candidateDigest: z.string().length(64) }).safeParse(req.body);
+    if (!parsed.success) return res.status(400).json({ error: "Exact checked candidate digest is required" });
+    try { return res.json(await promoteScopedCandidate(String(req.params.id), String(req.params.runId), parsed.data.candidateDigest)); }
+    catch (error) { return fail(res, error); }
+  }));
+  router.post("/:id/scoped-build/:runId/recover", asyncHandler(async (req, res) => {
+    const parsed = z.object({ expectedWorkingDigest: z.string().length(64) }).safeParse(req.body);
+    if (!parsed.success) return res.status(400).json({ error: "Current working revision digest is required" });
+    try { return res.json(await recoverScopedBuild(String(req.params.id), String(req.params.runId), parsed.data.expectedWorkingDigest)); }
+    catch (error) { return fail(res, error); }
+  }));
+  router.post("/:id/scoped-build/:runId/repair", asyncHandler(async (req, res) => {
+    const parsed = z.object({ stepId: z.string().min(1) }).safeParse(req.body);
+    if (!parsed.success) return res.status(400).json({ error: "Choose a step to repair" });
+    try { return res.json(await repairScopedCandidate(String(req.params.id), String(req.params.runId), parsed.data.stepId)); }
+    catch (error) { return fail(res, error); }
+  }));
   router.post("/:id/scoped-build", asyncHandler(async (req, res) => {
     const parsed = z.object({
       starterId: z.enum(["internal-records", "project-tracker", "workflow-dashboard"]).optional(),
@@ -35,7 +61,10 @@ export function registerDecomposeRoutes(router: Router): void {
     catch (error) { return fail(res, error); }
   }));
   router.get("/:id/scoped-build", asyncHandler(async (req, res) => {
-    try { return res.json({ run: await getScopedBuild(String(req.params.id)) }); }
+    try {
+      await interruptStaleVerification(String(req.params.id));
+      return res.json({ run: await getScopedBuild(String(req.params.id)) });
+    }
     catch (error) { return fail(res, error); }
   }));
   router.post("/:id/scoped-build/:runId/step", asyncHandler(async (req, res) => {

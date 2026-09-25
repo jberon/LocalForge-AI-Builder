@@ -79,3 +79,34 @@ and uses only disposable storage. Confirm denial using local controlled probes
 before loading the app. Native macOS/Windows and human screen-reader checks
 need their own supported runners/operators. Until then, the full journey
 remains unfinished; passing additional unit tests does not remove this gate.
+
+## Scoped-build candidate gate (#73, 2026-09-25)
+
+The scoped verification route now records candidate, approval and working-base
+digests, fixed-option virtual source compilation and semantic type diagnostics.
+It never evaluates candidate config, scripts or imports on the host. Linked
+compilation checks virtual relative imports; declared packages stay external.
+The type host can read virtual candidate source and an explicit set of installed
+TypeScript/React/Vite declaration roots only, not arbitrary workspace imports
+or triple-slash references. Static results do **not** establish runtime safety.
+
+Execution capability is evaluated per attempt. This Linux host has no supported
+attested runner: `/usr/bin/sandbox-exec` is absent; `unshare -n true` failed
+with `Operation not permitted`; `bwrap` and `firejail` were absent. The
+preflight records launcher, child secret and write denial, outbound denial,
+disposable storage, resource limits and browser boundary as **blocked**:
+none was validated by an OS-enforced controlled probe. Even on a macOS host
+where `sandbox-exec` exists, binary presence alone is blocked until an audited
+child+browser runner verifies *every* boundary. No generated candidate was
+executed for this qualification, and production promotion remains unavailable.
+Passing synthetic adapter checks in the unit suite exercise transaction logic
+only and are not production runtime evidence.
+
+Validation: fixed synthetic scoped-verification tests passed (7/7);
+`NODE_OPTIONS=--max-old-space-size=3072 npx tsc --noEmit --incremental false
+--pretty false` exited 0. The full `npx vitest run --reporter=dot` exited 1:
+255 test files passed, 1 unrelated `template-gallery.test.ts` failed because
+the pre-existing `server/routes/__tests__/files.test.ts` logger mock omits the
+named `logger` export; its asynchronous snapshot rejections also produced five
+unhandled errors. This is not evidence of a passing full suite. No normal
+project or database was modified.
