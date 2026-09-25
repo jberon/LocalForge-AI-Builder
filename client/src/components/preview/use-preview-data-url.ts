@@ -1,6 +1,8 @@
 import { useMemo, useRef, useEffect } from "react";
+import { starterStorageBootstrap } from "./starter-storage-bridge";
+import { PREVIEW_CSP_META } from "./preview-csp";
 
-function processCodeForPreview(rawCode: string): string {
+export function processCodeForPreview(rawCode: string): string {
   let processed = rawCode;
   processed = processed.replace(/^\s*import\s+.*from\s+['"][^'"]+['"];?\s*$/gm, '');
   processed = processed.replace(/^\s*import\s+['"][^'"]+['"];?\s*$/gm, '');
@@ -16,8 +18,12 @@ function processCodeForPreview(rawCode: string): string {
   processed = processed.replace(/ReactDOM\s*\.\s*render\s*\([^)]*\)\s*;?/g, '');
 
   const appMatch = processed.match(/(?:function|const)\s+([A-Z][a-zA-Z0-9]*)\b/);
-  const componentName = appMatch ? appMatch[1] : null;
-  if (componentName) {
+  const componentName = /(?:function|const)\s+App\b/.test(processed) ? "App" : appMatch ? appMatch[1] : null;
+  // An inline mount can survive snippet normalization (nested getElementById
+  // calls in particular). Do not create two roots on the same container.
+  const alreadyRenders = /ReactDOM\s*\.\s*createRoot\s*\(/.test(processed)
+    && /\.render\s*\(/.test(processed);
+  if (componentName && !alreadyRenders) {
     processed += `\n\nconst root = ReactDOM.createRoot(document.getElementById('root'));\nroot.render(React.createElement(${componentName}));`;
   }
 
@@ -91,7 +97,7 @@ function buildConsoleInterceptor(nonce: string): string {
     `;
 }
 
-export function usePreviewDataUrl(localCode: string, nonce: string): string {
+export function usePreviewDataUrl(localCode: string, nonce: string, isFirstPartyStarter = false): string {
   const previewBlobUrlRef = useRef<string>("");
 
   useEffect(() => {
@@ -135,6 +141,8 @@ ${previewCode}
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  ${PREVIEW_CSP_META}
+  ${isFirstPartyStarter ? `<script>${starterStorageBootstrap.replace(/<\/script>/gi, '<\\/script>')}</script>` : ""}
   <script>${safeConsole}</script>
   <script src="https://cdn.tailwindcss.com"></script>
   <script src="https://unpkg.com/react@18/umd/react.development.js"></script>
@@ -169,7 +177,7 @@ ${previewCode}
     const url = URL.createObjectURL(blob);
     previewBlobUrlRef.current = url;
     return url;
-  }, [localCode, nonce]);
+  }, [localCode, nonce, isFirstPartyStarter]);
 
   return previewDataUrl;
 }

@@ -5,6 +5,8 @@ import { Copy, Check, RefreshCw, Minimize2, Rocket, AlertTriangle, ExternalLink,
 import { VisualEditorOverlay } from "../visual-editor-overlay";
 import type { useToast } from "@/hooks/use-toast";
 import type { GeneratedFile, ValidationResult } from "@shared/schema";
+import { useEffect, useRef } from "react";
+import { attachStarterStorageBridge } from "./starter-storage-bridge";
 
 export interface PreviewIframeProps {
   code: string;
@@ -63,35 +65,21 @@ export function PreviewIframe({
   devServerUrl,
   previewMode = "live-server",
 }: PreviewIframeProps) {
+  const bridgeCleanup = useRef<() => void>(() => {});
+  useEffect(() => () => bridgeCleanup.current(), [projectId, iframeKey, previewMode, previewDataUrl]);
+  const starter = safeGeneratedFiles.some(file => file.path === "localforge-starter.json"
+    && file.content.includes('"provenance": "localforge-first-party"'));
+  const connectStarterFrame = (event: React.SyntheticEvent<HTMLIFrameElement>) => {
+    bridgeCleanup.current();
+    bridgeCleanup.current = projectId && starter
+      ? attachStarterStorageBridge(event.currentTarget, projectId)
+      : () => {};
+  };
   if (devServerUrl && previewMode === "live-server" && hasFullStackProject && !isGenerating) {
     return (
-      <div className="flex-1 overflow-hidden animate-in fade-in duration-500 relative flex">
-        <div className="w-full h-full relative">
-          <iframe
-            key={`live-${iframeKey}`}
-            ref={previewIframeRef as React.LegacyRef<HTMLIFrameElement>}
-            src={devServerUrl}
-            className="w-full h-full border-0"
-            title="Live Dev Server Preview"
-            data-testid="iframe-live-preview"
-          />
-          <div className="absolute bottom-4 left-4 flex items-center gap-2">
-            <Badge variant="secondary" className="gap-1 text-xs bg-green-500/10 text-green-600 dark:text-green-400 border-green-500/30">
-              <div className="h-1.5 w-1.5 rounded-full bg-green-500 animate-pulse" />
-              Live Server
-            </Badge>
-          </div>
-          <Button
-            size="icon"
-            variant="secondary"
-            onClick={() => setIsFullscreen(!isFullscreen)}
-            className="absolute bottom-4 right-4 shadow-lg z-10"
-            data-testid="button-popout-live-preview"
-            title={isFullscreen ? "Exit fullscreen" : "Open fullscreen preview"}
-          >
-            {isFullscreen ? <Minimize2 className="h-4 w-4" /> : <ExternalLink className="h-4 w-4" />}
-          </Button>
-        </div>
+      <div role="status" className="p-6 text-sm text-muted-foreground">
+        Live-server embedding is disabled because its generated HTML cannot be restricted by the preview content security policy.
+        Select Quick Preview to run the app in an isolated sandbox. Exported projects can be run separately on your own origin.
       </div>
     );
   }
@@ -102,11 +90,12 @@ export function PreviewIframe({
         <div className="flex-1 overflow-hidden animate-in fade-in duration-500 relative flex">
           <div className={`${visualEditorEnabled ? "flex-1" : "w-full"} h-full relative`}>
             <iframe
-              key={iframeKey}
+              key={`${projectId ?? "untitled"}-${iframeKey}`}
               ref={previewIframeRef as React.LegacyRef<HTMLIFrameElement>}
               src={previewDataUrl}
+              onLoad={connectStarterFrame}
               className="w-full h-full border-0"
-              sandbox="allow-scripts allow-same-origin"
+              sandbox="allow-scripts allow-forms"
               title="App Preview"
               data-testid="iframe-preview"
             />
@@ -244,7 +233,7 @@ export function PreviewIframe({
               ref={previewIframeRef as React.LegacyRef<HTMLIFrameElement>}
               src={bundledPreviewHtml}
               className="w-full h-full border-0"
-              sandbox="allow-scripts allow-same-origin"
+              sandbox="allow-scripts allow-forms"
               title="App Preview"
               data-testid="iframe-bundled-preview"
             />

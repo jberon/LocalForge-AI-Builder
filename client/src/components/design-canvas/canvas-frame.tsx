@@ -1,3 +1,4 @@
+import { PREVIEW_CSP_META } from "../preview/preview-csp";
 import { useState, useRef } from "react";
 import {
   Check,
@@ -188,9 +189,9 @@ export function CanvasFrame({
           {frame.generatedCode && frame.status !== "failed" ? (
             <iframe
               ref={iframeRef}
-              srcDoc={frame.generatedCode}
+              srcDoc={`${PREVIEW_CSP_META}${frame.generatedCode}`}
               className="w-full h-full border-0"
-              sandbox="allow-same-origin"
+              sandbox=""
               title={frame.label}
               data-testid={`iframe-frame-${frame.id}`}
             />

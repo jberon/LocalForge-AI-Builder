@@ -5,6 +5,7 @@ import type { Project, Message, InsertProject, DataModel, GeneratedFile, Validat
 import { eq, desc, sql, and, isNull, gt, lt } from "drizzle-orm";
 import { randomUUID, randomBytes } from "crypto";
 import { AsyncLocalStorage } from "node:async_hooks";
+import { rekeyStarterCopy } from "./services/starter-copy.service";
 
 export type ProjectSummary = Pick<Project, "id" | "name" | "description" | "createdAt" | "updatedAt"> & {
   messageCount: number;
@@ -345,8 +346,10 @@ export class MemoryStorage implements IStorage {
   async forkProject(sourceId: string, name: string): Promise<Project | undefined> {
     const source = this.projects.get(sourceId);
     if (!source) return undefined;
+    const copied = rekeyStarterCopy(source.generatedCode, source.generatedFiles);
     const forked: Project = {
       ...source,
+      ...(copied ?? {}),
       id: randomUUID(),
       name,
       createdAt: Date.now(),
@@ -803,12 +806,13 @@ export class MemoryStorage implements IStorage {
   async createProjectFromTemplate(templateId: string, name: string): Promise<Project | undefined> {
     const tpl = this.memProjectTemplates.get(templateId);
     if (!tpl) return undefined;
+    const copied = rekeyStarterCopy(tpl.generatedCode, (tpl.generatedFiles as GeneratedFile[]) ?? []);
     const project = await this.createProject({
       name,
       description: tpl.description,
       messages: [],
-      generatedCode: tpl.generatedCode ?? undefined,
-      generatedFiles: (tpl.generatedFiles as GeneratedFile[]) ?? [],
+      generatedCode: copied?.generatedCode ?? tpl.generatedCode ?? undefined,
+      generatedFiles: copied?.generatedFiles ?? (tpl.generatedFiles as GeneratedFile[]) ?? [],
       dataModel: (tpl.dataModel as DataModel) ?? undefined,
     });
     await this.incrementProjectTemplateUsage(templateId);
@@ -1229,6 +1233,7 @@ export class DatabaseStorage implements IStorage {
   async forkProject(sourceId: string, name: string): Promise<Project | undefined> {
     const source = await this.getProject(sourceId);
     if (!source) return undefined;
+    const copied = rekeyStarterCopy(source.generatedCode, source.generatedFiles);
     const id = randomUUID();
     const now = Date.now();
     const [row] = await db!.insert(projects).values({
@@ -1236,8 +1241,8 @@ export class DatabaseStorage implements IStorage {
       name,
       description: source.description ?? null,
       messages: source.messages ?? [],
-      generatedCode: source.generatedCode ?? null,
-      generatedFiles: source.generatedFiles ?? [],
+      generatedCode: copied?.generatedCode ?? source.generatedCode ?? null,
+      generatedFiles: copied?.generatedFiles ?? source.generatedFiles ?? [],
       dataModel: source.dataModel ?? null,
       lastPrompt: source.lastPrompt ?? null,
       validation: source.validation ?? null,
@@ -1938,6 +1943,7 @@ export class DatabaseStorage implements IStorage {
   async createProjectFromTemplate(templateId: string, name: string): Promise<Project | undefined> {
     const tpl = await this.getProjectTemplate(templateId);
     if (!tpl) return undefined;
+    const copied = rekeyStarterCopy(tpl.generatedCode, (tpl.generatedFiles as GeneratedFile[]) ?? []);
     const id = randomUUID();
     const now = Date.now();
     const [row] = await db!.insert(projects).values({
@@ -1945,8 +1951,8 @@ export class DatabaseStorage implements IStorage {
       name,
       description: tpl.description,
       messages: [],
-      generatedCode: tpl.generatedCode ?? null,
-      generatedFiles: (tpl.generatedFiles as GeneratedFile[]) ?? [],
+      generatedCode: copied?.generatedCode ?? tpl.generatedCode ?? null,
+      generatedFiles: copied?.generatedFiles ?? (tpl.generatedFiles as GeneratedFile[]) ?? [],
       dataModel: (tpl.dataModel as DataModel) ?? null,
       createdAt: now,
       updatedAt: now,

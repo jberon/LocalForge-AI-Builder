@@ -19,3 +19,4 @@
 - [Visual layout evidence](visual-layout-evidence.md) — pair overflow metrics with screenshots; compressed or overlapping text can still fit the viewport.
 - [Redacted settings validation](settings-redaction-validation.md) — test save/reload/edit/save and legacy upgrades; blank redacted inputs must not silently delete or redirect saved credentials.
 - [History compatibility](history-compatibility.md) — preserve legacy duplicates and file-only history; stronger database constraints require a non-destructive migration review.
+- [Opaque preview controls](opaque-preview-browser-controls.md) — jsdom misses sandbox-blocked forms/dialogs; unique storage keys are not an origin isolation boundary.

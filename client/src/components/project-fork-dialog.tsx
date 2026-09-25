@@ -13,6 +13,7 @@ import {
 import { GitFork, Loader2 } from "lucide-react";
 import { apiRequest, queryClient } from "@/lib/queryClient";
 import { useToast } from "@/hooks/use-toast";
+import type { Project } from "@shared/schema";
 
 interface ProjectForkDialogProps {
   open: boolean;
@@ -35,11 +36,14 @@ export function ProjectForkDialog({
   const forkMut = useMutation({
     mutationFn: async () => {
       const res = await apiRequest("POST", `/api/projects/${projectId}/fork`, { name });
-      return res.json();
+      return res.json() as Promise<Project>;
     },
     onSuccess: (data) => {
       queryClient.invalidateQueries({ queryKey: ["/api/projects"] });
-      toast({ title: "Project forked", description: `Created "${name}" from "${projectName}"` });
+      const starter = data.generatedFiles?.some(file => file.path === "localforge-starter.json");
+      toast({ title: "Project forked", description: starter
+        ? `"${name}" starts with empty, independent browser-local records. "${projectName}" keeps its records.`
+        : `Created "${name}" from "${projectName}"` });
       onOpenChange(false);
       if (onForked) onForked(data.id);
     },
@@ -57,7 +61,7 @@ export function ProjectForkDialog({
             Fork Project
           </DialogTitle>
           <DialogDescription data-testid="text-fork-desc">
-            Create a copy of "{projectName}" with all its code and settings.
+            Create a copy of "{projectName}" with its code and settings. If it is a browser-local starter, records are not copied; the new fork starts empty and the original keeps its records.
           </DialogDescription>
         </DialogHeader>
 

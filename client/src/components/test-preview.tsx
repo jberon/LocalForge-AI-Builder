@@ -1,3 +1,4 @@
+import { PREVIEW_CSP_META } from "./preview/preview-csp";
 import { useState, useEffect, useRef, useCallback } from "react";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
@@ -212,6 +213,7 @@ export function TestPreview({ code, isVisible, onClose, llmEndpoint, projectName
     <head>
       <meta charset="UTF-8">
       <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      ${PREVIEW_CSP_META}
       <script src="https://unpkg.com/react@18/umd/react.development.js"></script>
       <script src="https://unpkg.com/react-dom@18/umd/react-dom.development.js"></script>
       <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
@@ -395,7 +397,7 @@ export function TestPreview({ code, isVisible, onClose, llmEndpoint, projectName
               srcDoc={htmlContent}
               className="w-full h-full border-0 bg-white"
               title="Test Preview"
-              sandbox="allow-scripts"
+              sandbox="allow-scripts allow-forms"
               data-testid="test-preview-iframe"
             />
             

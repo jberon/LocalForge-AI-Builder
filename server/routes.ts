@@ -2,6 +2,7 @@ import type { Express } from "express";
 import { createServer, type Server } from "http";
 
 import projectRoutes, { getPublishedApp } from "./routes/projects";
+import { setPublishedAppPolicy } from "./lib/published-app-policy";
 import fileRoutes from "./routes/files";
 import versionRoutes from "./routes/versions";
 import snapshotRoutes from "./routes/snapshots";
@@ -295,6 +296,7 @@ export async function registerRoutes(
 
   // --- Published Apps (served as standalone HTML) ---
   app.get("/api/published/:id", async (req, res) => {
+    setPublishedAppPolicy(res);
     const published = await getPublishedApp(req.params.id);
     if (!published) {
       return res.status(404).send(`<!DOCTYPE html><html><body style="font-family:system-ui;display:flex;justify-content:center;align-items:center;height:100vh;margin:0;background:#111;color:#fff"><div style="text-align:center"><h1>Not Published</h1><p>This app hasn't been published yet or has been unpublished.</p></div></body></html>`);

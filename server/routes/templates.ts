@@ -3,8 +3,42 @@ import { storage } from "../storage";
 import { z } from "zod";
 import { asyncHandler } from "../lib/async-handler";
 import { getErrorMessage } from "../lib/errors";
+import { assembleProvenStarter, createProjectFromProvenStarter, getProvenStarter } from "../services/proven-starters.service";
+import { templateGalleryService } from "../services/template-gallery.service";
 
 const router = Router();
+
+router.get("/proven-starters", (_req, res) => {
+  res.json(templateGalleryService.getApplicationStarters());
+});
+
+router.get("/proven-starters/:id", (req, res) => {
+  const starter = getProvenStarter(String(req.params.id));
+  if (!starter) return res.status(404).json({ error: "Starter not found" });
+  res.json(starter);
+});
+
+const useStarterSchema = z.object({ name: z.string().trim().min(1).max(120) });
+router.post("/proven-starters/:id/use", asyncHandler(async (req, res) => {
+  const parsed = useStarterSchema.safeParse(req.body);
+  if (!parsed.success) return res.status(400).json({ error: "A project name is required" });
+  if (!getProvenStarter(String(req.params.id))) return res.status(404).json({ error: "Starter not found" });
+  const project = await createProjectFromProvenStarter(String(req.params.id), parsed.data.name);
+  return res.status(201).json(project);
+}));
+
+// Read-only assembly contract for the next scoped-generation phase. Instance ID
+// is required so browser-local data namespaces never collide; this does not
+// create a project or run generated code.
+router.post("/proven-starters/:id/assemble", (req, res) => {
+  const parsed = z.object({ instanceId: z.string().uuid() }).safeParse(req.body);
+  if (!parsed.success) return res.status(400).json({ error: "A valid instanceId UUID is required" });
+  try {
+    return res.json(assembleProvenStarter(String(req.params.id), parsed.data.instanceId));
+  } catch {
+    return res.status(404).json({ error: "Starter not found" });
+  }
+});
 
 const createProjectTemplateSchema = z.object({
   name: z.string().min(1).max(120),

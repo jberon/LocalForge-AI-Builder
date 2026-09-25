@@ -39,6 +39,27 @@ import type { PromptTemplate, ProjectTemplate, Project } from "@shared/schema";
 import { useToast } from "@/hooks/use-toast";
 import { SaveAsTemplateDialog } from "@/components/save-as-template-dialog";
 import { EmptyState } from "@/components/empty-state";
+import {
+  Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle,
+} from "@/components/ui/dialog";
+
+interface ProvenStarter {
+  id: string;
+  name: string;
+  version: string;
+  description: string;
+  category: string;
+  provenance: string;
+  storage: string;
+  compatibility: string;
+  dependencies: Record<string, string>;
+  evidence: string;
+  screens: string[];
+  fields: string[];
+  statuses: string[];
+  components: string[];
+  releaseSha256: string;
+}
 
 const ICON_MAP: Record<string, React.ComponentType<{ className?: string }>> = {
   "list-todo": ListTodo,
@@ -86,7 +107,8 @@ type SortMode = "newest" | "most-used" | "alphabetical";
 
 type UnifiedTemplate =
   | { kind: "builtin"; data: PromptTemplate }
-  | { kind: "user"; data: ProjectTemplate };
+  | { kind: "user"; data: ProjectTemplate }
+  | { kind: "proven"; data: ProvenStarter };
 
 export function TemplateGallery({ onSelectTemplate, onSelectProject }: TemplateGalleryProps) {
   const [activeCategory, setActiveCategory] = useState("all");
@@ -94,10 +116,25 @@ export function TemplateGallery({ onSelectTemplate, onSelectProject }: TemplateG
   const [sortMode, setSortMode] = useState<SortMode>("most-used");
   const [editingTemplate, setEditingTemplate] = useState<ProjectTemplate | null>(null);
   const [deletingTemplate, setDeletingTemplate] = useState<ProjectTemplate | null>(null);
+  const [previewStarter, setPreviewStarter] = useState<ProvenStarter | null>(null);
   const { toast } = useToast();
 
   const builtInQ = useQuery<PromptTemplate[]>({ queryKey: ["/api/templates"] });
   const userQ = useQuery<ProjectTemplate[]>({ queryKey: ["/api/project-templates"] });
+  const provenQ = useQuery<ProvenStarter[]>({ queryKey: ["/api/proven-starters"] });
+  const useProvenMut = useMutation({
+    mutationFn: async (starter: ProvenStarter) => {
+      const res = await apiRequest("POST", `/api/proven-starters/${starter.id}/use`, { name: starter.name });
+      return res.json() as Promise<Project>;
+    },
+    onSuccess: project => {
+      queryClient.invalidateQueries({ queryKey: ["/api/projects"] });
+      toast({ title: "Starter ready", description: "Records are stored in this browser, not synced between devices." });
+      setPreviewStarter(null);
+      if (onSelectProject) onSelectProject(project.id);
+    },
+    onError: (error: Error) => toast({ title: "Could not create starter", description: error.message, variant: "destructive" }),
+  });
 
   const useBuiltInMut = useMutation({
     mutationFn: async (id: string) => {
@@ -124,7 +161,10 @@ export function TemplateGallery({ onSelectTemplate, onSelectProject }: TemplateG
     onSuccess: (project) => {
       queryClient.invalidateQueries({ queryKey: ["/api/project-templates"] });
       queryClient.invalidateQueries({ queryKey: ["/api/projects"] });
-      toast({ title: "Project created", description: `"${project.name}" was created from the template.` });
+      const copiedStarter = project.generatedFiles?.some(file => file.path === "localforge-starter.json");
+      toast({ title: "Project created", description: copiedStarter
+        ? `"${project.name}" starts with an empty independent browser-local store. The original records remain unchanged.`
+        : `"${project.name}" was created from the template.` });
       if (onSelectProject) onSelectProject(project.id);
     },
     onError: () => {
@@ -147,8 +187,9 @@ export function TemplateGallery({ onSelectTemplate, onSelectProject }: TemplateG
   const unified: UnifiedTemplate[] = useMemo(() => {
     const built: UnifiedTemplate[] = (builtInQ.data ?? []).map(t => ({ kind: "builtin" as const, data: t }));
     const user: UnifiedTemplate[] = (userQ.data ?? []).map(t => ({ kind: "user" as const, data: t }));
-    return [...user, ...built];
-  }, [builtInQ.data, userQ.data]);
+    const proven: UnifiedTemplate[] = (provenQ.data ?? []).map(t => ({ kind: "proven" as const, data: t }));
+    return [...proven, ...user, ...built];
+  }, [builtInQ.data, userQ.data, provenQ.data]);
 
   const categories = useMemo(() => {
     return ["all", ...Array.from(new Set(unified.map(u => u.data.category)))];
@@ -163,7 +204,7 @@ export function TemplateGallery({ onSelectTemplate, onSelectProject }: TemplateG
     });
     list = [...list].sort((a, b) => {
       if (sortMode === "alphabetical") return a.data.name.localeCompare(b.data.name);
-      if (sortMode === "most-used") return (b.data.usageCount ?? 0) - (a.data.usageCount ?? 0);
+      if (sortMode === "most-used") return (b.kind === "proven" ? 0 : b.data.usageCount ?? 0) - (a.kind === "proven" ? 0 : a.data.usageCount ?? 0);
       // newest
       const aTime = a.kind === "user" ? a.data.createdAt : 0;
       const bTime = b.kind === "user" ? b.data.createdAt : 0;
@@ -172,7 +213,7 @@ export function TemplateGallery({ onSelectTemplate, onSelectProject }: TemplateG
     return list;
   }, [unified, activeCategory, search, sortMode]);
 
-  const isLoading = builtInQ.isLoading || userQ.isLoading;
+  const isLoading = builtInQ.isLoading || userQ.isLoading || provenQ.isLoading;
 
   const handleSelectBuiltIn = (t: PromptTemplate) => {
     useBuiltInMut.mutate(t.id);
@@ -197,6 +238,10 @@ export function TemplateGallery({ onSelectTemplate, onSelectProject }: TemplateG
       </div>
     );
   }
+
+  if (provenQ.isError) return <p role="alert" className="text-sm text-destructive">
+    Could not load tested starters. {provenQ.error instanceof Error ? provenQ.error.message : "Try refreshing the gallery."}
+  </p>;
 
   if (unified.length === 0) return null;
 
@@ -266,6 +311,22 @@ export function TemplateGallery({ onSelectTemplate, onSelectProject }: TemplateG
       ) : (
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
           {filtered.map((entry) => {
+            if (entry.kind === "proven") {
+              const t = entry.data;
+              return <Card key={`proven-${t.id}`} className="flex flex-col gap-3 p-4" data-testid={`card-starter-${t.id}`}>
+                <div className="flex items-center justify-between gap-2">
+                  <Badge variant="secondary">First-party starter</Badge>
+                  <span className="text-xs text-muted-foreground">v{t.version}</span>
+                </div>
+                <h3 className="font-medium text-sm">{t.name}</h3>
+                <p className="text-xs text-muted-foreground flex-1">{t.description}</p>
+                <p className="text-xs text-muted-foreground">Saved in this browser • No login or sharing</p>
+                <div className="flex gap-2 flex-wrap">
+                  <Button size="sm" variant="outline" onClick={() => setPreviewStarter(t)} data-testid={`button-preview-starter-${t.id}`}>Preview details</Button>
+                  <Button size="sm" disabled={useProvenMut.isPending} onClick={() => useProvenMut.mutate(t)} data-testid={`button-use-starter-${t.id}`}>Use starter</Button>
+                </div>
+              </Card>;
+            }
             if (entry.kind === "builtin") {
               const t = entry.data;
               const IconComp = ICON_MAP[t.icon] || Sparkles;
@@ -404,6 +465,38 @@ export function TemplateGallery({ onSelectTemplate, onSelectProject }: TemplateG
           })}
         </div>
       )}
+
+      <Dialog open={!!previewStarter} onOpenChange={open => !open && setPreviewStarter(null)}>
+        <DialogContent className="max-w-xl max-h-[80vh] overflow-y-auto">
+          <DialogHeader>
+            <DialogTitle>{previewStarter?.name} — v{previewStarter?.version}</DialogTitle>
+            <DialogDescription>Read-only starter preview. Create a project to use the working app.</DialogDescription>
+          </DialogHeader>
+          {previewStarter && <div className="space-y-3 text-sm">
+            <div className="rounded-xl border p-4 space-y-3" aria-label="Starter layout preview">
+              <nav className="flex flex-wrap gap-2" aria-label="Starter sections">
+                {previewStarter.screens.map(screen => <Badge key={screen} variant="outline">{screen}</Badge>)}
+              </nav>
+              <div className="rounded-lg border p-3 space-y-2">
+                <strong>{previewStarter.fields[0]}</strong>
+                <div className="flex gap-2 text-muted-foreground">
+                  <span className="rounded border px-2 py-1">Search</span>
+                  <span className="rounded border px-2 py-1">Filter by status</span>
+                </div>
+                <div className="border-t pt-2 text-muted-foreground">Empty table • Add / Edit / Delete • Status feedback</div>
+              </div>
+            </div>
+            <p><strong>Supported states:</strong> {previewStarter.statuses.join(", ")}, empty, loading, error and success.</p>
+            <p><strong>Origin:</strong> {previewStarter.provenance}. These are first-party source packages; user templates are not automatically vetted.</p>
+            <p><strong>Release fingerprint:</strong> <code className="break-all">{previewStarter.releaseSha256}</code></p>
+            <p><strong>Storage:</strong> Browser localStorage on this site's origin. Clearing site data deletes records; exported copies and other preview origins do not sync.</p>
+            <p><strong>Compatibility:</strong> {previewStarter.compatibility}</p>
+            <p><strong>Verification:</strong> {previewStarter.evidence}</p>
+            <p><strong>Pinned dependencies:</strong> {Object.entries(previewStarter.dependencies).map(([name, version]) => `${name} ${version}`).join(", ")}</p>
+            <Button disabled={useProvenMut.isPending} onClick={() => useProvenMut.mutate(previewStarter)}>Use this starter</Button>
+          </div>}
+        </DialogContent>
+      </Dialog>
 
       {editingTemplate && (
         <SaveAsTemplateDialog

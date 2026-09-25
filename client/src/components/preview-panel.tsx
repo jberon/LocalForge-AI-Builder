@@ -139,7 +139,11 @@ export function PreviewPanel({
   } = useLocalBuild({ 
     projectId, 
     toast, 
-    autoStart: true, 
+    // Built-in browser-local starters use the quick preview's origin. A
+    // background Vite server has a different storage origin and would appear
+    // to lose records; exported copies still include a runnable Vite package.
+    autoStart: !safeGeneratedFiles.some(file => file.path === "localforge-starter.json"
+      && file.content.includes('"provenance": "localforge-first-party"')),
     generatedFiles: safeGeneratedFiles,
     isGenerating,
     onServerError: useCallback((error: { message: string; line?: number; type?: string }) => {
@@ -147,7 +151,9 @@ export function PreviewPanel({
     }, []),
   });
 
-  const previewDataUrl = usePreviewDataUrl(localCode, nonceRef.current);
+  const isFirstPartyStarter = safeGeneratedFiles.some(file => file.path === "localforge-starter.json"
+    && file.content.includes('"provenance": "localforge-first-party"'));
+  const previewDataUrl = usePreviewDataUrl(localCode, nonceRef.current, isFirstPartyStarter);
 
   const {
     selectedFile,

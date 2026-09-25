@@ -1,6 +1,7 @@
 import { useMutation } from "@tanstack/react-query";
 import { useToast } from "@/hooks/use-toast";
 import { queryClient, apiRequest } from "@/lib/queryClient";
+import type { Project } from "@shared/schema";
 
 export function useProjectActions() {
   const { toast } = useToast();
@@ -8,11 +9,14 @@ export function useProjectActions() {
   const duplicateMutation = useMutation({
     mutationFn: async (projectId: string) => {
       const res = await apiRequest("POST", `/api/projects/${projectId}/duplicate`);
-      return res.json();
+      return res.json() as Promise<Project>;
     },
-    onSuccess: () => {
+    onSuccess: (project) => {
       queryClient.invalidateQueries({ queryKey: ["/api/projects"] });
-      toast({ title: "Project duplicated" });
+      const starter = project.generatedFiles?.some(file => file.path === "localforge-starter.json");
+      toast({ title: "Project duplicated", description: starter
+        ? "This copy starts with empty, independent browser-local records. The original records are unchanged."
+        : undefined });
     },
     onError: () => {
       toast({ title: "Failed to duplicate", variant: "destructive" });

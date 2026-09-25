@@ -44,7 +44,17 @@ describe("PreviewIframe", () => {
 
   it("renders iframe when code is available", () => {
     render(<PreviewIframe {...baseProps} code="<html></html>" />);
-    expect(screen.getByTestId("iframe-preview")).toBeInTheDocument();
+    expect(screen.getByTestId("iframe-preview")).toHaveAttribute("sandbox", "allow-scripts allow-forms");
+  });
+
+  it("never embeds an unrestricted live server and sandboxes bundled previews", () => {
+    const { rerender } = render(<PreviewIframe {...baseProps} hasFullStackProject
+      devServerUrl="http://localhost:9999" previewMode="live-server" />);
+    expect(screen.queryByTestId("iframe-live-preview")).toBeNull();
+    expect(screen.getByText(/Live-server embedding is disabled/)).toBeInTheDocument();
+    rerender(<PreviewIframe {...baseProps} hasFullStackProject
+      bundledPreviewHtml="data:text/html,bundled" />);
+    expect(screen.getByTestId("iframe-bundled-preview")).toHaveAttribute("sandbox", "allow-scripts allow-forms");
   });
 
   it("shows build errors for full-stack project", () => {

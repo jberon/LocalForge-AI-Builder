@@ -12,6 +12,7 @@ import { qualityScorecardService } from "../services/quality-scorecard.service";
 import { getErrorMessage } from "../lib/errors";
 import { db } from "../db";
 import { eq } from "drizzle-orm";
+import { rekeyStarterCopy } from "../services/starter-copy.service";
 
 function sanitizeFilePath(filePath: string): string | null {
   const cleaned = filePath
@@ -246,6 +247,7 @@ router.post("/:id/duplicate", asyncHandler(async (req, res) => {
       return res.status(404).json({ error: "Project not found" });
     }
 
+    const copied = rekeyStarterCopy(project.generatedCode, project.generatedFiles);
     const newProject = await storage.createProject({
       name: `${project.name} (copy)`,
       messages: [],
@@ -254,8 +256,8 @@ router.post("/:id/duplicate", asyncHandler(async (req, res) => {
 
     if (project.generatedCode) {
       await storage.updateProject(newProject.id, {
-        generatedCode: project.generatedCode,
-        generatedFiles: project.generatedFiles,
+        generatedCode: copied?.generatedCode ?? project.generatedCode,
+        generatedFiles: copied?.generatedFiles ?? project.generatedFiles,
         dataModel: project.dataModel,
       });
     }

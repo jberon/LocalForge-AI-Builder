@@ -1,3 +1,4 @@
+import { PREVIEW_CSP_META } from "../components/preview/preview-csp";
 import * as esbuild from 'esbuild-wasm';
 import { getErrorMessage } from "@/lib/errors";
 
@@ -293,6 +294,7 @@ export function generatePreviewHtml(bundledCode: string, nonce: string): string 
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  ${PREVIEW_CSP_META}
   <script>${consoleInterceptor}</script>
   <script src="https://cdn.tailwindcss.com"></script>
   <script src="https://unpkg.com/react@18/umd/react.development.js"></script>

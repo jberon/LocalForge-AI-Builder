@@ -63,7 +63,7 @@ export function useLocalBuild({ projectId, toast, autoStart = false, generatedFi
   const [localBuildLogs, setLocalBuildLogs] = useState<string[]>([]);
   const [showLocalBuildLogs, setShowLocalBuildLogs] = useState(false);
   const [localBuildPath, setLocalBuildPath] = useState<string | null>(null);
-  const [previewMode, setPreviewMode] = useState<"live-server" | "quick-preview">("live-server");
+  const [previewMode, setPreviewMode] = useState<"live-server" | "quick-preview">("quick-preview");
   const hasAutoStartedRef = useRef(false);
   const userStoppedRef = useRef(false);
   const prevGeneratingRef = useRef(isGenerating);
@@ -109,7 +109,7 @@ export function useLocalBuild({ projectId, toast, autoStart = false, generatedFi
         setLocalBuildStatus(phase);
         if (phase === "running" && data.port) {
           setLocalBuildPort(data.port);
-          setPreviewMode("live-server");
+          setPreviewMode("quick-preview");
         }
         if (phase === "error" && data.error) {
           if (onServerErrorRef.current) {
@@ -135,7 +135,7 @@ export function useLocalBuild({ projectId, toast, autoStart = false, generatedFi
         setLocalBuildStatus("running");
         setLocalBuildPort(runData.port);
         setLocalBuildLogs(["Reconnected to already-running dev server"]);
-        setPreviewMode("live-server");
+        setPreviewMode("quick-preview");
         hasAutoStartedRef.current = true;
         startRuntimeLogStream(projectId);
         toast({ title: "Dev Server Active", description: `Already running at localhost:${runData.port}` });
@@ -181,7 +181,7 @@ export function useLocalBuild({ projectId, toast, autoStart = false, generatedFi
         const data = JSON.parse(e.data);
         setLocalBuildPort(data.port);
         setLocalBuildStatus("running");
-        setPreviewMode("live-server");
+        setPreviewMode("quick-preview");
         toast({
           title: "Dev Server Ready",
           description: `App running at localhost:${data.port}`
@@ -195,7 +195,7 @@ export function useLocalBuild({ projectId, toast, autoStart = false, generatedFi
         setLocalBuildPort(data.port);
         setLocalBuildPath(data.projectPath);
         setLocalBuildStatus("running");
-        setPreviewMode("live-server");
+        setPreviewMode("quick-preview");
         eventSource.close();
         activeEventSourceRef.current = null;
 

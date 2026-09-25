@@ -1,4 +1,5 @@
 import { BaseService } from "../lib/base-service";
+import { getVerifiedApplicationStarters } from "./component-template-registry.service";
 
 interface Template {
   id: string;
@@ -95,6 +96,10 @@ class TemplateGalleryService extends BaseService {
 
   getTemplates(): Template[] {
     return this.templates;
+  }
+
+  getApplicationStarters() {
+    return getVerifiedApplicationStarters();
   }
 
   getTemplate(id: string): Template | undefined {

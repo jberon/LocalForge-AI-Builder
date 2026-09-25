@@ -1,4 +1,5 @@
 import { BaseService, ManagedMap } from "../lib/base-service";
+import { listProvenStarters } from "./proven-starters.service";
 
 export interface ComponentTemplate {
   id: string;
@@ -18,6 +19,13 @@ export interface CompositionResult {
   templatesUsed: string[];
   customizationHints: string[];
   estimatedComplexity: "simple" | "moderate" | "complex";
+}
+
+// First-party application packages are separate from the legacy snippet
+// successRate heuristic. Expose them through the existing registry instead of
+// treating keyword-matched, unverified snippets as vetted components.
+export function getVerifiedApplicationStarters() {
+  return listProvenStarters();
 }
 
 const CATEGORY_KEYWORDS: Record<string, string[]> = {

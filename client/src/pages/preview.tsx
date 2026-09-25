@@ -1,3 +1,4 @@
+import { PREVIEW_CSP_META } from "../components/preview/preview-csp";
 import { useState, useMemo } from "react";
 import { useParams } from "wouter";
 import { useQuery } from "@tanstack/react-query";
@@ -147,6 +148,7 @@ try {
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  ${PREVIEW_CSP_META}
   <title>${project?.name || "LocalForge Preview"}</title>
   <script src="https://cdn.tailwindcss.com"><\/script>
   <script src="https://unpkg.com/react@18/umd/react.development.js"><\/script>
@@ -477,7 +479,7 @@ try {
           <iframe
             srcDoc={previewSrcdoc}
             className="w-full h-full border-0"
-            sandbox="allow-scripts"
+            sandbox="allow-scripts allow-forms"
             title={`Preview: ${project.name}`}
             data-testid="iframe-standalone-preview"
           />
