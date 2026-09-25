@@ -1,8 +1,0 @@
-Reading config file '/home/runner/workspace/quality-db.drizzle.config.ts'
-Using 'pg' driver for database querying
-[⣷] applying migrations...[2K[1G[⣯] applying migrations...[2K[1G[⣟] applying migrations...[2K[1G[⡿] applying migrations...[2K[1G[⢿] applying migrations...[2K[1G[⣻] applying migrations...[2K[1G[⣽] applying migrations...[2K[1G[⣷] applying migrations...[2K[1G[⣯] applying migrations...[2K[1G[⣟] applying migrations...[2K[1G[⡿] applying migrations...[2K[1G[⢿] applying migrations...[2K[1G[⣻] applying migrations...[2K[1G[✓] migrations applied successfully![2026-09-25T14:05:27.464Z] [INFO] [storage] Storage type selected {"type":"DatabaseStorage"}
-Fixture project: 9968427b-ae01-4af3-8f7a-65d1ddfd3beb
-Isolation project: 036f0988-2f46-44c4-b3e0-a07b35c340ea
-Fixture DB created inside /tmp/quality-db.Exlu3FVD. The app was NOT started.
-External network isolation is unavailable here; refusing browser-app startup.
-Press Ctrl-C to stop PostgreSQL and delete the entire fixture.
