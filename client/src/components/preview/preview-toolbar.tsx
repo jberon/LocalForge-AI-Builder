@@ -108,8 +108,8 @@ export function PreviewToolbar({
   devServerUrl,
 }: PreviewToolbarProps) {
   return (
-    <div className="flex items-center justify-between gap-3 px-4 py-3 border-b min-w-0">
-      <div className="flex items-center gap-3 min-w-0 flex-shrink overflow-x-auto">
+    <div className="flex flex-wrap items-center justify-between gap-2 px-4 py-3 border-b min-w-0">
+      <div className="flex flex-[1_1_16rem] items-center gap-3 min-w-0 overflow-x-auto" aria-label="Preview views">
         <Tabs value={activeTab} onValueChange={(v) => setActiveTab(v as "preview" | "files" | "publish" | "console" | "search" | "e2e")}>
           <TabsList className="h-9">
             <TabsTrigger value="preview" className="text-sm gap-1.5" data-testid="tab-preview">
@@ -188,7 +188,7 @@ export function PreviewToolbar({
         )}
       </div>
 
-      <div className="flex items-center gap-1 flex-shrink-0">
+      <div className="flex flex-[1_1_18rem] min-w-0 items-center gap-1 overflow-x-auto" aria-label="Preview actions">
         {/* Contextual: live/quick preview mode toggle (only with a dev server) */}
         {activeTab === "preview" && hasFullStackProject && projectId && devServerUrl && setPreviewMode && (
           <div className="flex items-center border rounded-md overflow-hidden mr-0.5" data-testid="preview-mode-toggle">

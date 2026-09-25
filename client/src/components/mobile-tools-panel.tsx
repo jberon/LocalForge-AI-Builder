@@ -91,14 +91,15 @@ export function MobileToolsPanel({
             <Button
               key={tool.label}
               variant="outline"
-              className="h-auto justify-start gap-3 p-3"
+               className="h-auto min-w-0 justify-start gap-2 p-3 whitespace-normal text-left"
               onClick={tool.onClick}
+               title={tool.label}
               data-testid={tool.testId}
             >
               <div className="flex items-center justify-center w-9 h-9 rounded-md bg-muted/50 shrink-0">
                 <Icon className={`h-4 w-4 ${tool.active ? "text-purple-500 animate-pulse" : "text-muted-foreground"}`} />
               </div>
-              <span className="text-sm font-medium truncate">{tool.label}</span>
+               <span className="min-w-0 text-sm font-medium leading-snug">{tool.label}</span>
             </Button>
           );
         })}
@@ -115,15 +116,16 @@ export function MobileToolsPanel({
                   <Button
                     key={tool.label}
                     variant="outline"
-                    className="h-auto justify-start gap-3 p-3"
+                     className="h-auto min-w-0 justify-start gap-2 p-3 whitespace-normal text-left"
                     onClick={tool.onClick}
+                     title={`${tool.label}: ${tool.description}`}
                     data-testid={tool.testId}
                   >
                     <div className="flex items-center justify-center w-9 h-9 rounded-md bg-primary/10 shrink-0">
                       <Icon className="h-4 w-4 text-primary" />
                     </div>
                     <div className="text-left min-w-0">
-                      <span className="text-sm font-medium truncate block">{tool.label}</span>
+                       <span className="text-sm font-medium leading-snug block">{tool.label}</span>
                       {tool.description && (
                         <p className="text-xs text-muted-foreground truncate">{tool.description}</p>
                       )}

@@ -54,7 +54,7 @@ export function DesktopContentPanel() {
 
   return (
     <div className="flex flex-col h-full">
-      <div className="flex items-center gap-1.5 px-3 h-11 min-h-[44px] border-b border-border/40 bg-muted/20 backdrop-blur-sm shrink-0">
+      <div className="flex min-w-0 items-center gap-1.5 px-3 h-11 min-h-[44px] overflow-x-auto border-b border-border/40 bg-muted/20 backdrop-blur-sm shrink-0" aria-label="Workspace views">
         <button
           onClick={() => setCenterTab("preview")}
           className={`flex items-center gap-1.5 px-3 py-1 text-xs font-medium rounded-md transition-colors ${

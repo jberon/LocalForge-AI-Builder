@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { useLocation } from "wouter";
 import { Button } from "@/components/ui/button";
 import { Tooltip, TooltipTrigger, TooltipContent } from "@/components/ui/tooltip";
 import { ThemeToggle } from "@/components/theme-toggle";
@@ -47,6 +48,7 @@ const MORE_ITEMS: BarItem[] = [
 
 export function ActivityBar() {
   const w = useWorkspace();
+  const [, navigate] = useLocation();
   const { isFeatureVisible, setActiveProjectId, health, checkConnection, isGenerating, isPlanning } = w;
   const { togglePanel, setPanel } = w.panels;
   const llmConnected = !!w.llmConnected;
@@ -82,6 +84,10 @@ export function ActivityBar() {
   };
 
   const handleClick = (item: BarItem) => {
+    if (item.key === "research" && w.activeProjectId) {
+      navigate(`/knowledge-base/${w.activeProjectId}`);
+      return;
+    }
     if (item.action === "set") {
       setPanel(item.panelKey, true);
     } else {
@@ -125,7 +131,7 @@ export function ActivityBar() {
   const visibleMoreItems = MORE_ITEMS.filter(i => !i.feature || isFeatureVisible(i.feature));
 
   return (
-    <div className="flex flex-col w-[52px] min-w-[52px] border-r border-border/40 bg-sidebar/80 backdrop-blur-xl shrink-0">
+    <div className="flex flex-col h-full min-h-0 w-[52px] min-w-[52px] overflow-y-auto overflow-x-hidden border-r border-border/40 bg-sidebar/80 backdrop-blur-xl shrink-0">
       <div className="flex flex-col items-center pt-3 pb-2 gap-1.5">
         <Tooltip>
           <TooltipTrigger asChild>

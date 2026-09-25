@@ -1,0 +1,807 @@
+[
+  {
+    "surface": "Platform file browser",
+    "size": {
+      "width": 320,
+      "height": 680
+    },
+    "documentWidth": 320,
+    "viewport": 320,
+    "dialogLeft": null,
+    "dialogRight": null,
+    "dialogTop": null,
+    "dialogBottom": null,
+    "viewportHeight": 680,
+    "dialogScroll": null,
+    "floatingRole": null,
+    "floatingLeft": null,
+    "floatingRight": null,
+    "visibleText": "Platform Editor\nBrowse Files\nChanges\nSnapshots\nSettings\nFile Browser\n\nSelect files for editing, click name to preview\n\nNo editable files found.\n\nSyste",
+    "offenders": [
+      {
+        "tag": "BUTTON",
+        "cls": "inline-flex items-center justify-center gap-2 whitespace-nowrap font-medium focus-vis",
+        "text": "Snapshots",
+        "right": 369
+      },
+      {
+        "tag": "BUTTON",
+        "cls": "inline-flex items-center justify-center gap-2 whitespace-nowrap font-medium focus-vis",
+        "text": "",
+        "right": 419
+      },
+      {
+        "tag": "svg",
+        "cls": "[object SVGAnimatedString]",
+        "text": "",
+        "right": 406
+      },
+      {
+        "tag": "path",
+        "cls": "[object SVGAnimatedString]",
+        "text": "",
+        "right": 404
+      },
+      {
+        "tag": "path",
+        "cls": "[object SVGAnimatedString]",
+        "text": "",
+        "right": 403
+      },
+      {
+        "tag": "path",
+        "cls": "[object SVGAnimatedString]",
+        "text": "",
+        "right": 401
+      },
+      {
+        "tag": "BUTTON",
+        "cls": "inline-flex items-center justify-center gap-2 whitespace-nowrap font-medium focus-vis",
+        "text": "Settings",
+        "right": 498
+      }
+    ],
+    "sidebar": null
+  },
+  {
+    "surface": "Platform change history",
+    "size": {
+      "width": 320,
+      "height": 680
+    },
+    "documentWidth": 320,
+    "viewport": 320,
+    "dialogLeft": null,
+    "dialogRight": null,
+    "dialogTop": null,
+    "dialogBottom": null,
+    "viewportHeight": 680,
+    "dialogScroll": null,
+    "floatingRole": null,
+    "floatingLeft": null,
+    "floatingRight": null,
+    "visibleText": "Platform Editor\nBrowse Files\nChanges\nSnapshots\nSettings\nFile Browser\n\nSelect files for editing, click name to preview\n\nNo editable files found.\n\nSyste",
+    "offenders": [
+      {
+        "tag": "BUTTON",
+        "cls": "inline-flex items-center justify-center gap-2 whitespace-nowrap font-medium focus-vis",
+        "text": "Snapshots",
+        "right": 369
+      },
+      {
+        "tag": "BUTTON",
+        "cls": "inline-flex items-center justify-center gap-2 whitespace-nowrap font-medium focus-vis",
+        "text": "",
+        "right": 419
+      },
+      {
+        "tag": "svg",
+        "cls": "[object SVGAnimatedString]",
+        "text": "",
+        "right": 406
+      },
+      {
+        "tag": "path",
+        "cls": "[object SVGAnimatedString]",
+        "text": "",
+        "right": 404
+      },
+      {
+        "tag": "path",
+        "cls": "[object SVGAnimatedString]",
+        "text": "",
+        "right": 403
+      },
+      {
+        "tag": "path",
+        "cls": "[object SVGAnimatedString]",
+        "text": "",
+        "right": 401
+      },
+      {
+        "tag": "BUTTON",
+        "cls": "inline-flex items-center justify-center gap-2 whitespace-nowrap font-medium focus-vis",
+        "text": "Settings",
+        "right": 498
+      }
+    ],
+    "sidebar": null
+  },
+  {
+    "surface": "Platform snapshots",
+    "size": {
+      "width": 320,
+      "height": 680
+    },
+    "documentWidth": 320,
+    "viewport": 320,
+    "dialogLeft": null,
+    "dialogRight": null,
+    "dialogTop": null,
+    "dialogBottom": null,
+    "viewportHeight": 680,
+    "dialogScroll": null,
+    "floatingRole": null,
+    "floatingLeft": null,
+    "floatingRight": null,
+    "visibleText": "Platform Editor\nBrowse Files\nChanges\nSnapshots\nSettings\nFile Browser\n\nSelect files for editing, click name to preview\n\nNo editable files found.\n\nSyste",
+    "offenders": [
+      {
+        "tag": "BUTTON",
+        "cls": "inline-flex items-center justify-center gap-2 whitespace-nowrap font-medium focus-vis",
+        "text": "",
+        "right": 354
+      },
+      {
+        "tag": "svg",
+        "cls": "[object SVGAnimatedString]",
+        "text": "",
+        "right": 341
+      },
+      {
+        "tag": "path",
+        "cls": "[object SVGAnimatedString]",
+        "text": "",
+        "right": 339
+      },
+      {
+        "tag": "path",
+        "cls": "[object SVGAnimatedString]",
+        "text": "",
+        "right": 338
+      },
+      {
+        "tag": "path",
+        "cls": "[object SVGAnimatedString]",
+        "text": "",
+        "right": 336
+      },
+      {
+        "tag": "BUTTON",
+        "cls": "inline-flex items-center justify-center gap-2 whitespace-nowrap font-medium focus-vis",
+        "text": "Settings",
+        "right": 433
+      }
+    ],
+    "sidebar": null
+  },
+  {
+    "surface": "Business Hub settings",
+    "size": {
+      "width": 320,
+      "height": 680
+    },
+    "documentWidth": 320,
+    "viewport": 320,
+    "dialogLeft": null,
+    "dialogRight": null,
+    "dialogTop": null,
+    "dialogBottom": null,
+    "viewportHeight": 680,
+    "dialogScroll": null,
+    "floatingRole": null,
+    "floatingLeft": null,
+    "floatingRight": null,
+    "visibleText": "AI features are unavailable while disconnected.\nBusiness Hub\n\nAI executive team for your app\n\nStart Team\nExecutive Team\nBudget ($)\nSettings\nPace\nBalan",
+    "offenders": [
+      {
+        "tag": "BUTTON",
+        "cls": "inline-flex items-center justify-center gap-2 whitespace-nowrap font-medium focus-vis",
+        "text": "Goals",
+        "right": 332
+      }
+    ],
+    "sidebar": null
+  },
+  {
+    "surface": "Business Hub activity",
+    "size": {
+      "width": 320,
+      "height": 680
+    },
+    "documentWidth": 320,
+    "viewport": 320,
+    "dialogLeft": null,
+    "dialogRight": null,
+    "dialogTop": null,
+    "dialogBottom": null,
+    "viewportHeight": 680,
+    "dialogScroll": null,
+    "floatingRole": null,
+    "floatingLeft": null,
+    "floatingRight": null,
+    "visibleText": "AI features are unavailable while disconnected.\nBusiness Hub\n\nAI executive team for your app\n\nStart Team\nExecutive Team\nBudget ($)\nSettings\nPace\nBalan",
+    "offenders": [
+      {
+        "tag": "BUTTON",
+        "cls": "inline-flex items-center justify-center gap-2 whitespace-nowrap font-medium focus-vis",
+        "text": "Goals",
+        "right": 332
+      }
+    ],
+    "sidebar": null
+  },
+  {
+    "surface": "Business Hub deliverables",
+    "size": {
+      "width": 320,
+      "height": 680
+    },
+    "documentWidth": 320,
+    "viewport": 320,
+    "dialogLeft": null,
+    "dialogRight": null,
+    "dialogTop": null,
+    "dialogBottom": null,
+    "viewportHeight": 680,
+    "dialogScroll": null,
+    "floatingRole": null,
+    "floatingLeft": null,
+    "floatingRight": null,
+    "visibleText": "AI features are unavailable while disconnected.\nBusiness Hub\n\nAI executive team for your app\n\nStart Team\nExecutive Team\nBudget ($)\nSettings\nPace\nBalan",
+    "offenders": [
+      {
+        "tag": "BUTTON",
+        "cls": "inline-flex items-center justify-center gap-2 whitespace-nowrap font-medium focus-vis",
+        "text": "Goals",
+        "right": 332
+      }
+    ],
+    "sidebar": null
+  },
+  {
+    "surface": "Business Hub goals",
+    "size": {
+      "width": 320,
+      "height": 680
+    },
+    "documentWidth": 320,
+    "viewport": 320,
+    "dialogLeft": null,
+    "dialogRight": null,
+    "dialogTop": null,
+    "dialogBottom": null,
+    "viewportHeight": 680,
+    "dialogScroll": null,
+    "floatingRole": null,
+    "floatingLeft": null,
+    "floatingRight": null,
+    "visibleText": "AI features are unavailable while disconnected.\nBusiness Hub\n\nAI executive team for your app\n\nStart Team\nExecutive Team\nBudget ($)\nSettings\nPace\nBalan",
+    "offenders": [
+      {
+        "tag": "DIV",
+        "cls": "",
+        "text": "Add GoalExtract from DeliverablesNo goals yet",
+        "right": 335
+      },
+      {
+        "tag": "DIV",
+        "cls": "space-y-4 p-1",
+        "text": "Add GoalExtract from DeliverablesNo goals yet",
+        "right": 335
+      },
+      {
+        "tag": "DIV",
+        "cls": "flex items-center gap-2",
+        "text": "Add GoalExtract from Deliverables",
+        "right": 331
+      },
+      {
+        "tag": "BUTTON",
+        "cls": "inline-flex items-center justify-center gap-2 whitespace-nowrap font-medium focus-vis",
+        "text": "Extract from Deliverables",
+        "right": 331
+      },
+      {
+        "tag": "DIV",
+        "cls": "text-center py-8 text-sm text-muted-foreground",
+        "text": "No goals yetAdd goals manually or extract the",
+        "right": 331
+      },
+      {
+        "tag": "P",
+        "cls": "",
+        "text": "No goals yet",
+        "right": 331
+      },
+      {
+        "tag": "P",
+        "cls": "text-xs mt-1",
+        "text": "Add goals manually or extract them from deliv",
+        "right": 331
+      },
+      {
+        "tag": "DIV",
+        "cls": "space-y-1.5",
+        "text": "",
+        "right": 331
+      }
+    ],
+    "sidebar": null
+  },
+  {
+    "surface": "Settings Cloud enabled unsaved",
+    "size": {
+      "width": 320,
+      "height": 680
+    },
+    "documentWidth": 320,
+    "viewport": 320,
+    "dialogLeft": null,
+    "dialogRight": null,
+    "dialogTop": null,
+    "dialogBottom": null,
+    "viewportHeight": 680,
+    "dialogScroll": null,
+    "floatingRole": null,
+    "floatingLeft": null,
+    "floatingRight": null,
+    "visibleText": "Settings\nSettings\nCloud\nConnection\nModels\nHardware\nCloud\nInterface\nPrivacy\nCloud LLM Providers\nEnable cloud LLM providers instead of local LM Studio f",
+    "offenders": [
+      {
+        "tag": "BUTTON",
+        "cls": "inline-flex items-center justify-center rounded-sm px-3 py-1.5 text-sm font-medium ri",
+        "text": "Privacy",
+        "right": 413
+      },
+      {
+        "tag": "svg",
+        "cls": "[object SVGAnimatedString]",
+        "text": "",
+        "right": 346
+      },
+      {
+        "tag": "path",
+        "cls": "[object SVGAnimatedString]",
+        "text": "",
+        "right": 343
+      }
+    ],
+    "sidebar": null
+  },
+  {
+    "surface": "Settings provider select menu",
+    "size": {
+      "width": 320,
+      "height": 680
+    },
+    "documentWidth": 320,
+    "viewport": 320,
+    "dialogLeft": null,
+    "dialogRight": null,
+    "dialogTop": null,
+    "dialogBottom": null,
+    "viewportHeight": 680,
+    "dialogScroll": null,
+    "floatingRole": "listbox",
+    "floatingLeft": 41,
+    "floatingRight": 281,
+    "visibleText": "Settings\nSettings\nCloud\nConnection\nModels\nHardware\nCloud\nInterface\nPrivacy\nCloud LLM Providers\nEnable cloud LLM providers instead of local LM Studio f",
+    "offenders": [
+      {
+        "tag": "BUTTON",
+        "cls": "inline-flex items-center justify-center rounded-sm px-3 py-1.5 text-sm font-medium ri",
+        "text": "Privacy",
+        "right": 413
+      },
+      {
+        "tag": "svg",
+        "cls": "[object SVGAnimatedString]",
+        "text": "",
+        "right": 346
+      },
+      {
+        "tag": "path",
+        "cls": "[object SVGAnimatedString]",
+        "text": "",
+        "right": 343
+      }
+    ],
+    "sidebar": null
+  },
+  {
+    "surface": "Platform file browser",
+    "size": {
+      "width": 768,
+      "height": 600
+    },
+    "documentWidth": 768,
+    "viewport": 768,
+    "dialogLeft": null,
+    "dialogRight": null,
+    "dialogTop": null,
+    "dialogBottom": null,
+    "viewportHeight": 600,
+    "dialogScroll": null,
+    "floatingRole": null,
+    "floatingLeft": null,
+    "floatingRight": null,
+    "visibleText": "Platform Editor\nBrowse Files\nChanges\nSnapshots\nSettings\nFile Browser\n\nSelect files for editing, click name to preview\n\nNo editable files found.\n\nSyste",
+    "offenders": [],
+    "sidebar": null
+  },
+  {
+    "surface": "Platform change history",
+    "size": {
+      "width": 768,
+      "height": 600
+    },
+    "documentWidth": 768,
+    "viewport": 768,
+    "dialogLeft": null,
+    "dialogRight": null,
+    "dialogTop": null,
+    "dialogBottom": null,
+    "viewportHeight": 600,
+    "dialogScroll": null,
+    "floatingRole": null,
+    "floatingLeft": null,
+    "floatingRight": null,
+    "visibleText": "Platform Editor\nBrowse Files\nChanges\nSnapshots\nSettings\nFile Browser\n\nSelect files for editing, click name to preview\n\nNo editable files found.\n\nSyste",
+    "offenders": [],
+    "sidebar": null
+  },
+  {
+    "surface": "Platform snapshots",
+    "size": {
+      "width": 768,
+      "height": 600
+    },
+    "documentWidth": 768,
+    "viewport": 768,
+    "dialogLeft": null,
+    "dialogRight": null,
+    "dialogTop": null,
+    "dialogBottom": null,
+    "viewportHeight": 600,
+    "dialogScroll": null,
+    "floatingRole": null,
+    "floatingLeft": null,
+    "floatingRight": null,
+    "visibleText": "Platform Editor\nBrowse Files\nChanges\nSnapshots\nSettings\nFile Browser\n\nSelect files for editing, click name to preview\n\nNo editable files found.\n\nSyste",
+    "offenders": [],
+    "sidebar": null
+  },
+  {
+    "surface": "Business Hub settings",
+    "size": {
+      "width": 768,
+      "height": 600
+    },
+    "documentWidth": 768,
+    "viewport": 768,
+    "dialogLeft": null,
+    "dialogRight": null,
+    "dialogTop": null,
+    "dialogBottom": null,
+    "viewportHeight": 600,
+    "dialogScroll": null,
+    "floatingRole": null,
+    "floatingLeft": null,
+    "floatingRight": null,
+    "visibleText": "AI features are unavailable while disconnected.\nBusiness Hub\n\nAI executive team for your app\n\nStart Team\nExecutive Team\nBudget ($)\nSettings\nPace\nBalan",
+    "offenders": [],
+    "sidebar": null
+  },
+  {
+    "surface": "Business Hub activity",
+    "size": {
+      "width": 768,
+      "height": 600
+    },
+    "documentWidth": 768,
+    "viewport": 768,
+    "dialogLeft": null,
+    "dialogRight": null,
+    "dialogTop": null,
+    "dialogBottom": null,
+    "viewportHeight": 600,
+    "dialogScroll": null,
+    "floatingRole": null,
+    "floatingLeft": null,
+    "floatingRight": null,
+    "visibleText": "AI features are unavailable while disconnected.\nBusiness Hub\n\nAI executive team for your app\n\nStart Team\nExecutive Team\nBudget ($)\nSettings\nPace\nBalan",
+    "offenders": [],
+    "sidebar": null
+  },
+  {
+    "surface": "Business Hub deliverables",
+    "size": {
+      "width": 768,
+      "height": 600
+    },
+    "documentWidth": 768,
+    "viewport": 768,
+    "dialogLeft": null,
+    "dialogRight": null,
+    "dialogTop": null,
+    "dialogBottom": null,
+    "viewportHeight": 600,
+    "dialogScroll": null,
+    "floatingRole": null,
+    "floatingLeft": null,
+    "floatingRight": null,
+    "visibleText": "AI features are unavailable while disconnected.\nBusiness Hub\n\nAI executive team for your app\n\nStart Team\nExecutive Team\nBudget ($)\nSettings\nPace\nBalan",
+    "offenders": [],
+    "sidebar": null
+  },
+  {
+    "surface": "Business Hub goals",
+    "size": {
+      "width": 768,
+      "height": 600
+    },
+    "documentWidth": 768,
+    "viewport": 768,
+    "dialogLeft": null,
+    "dialogRight": null,
+    "dialogTop": null,
+    "dialogBottom": null,
+    "viewportHeight": 600,
+    "dialogScroll": null,
+    "floatingRole": null,
+    "floatingLeft": null,
+    "floatingRight": null,
+    "visibleText": "AI features are unavailable while disconnected.\nBusiness Hub\n\nAI executive team for your app\n\nStart Team\nExecutive Team\nBudget ($)\nSettings\nPace\nBalan",
+    "offenders": [],
+    "sidebar": null
+  },
+  {
+    "surface": "Settings Cloud enabled unsaved",
+    "size": {
+      "width": 768,
+      "height": 600
+    },
+    "documentWidth": 768,
+    "viewport": 768,
+    "dialogLeft": null,
+    "dialogRight": null,
+    "dialogTop": null,
+    "dialogBottom": null,
+    "viewportHeight": 600,
+    "dialogScroll": null,
+    "floatingRole": null,
+    "floatingLeft": null,
+    "floatingRight": null,
+    "visibleText": "Settings\nSettings\nCloud\nConnection\nModels\nHardware\nCloud\nInterface\nPrivacy\nCloud LLM Providers\nEnable cloud LLM providers instead of local LM Studio f",
+    "offenders": [],
+    "sidebar": null
+  },
+  {
+    "surface": "Settings provider select menu",
+    "size": {
+      "width": 768,
+      "height": 600
+    },
+    "documentWidth": 768,
+    "viewport": 768,
+    "dialogLeft": null,
+    "dialogRight": null,
+    "dialogTop": null,
+    "dialogBottom": null,
+    "viewportHeight": 600,
+    "dialogScroll": null,
+    "floatingRole": "listbox",
+    "floatingLeft": 41,
+    "floatingRight": 729,
+    "visibleText": "Settings\nSettings\nCloud\nConnection\nModels\nHardware\nCloud\nInterface\nPrivacy\nCloud LLM Providers\nEnable cloud LLM providers instead of local LM Studio f",
+    "offenders": [],
+    "sidebar": null
+  },
+  {
+    "surface": "Mobile short files sheet",
+    "size": {
+      "width": 320,
+      "height": 360
+    },
+    "documentWidth": 320,
+    "viewport": 320,
+    "dialogLeft": 0,
+    "dialogRight": 320,
+    "dialogTop": 0,
+    "dialogBottom": 360,
+    "viewportHeight": 360,
+    "dialogScroll": 0,
+    "floatingRole": null,
+    "floatingLeft": null,
+    "floatingRight": null,
+    "visibleText": "A very long synthetic project name for checking responsive layouts — 2026\nDeploy\nLM Studio is not connected. AI features are unavailable.\nRetry\nTools\n",
+    "offenders": [
+      {
+        "tag": "DIV",
+        "cls": "",
+        "text": "srccomponentsLongUnbrokenComponentFilenameFor",
+        "right": 516
+      },
+      {
+        "tag": "DIV",
+        "cls": "py-1",
+        "text": "srccomponentsLongUnbrokenComponentFilenameFor",
+        "right": 516
+      },
+      {
+        "tag": "DIV",
+        "cls": "",
+        "text": "srccomponentsLongUnbrokenComponentFilenameFor",
+        "right": 516
+      },
+      {
+        "tag": "DIV",
+        "cls": "flex items-center gap-1 py-1 px-2 cursor-pointer rounded-sm group hover-elevate ",
+        "text": "src",
+        "right": 516
+      },
+      {
+        "tag": "SPAN",
+        "cls": "min-w-0 truncate text-sm flex-1",
+        "text": "src",
+        "right": 508
+      },
+      {
+        "tag": "DIV",
+        "cls": "",
+        "text": "componentsLongUnbrokenComponentFilenameForRes",
+        "right": 516
+      },
+      {
+        "tag": "DIV",
+        "cls": "",
+        "text": "componentsLongUnbrokenComponentFilenameForRes",
+        "right": 516
+      },
+      {
+        "tag": "DIV",
+        "cls": "flex items-center gap-1 py-1 px-2 cursor-pointer rounded-sm group hover-elevate ",
+        "text": "components",
+        "right": 516
+      },
+      {
+        "tag": "SPAN",
+        "cls": "min-w-0 truncate text-sm flex-1",
+        "text": "components",
+        "right": 508
+      },
+      {
+        "tag": "DIV",
+        "cls": "",
+        "text": "LongUnbrokenComponentFilenameForResponsiveLay",
+        "right": 516
+      }
+    ],
+    "sidebar": null
+  },
+  {
+    "surface": "Mobile short database sheet",
+    "size": {
+      "width": 320,
+      "height": 360
+    },
+    "documentWidth": 320,
+    "viewport": 320,
+    "dialogLeft": 0,
+    "dialogRight": 320,
+    "dialogTop": 0,
+    "dialogBottom": 360,
+    "viewportHeight": 360,
+    "dialogScroll": 0,
+    "floatingRole": null,
+    "floatingLeft": null,
+    "floatingRight": null,
+    "visibleText": "A very long synthetic project name for checking responsive layouts — 2026\nDeploy\nLM Studio is not connected. AI features are unavailable.\nRetry\nTools\n",
+    "offenders": [
+      {
+        "tag": "DIV",
+        "cls": "flex-1 flex flex-col",
+        "text": "Query ConsoleSELECT * FROM projects LIMIT 10;",
+        "right": 336
+      },
+      {
+        "tag": "DIV",
+        "cls": "flex-1 flex flex-col",
+        "text": "Query ConsoleSELECT * FROM projects LIMIT 10;",
+        "right": 336
+      },
+      {
+        "tag": "DIV",
+        "cls": "p-3 border-b",
+        "text": "Query Console",
+        "right": 336
+      },
+      {
+        "tag": "DIV",
+        "cls": "h-full flex flex-col",
+        "text": "SELECT * FROM projects LIMIT 10;Only SELECT, ",
+        "right": 336
+      },
+      {
+        "tag": "DIV",
+        "cls": "p-4 border-b",
+        "text": "SELECT * FROM projects LIMIT 10;Only SELECT, ",
+        "right": 336
+      },
+      {
+        "tag": "DIV",
+        "cls": "flex-1 overflow-hidden",
+        "text": "Select a table to view data or run a query",
+        "right": 336
+      },
+      {
+        "tag": "DIV",
+        "cls": "p-8 text-center text-muted-foreground",
+        "text": "Select a table to view data or run a query",
+        "right": 336
+      }
+    ],
+    "sidebar": null
+  },
+  {
+    "surface": "Workspace Files tooltip",
+    "size": {
+      "width": 1024,
+      "height": 768
+    },
+    "documentWidth": 1024,
+    "viewport": 1024,
+    "dialogLeft": null,
+    "dialogRight": null,
+    "dialogTop": null,
+    "dialogBottom": null,
+    "viewportHeight": 768,
+    "dialogScroll": null,
+    "floatingRole": "tooltip",
+    "floatingLeft": 88,
+    "floatingRight": 89,
+    "visibleText": "Live Server Failed\nBuild failed. Falling back to Quick Preview mode.\nFiles\nFiles\nA very long synthetic project name for checking responsive layouts — ",
+    "offenders": [],
+    "sidebar": {
+      "client": 768,
+      "scroll": 768,
+      "top": 0
+    }
+  },
+  {
+    "surface": "Workspace Settings tooltip",
+    "size": {
+      "width": 1024,
+      "height": 768
+    },
+    "documentWidth": 1024,
+    "viewport": 1024,
+    "dialogLeft": null,
+    "dialogRight": null,
+    "dialogTop": null,
+    "dialogBottom": null,
+    "viewportHeight": 768,
+    "dialogScroll": null,
+    "floatingRole": "tooltip",
+    "floatingLeft": 88,
+    "floatingRight": 89,
+    "visibleText": "Live Server Failed\nBuild failed. Falling back to Quick Preview mode.\nFiles\nFiles\nA very long synthetic project name for checking responsive layouts — ",
+    "offenders": [],
+    "sidebar": {
+      "client": 768,
+      "scroll": 768,
+      "top": 0
+    }
+  }
+]

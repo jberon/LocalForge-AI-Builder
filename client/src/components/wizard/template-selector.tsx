@@ -119,7 +119,7 @@ export function TemplateSelector({
             <Badge
               key={idea.label}
               variant="outline"
-              className="cursor-pointer gap-1.5 py-1.5 px-3 text-sm font-normal"
+              className="cursor-pointer min-w-0 max-w-full whitespace-normal text-left gap-1.5 py-1.5 px-3 text-sm font-normal"
               onClick={() => handleIdeaClick(idea.label)}
               data-testid={`badge-idea-${idea.label.split(" ")[0].toLowerCase()}`}
             >

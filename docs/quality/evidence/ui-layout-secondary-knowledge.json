@@ -1,0 +1,199 @@
+[
+  {
+    "surface": "Knowledge populated entry",
+    "size": {
+      "width": 320,
+      "height": 680
+    },
+    "documentWidth": 320,
+    "viewport": 320,
+    "dialogLeft": null,
+    "dialogRight": null,
+    "dialogTop": null,
+    "dialogBottom": null,
+    "viewportHeight": 680,
+    "dialogScroll": null,
+    "visibleText": "Research and topic suggestions require an active connection. Existing entries are still available.\nBack\nKnowledge Base\n1 entry\nAdd Entry\nResearch Topi",
+    "offenders": []
+  },
+  {
+    "surface": "Knowledge manual form",
+    "size": {
+      "width": 320,
+      "height": 680
+    },
+    "documentWidth": 320,
+    "viewport": 320,
+    "dialogLeft": null,
+    "dialogRight": null,
+    "dialogTop": null,
+    "dialogBottom": null,
+    "viewportHeight": 680,
+    "dialogScroll": null,
+    "visibleText": "Research and topic suggestions require an active connection. Existing entries are still available.\nBack\nKnowledge Base\n1 entry\nAdd Entry\nResearch Topi",
+    "offenders": []
+  },
+  {
+    "surface": "Knowledge category menu",
+    "size": {
+      "width": 320,
+      "height": 680
+    },
+    "documentWidth": 320,
+    "viewport": 320,
+    "dialogLeft": null,
+    "dialogRight": null,
+    "dialogTop": null,
+    "dialogBottom": null,
+    "viewportHeight": 680,
+    "dialogScroll": null,
+    "visibleText": "Research and topic suggestions require an active connection. Existing entries are still available.\nBack\nKnowledge Base\n1 entry\nAdd Entry\nResearch Topi",
+    "offenders": []
+  },
+  {
+    "surface": "Settings long URL input",
+    "size": {
+      "width": 320,
+      "height": 680
+    },
+    "documentWidth": 320,
+    "viewport": 320,
+    "dialogLeft": null,
+    "dialogRight": null,
+    "dialogTop": null,
+    "dialogBottom": null,
+    "viewportHeight": 680,
+    "dialogScroll": null,
+    "visibleText": "Settings\nSettings\nConnection\nConnection\nModels\nHardware\nCloud\nInterface\nPrivacy\nLM Studio Connection\nConnect to your local LM Studio server for AI-pow",
+    "offenders": [
+      {
+        "tag": "BUTTON",
+        "cls": "inline-flex items-center justify-center rounded-sm px-3 py-1.5 text-sm font-medium ri",
+        "text": "Hardware",
+        "right": 359
+      },
+      {
+        "tag": "BUTTON",
+        "cls": "inline-flex items-center justify-center rounded-sm px-3 py-1.5 text-sm font-medium ri",
+        "text": "Cloud",
+        "right": 448
+      },
+      {
+        "tag": "svg",
+        "cls": "[object SVGAnimatedString]",
+        "text": "",
+        "right": 391
+      },
+      {
+        "tag": "path",
+        "cls": "[object SVGAnimatedString]",
+        "text": "",
+        "right": 389
+      },
+      {
+        "tag": "BUTTON",
+        "cls": "inline-flex items-center justify-center rounded-sm px-3 py-1.5 text-sm font-medium ri",
+        "text": "Interface",
+        "right": 560
+      },
+      {
+        "tag": "svg",
+        "cls": "[object SVGAnimatedString]",
+        "text": "",
+        "right": 480
+      },
+      {
+        "tag": "rect",
+        "cls": "[object SVGAnimatedString]",
+        "text": "",
+        "right": 479
+      },
+      {
+        "tag": "line",
+        "cls": "[object SVGAnimatedString]",
+        "text": "",
+        "right": 475
+      },
+      {
+        "tag": "BUTTON",
+        "cls": "inline-flex items-center justify-center rounded-sm px-3 py-1.5 text-sm font-medium ri",
+        "text": "Privacy",
+        "right": 659
+      },
+      {
+        "tag": "svg",
+        "cls": "[object SVGAnimatedString]",
+        "text": "",
+        "right": 592
+      }
+    ]
+  },
+  {
+    "surface": "Knowledge populated entry",
+    "size": {
+      "width": 768,
+      "height": 600
+    },
+    "documentWidth": 768,
+    "viewport": 768,
+    "dialogLeft": null,
+    "dialogRight": null,
+    "dialogTop": null,
+    "dialogBottom": null,
+    "viewportHeight": 600,
+    "dialogScroll": null,
+    "visibleText": "Research and topic suggestions require an active connection. Existing entries are still available.\nBack\nKnowledge Base\n1 entry\nAdd Entry\nResearch Topi",
+    "offenders": []
+  },
+  {
+    "surface": "Knowledge manual form",
+    "size": {
+      "width": 768,
+      "height": 600
+    },
+    "documentWidth": 768,
+    "viewport": 768,
+    "dialogLeft": null,
+    "dialogRight": null,
+    "dialogTop": null,
+    "dialogBottom": null,
+    "viewportHeight": 600,
+    "dialogScroll": null,
+    "visibleText": "Research and topic suggestions require an active connection. Existing entries are still available.\nBack\nKnowledge Base\n1 entry\nAdd Entry\nResearch Topi",
+    "offenders": []
+  },
+  {
+    "surface": "Knowledge category menu",
+    "size": {
+      "width": 768,
+      "height": 600
+    },
+    "documentWidth": 768,
+    "viewport": 768,
+    "dialogLeft": null,
+    "dialogRight": null,
+    "dialogTop": null,
+    "dialogBottom": null,
+    "viewportHeight": 600,
+    "dialogScroll": null,
+    "visibleText": "Research and topic suggestions require an active connection. Existing entries are still available.\nBack\nKnowledge Base\n1 entry\nAdd Entry\nResearch Topi",
+    "offenders": []
+  },
+  {
+    "surface": "Settings long URL input",
+    "size": {
+      "width": 768,
+      "height": 600
+    },
+    "documentWidth": 768,
+    "viewport": 768,
+    "dialogLeft": null,
+    "dialogRight": null,
+    "dialogTop": null,
+    "dialogBottom": null,
+    "viewportHeight": 600,
+    "dialogScroll": null,
+    "visibleText": "Settings\nSettings\nConnection\nConnection\nModels\nHardware\nCloud\nInterface\nPrivacy\nLM Studio Connection\nConnect to your local LM Studio server for AI-pow",
+    "offenders": []
+  }
+]

@@ -216,6 +216,7 @@ export default function AnalyticsPage({ settings }: AnalyticsPageProps) {
 
         <Tabs defaultValue="dashboard" className="space-y-6">
           <div className="flex items-center justify-between gap-4 flex-wrap">
+            <div className="max-w-full min-w-0 overflow-x-auto" aria-label="Analytics views">
             <TabsList data-testid="analytics-tabs">
               <TabsTrigger value="dashboard" data-testid="tab-dashboard">
                 <BarChart3 className="h-4 w-4 mr-2" />
@@ -240,6 +241,7 @@ export default function AnalyticsPage({ settings }: AnalyticsPageProps) {
                 )}
               </TabsTrigger>
             </TabsList>
+            </div>
 
             <div className="flex items-center gap-2">
               <Select value={dateFilter} onValueChange={setDateFilter}>

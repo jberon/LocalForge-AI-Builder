@@ -94,7 +94,7 @@ function ExportDialog({
                 <fmt.icon className="h-5 w-5 mt-0.5 shrink-0 text-muted-foreground" />
                 <div className="flex-1 min-w-0">
                   <p className="font-medium text-sm">{fmt.title}</p>
-                  <p className="text-xs text-muted-foreground mt-0.5">{fmt.description}</p>
+                   <p className="text-xs text-muted-foreground mt-0.5 [overflow-wrap:anywhere]">{fmt.description}</p>
                 </div>
                 {exporting === fmt.id && (
                   <Loader2 className="h-4 w-4 animate-spin shrink-0 mt-0.5" data-testid={`loader-export-${fmt.id}`} />
@@ -275,15 +275,15 @@ try {
     const docFiles = files.filter(f => f.path.includes('README'));
 
     return (
-      <div className="flex flex-col h-screen bg-background" data-testid="preview-page-multifile">
-        <header className="flex items-center justify-between px-4 py-2 border-b bg-background shrink-0">
-          <div className="flex items-center gap-3">
-            <h1 className="font-semibold text-lg" data-testid="text-project-name">{project.name}</h1>
-            <span className="text-xs text-muted-foreground bg-primary/10 px-2 py-0.5 rounded">
+      <div className="flex flex-col h-dvh bg-background" data-testid="preview-page-multifile">
+        <header className="flex flex-wrap items-center gap-2 px-4 py-2 border-b bg-background shrink-0">
+          <div className="flex min-w-0 w-full items-center gap-2 sm:flex-1">
+            <h1 className="min-w-0 font-semibold text-lg leading-snug [overflow-wrap:anywhere]" data-testid="text-project-name">{project.name}</h1>
+            <span className="hidden sm:inline-flex shrink-0 text-xs text-muted-foreground bg-primary/10 px-2 py-0.5 rounded">
               Full-Stack Project
             </span>
           </div>
-          <div className="flex items-center gap-2">
+          <div className="flex flex-wrap items-center gap-2">
             <Button
               variant={showReview ? "default" : "outline"}
               size="sm"
@@ -321,8 +321,8 @@ try {
           </div>
         </header>
 
-        <div className="flex flex-1 overflow-hidden">
-          <aside className="w-64 border-r bg-card overflow-hidden flex flex-col">
+        <div className="flex flex-1 min-h-0 min-w-0 flex-col overflow-hidden sm:flex-row">
+          <aside className="w-full h-36 shrink-0 border-b sm:border-b-0 sm:border-r sm:h-auto sm:w-48 lg:w-64 bg-card overflow-hidden flex flex-col">
             <div className="p-3 border-b">
               <div className="flex items-center gap-2 text-sm font-medium text-muted-foreground">
                 <CheckCircle2 className="h-4 w-4 text-green-500" />
@@ -346,7 +346,7 @@ try {
                           data-testid={`button-file-${idx}`}
                         >
                           <FileCode className="h-4 w-4 shrink-0" />
-                          <span className="truncate">{file.path.split('/').pop()}</span>
+                           <span className="min-w-0 truncate" title={file.path}>{file.path.split('/').pop()}</span>
                         </button>
                       );
                     })}
@@ -367,7 +367,7 @@ try {
                           data-testid={`button-test-file-${idx}`}
                         >
                           <FileCode className="h-4 w-4 shrink-0 text-yellow-500" />
-                          <span className="truncate">{file.path.split('/').pop()}</span>
+                           <span className="min-w-0 truncate" title={file.path}>{file.path.split('/').pop()}</span>
                         </button>
                       );
                     })}
@@ -388,7 +388,7 @@ try {
                           data-testid={`button-doc-file-${idx}`}
                         >
                           <FileCode className="h-4 w-4 shrink-0 text-blue-500" />
-                          <span className="truncate">{file.path.split('/').pop()}</span>
+                           <span className="min-w-0 truncate" title={file.path}>{file.path.split('/').pop()}</span>
                         </button>
                       );
                     })}
@@ -398,9 +398,9 @@ try {
             </ScrollArea>
           </aside>
 
-          <main className="flex-1 overflow-hidden flex flex-col">
+          <main className="min-w-0 min-h-0 flex-1 overflow-hidden flex flex-col">
             <div className="flex items-center gap-2 px-4 py-2 border-b bg-muted/30">
-              <span className="text-sm text-muted-foreground">{selectedFile?.path}</span>
+              <span className="min-w-0 text-sm text-muted-foreground break-all" title={selectedFile?.path}>{selectedFile?.path}</span>
             </div>
             <ScrollArea className="flex-1">
               <pre className="p-4 text-sm font-mono overflow-x-auto">
@@ -410,7 +410,7 @@ try {
           </main>
 
           {showReview && projectId && (
-            <aside className="w-80 border-l overflow-auto bg-background p-4 shrink-0" data-testid="aside-review-panel-multi">
+            <aside className="w-full h-1/2 border-t sm:border-t-0 sm:border-l sm:h-auto sm:w-60 lg:w-80 overflow-auto bg-background p-4 shrink-0" data-testid="aside-review-panel-multi">
               <CodeReviewPanel projectId={projectId} hasCode={hasCode} />
             </aside>
           )}
@@ -420,13 +420,13 @@ try {
   }
 
   return (
-    <div className="flex flex-col h-screen" data-testid="preview-page">
-      <header className="flex items-center justify-between px-4 py-2 border-b bg-background shrink-0">
-        <div className="flex items-center gap-3">
-          <h1 className="font-semibold text-lg" data-testid="text-project-name">{project.name}</h1>
-          <span className="text-xs text-muted-foreground">LocalForge Preview</span>
+    <div className="flex flex-col h-dvh" data-testid="preview-page">
+      <header className="flex flex-wrap items-center gap-2 px-4 py-2 border-b bg-background shrink-0">
+        <div className="flex min-w-0 w-full items-center gap-2 sm:flex-1">
+          <h1 className="min-w-0 font-semibold text-lg leading-snug [overflow-wrap:anywhere]" data-testid="text-project-name">{project.name}</h1>
+          <span className="hidden sm:inline text-xs shrink-0 text-muted-foreground">LocalForge Preview</span>
         </div>
-        <div className="flex items-center gap-2">
+        <div className="flex flex-wrap items-center gap-2">
           <Button
             variant={showReview ? "default" : "outline"}
             size="sm"
@@ -472,8 +472,8 @@ try {
           </Button>
         </div>
       </header>
-      <div className="flex-1 overflow-hidden flex">
-        <main className={`${showReview ? 'w-1/2' : 'w-full'} overflow-hidden bg-white transition-all`}>
+      <div className="flex-1 min-h-0 min-w-0 overflow-hidden flex flex-col sm:flex-row">
+        <main className={`${showReview ? 'sm:w-1/2' : 'sm:w-full'} min-h-0 min-w-0 flex-1 overflow-hidden bg-white transition-all`}>
           <iframe
             srcDoc={previewSrcdoc}
             className="w-full h-full border-0"
@@ -483,7 +483,7 @@ try {
           />
         </main>
         {showReview && projectId && (
-          <aside className="w-1/2 border-l overflow-auto bg-background p-4" data-testid="aside-review-panel">
+          <aside className="h-1/2 sm:h-auto sm:w-1/2 border-t sm:border-t-0 sm:border-l overflow-auto bg-background p-4" data-testid="aside-review-panel">
             <CodeReviewPanel projectId={projectId} hasCode={hasCode} />
           </aside>
         )}

@@ -905,7 +905,7 @@ export default function PlatformEditorPage() {
 
   return (
     <div className="flex flex-col h-screen bg-background" data-testid="page-platform-editor">
-      <header className="flex items-center gap-3 px-4 py-3 border-b shrink-0">
+      <header className="flex flex-wrap items-center gap-2 px-4 py-3 border-b shrink-0">
         <Button
           size="icon"
           variant="ghost"
@@ -918,9 +918,10 @@ export default function PlatformEditorPage() {
           <Wrench className="w-5 h-5 text-muted-foreground shrink-0" />
           <h1 className="text-lg font-semibold truncate">Platform Editor</h1>
         </div>
-        <div className="flex items-center gap-2">
+        <div className="flex min-w-0 max-w-full items-center gap-2 overflow-x-auto pb-1">
           <Button
             size="sm"
+            className="shrink-0"
             variant={showFileBrowser ? "default" : "outline"}
             onClick={() => setShowFileBrowser(!showFileBrowser)}
             data-testid="button-toggle-files"
@@ -935,6 +936,7 @@ export default function PlatformEditorPage() {
           </Button>
           <Button
             size="sm"
+            className="shrink-0"
             variant={showHistory ? "default" : "outline"}
             onClick={() => { setShowHistory(!showHistory); if (!showHistory) setShowSnapshots(false); }}
             data-testid="button-toggle-history"
@@ -949,6 +951,7 @@ export default function PlatformEditorPage() {
           </Button>
           <Button
             size="sm"
+            className="shrink-0"
             variant={showSnapshots ? "default" : "outline"}
             onClick={() => { setShowSnapshots(!showSnapshots); if (!showSnapshots) setShowHistory(false); }}
             data-testid="button-toggle-snapshots"
@@ -958,6 +961,7 @@ export default function PlatformEditorPage() {
           </Button>
           <Button
             size="sm"
+            className="shrink-0"
             variant="ghost"
             onClick={handleClearChat}
             data-testid="button-clear-chat"
@@ -967,6 +971,7 @@ export default function PlatformEditorPage() {
           </Button>
           <Button
             size="sm"
+            className="shrink-0"
             variant="outline"
             onClick={() => navigate("/settings")}
             data-testid="button-settings"
@@ -976,9 +981,9 @@ export default function PlatformEditorPage() {
         </div>
       </header>
 
-      <div className="flex flex-1 overflow-hidden">
+       <div className="flex flex-1 min-h-0 flex-col overflow-y-auto sm:flex-row sm:overflow-hidden">
         {showFileBrowser && (
-          <div className="w-72 border-r shrink-0 flex flex-col bg-muted/20" data-testid="panel-file-browser">
+           <div className="w-full h-[min(40dvh,20rem)] sm:w-72 sm:h-auto border-b sm:border-b-0 sm:border-r shrink-0 flex flex-col bg-muted/20" data-testid="panel-file-browser">
             <div className="px-4 py-3 border-b">
               <h2 className="text-sm font-semibold">File Browser</h2>
               <p className="text-xs text-muted-foreground mt-0.5">Select files for editing, click name to preview</p>
@@ -1097,7 +1102,7 @@ export default function PlatformEditorPage() {
           </div>
         )}
 
-        <div className="flex flex-col flex-1 min-w-0">
+         <div className="flex flex-col flex-1 min-w-0 min-h-[16rem] sm:min-h-0">
           <ScrollArea className="flex-1 p-4">
             <div className="max-w-3xl mx-auto space-y-4 pb-4">
               {messages.map((msg) => (
@@ -1222,7 +1227,7 @@ export default function PlatformEditorPage() {
         </div>
 
         {showHistory && (
-          <div className="w-80 border-l shrink-0 flex flex-col bg-muted/20">
+           <div className="w-full h-[min(40dvh,20rem)] sm:w-80 sm:h-auto border-t sm:border-t-0 sm:border-l shrink-0 flex flex-col bg-muted/20">
             <ChangeHistoryPanel
               entries={changeHistory}
               onUndo={(snapshotId) => restoreMutation.mutate(snapshotId)}
@@ -1232,7 +1237,7 @@ export default function PlatformEditorPage() {
           </div>
         )}
         {showSnapshots && (
-          <div className="w-80 border-l shrink-0 flex flex-col bg-muted/20">
+           <div className="w-full h-[min(40dvh,20rem)] sm:w-80 sm:h-auto border-t sm:border-t-0 sm:border-l shrink-0 flex flex-col bg-muted/20">
             <div className="px-4 py-3 border-b">
               <h2 className="text-sm font-semibold">Snapshots</h2>
               <p className="text-xs text-muted-foreground mt-0.5">Roll back to a previous state</p>

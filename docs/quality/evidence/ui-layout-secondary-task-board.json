@@ -1,0 +1,50 @@
+[
+  {
+    "surface": "Desktop task-board tool",
+    "size": {
+      "width": 768,
+      "height": 600
+    },
+    "documentWidth": 768,
+    "viewport": 768,
+    "dialogLeft": 0,
+    "dialogRight": 768,
+    "dialogTop": 0,
+    "dialogBottom": 600,
+    "viewportHeight": 600,
+    "dialogScroll": 0,
+    "visibleText": "Live Server Failed\nBuild failed. Falling back to Quick Preview mode.\nA very long synthetic project name for checking responsive layouts — 2026\n100\nBui",
+    "offenders": [
+      {
+        "tag": "DIV",
+        "cls": "flex items-center gap-2",
+        "text": "Build failed",
+        "right": 855
+      },
+      {
+        "tag": "DIV",
+        "cls": "whitespace-nowrap inline-flex items-center rounded-lg border px-2.5 py-0.5 font-mediu",
+        "text": "Build failed",
+        "right": 855
+      },
+      {
+        "tag": "svg",
+        "cls": "[object SVGAnimatedString]",
+        "text": "",
+        "right": 776
+      },
+      {
+        "tag": "path",
+        "cls": "[object SVGAnimatedString]",
+        "text": "",
+        "right": 775
+      }
+    ],
+    "sidebar": {
+      "client": 600,
+      "scroll": 1145,
+      "top": 545,
+      "taskY": 453
+    }
+  }
+]

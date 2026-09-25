@@ -323,7 +323,7 @@ export default function KnowledgeBasePage() {
         </div>
       )}
       <header className="sticky top-0 z-10 border-b bg-background/80 backdrop-blur">
-        <div className="max-w-6xl mx-auto px-6 py-4 flex items-center gap-4">
+        <div className="max-w-6xl mx-auto px-4 sm:px-6 py-4 flex flex-wrap items-center gap-3 sm:gap-4">
           <Button
             variant="ghost"
             size="sm"
@@ -333,16 +333,16 @@ export default function KnowledgeBasePage() {
             <ArrowLeft className="h-4 w-4 mr-1" />
             Back
           </Button>
-          <div className="flex items-center gap-2">
-            <BookOpen className="h-5 w-5 text-primary" />
-            <h1 className="text-lg font-semibold" data-testid="text-kb-title">Knowledge Base</h1>
+          <div className="flex min-w-0 flex-1 items-center gap-2">
+            <BookOpen className="h-5 w-5 shrink-0 text-primary" />
+            <h1 className="text-lg font-semibold leading-snug" data-testid="text-kb-title">Knowledge Base</h1>
           </div>
           {kbData?.knowledgeBase && (
             <Badge variant="secondary" className="text-xs" data-testid="badge-entry-count">
               {kbData.entryCount} {kbData.entryCount === 1 ? "entry" : "entries"}
             </Badge>
           )}
-          <div className="ml-auto flex items-center gap-2">
+          <div className="flex w-full items-center justify-end gap-2 sm:ml-auto sm:w-auto">
             <Button
               variant="outline"
               size="sm"
@@ -356,7 +356,7 @@ export default function KnowledgeBasePage() {
         </div>
       </header>
 
-      <main className="max-w-6xl mx-auto px-6 py-6 space-y-6">
+      <main className="max-w-6xl mx-auto px-4 sm:px-6 py-6 space-y-6">
         {!kbData?.knowledgeBase ? (
           <Card className="rounded-2xl" data-testid="card-empty-state">
             <CardContent className="flex flex-col items-center justify-center py-16 text-center space-y-4">
@@ -418,9 +418,9 @@ export default function KnowledgeBasePage() {
                   ))}
                 </div>
 
-                <div className="flex items-center gap-3">
+                <div className="flex flex-col sm:flex-row sm:items-center gap-3">
                   <Select value={depth} onValueChange={setDepth}>
-                    <SelectTrigger className="w-40 rounded-lg" data-testid="select-depth">
+                    <SelectTrigger className="w-full sm:w-40 rounded-lg" data-testid="select-depth">
                       <SelectValue />
                     </SelectTrigger>
                     <SelectContent className="rounded-xl">
@@ -438,7 +438,7 @@ export default function KnowledgeBasePage() {
                   <Button
                     onClick={handleStartResearch}
                     disabled={selectedTopics.length === 0 || isResearching || researchMutation.isPending || isResearchUnavailable}
-                    className="rounded-lg"
+                    className="w-full sm:w-auto rounded-lg"
                     data-testid="button-start-research"
                   >
                     {isResearching ? (
@@ -548,8 +548,8 @@ export default function KnowledgeBasePage() {
               </Card>
             )}
 
-            <div className="flex items-center gap-3">
-              <div className="relative flex-1 max-w-md">
+            <div className="flex flex-col sm:flex-row sm:items-center gap-3">
+              <div className="relative min-w-0 w-full sm:flex-1 sm:max-w-md">
                 <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
                 <Input
                   placeholder="Search entries..."
@@ -560,7 +560,7 @@ export default function KnowledgeBasePage() {
                 />
               </div>
               <Select value={categoryFilter} onValueChange={setCategoryFilter}>
-                <SelectTrigger className="w-44 rounded-lg" data-testid="select-category-filter">
+                <SelectTrigger className="w-full sm:w-44 rounded-lg" data-testid="select-category-filter">
                   <SelectValue placeholder="All categories" />
                 </SelectTrigger>
                 <SelectContent className="rounded-xl">
@@ -586,14 +586,14 @@ export default function KnowledgeBasePage() {
                 testId="text-no-entries"
               />
             ) : (
-              <div className="grid gap-3" data-testid="entries-list">
+               <div className="grid min-w-0 grid-cols-1 gap-3" data-testid="entries-list">
                 {entries.map((entry) => (
-                  <Card key={entry.id} className="rounded-2xl group" data-testid={`card-entry-${entry.id}`}>
+                   <Card key={entry.id} className="min-w-0 rounded-2xl group" data-testid={`card-entry-${entry.id}`}>
                     <CardContent className="p-4">
                       <div className="flex items-start gap-3">
                         <div className="flex-1 min-w-0">
                           <div className="flex items-center gap-2 mb-1">
-                            <h3 className="text-sm font-medium truncate" data-testid={`text-entry-title-${entry.id}`}>
+                             <h3 className="min-w-0 text-sm font-medium truncate" title={entry.title} data-testid={`text-entry-title-${entry.id}`}>
                               {entry.title}
                             </h3>
                             <Badge

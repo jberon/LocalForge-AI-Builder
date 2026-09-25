@@ -65,14 +65,14 @@ export function MobileSheetPanels({
   return (
     <>
       <Sheet open={showFileExplorer} onOpenChange={(v) => setPanel('showFileExplorer', v)}>
-        <SheetContent side="left" className="w-full max-w-full sm:max-w-sm p-0">
-          <SheetHeader className="px-4 py-3 border-b">
+        <SheetContent side="left" className="flex flex-col w-full max-w-full sm:max-w-sm p-0">
+          <SheetHeader className="shrink-0 px-4 py-3 pr-12 border-b">
             <SheetTitle className="flex items-center gap-2 text-sm">
               <FolderTree className="h-4 w-4 text-muted-foreground" />
               Files
             </SheetTitle>
           </SheetHeader>
-          <div className="flex-1 overflow-y-auto h-[calc(100dvh-57px)]">
+           <div className="flex-1 min-h-0 overflow-y-auto">
             {activeProject?.generatedFiles && activeProject.generatedFiles.length > 0 ? (
               <MemoizedFileExplorer
                 files={activeProject.generatedFiles}
@@ -93,14 +93,14 @@ export function MobileSheetPanels({
       </Sheet>
 
       <Sheet open={showDatabasePanel} onOpenChange={(v) => setPanel('showDatabasePanel', v)}>
-        <SheetContent side="right" className="w-full max-w-full sm:max-w-[1200px] p-0">
-          <SheetHeader className="px-4 py-3 border-b">
+        <SheetContent side="right" className="flex flex-col w-full max-w-full sm:max-w-[1200px] p-0">
+          <SheetHeader className="shrink-0 px-4 py-3 pr-12 border-b">
             <SheetTitle className="flex items-center gap-2">
               <Database className="h-5 w-5" />
               Database Explorer
             </SheetTitle>
           </SheetHeader>
-          <div className="h-[calc(100dvh-60px)]">
+          <div className="min-h-0 flex-1 overflow-y-auto">
             <DatabasePanel />
           </div>
         </SheetContent>
@@ -119,14 +119,14 @@ export function MobileSheetPanels({
       </Sheet>
 
       <Sheet open={showSelfTesting} onOpenChange={(v) => setPanel('showSelfTesting', v)}>
-        <SheetContent side="right" className="w-full max-w-full sm:max-w-[500px] p-0">
-          <SheetHeader className="px-4 py-3 border-b">
+        <SheetContent side="right" className="flex flex-col w-full max-w-full sm:max-w-[500px] p-0">
+          <SheetHeader className="shrink-0 px-4 py-3 pr-12 border-b">
             <SheetTitle className="flex items-center gap-2">
               <TestTube className="h-5 w-5" />
               Self-Testing
             </SheetTitle>
           </SheetHeader>
-          <div className="h-[calc(100dvh-60px)] overflow-y-auto p-4">
+          <div className="min-h-0 flex-1 overflow-y-auto p-4">
             <SelfTestingPanel
               projectId={activeProjectId || "default"}
               code={activeProject?.generatedCode || streamingCode || undefined}
@@ -136,42 +136,42 @@ export function MobileSheetPanels({
       </Sheet>
 
       <Sheet open={showSmartModel} onOpenChange={(v) => setPanel('showSmartModel', v)}>
-        <SheetContent side="right" className="w-full max-w-full sm:max-w-[500px] p-0">
-          <SheetHeader className="px-4 py-3 border-b">
+        <SheetContent side="right" className="flex flex-col w-full max-w-full sm:max-w-[500px] p-0">
+          <SheetHeader className="shrink-0 px-4 py-3 pr-12 border-b">
             <SheetTitle className="flex items-center gap-2">
               <Router className="h-5 w-5" />
               Smart Model Routing
             </SheetTitle>
           </SheetHeader>
-          <div className="h-[calc(100dvh-60px)] overflow-y-auto p-4">
+          <div className="min-h-0 flex-1 overflow-y-auto p-4">
             <SmartModelSettings />
           </div>
         </SheetContent>
       </Sheet>
 
       <Sheet open={showParallelExecution} onOpenChange={(v) => setPanel('showParallelExecution', v)}>
-        <SheetContent side="right" className="w-full max-w-full sm:max-w-[420px] p-0">
-          <SheetHeader className="px-4 py-3 border-b">
+        <SheetContent side="right" className="flex flex-col w-full max-w-full sm:max-w-[420px] p-0">
+          <SheetHeader className="shrink-0 px-4 py-3 pr-12 border-b">
             <SheetTitle className="flex items-center gap-2">
               <Layers className="h-5 w-5" />
               Parallel Execution
             </SheetTitle>
           </SheetHeader>
-          <div className="h-[calc(100dvh-60px)] overflow-y-auto p-4">
+          <div className="min-h-0 flex-1 overflow-y-auto p-4">
             <ParallelExecutionPanel />
           </div>
         </SheetContent>
       </Sheet>
 
       <Sheet open={showIntelligenceDashboard} onOpenChange={(v) => setPanel('showIntelligenceDashboard', v)}>
-        <SheetContent side="right" className="w-full max-w-full sm:max-w-[420px] p-0">
-          <SheetHeader className="px-4 py-3 border-b">
+        <SheetContent side="right" className="flex flex-col w-full max-w-full sm:max-w-[420px] p-0">
+          <SheetHeader className="shrink-0 px-4 py-3 pr-12 border-b">
             <SheetTitle className="flex items-center gap-2">
               <Brain className="h-5 w-5" />
               Intelligence Dashboard
             </SheetTitle>
           </SheetHeader>
-          <div className="h-[calc(100dvh-60px)] overflow-y-auto p-4">
+          <div className="min-h-0 flex-1 overflow-y-auto p-4">
             <IntelligenceDashboardPanel />
           </div>
         </SheetContent>

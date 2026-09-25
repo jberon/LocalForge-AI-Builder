@@ -1,0 +1,559 @@
+[
+  {
+    "surface": "Workspace active",
+    "size": {
+      "width": 320,
+      "height": 680
+    },
+    "documentWidth": 320,
+    "viewport": 320,
+    "dialogLeft": null,
+    "dialogRight": null,
+    "dialogTop": null,
+    "dialogBottom": null,
+    "viewportHeight": 680,
+    "dialogScroll": null,
+    "visibleText": "A very long synthetic project name for checking responsive layouts — 2026\nDeploy\nLM Studio is not connected. AI features are unavailable.\nRetry\nDream ",
+    "offenders": [],
+    "sidebar": null
+  },
+  {
+    "surface": "Mobile workspace preview",
+    "size": {
+      "width": 320,
+      "height": 680
+    },
+    "documentWidth": 320,
+    "viewport": 320,
+    "dialogLeft": null,
+    "dialogRight": null,
+    "dialogTop": null,
+    "dialogBottom": null,
+    "viewportHeight": 680,
+    "dialogScroll": null,
+    "visibleText": "Live Server Failed\nBuild failed. Falling back to Quick Preview mode.\nA very long synthetic project name for checking responsive layouts — 2026\nDeploy\n",
+    "offenders": [
+      {
+        "tag": "DIV",
+        "cls": "",
+        "text": "PreviewFiles2PublishDev",
+        "right": 416
+      },
+      {
+        "tag": "DIV",
+        "cls": "inline-flex items-center justify-center rounded-md bg-muted p-1 text-muted-foreground",
+        "text": "PreviewFiles2PublishDev",
+        "right": 416
+      },
+      {
+        "tag": "DIV",
+        "cls": "relative flex items-center",
+        "text": "Dev",
+        "right": 412
+      },
+      {
+        "tag": "BUTTON",
+        "cls": "inline-flex items-center justify-center whitespace-nowrap font-medium focus-visible:o",
+        "text": "Dev",
+        "right": 412
+      },
+      {
+        "tag": "svg",
+        "cls": "[object SVGAnimatedString]",
+        "text": "",
+        "right": 346
+      },
+      {
+        "tag": "path",
+        "cls": "[object SVGAnimatedString]",
+        "text": "",
+        "right": 345
+      },
+      {
+        "tag": "svg",
+        "cls": "[object SVGAnimatedString]",
+        "text": "",
+        "right": 399
+      },
+      {
+        "tag": "path",
+        "cls": "[object SVGAnimatedString]",
+        "text": "",
+        "right": 395
+      },
+      {
+        "tag": "DIV",
+        "cls": "flex items-center gap-2",
+        "text": "Build failed",
+        "right": 531
+      },
+      {
+        "tag": "DIV",
+        "cls": "whitespace-nowrap inline-flex items-center rounded-lg border px-2.5 py-0.5 font-mediu",
+        "text": "Build failed",
+        "right": 531
+      }
+    ],
+    "sidebar": null
+  },
+  {
+    "surface": "Mobile workspace team",
+    "size": {
+      "width": 320,
+      "height": 680
+    },
+    "documentWidth": 320,
+    "viewport": 320,
+    "dialogLeft": null,
+    "dialogRight": null,
+    "dialogTop": null,
+    "dialogBottom": null,
+    "viewportHeight": 680,
+    "dialogScroll": null,
+    "visibleText": "Live Server Failed\nBuild failed. Falling back to Quick Preview mode.\nA very long synthetic project name for checking responsive layouts — 2026\nDeploy\n",
+    "offenders": [],
+    "sidebar": null
+  },
+  {
+    "surface": "Mobile workspace tools",
+    "size": {
+      "width": 320,
+      "height": 680
+    },
+    "documentWidth": 320,
+    "viewport": 320,
+    "dialogLeft": null,
+    "dialogRight": null,
+    "dialogTop": null,
+    "dialogBottom": null,
+    "viewportHeight": 680,
+    "dialogScroll": null,
+    "visibleText": "Live Server Failed\nBuild failed. Falling back to Quick Preview mode.\nA very long synthetic project name for checking responsive layouts — 2026\nDeploy\n",
+    "offenders": [],
+    "sidebar": null
+  },
+  {
+    "surface": "Mobile Files sheet",
+    "size": {
+      "width": 320,
+      "height": 680
+    },
+    "documentWidth": 320,
+    "viewport": 320,
+    "dialogLeft": 0,
+    "dialogRight": 320,
+    "dialogTop": 0,
+    "dialogBottom": 680,
+    "viewportHeight": 680,
+    "dialogScroll": 0,
+    "visibleText": "Live Server Failed\nBuild failed. Falling back to Quick Preview mode.\nA very long synthetic project name for checking responsive layouts — 2026\nDeploy\n",
+    "offenders": [
+      {
+        "tag": "DIV",
+        "cls": "",
+        "text": "srccomponentsLongUnbrokenComponentFilenameFor",
+        "right": 516
+      },
+      {
+        "tag": "DIV",
+        "cls": "py-1",
+        "text": "srccomponentsLongUnbrokenComponentFilenameFor",
+        "right": 516
+      },
+      {
+        "tag": "DIV",
+        "cls": "",
+        "text": "srccomponentsLongUnbrokenComponentFilenameFor",
+        "right": 516
+      },
+      {
+        "tag": "DIV",
+        "cls": "flex items-center gap-1 py-1 px-2 cursor-pointer rounded-sm group hover-elevate ",
+        "text": "src",
+        "right": 516
+      },
+      {
+        "tag": "SPAN",
+        "cls": "truncate text-sm flex-1",
+        "text": "src",
+        "right": 508
+      },
+      {
+        "tag": "DIV",
+        "cls": "",
+        "text": "componentsLongUnbrokenComponentFilenameForRes",
+        "right": 516
+      },
+      {
+        "tag": "DIV",
+        "cls": "",
+        "text": "componentsLongUnbrokenComponentFilenameForRes",
+        "right": 516
+      },
+      {
+        "tag": "DIV",
+        "cls": "flex items-center gap-1 py-1 px-2 cursor-pointer rounded-sm group hover-elevate ",
+        "text": "components",
+        "right": 516
+      },
+      {
+        "tag": "SPAN",
+        "cls": "truncate text-sm flex-1",
+        "text": "components",
+        "right": 508
+      },
+      {
+        "tag": "DIV",
+        "cls": "",
+        "text": "LongUnbrokenComponentFilenameForResponsiveLay",
+        "right": 516
+      }
+    ],
+    "sidebar": null
+  },
+  {
+    "surface": "Mobile Database sheet",
+    "size": {
+      "width": 320,
+      "height": 680
+    },
+    "documentWidth": 320,
+    "viewport": 320,
+    "dialogLeft": 0,
+    "dialogRight": 320,
+    "dialogTop": 0,
+    "dialogBottom": 680,
+    "viewportHeight": 680,
+    "dialogScroll": 0,
+    "visibleText": "Live Server Failed\nBuild failed. Falling back to Quick Preview mode.\nA very long synthetic project name for checking responsive layouts — 2026\nDeploy\n",
+    "offenders": [
+      {
+        "tag": "DIV",
+        "cls": "flex-1 flex flex-col",
+        "text": "Query ConsoleSELECT * FROM projects LIMIT 10;",
+        "right": 336
+      },
+      {
+        "tag": "DIV",
+        "cls": "flex-1 flex flex-col",
+        "text": "Query ConsoleSELECT * FROM projects LIMIT 10;",
+        "right": 336
+      },
+      {
+        "tag": "DIV",
+        "cls": "p-3 border-b",
+        "text": "Query Console",
+        "right": 336
+      },
+      {
+        "tag": "DIV",
+        "cls": "h-full flex flex-col",
+        "text": "SELECT * FROM projects LIMIT 10;Only SELECT, ",
+        "right": 336
+      },
+      {
+        "tag": "DIV",
+        "cls": "p-4 border-b",
+        "text": "SELECT * FROM projects LIMIT 10;Only SELECT, ",
+        "right": 336
+      },
+      {
+        "tag": "DIV",
+        "cls": "flex-1 overflow-hidden",
+        "text": "Select a table to view data or run a query",
+        "right": 336
+      },
+      {
+        "tag": "DIV",
+        "cls": "p-8 text-center text-muted-foreground",
+        "text": "Select a table to view data or run a query",
+        "right": 336
+      }
+    ],
+    "sidebar": null
+  },
+  {
+    "surface": "Mobile AI Insights sheet",
+    "size": {
+      "width": 320,
+      "height": 680
+    },
+    "documentWidth": 320,
+    "viewport": 320,
+    "dialogLeft": 0,
+    "dialogRight": 320,
+    "dialogTop": 0,
+    "dialogBottom": 680,
+    "viewportHeight": 680,
+    "dialogScroll": 0,
+    "visibleText": "Live Server Failed\nBuild failed. Falling back to Quick Preview mode.\nA very long synthetic project name for checking responsive layouts — 2026\nDeploy\n",
+    "offenders": [],
+    "sidebar": null
+  },
+  {
+    "surface": "Mobile Testing sheet",
+    "size": {
+      "width": 320,
+      "height": 680
+    },
+    "documentWidth": 320,
+    "viewport": 320,
+    "dialogLeft": 0,
+    "dialogRight": 320,
+    "dialogTop": 0,
+    "dialogBottom": 680,
+    "viewportHeight": 680,
+    "dialogScroll": 0,
+    "visibleText": "Live Server Failed\nBuild failed. Falling back to Quick Preview mode.\nA very long synthetic project name for checking responsive layouts — 2026\nDeploy\n",
+    "offenders": [],
+    "sidebar": null
+  },
+  {
+    "surface": "Mobile Model Router sheet",
+    "size": {
+      "width": 320,
+      "height": 680
+    },
+    "documentWidth": 320,
+    "viewport": 320,
+    "dialogLeft": 0,
+    "dialogRight": 320,
+    "dialogTop": 0,
+    "dialogBottom": 680,
+    "viewportHeight": 680,
+    "dialogScroll": 0,
+    "visibleText": "Live Server Failed\nBuild failed. Falling back to Quick Preview mode.\nA very long synthetic project name for checking responsive layouts — 2026\nDeploy\n",
+    "offenders": [
+      {
+        "tag": "BUTTON",
+        "cls": "inline-flex items-center justify-center gap-2 whitespace-nowrap font-medium focus-vis",
+        "text": "",
+        "right": 341
+      },
+      {
+        "tag": "svg",
+        "cls": "[object SVGAnimatedString]",
+        "text": "",
+        "right": 328
+      },
+      {
+        "tag": "path",
+        "cls": "[object SVGAnimatedString]",
+        "text": "",
+        "right": 325
+      },
+      {
+        "tag": "path",
+        "cls": "[object SVGAnimatedString]",
+        "text": "",
+        "right": 325
+      }
+    ],
+    "sidebar": null
+  },
+  {
+    "surface": "Mobile Import Design dialog",
+    "size": {
+      "width": 320,
+      "height": 680
+    },
+    "documentWidth": 320,
+    "viewport": 320,
+    "dialogLeft": 16,
+    "dialogRight": 304,
+    "dialogTop": 89,
+    "dialogBottom": 591,
+    "viewportHeight": 680,
+    "dialogScroll": 0,
+    "visibleText": "A very long synthetic project name for checking responsive layouts — 2026\nDeploy\nLM Studio is not connected. AI features are unavailable.\nRetry\nTools\n",
+    "offenders": [],
+    "sidebar": null
+  },
+  {
+    "surface": "Project selector menu",
+    "size": {
+      "width": 320,
+      "height": 680
+    },
+    "documentWidth": 320,
+    "viewport": 320,
+    "dialogLeft": null,
+    "dialogRight": null,
+    "dialogTop": null,
+    "dialogBottom": null,
+    "viewportHeight": 680,
+    "dialogScroll": null,
+    "visibleText": "A very long synthetic project name for checking responsive layouts — 2026\nDeploy\nLM Studio is not connected. AI features are unavailable.\nRetry\nTools\n",
+    "offenders": [],
+    "sidebar": null
+  },
+  {
+    "surface": "Project More menu",
+    "size": {
+      "width": 320,
+      "height": 680
+    },
+    "documentWidth": 320,
+    "viewport": 320,
+    "dialogLeft": null,
+    "dialogRight": null,
+    "dialogTop": null,
+    "dialogBottom": null,
+    "viewportHeight": 680,
+    "dialogScroll": null,
+    "visibleText": "A very long synthetic project name for checking responsive layouts — 2026\nDeploy\nLM Studio is not connected. AI features are unavailable.\nRetry\nTools\n",
+    "offenders": [],
+    "sidebar": null
+  },
+  {
+    "surface": "Keyboard shortcuts dialog",
+    "size": {
+      "width": 320,
+      "height": 680
+    },
+    "documentWidth": 320,
+    "viewport": 320,
+    "dialogLeft": 16,
+    "dialogRight": 304,
+    "dialogTop": 129,
+    "dialogBottom": 551,
+    "viewportHeight": 680,
+    "dialogScroll": 0,
+    "visibleText": "A very long synthetic project name for checking responsive layouts — 2026\nDeploy\nLM Studio is not connected. AI features are unavailable.\nRetry\nTools\n",
+    "offenders": [],
+    "sidebar": null
+  },
+  {
+    "surface": "Project Share dialog",
+    "size": {
+      "width": 320,
+      "height": 680
+    },
+    "documentWidth": 320,
+    "viewport": 320,
+    "dialogLeft": 16,
+    "dialogRight": 304,
+    "dialogTop": 146,
+    "dialogBottom": 535,
+    "viewportHeight": 680,
+    "dialogScroll": 0,
+    "visibleText": "A very long synthetic project name for checking responsive layouts — 2026\nDeploy\nLM Studio is not connected. AI features are unavailable.\nRetry\nTools\n",
+    "offenders": [],
+    "sidebar": null
+  },
+  {
+    "surface": "Project Fork dialog",
+    "size": {
+      "width": 320,
+      "height": 680
+    },
+    "documentWidth": 320,
+    "viewport": 320,
+    "dialogLeft": 16,
+    "dialogRight": 304,
+    "dialogTop": 188,
+    "dialogBottom": 492,
+    "viewportHeight": 680,
+    "dialogScroll": 0,
+    "visibleText": "A very long synthetic project name for checking responsive layouts — 2026\nDeploy\nLM Studio is not connected. AI features are unavailable.\nRetry\nTools\n",
+    "offenders": [],
+    "sidebar": null
+  },
+  {
+    "surface": "Save as Template dialog",
+    "size": {
+      "width": 320,
+      "height": 680
+    },
+    "documentWidth": 320,
+    "viewport": 320,
+    "dialogLeft": 16,
+    "dialogRight": 304,
+    "dialogTop": 42,
+    "dialogBottom": 638,
+    "viewportHeight": 680,
+    "dialogScroll": 0,
+    "visibleText": "A very long synthetic project name for checking responsive layouts — 2026\nDeploy\nLM Studio is not connected. AI features are unavailable.\nRetry\nTools\n",
+    "offenders": [],
+    "sidebar": null
+  },
+  {
+    "surface": "Mobile Tools Settings navigation",
+    "size": {
+      "width": 320,
+      "height": 680
+    },
+    "documentWidth": 320,
+    "viewport": 320,
+    "dialogLeft": null,
+    "dialogRight": null,
+    "dialogTop": null,
+    "dialogBottom": null,
+    "viewportHeight": 680,
+    "dialogScroll": null,
+    "visibleText": "Settings\nSettings\nConnection\nConnection\nModels\nHardware\nCloud\nInterface\nPrivacy\nLM Studio Connection\nConnect to your local LM Studio server for AI-pow",
+    "offenders": [
+      {
+        "tag": "BUTTON",
+        "cls": "inline-flex items-center justify-center rounded-sm px-3 py-1.5 text-sm font-medium ri",
+        "text": "Hardware",
+        "right": 359
+      },
+      {
+        "tag": "BUTTON",
+        "cls": "inline-flex items-center justify-center rounded-sm px-3 py-1.5 text-sm font-medium ri",
+        "text": "Cloud",
+        "right": 448
+      },
+      {
+        "tag": "svg",
+        "cls": "[object SVGAnimatedString]",
+        "text": "",
+        "right": 391
+      },
+      {
+        "tag": "path",
+        "cls": "[object SVGAnimatedString]",
+        "text": "",
+        "right": 389
+      },
+      {
+        "tag": "BUTTON",
+        "cls": "inline-flex items-center justify-center rounded-sm px-3 py-1.5 text-sm font-medium ri",
+        "text": "Interface",
+        "right": 560
+      },
+      {
+        "tag": "svg",
+        "cls": "[object SVGAnimatedString]",
+        "text": "",
+        "right": 480
+      },
+      {
+        "tag": "rect",
+        "cls": "[object SVGAnimatedString]",
+        "text": "",
+        "right": 479
+      },
+      {
+        "tag": "line",
+        "cls": "[object SVGAnimatedString]",
+        "text": "",
+        "right": 475
+      },
+      {
+        "tag": "BUTTON",
+        "cls": "inline-flex items-center justify-center rounded-sm px-3 py-1.5 text-sm font-medium ri",
+        "text": "Privacy",
+        "right": 659
+      },
+      {
+        "tag": "svg",
+        "cls": "[object SVGAnimatedString]",
+        "text": "",
+        "right": 592
+      }
+    ],
+    "sidebar": null
+  }
+]

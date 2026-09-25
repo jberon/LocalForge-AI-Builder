@@ -59,8 +59,8 @@ export function BuildWithAgentButton({ projectId, projectName, variant = "defaul
 
   return (
     <>
-      <Button variant={variant} size={size} className={className} onClick={(e) => { e.stopPropagation(); setOpen(true); }} data-testid={`button-build-agent-${projectId}`}>
-        <Bot className="h-4 w-4 mr-1" />
+      <Button variant={variant} size={size} className={className} aria-label={size === "icon" ? "Build with Agent" : undefined} title={size === "icon" ? "Build with Agent" : undefined} onClick={(e) => { e.stopPropagation(); setOpen(true); }} data-testid={`button-build-agent-${projectId}`}>
+        <Bot className={`h-4 w-4 ${size === "icon" ? "" : "mr-1"}`} />
         {size !== "icon" && "Build with Agent"}
       </Button>
       <Dialog open={open} onOpenChange={setOpen}>

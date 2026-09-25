@@ -1,0 +1,425 @@
+[
+  {
+    "surface": "Mobile all-projects view",
+    "size": {
+      "width": 320,
+      "height": 680
+    },
+    "documentWidth": 320,
+    "viewport": 320,
+    "dialogLeft": null,
+    "dialogRight": null,
+    "dialogTop": null,
+    "dialogBottom": null,
+    "viewportHeight": 680,
+    "dialogScroll": null,
+    "floatingRole": null,
+    "floatingLeft": null,
+    "floatingRight": null,
+    "visibleText": "LM Studio is not connected. AI features are unavailable.\nRetry\nBack\nControl Center\nReconnecting...\nNew Project\nAgents\nProjects\n1\nActivity\nMetrics\n\nNo ",
+    "offenders": [
+      {
+        "tag": "BUTTON",
+        "cls": "flex shrink-0 items-center gap-1.5 px-3 py-2 text-sm font-medium transition-colors bo",
+        "text": "Activity",
+        "right": 341
+      },
+      {
+        "tag": "BUTTON",
+        "cls": "flex shrink-0 items-center gap-1.5 px-3 py-2 text-sm font-medium transition-colors bo",
+        "text": "Metrics",
+        "right": 440
+      },
+      {
+        "tag": "svg",
+        "cls": "[object SVGAnimatedString]",
+        "text": "",
+        "right": 373
+      },
+      {
+        "tag": "path",
+        "cls": "[object SVGAnimatedString]",
+        "text": "",
+        "right": 371
+      }
+    ],
+    "sidebar": null
+  },
+  {
+    "surface": "Mobile Home Settings navigation",
+    "size": {
+      "width": 320,
+      "height": 680
+    },
+    "documentWidth": 320,
+    "viewport": 320,
+    "dialogLeft": null,
+    "dialogRight": null,
+    "dialogTop": null,
+    "dialogBottom": null,
+    "viewportHeight": 680,
+    "dialogScroll": null,
+    "floatingRole": null,
+    "floatingLeft": null,
+    "floatingRight": null,
+    "visibleText": "Settings\nSettings\nConnection\nConnection\nModels\nHardware\nCloud\nInterface\nPrivacy\nLM Studio Connection\nConnect to your local LM Studio server for AI-pow",
+    "offenders": [
+      {
+        "tag": "BUTTON",
+        "cls": "inline-flex items-center justify-center rounded-sm px-3 py-1.5 text-sm font-medium ri",
+        "text": "Hardware",
+        "right": 359
+      },
+      {
+        "tag": "BUTTON",
+        "cls": "inline-flex items-center justify-center rounded-sm px-3 py-1.5 text-sm font-medium ri",
+        "text": "Cloud",
+        "right": 448
+      },
+      {
+        "tag": "svg",
+        "cls": "[object SVGAnimatedString]",
+        "text": "",
+        "right": 391
+      },
+      {
+        "tag": "path",
+        "cls": "[object SVGAnimatedString]",
+        "text": "",
+        "right": 389
+      },
+      {
+        "tag": "BUTTON",
+        "cls": "inline-flex items-center justify-center rounded-sm px-3 py-1.5 text-sm font-medium ri",
+        "text": "Interface",
+        "right": 560
+      },
+      {
+        "tag": "svg",
+        "cls": "[object SVGAnimatedString]",
+        "text": "",
+        "right": 480
+      },
+      {
+        "tag": "rect",
+        "cls": "[object SVGAnimatedString]",
+        "text": "",
+        "right": 479
+      },
+      {
+        "tag": "line",
+        "cls": "[object SVGAnimatedString]",
+        "text": "",
+        "right": 475
+      },
+      {
+        "tag": "BUTTON",
+        "cls": "inline-flex items-center justify-center rounded-sm px-3 py-1.5 text-sm font-medium ri",
+        "text": "Privacy",
+        "right": 659
+      },
+      {
+        "tag": "svg",
+        "cls": "[object SVGAnimatedString]",
+        "text": "",
+        "right": 592
+      }
+    ],
+    "sidebar": null
+  },
+  {
+    "surface": "Home Projects control center",
+    "size": {
+      "width": 768,
+      "height": 600
+    },
+    "documentWidth": 768,
+    "viewport": 768,
+    "dialogLeft": null,
+    "dialogRight": null,
+    "dialogTop": null,
+    "dialogBottom": null,
+    "viewportHeight": 600,
+    "dialogScroll": null,
+    "floatingRole": null,
+    "floatingLeft": null,
+    "floatingRight": null,
+    "visibleText": "LM Studio is not connected. AI features are unavailable.\nRetry\nL\nToggle Sidebar\nCreate App\nImport code or design\nStart from template\nHome\nProjects\nTem",
+    "offenders": [],
+    "sidebar": null
+  },
+  {
+    "surface": "Home Templates gallery",
+    "size": {
+      "width": 768,
+      "height": 600
+    },
+    "documentWidth": 768,
+    "viewport": 768,
+    "dialogLeft": null,
+    "dialogRight": null,
+    "dialogTop": null,
+    "dialogBottom": null,
+    "viewportHeight": 600,
+    "dialogScroll": null,
+    "floatingRole": null,
+    "floatingLeft": null,
+    "floatingRight": null,
+    "visibleText": "LM Studio is not connected. AI features are unavailable.\nRetry\nL\nToggle Sidebar\nCreate App\nImport code or design\nStart from template\nHome\nProjects\nTem",
+    "offenders": [],
+    "sidebar": null
+  },
+  {
+    "surface": "Home Autopilot view",
+    "size": {
+      "width": 768,
+      "height": 600
+    },
+    "documentWidth": 768,
+    "viewport": 768,
+    "dialogLeft": null,
+    "dialogRight": null,
+    "dialogTop": null,
+    "dialogBottom": null,
+    "viewportHeight": 600,
+    "dialogScroll": null,
+    "floatingRole": null,
+    "floatingLeft": null,
+    "floatingRight": null,
+    "visibleText": "LM Studio is not connected. AI features are unavailable.\nRetry\nL\nToggle Sidebar\nCreate App\nImport code or design\nStart from template\nHome\nProjects\nTem",
+    "offenders": [
+      {
+        "tag": "SELECT",
+        "cls": "bg-background border rounded px-2 py-1 text-sm",
+        "text": "A very long synthetic project name for checki",
+        "right": 837
+      }
+    ],
+    "sidebar": null
+  },
+  {
+    "surface": "Home Business Hub view",
+    "size": {
+      "width": 768,
+      "height": 600
+    },
+    "documentWidth": 768,
+    "viewport": 768,
+    "dialogLeft": null,
+    "dialogRight": null,
+    "dialogTop": null,
+    "dialogBottom": null,
+    "viewportHeight": 600,
+    "dialogScroll": null,
+    "floatingRole": null,
+    "floatingLeft": null,
+    "floatingRight": null,
+    "visibleText": "LM Studio is not connected. AI features are unavailable.\nRetry\nL\nToggle Sidebar\nCreate App\nImport code or design\nStart from template\nHome\nProjects\nTem",
+    "offenders": [
+      {
+        "tag": "SELECT",
+        "cls": "bg-background border rounded px-2 py-1 text-sm",
+        "text": "A very long synthetic project name for checki",
+        "right": 837
+      },
+      {
+        "tag": "BUTTON",
+        "cls": "ml-auto text-sm text-primary hover:underline",
+        "text": "Open Full View",
+        "right": 884
+      }
+    ],
+    "sidebar": null
+  },
+  {
+    "surface": "Home Research view",
+    "size": {
+      "width": 768,
+      "height": 600
+    },
+    "documentWidth": 768,
+    "viewport": 768,
+    "dialogLeft": null,
+    "dialogRight": null,
+    "dialogTop": null,
+    "dialogBottom": null,
+    "viewportHeight": 600,
+    "dialogScroll": null,
+    "floatingRole": null,
+    "floatingLeft": null,
+    "floatingRight": null,
+    "visibleText": "LM Studio is not connected. AI features are unavailable.\nRetry\nL\nToggle Sidebar\nCreate App\nImport code or design\nStart from template\nHome\nProjects\nTem",
+    "offenders": [
+      {
+        "tag": "SELECT",
+        "cls": "bg-background border rounded px-2 py-1 text-sm",
+        "text": "A very long synthetic project name for checki",
+        "right": 837
+      },
+      {
+        "tag": "BUTTON",
+        "cls": "ml-auto text-sm text-primary hover:underline flex items-center gap-1",
+        "text": "Open Full View",
+        "right": 900
+      },
+      {
+        "tag": "svg",
+        "cls": "[object SVGAnimatedString]",
+        "text": "",
+        "right": 900
+      },
+      {
+        "tag": "path",
+        "cls": "[object SVGAnimatedString]",
+        "text": "",
+        "right": 900
+      },
+      {
+        "tag": "path",
+        "cls": "[object SVGAnimatedString]",
+        "text": "",
+        "right": 900
+      },
+      {
+        "tag": "path",
+        "cls": "[object SVGAnimatedString]",
+        "text": "",
+        "right": 899
+      }
+    ],
+    "sidebar": null
+  },
+  {
+    "surface": "Home Git Publishing panel",
+    "size": {
+      "width": 768,
+      "height": 600
+    },
+    "documentWidth": 768,
+    "viewport": 768,
+    "dialogLeft": null,
+    "dialogRight": null,
+    "dialogTop": null,
+    "dialogBottom": null,
+    "viewportHeight": 600,
+    "dialogScroll": null,
+    "floatingRole": null,
+    "floatingLeft": null,
+    "floatingRight": null,
+    "visibleText": "LM Studio is not connected. AI features are unavailable.\nRetry\nL\nToggle Sidebar\nCreate App\nImport code or design\nStart from template\nHome\nProjects\nTem",
+    "offenders": [],
+    "sidebar": null
+  },
+  {
+    "surface": "Home Documentation view",
+    "size": {
+      "width": 768,
+      "height": 600
+    },
+    "documentWidth": 768,
+    "viewport": 768,
+    "dialogLeft": null,
+    "dialogRight": null,
+    "dialogTop": null,
+    "dialogBottom": null,
+    "viewportHeight": 600,
+    "dialogScroll": null,
+    "floatingRole": null,
+    "floatingLeft": null,
+    "floatingRight": null,
+    "visibleText": "LM Studio is not connected. AI features are unavailable.\nRetry\nL\nToggle Sidebar\nCreate App\nImport code or design\nStart from template\nHome\nProjects\nTem",
+    "offenders": [],
+    "sidebar": null
+  },
+  {
+    "surface": "Home Code Import dialog",
+    "size": {
+      "width": 768,
+      "height": 600
+    },
+    "documentWidth": 768,
+    "viewport": 768,
+    "dialogLeft": 16,
+    "dialogRight": 752,
+    "dialogTop": 45,
+    "dialogBottom": 555,
+    "viewportHeight": 600,
+    "dialogScroll": 0,
+    "floatingRole": null,
+    "floatingLeft": null,
+    "floatingRight": null,
+    "visibleText": "LM Studio is not connected. AI features are unavailable.\nRetry\nL\nToggle Sidebar\nCreate App\nImport code or design\nStart from template\nHome\nProjects\nTem",
+    "offenders": [],
+    "sidebar": null
+  },
+  {
+    "surface": "Home Template Selector dialog",
+    "size": {
+      "width": 768,
+      "height": 600
+    },
+    "documentWidth": 768,
+    "viewport": 768,
+    "dialogLeft": 16,
+    "dialogRight": 752,
+    "dialogTop": 60,
+    "dialogBottom": 540,
+    "viewportHeight": 600,
+    "dialogScroll": 0,
+    "floatingRole": null,
+    "floatingLeft": null,
+    "floatingRight": null,
+    "visibleText": "LM Studio is not connected. AI features are unavailable.\nRetry\nL\nToggle Sidebar\nCreate App\nImport code or design\nStart from template\nHome\nProjects\nTem",
+    "offenders": [],
+    "sidebar": null
+  },
+  {
+    "surface": "Mobile quick Research navigation",
+    "size": {
+      "width": 320,
+      "height": 680
+    },
+    "documentWidth": 320,
+    "viewport": 320,
+    "dialogLeft": null,
+    "dialogRight": null,
+    "dialogTop": null,
+    "dialogBottom": null,
+    "viewportHeight": 680,
+    "dialogScroll": null,
+    "floatingRole": null,
+    "floatingLeft": null,
+    "floatingRight": null,
+    "visibleText": "Research and topic suggestions require an active connection. Existing entries are still available.\nBack\nKnowledge Base\nAdd Entry\nBuild Your Project Kn",
+    "offenders": [],
+    "sidebar": null
+  },
+  {
+    "surface": "Mobile quick Business Hub navigation",
+    "size": {
+      "width": 320,
+      "height": 680
+    },
+    "documentWidth": 320,
+    "viewport": 320,
+    "dialogLeft": null,
+    "dialogRight": null,
+    "dialogTop": null,
+    "dialogBottom": null,
+    "viewportHeight": 680,
+    "dialogScroll": null,
+    "floatingRole": null,
+    "floatingLeft": null,
+    "floatingRight": null,
+    "visibleText": "AI features are unavailable while disconnected.\nBusiness Hub\n\nAI executive team for your app\n\nStart Team\nExecutive Team\nBudget ($)\nSettings\nActivity\nD",
+    "offenders": [
+      {
+        "tag": "BUTTON",
+        "cls": "inline-flex items-center justify-center gap-2 whitespace-nowrap font-medium focus-vis",
+        "text": "Goals",
+        "right": 332
+      }
+    ],
+    "sidebar": null
+  }
+]

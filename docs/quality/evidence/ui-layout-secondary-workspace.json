@@ -1,0 +1,3691 @@
+[
+  {
+    "surface": "Workspace active",
+    "size": {
+      "width": 320,
+      "height": 680
+    },
+    "documentWidth": 320,
+    "viewport": 320,
+    "dialogLeft": null,
+    "dialogRight": null,
+    "dialogTop": null,
+    "dialogBottom": null,
+    "viewportHeight": 680,
+    "dialogScroll": null,
+    "visibleText": "A very long synthetic project name for checking responsive layouts — 2026\nDeploy\nLM Studio is not connected. AI features are unavailable.\nRetry\nDream ",
+    "offenders": []
+  },
+  {
+    "surface": "Mobile workspace preview",
+    "size": {
+      "width": 320,
+      "height": 680
+    },
+    "documentWidth": 320,
+    "viewport": 320,
+    "dialogLeft": null,
+    "dialogRight": null,
+    "dialogTop": null,
+    "dialogBottom": null,
+    "viewportHeight": 680,
+    "dialogScroll": null,
+    "visibleText": "Live Server Failed\nBuild failed. Falling back to Quick Preview mode.\nA very long synthetic project name for checking responsive layouts — 2026\nDeploy\n",
+    "offenders": [
+      {
+        "tag": "DIV",
+        "cls": "",
+        "text": "PreviewFiles2PublishDev",
+        "right": 416
+      },
+      {
+        "tag": "DIV",
+        "cls": "inline-flex items-center justify-center rounded-md bg-muted p-1 text-muted-foreground",
+        "text": "PreviewFiles2PublishDev",
+        "right": 416
+      },
+      {
+        "tag": "DIV",
+        "cls": "relative flex items-center",
+        "text": "Dev",
+        "right": 412
+      },
+      {
+        "tag": "BUTTON",
+        "cls": "inline-flex items-center justify-center whitespace-nowrap font-medium focus-visible:o",
+        "text": "Dev",
+        "right": 412
+      },
+      {
+        "tag": "svg",
+        "cls": "[object SVGAnimatedString]",
+        "text": "",
+        "right": 346
+      },
+      {
+        "tag": "path",
+        "cls": "[object SVGAnimatedString]",
+        "text": "",
+        "right": 345
+      },
+      {
+        "tag": "svg",
+        "cls": "[object SVGAnimatedString]",
+        "text": "",
+        "right": 399
+      },
+      {
+        "tag": "path",
+        "cls": "[object SVGAnimatedString]",
+        "text": "",
+        "right": 395
+      },
+      {
+        "tag": "DIV",
+        "cls": "flex items-center gap-2",
+        "text": "Build failed",
+        "right": 531
+      },
+      {
+        "tag": "DIV",
+        "cls": "whitespace-nowrap inline-flex items-center rounded-lg border px-2.5 py-0.5 font-mediu",
+        "text": "Build failed",
+        "right": 531
+      }
+    ]
+  },
+  {
+    "surface": "Mobile workspace team",
+    "size": {
+      "width": 320,
+      "height": 680
+    },
+    "documentWidth": 320,
+    "viewport": 320,
+    "dialogLeft": null,
+    "dialogRight": null,
+    "dialogTop": null,
+    "dialogBottom": null,
+    "viewportHeight": 680,
+    "dialogScroll": null,
+    "visibleText": "Live Server Failed\nBuild failed. Falling back to Quick Preview mode.\nA very long synthetic project name for checking responsive layouts — 2026\nDeploy\n",
+    "offenders": []
+  },
+  {
+    "surface": "Mobile workspace tools",
+    "size": {
+      "width": 320,
+      "height": 680
+    },
+    "documentWidth": 320,
+    "viewport": 320,
+    "dialogLeft": null,
+    "dialogRight": null,
+    "dialogTop": null,
+    "dialogBottom": null,
+    "viewportHeight": 680,
+    "dialogScroll": null,
+    "visibleText": "Live Server Failed\nBuild failed. Falling back to Quick Preview mode.\nA very long synthetic project name for checking responsive layouts — 2026\nDeploy\n",
+    "offenders": []
+  },
+  {
+    "surface": "Mobile Files sheet",
+    "size": {
+      "width": 320,
+      "height": 680
+    },
+    "documentWidth": 320,
+    "viewport": 320,
+    "dialogLeft": 0,
+    "dialogRight": 320,
+    "dialogTop": 0,
+    "dialogBottom": 680,
+    "viewportHeight": 680,
+    "dialogScroll": 0,
+    "visibleText": "Live Server Failed\nBuild failed. Falling back to Quick Preview mode.\nA very long synthetic project name for checking responsive layouts — 2026\nDeploy\n",
+    "offenders": [
+      {
+        "tag": "DIV",
+        "cls": "",
+        "text": "srccomponentsLongUnbrokenComponentFilenameFor",
+        "right": 516
+      },
+      {
+        "tag": "DIV",
+        "cls": "py-1",
+        "text": "srccomponentsLongUnbrokenComponentFilenameFor",
+        "right": 516
+      },
+      {
+        "tag": "DIV",
+        "cls": "",
+        "text": "srccomponentsLongUnbrokenComponentFilenameFor",
+        "right": 516
+      },
+      {
+        "tag": "DIV",
+        "cls": "flex items-center gap-1 py-1 px-2 cursor-pointer rounded-sm group hover-elevate ",
+        "text": "src",
+        "right": 516
+      },
+      {
+        "tag": "SPAN",
+        "cls": "truncate text-sm flex-1",
+        "text": "src",
+        "right": 508
+      },
+      {
+        "tag": "DIV",
+        "cls": "",
+        "text": "componentsLongUnbrokenComponentFilenameForRes",
+        "right": 516
+      },
+      {
+        "tag": "DIV",
+        "cls": "",
+        "text": "componentsLongUnbrokenComponentFilenameForRes",
+        "right": 516
+      },
+      {
+        "tag": "DIV",
+        "cls": "flex items-center gap-1 py-1 px-2 cursor-pointer rounded-sm group hover-elevate ",
+        "text": "components",
+        "right": 516
+      },
+      {
+        "tag": "SPAN",
+        "cls": "truncate text-sm flex-1",
+        "text": "components",
+        "right": 508
+      },
+      {
+        "tag": "DIV",
+        "cls": "",
+        "text": "LongUnbrokenComponentFilenameForResponsiveLay",
+        "right": 516
+      }
+    ]
+  },
+  {
+    "surface": "Mobile Database sheet",
+    "size": {
+      "width": 320,
+      "height": 680
+    },
+    "documentWidth": 320,
+    "viewport": 320,
+    "dialogLeft": 0,
+    "dialogRight": 320,
+    "dialogTop": 0,
+    "dialogBottom": 680,
+    "viewportHeight": 680,
+    "dialogScroll": 0,
+    "visibleText": "Live Server Failed\nBuild failed. Falling back to Quick Preview mode.\nA very long synthetic project name for checking responsive layouts — 2026\nDeploy\n",
+    "offenders": [
+      {
+        "tag": "DIV",
+        "cls": "flex-1 flex flex-col",
+        "text": "Query ConsoleSELECT * FROM projects LIMIT 10;",
+        "right": 336
+      },
+      {
+        "tag": "DIV",
+        "cls": "flex-1 flex flex-col",
+        "text": "Query ConsoleSELECT * FROM projects LIMIT 10;",
+        "right": 336
+      },
+      {
+        "tag": "DIV",
+        "cls": "p-3 border-b",
+        "text": "Query Console",
+        "right": 336
+      },
+      {
+        "tag": "DIV",
+        "cls": "h-full flex flex-col",
+        "text": "SELECT * FROM projects LIMIT 10;Only SELECT, ",
+        "right": 336
+      },
+      {
+        "tag": "DIV",
+        "cls": "p-4 border-b",
+        "text": "SELECT * FROM projects LIMIT 10;Only SELECT, ",
+        "right": 336
+      },
+      {
+        "tag": "DIV",
+        "cls": "flex-1 overflow-hidden",
+        "text": "Select a table to view data or run a query",
+        "right": 336
+      },
+      {
+        "tag": "DIV",
+        "cls": "p-8 text-center text-muted-foreground",
+        "text": "Select a table to view data or run a query",
+        "right": 336
+      }
+    ]
+  },
+  {
+    "surface": "Mobile AI Insights sheet",
+    "size": {
+      "width": 320,
+      "height": 680
+    },
+    "documentWidth": 320,
+    "viewport": 320,
+    "dialogLeft": 0,
+    "dialogRight": 320,
+    "dialogTop": 0,
+    "dialogBottom": 680,
+    "viewportHeight": 680,
+    "dialogScroll": 0,
+    "visibleText": "Live Server Failed\nBuild failed. Falling back to Quick Preview mode.\nA very long synthetic project name for checking responsive layouts — 2026\nDeploy\n",
+    "offenders": []
+  },
+  {
+    "surface": "Mobile Testing sheet",
+    "size": {
+      "width": 320,
+      "height": 680
+    },
+    "documentWidth": 320,
+    "viewport": 320,
+    "dialogLeft": 0,
+    "dialogRight": 320,
+    "dialogTop": 0,
+    "dialogBottom": 680,
+    "viewportHeight": 680,
+    "dialogScroll": 0,
+    "visibleText": "Live Server Failed\nBuild failed. Falling back to Quick Preview mode.\nA very long synthetic project name for checking responsive layouts — 2026\nDeploy\n",
+    "offenders": []
+  },
+  {
+    "surface": "Mobile Model Router sheet",
+    "size": {
+      "width": 320,
+      "height": 680
+    },
+    "documentWidth": 320,
+    "viewport": 320,
+    "dialogLeft": 0,
+    "dialogRight": 320,
+    "dialogTop": 0,
+    "dialogBottom": 680,
+    "viewportHeight": 680,
+    "dialogScroll": 0,
+    "visibleText": "Live Server Failed\nBuild failed. Falling back to Quick Preview mode.\nA very long synthetic project name for checking responsive layouts — 2026\nDeploy\n",
+    "offenders": [
+      {
+        "tag": "BUTTON",
+        "cls": "inline-flex items-center justify-center gap-2 whitespace-nowrap font-medium focus-vis",
+        "text": "",
+        "right": 341
+      },
+      {
+        "tag": "svg",
+        "cls": "[object SVGAnimatedString]",
+        "text": "",
+        "right": 328
+      },
+      {
+        "tag": "path",
+        "cls": "[object SVGAnimatedString]",
+        "text": "",
+        "right": 325
+      },
+      {
+        "tag": "path",
+        "cls": "[object SVGAnimatedString]",
+        "text": "",
+        "right": 325
+      }
+    ]
+  },
+  {
+    "surface": "Mobile Import Design dialog",
+    "size": {
+      "width": 320,
+      "height": 680
+    },
+    "documentWidth": 320,
+    "viewport": 320,
+    "dialogLeft": 16,
+    "dialogRight": 304,
+    "dialogTop": 89,
+    "dialogBottom": 591,
+    "viewportHeight": 680,
+    "dialogScroll": 0,
+    "visibleText": "A very long synthetic project name for checking responsive layouts — 2026\nDeploy\nLM Studio is not connected. AI features are unavailable.\nRetry\nTools\n",
+    "offenders": []
+  },
+  {
+    "surface": "Mobile workspace settings",
+    "size": {
+      "width": 320,
+      "height": 680
+    },
+    "documentWidth": 320,
+    "viewport": 320,
+    "dialogLeft": null,
+    "dialogRight": null,
+    "dialogTop": null,
+    "dialogBottom": null,
+    "viewportHeight": 680,
+    "dialogScroll": null,
+    "visibleText": "A very long synthetic project name for checking responsive layouts — 2026\nDeploy\nLM Studio is not connected. AI features are unavailable.\nRetry\nTools\n",
+    "offenders": []
+  },
+  {
+    "surface": "Project selector menu",
+    "size": {
+      "width": 320,
+      "height": 680
+    },
+    "documentWidth": 320,
+    "viewport": 320,
+    "dialogLeft": null,
+    "dialogRight": null,
+    "dialogTop": null,
+    "dialogBottom": null,
+    "viewportHeight": 680,
+    "dialogScroll": null,
+    "visibleText": "A very long synthetic project name for checking responsive layouts — 2026\nDeploy\nLM Studio is not connected. AI features are unavailable.\nRetry\nTools\n",
+    "offenders": []
+  },
+  {
+    "surface": "Project More menu",
+    "size": {
+      "width": 320,
+      "height": 680
+    },
+    "documentWidth": 320,
+    "viewport": 320,
+    "dialogLeft": null,
+    "dialogRight": null,
+    "dialogTop": null,
+    "dialogBottom": null,
+    "viewportHeight": 680,
+    "dialogScroll": null,
+    "visibleText": "A very long synthetic project name for checking responsive layouts — 2026\nDeploy\nLM Studio is not connected. AI features are unavailable.\nRetry\nTools\n",
+    "offenders": []
+  },
+  {
+    "surface": "Keyboard shortcuts dialog",
+    "size": {
+      "width": 320,
+      "height": 680
+    },
+    "documentWidth": 320,
+    "viewport": 320,
+    "dialogLeft": 16,
+    "dialogRight": 304,
+    "dialogTop": 129,
+    "dialogBottom": 551,
+    "viewportHeight": 680,
+    "dialogScroll": 0,
+    "visibleText": "A very long synthetic project name for checking responsive layouts — 2026\nDeploy\nLM Studio is not connected. AI features are unavailable.\nRetry\nTools\n",
+    "offenders": []
+  },
+  {
+    "surface": "Project Share dialog",
+    "size": {
+      "width": 320,
+      "height": 680
+    },
+    "documentWidth": 320,
+    "viewport": 320,
+    "dialogLeft": 16,
+    "dialogRight": 304,
+    "dialogTop": 146,
+    "dialogBottom": 535,
+    "viewportHeight": 680,
+    "dialogScroll": 0,
+    "visibleText": "A very long synthetic project name for checking responsive layouts — 2026\nDeploy\nLM Studio is not connected. AI features are unavailable.\nRetry\nTools\n",
+    "offenders": []
+  },
+  {
+    "surface": "Project Fork dialog",
+    "size": {
+      "width": 320,
+      "height": 680
+    },
+    "documentWidth": 320,
+    "viewport": 320,
+    "dialogLeft": 16,
+    "dialogRight": 304,
+    "dialogTop": 188,
+    "dialogBottom": 492,
+    "viewportHeight": 680,
+    "dialogScroll": 0,
+    "visibleText": "A very long synthetic project name for checking responsive layouts — 2026\nDeploy\nLM Studio is not connected. AI features are unavailable.\nRetry\nTools\n",
+    "offenders": []
+  },
+  {
+    "surface": "Save as Template dialog",
+    "size": {
+      "width": 320,
+      "height": 680
+    },
+    "documentWidth": 320,
+    "viewport": 320,
+    "dialogLeft": 16,
+    "dialogRight": 304,
+    "dialogTop": 42,
+    "dialogBottom": 638,
+    "viewportHeight": 680,
+    "dialogScroll": 0,
+    "visibleText": "A very long synthetic project name for checking responsive layouts — 2026\nDeploy\nLM Studio is not connected. AI features are unavailable.\nRetry\nTools\n",
+    "offenders": []
+  },
+  {
+    "surface": "Workspace active",
+    "size": {
+      "width": 768,
+      "height": 600
+    },
+    "documentWidth": 768,
+    "viewport": 768,
+    "dialogLeft": null,
+    "dialogRight": null,
+    "dialogTop": null,
+    "dialogBottom": null,
+    "viewportHeight": 600,
+    "dialogScroll": null,
+    "visibleText": "Live Server Failed\nBuild failed. Falling back to Quick Preview mode.\nA very long synthetic project name for checking responsive layouts — 2026\n100\nBui",
+    "offenders": [
+      {
+        "tag": "DIV",
+        "cls": "flex items-center gap-2",
+        "text": "Build failed",
+        "right": 855
+      },
+      {
+        "tag": "DIV",
+        "cls": "whitespace-nowrap inline-flex items-center rounded-lg border px-2.5 py-0.5 font-mediu",
+        "text": "Build failed",
+        "right": 855
+      },
+      {
+        "tag": "svg",
+        "cls": "[object SVGAnimatedString]",
+        "text": "",
+        "right": 776
+      },
+      {
+        "tag": "path",
+        "cls": "[object SVGAnimatedString]",
+        "text": "",
+        "right": 775
+      }
+    ]
+  },
+  {
+    "surface": "Desktop workspace preview",
+    "size": {
+      "width": 768,
+      "height": 600
+    },
+    "documentWidth": 768,
+    "viewport": 768,
+    "dialogLeft": null,
+    "dialogRight": null,
+    "dialogTop": null,
+    "dialogBottom": null,
+    "viewportHeight": 600,
+    "dialogScroll": null,
+    "visibleText": "Live Server Failed\nBuild failed. Falling back to Quick Preview mode.\nA very long synthetic project name for checking responsive layouts — 2026\n100\nBui",
+    "offenders": [
+      {
+        "tag": "DIV",
+        "cls": "flex items-center gap-2",
+        "text": "Build failed",
+        "right": 855
+      },
+      {
+        "tag": "DIV",
+        "cls": "whitespace-nowrap inline-flex items-center rounded-lg border px-2.5 py-0.5 font-mediu",
+        "text": "Build failed",
+        "right": 855
+      },
+      {
+        "tag": "svg",
+        "cls": "[object SVGAnimatedString]",
+        "text": "",
+        "right": 776
+      },
+      {
+        "tag": "path",
+        "cls": "[object SVGAnimatedString]",
+        "text": "",
+        "right": 775
+      }
+    ]
+  },
+  {
+    "surface": "Desktop workspace team",
+    "size": {
+      "width": 768,
+      "height": 600
+    },
+    "documentWidth": 768,
+    "viewport": 768,
+    "dialogLeft": null,
+    "dialogRight": null,
+    "dialogTop": null,
+    "dialogBottom": null,
+    "viewportHeight": 600,
+    "dialogScroll": null,
+    "visibleText": "Live Server Failed\nBuild failed. Falling back to Quick Preview mode.\nA very long synthetic project name for checking responsive layouts — 2026\n100\nBui",
+    "offenders": []
+  },
+  {
+    "surface": "Desktop workspace console",
+    "size": {
+      "width": 768,
+      "height": 600
+    },
+    "documentWidth": 768,
+    "viewport": 768,
+    "dialogLeft": null,
+    "dialogRight": null,
+    "dialogTop": null,
+    "dialogBottom": null,
+    "viewportHeight": 600,
+    "dialogScroll": null,
+    "visibleText": "Live Server Failed\nBuild failed. Falling back to Quick Preview mode.\nA very long synthetic project name for checking responsive layouts — 2026\n100\nBui",
+    "offenders": []
+  },
+  {
+    "surface": "Desktop files panel",
+    "size": {
+      "width": 768,
+      "height": 600
+    },
+    "documentWidth": 768,
+    "viewport": 768,
+    "dialogLeft": 0,
+    "dialogRight": 320,
+    "dialogTop": 0,
+    "dialogBottom": 600,
+    "viewportHeight": 600,
+    "dialogScroll": 0,
+    "visibleText": "Live Server Failed\nBuild failed. Falling back to Quick Preview mode.\nA very long synthetic project name for checking responsive layouts — 2026\n100\nBui",
+    "offenders": []
+  },
+  {
+    "surface": "Desktop versions panel",
+    "size": {
+      "width": 768,
+      "height": 600
+    },
+    "documentWidth": 768,
+    "viewport": 768,
+    "dialogLeft": 268,
+    "dialogRight": 768,
+    "dialogTop": 0,
+    "dialogBottom": 600,
+    "viewportHeight": 600,
+    "dialogScroll": 0,
+    "visibleText": "Live Server Failed\nBuild failed. Falling back to Quick Preview mode.\nA very long synthetic project name for checking responsive layouts — 2026\n100\nBui",
+    "offenders": []
+  },
+  {
+    "surface": "Desktop errors panel",
+    "size": {
+      "width": 768,
+      "height": 600
+    },
+    "documentWidth": 768,
+    "viewport": 768,
+    "dialogLeft": 268,
+    "dialogRight": 768,
+    "dialogTop": 0,
+    "dialogBottom": 600,
+    "viewportHeight": 600,
+    "dialogScroll": 0,
+    "visibleText": "Live Server Failed\nBuild failed. Falling back to Quick Preview mode.\nA very long synthetic project name for checking responsive layouts — 2026\n100\nBui",
+    "offenders": []
+  },
+  {
+    "surface": "Desktop search panel",
+    "size": {
+      "width": 768,
+      "height": 600
+    },
+    "documentWidth": 768,
+    "viewport": 768,
+    "dialogLeft": 308,
+    "dialogRight": 768,
+    "dialogTop": 0,
+    "dialogBottom": 600,
+    "viewportHeight": 600,
+    "dialogScroll": 0,
+    "visibleText": "Live Server Failed\nBuild failed. Falling back to Quick Preview mode.\nA very long synthetic project name for checking responsive layouts — 2026\n100\nBui",
+    "offenders": []
+  },
+  {
+    "surface": "Desktop security panel",
+    "size": {
+      "width": 768,
+      "height": 600
+    },
+    "documentWidth": 768,
+    "viewport": 768,
+    "dialogLeft": 268,
+    "dialogRight": 768,
+    "dialogTop": 0,
+    "dialogBottom": 600,
+    "viewportHeight": 600,
+    "dialogScroll": 0,
+    "visibleText": "Live Server Failed\nBuild failed. Falling back to Quick Preview mode.\nA very long synthetic project name for checking responsive layouts — 2026\n100\nBui",
+    "offenders": []
+  },
+  {
+    "surface": "Desktop canvas panel",
+    "size": {
+      "width": 768,
+      "height": 600
+    },
+    "documentWidth": 768,
+    "viewport": 768,
+    "dialogLeft": 38,
+    "dialogRight": 768,
+    "dialogTop": 0,
+    "dialogBottom": 600,
+    "viewportHeight": 600,
+    "dialogScroll": 0,
+    "visibleText": "A very long synthetic project name for checking responsive layouts — 2026\n100\nBuild with Agent\nDeploy\nLM Studio is not connected. AI features are unav",
+    "offenders": []
+  },
+  {
+    "surface": "Desktop share panel",
+    "size": {
+      "width": 768,
+      "height": 600
+    },
+    "documentWidth": 768,
+    "viewport": 768,
+    "dialogLeft": 128,
+    "dialogRight": 640,
+    "dialogTop": 68,
+    "dialogBottom": 532,
+    "viewportHeight": 600,
+    "dialogScroll": 0,
+    "visibleText": "A very long synthetic project name for checking responsive layouts — 2026\n100\nBuild with Agent\nDeploy\nLM Studio is not connected. AI features are unav",
+    "offenders": []
+  },
+  {
+    "surface": "Desktop More tools expanded",
+    "size": {
+      "width": 768,
+      "height": 600
+    },
+    "documentWidth": 768,
+    "viewport": 768,
+    "dialogLeft": null,
+    "dialogRight": null,
+    "dialogTop": null,
+    "dialogBottom": null,
+    "viewportHeight": 600,
+    "dialogScroll": null,
+    "visibleText": "A very long synthetic project name for checking responsive layouts — 2026\n100\nBuild with Agent\nDeploy\nLM Studio is not connected. AI features are unav",
+    "offenders": []
+  },
+  {
+    "surface": "Desktop components tool",
+    "size": {
+      "width": 768,
+      "height": 600
+    },
+    "documentWidth": 768,
+    "viewport": 768,
+    "dialogLeft": 268,
+    "dialogRight": 768,
+    "dialogTop": 0,
+    "dialogBottom": 600,
+    "viewportHeight": 600,
+    "dialogScroll": 0,
+    "visibleText": "A very long synthetic project name for checking responsive layouts — 2026\n100\nBuild with Agent\nDeploy\nLM Studio is not connected. AI features are unav",
+    "offenders": []
+  },
+  {
+    "surface": "Desktop database tool",
+    "size": {
+      "width": 768,
+      "height": 600
+    },
+    "documentWidth": 768,
+    "viewport": 768,
+    "dialogLeft": 77,
+    "dialogRight": 768,
+    "dialogTop": 0,
+    "dialogBottom": 600,
+    "viewportHeight": 600,
+    "dialogScroll": 0,
+    "visibleText": "A very long synthetic project name for checking responsive layouts — 2026\n100\nBuild with Agent\nDeploy\nLM Studio is not connected. AI features are unav",
+    "offenders": []
+  },
+  {
+    "surface": "Desktop prompt tool",
+    "size": {
+      "width": 768,
+      "height": 600
+    },
+    "documentWidth": 768,
+    "viewport": 768,
+    "dialogLeft": null,
+    "dialogRight": null,
+    "dialogTop": null,
+    "dialogBottom": null,
+    "viewportHeight": 600,
+    "dialogScroll": null,
+    "visibleText": "A very long synthetic project name for checking responsive layouts — 2026\n100\nBuild with Agent\nDeploy\nLM Studio is not connected. AI features are unav",
+    "offenders": [
+      {
+        "tag": "DIV",
+        "cls": "",
+        "text": "DashboardModern dashboard with sidebar naviga",
+        "right": 1017
+      },
+      {
+        "tag": "DIV",
+        "cls": "flex gap-2 pb-2",
+        "text": "DashboardModern dashboard with sidebar naviga",
+        "right": 1017
+      },
+      {
+        "tag": "DIV",
+        "cls": "flex-shrink-0",
+        "text": "Admin PanelAdmin panel with sidebar navigatio",
+        "right": 849
+      },
+      {
+        "tag": "DIV",
+        "cls": "shadcn-card bg-card/80 border-card-border/60 text-card-foreground shadow-sm backdrop-",
+        "text": "Admin PanelAdmin panel with sidebar navigatio",
+        "right": 849
+      },
+      {
+        "tag": "DIV",
+        "cls": "space-y-2",
+        "text": "Admin PanelAdmin panel with sidebar navigatio",
+        "right": 836
+      },
+      {
+        "tag": "DIV",
+        "cls": "flex items-start justify-between gap-2",
+        "text": "Admin Panel",
+        "right": 836
+      },
+      {
+        "tag": "DIV",
+        "cls": "flex items-center gap-2",
+        "text": "Admin Panel",
+        "right": 798
+      },
+      {
+        "tag": "SPAN",
+        "cls": "text-xs font-semibold",
+        "text": "Admin Panel",
+        "right": 798
+      },
+      {
+        "tag": "svg",
+        "cls": "[object SVGAnimatedString]",
+        "text": "",
+        "right": 836
+      },
+      {
+        "tag": "path",
+        "cls": "[object SVGAnimatedString]",
+        "text": "",
+        "right": 832
+      }
+    ]
+  },
+  {
+    "surface": "Desktop pipeline tool",
+    "size": {
+      "width": 768,
+      "height": 600
+    },
+    "documentWidth": 768,
+    "viewport": 768,
+    "dialogLeft": null,
+    "dialogRight": null,
+    "dialogTop": null,
+    "dialogBottom": null,
+    "viewportHeight": 600,
+    "dialogScroll": null,
+    "visibleText": "A very long synthetic project name for checking responsive layouts — 2026\n100\nBuild with Agent\nDeploy\nLM Studio is not connected. AI features are unav",
+    "offenders": [
+      {
+        "tag": "DIV",
+        "cls": "",
+        "text": "DashboardModern dashboard with sidebar naviga",
+        "right": 1017
+      },
+      {
+        "tag": "DIV",
+        "cls": "flex gap-2 pb-2",
+        "text": "DashboardModern dashboard with sidebar naviga",
+        "right": 1017
+      },
+      {
+        "tag": "DIV",
+        "cls": "flex-shrink-0",
+        "text": "Admin PanelAdmin panel with sidebar navigatio",
+        "right": 849
+      },
+      {
+        "tag": "DIV",
+        "cls": "shadcn-card bg-card/80 border-card-border/60 text-card-foreground shadow-sm backdrop-",
+        "text": "Admin PanelAdmin panel with sidebar navigatio",
+        "right": 849
+      },
+      {
+        "tag": "DIV",
+        "cls": "space-y-2",
+        "text": "Admin PanelAdmin panel with sidebar navigatio",
+        "right": 836
+      },
+      {
+        "tag": "DIV",
+        "cls": "flex items-start justify-between gap-2",
+        "text": "Admin Panel",
+        "right": 836
+      },
+      {
+        "tag": "DIV",
+        "cls": "flex items-center gap-2",
+        "text": "Admin Panel",
+        "right": 798
+      },
+      {
+        "tag": "SPAN",
+        "cls": "text-xs font-semibold",
+        "text": "Admin Panel",
+        "right": 798
+      },
+      {
+        "tag": "svg",
+        "cls": "[object SVGAnimatedString]",
+        "text": "",
+        "right": 836
+      },
+      {
+        "tag": "path",
+        "cls": "[object SVGAnimatedString]",
+        "text": "",
+        "right": 832
+      }
+    ]
+  },
+  {
+    "surface": "Desktop testing tool",
+    "size": {
+      "width": 768,
+      "height": 600
+    },
+    "documentWidth": 768,
+    "viewport": 768,
+    "dialogLeft": 268,
+    "dialogRight": 768,
+    "dialogTop": 0,
+    "dialogBottom": 600,
+    "viewportHeight": 600,
+    "dialogScroll": 0,
+    "visibleText": "A very long synthetic project name for checking responsive layouts — 2026\n100\nBuild with Agent\nDeploy\nLM Studio is not connected. AI features are unav",
+    "offenders": [
+      {
+        "tag": "DIV",
+        "cls": "",
+        "text": "DashboardModern dashboard with sidebar naviga",
+        "right": 1017
+      },
+      {
+        "tag": "DIV",
+        "cls": "flex gap-2 pb-2",
+        "text": "DashboardModern dashboard with sidebar naviga",
+        "right": 1017
+      },
+      {
+        "tag": "DIV",
+        "cls": "flex-shrink-0",
+        "text": "Admin PanelAdmin panel with sidebar navigatio",
+        "right": 849
+      },
+      {
+        "tag": "DIV",
+        "cls": "shadcn-card bg-card/80 border-card-border/60 text-card-foreground shadow-sm backdrop-",
+        "text": "Admin PanelAdmin panel with sidebar navigatio",
+        "right": 849
+      },
+      {
+        "tag": "DIV",
+        "cls": "space-y-2",
+        "text": "Admin PanelAdmin panel with sidebar navigatio",
+        "right": 836
+      },
+      {
+        "tag": "DIV",
+        "cls": "flex items-start justify-between gap-2",
+        "text": "Admin Panel",
+        "right": 836
+      },
+      {
+        "tag": "DIV",
+        "cls": "flex items-center gap-2",
+        "text": "Admin Panel",
+        "right": 798
+      },
+      {
+        "tag": "SPAN",
+        "cls": "text-xs font-semibold",
+        "text": "Admin Panel",
+        "right": 798
+      },
+      {
+        "tag": "svg",
+        "cls": "[object SVGAnimatedString]",
+        "text": "",
+        "right": 836
+      },
+      {
+        "tag": "path",
+        "cls": "[object SVGAnimatedString]",
+        "text": "",
+        "right": 832
+      }
+    ]
+  },
+  {
+    "surface": "Desktop features tool",
+    "size": {
+      "width": 768,
+      "height": 600
+    },
+    "documentWidth": 768,
+    "viewport": 768,
+    "dialogLeft": null,
+    "dialogRight": null,
+    "dialogTop": null,
+    "dialogBottom": null,
+    "viewportHeight": 600,
+    "dialogScroll": null,
+    "visibleText": "A very long synthetic project name for checking responsive layouts — 2026\n100\nBuild with Agent\nDeploy\nLM Studio is not connected. AI features are unav",
+    "offenders": [
+      {
+        "tag": "DIV",
+        "cls": "",
+        "text": "DashboardModern dashboard with sidebar naviga",
+        "right": 1017
+      },
+      {
+        "tag": "DIV",
+        "cls": "flex gap-2 pb-2",
+        "text": "DashboardModern dashboard with sidebar naviga",
+        "right": 1017
+      },
+      {
+        "tag": "DIV",
+        "cls": "flex-shrink-0",
+        "text": "Admin PanelAdmin panel with sidebar navigatio",
+        "right": 849
+      },
+      {
+        "tag": "DIV",
+        "cls": "shadcn-card bg-card/80 border-card-border/60 text-card-foreground shadow-sm backdrop-",
+        "text": "Admin PanelAdmin panel with sidebar navigatio",
+        "right": 849
+      },
+      {
+        "tag": "DIV",
+        "cls": "space-y-2",
+        "text": "Admin PanelAdmin panel with sidebar navigatio",
+        "right": 836
+      },
+      {
+        "tag": "DIV",
+        "cls": "flex items-start justify-between gap-2",
+        "text": "Admin Panel",
+        "right": 836
+      },
+      {
+        "tag": "DIV",
+        "cls": "flex items-center gap-2",
+        "text": "Admin Panel",
+        "right": 798
+      },
+      {
+        "tag": "SPAN",
+        "cls": "text-xs font-semibold",
+        "text": "Admin Panel",
+        "right": 798
+      },
+      {
+        "tag": "svg",
+        "cls": "[object SVGAnimatedString]",
+        "text": "",
+        "right": 836
+      },
+      {
+        "tag": "path",
+        "cls": "[object SVGAnimatedString]",
+        "text": "",
+        "right": 832
+      }
+    ]
+  },
+  {
+    "surface": "Desktop dashboard tool",
+    "size": {
+      "width": 768,
+      "height": 600
+    },
+    "documentWidth": 768,
+    "viewport": 768,
+    "dialogLeft": null,
+    "dialogRight": null,
+    "dialogTop": null,
+    "dialogBottom": null,
+    "viewportHeight": 600,
+    "dialogScroll": null,
+    "visibleText": "A very long synthetic project name for checking responsive layouts — 2026\n100\nBuild with Agent\nDeploy\nLM Studio is not connected. AI features are unav",
+    "offenders": [
+      {
+        "tag": "DIV",
+        "cls": "",
+        "text": "DashboardModern dashboard with sidebar naviga",
+        "right": 1017
+      },
+      {
+        "tag": "DIV",
+        "cls": "flex gap-2 pb-2",
+        "text": "DashboardModern dashboard with sidebar naviga",
+        "right": 1017
+      },
+      {
+        "tag": "DIV",
+        "cls": "flex-shrink-0",
+        "text": "Admin PanelAdmin panel with sidebar navigatio",
+        "right": 849
+      },
+      {
+        "tag": "DIV",
+        "cls": "shadcn-card bg-card/80 border-card-border/60 text-card-foreground shadow-sm backdrop-",
+        "text": "Admin PanelAdmin panel with sidebar navigatio",
+        "right": 849
+      },
+      {
+        "tag": "DIV",
+        "cls": "space-y-2",
+        "text": "Admin PanelAdmin panel with sidebar navigatio",
+        "right": 836
+      },
+      {
+        "tag": "DIV",
+        "cls": "flex items-start justify-between gap-2",
+        "text": "Admin Panel",
+        "right": 836
+      },
+      {
+        "tag": "DIV",
+        "cls": "flex items-center gap-2",
+        "text": "Admin Panel",
+        "right": 798
+      },
+      {
+        "tag": "SPAN",
+        "cls": "text-xs font-semibold",
+        "text": "Admin Panel",
+        "right": 798
+      },
+      {
+        "tag": "svg",
+        "cls": "[object SVGAnimatedString]",
+        "text": "",
+        "right": 836
+      },
+      {
+        "tag": "path",
+        "cls": "[object SVGAnimatedString]",
+        "text": "",
+        "right": 832
+      }
+    ]
+  },
+  {
+    "surface": "Desktop ai-insights tool",
+    "size": {
+      "width": 768,
+      "height": 600
+    },
+    "documentWidth": 768,
+    "viewport": 768,
+    "dialogLeft": 318,
+    "dialogRight": 768,
+    "dialogTop": 0,
+    "dialogBottom": 600,
+    "viewportHeight": 600,
+    "dialogScroll": 0,
+    "visibleText": "A very long synthetic project name for checking responsive layouts — 2026\n100\nBuild with Agent\nDeploy\nLM Studio is not connected. AI features are unav",
+    "offenders": [
+      {
+        "tag": "DIV",
+        "cls": "",
+        "text": "DashboardModern dashboard with sidebar naviga",
+        "right": 1017
+      },
+      {
+        "tag": "DIV",
+        "cls": "flex gap-2 pb-2",
+        "text": "DashboardModern dashboard with sidebar naviga",
+        "right": 1017
+      },
+      {
+        "tag": "DIV",
+        "cls": "flex-shrink-0",
+        "text": "Admin PanelAdmin panel with sidebar navigatio",
+        "right": 849
+      },
+      {
+        "tag": "DIV",
+        "cls": "shadcn-card bg-card/80 border-card-border/60 text-card-foreground shadow-sm backdrop-",
+        "text": "Admin PanelAdmin panel with sidebar navigatio",
+        "right": 849
+      },
+      {
+        "tag": "DIV",
+        "cls": "space-y-2",
+        "text": "Admin PanelAdmin panel with sidebar navigatio",
+        "right": 836
+      },
+      {
+        "tag": "DIV",
+        "cls": "flex items-start justify-between gap-2",
+        "text": "Admin Panel",
+        "right": 836
+      },
+      {
+        "tag": "DIV",
+        "cls": "flex items-center gap-2",
+        "text": "Admin Panel",
+        "right": 798
+      },
+      {
+        "tag": "SPAN",
+        "cls": "text-xs font-semibold",
+        "text": "Admin Panel",
+        "right": 798
+      },
+      {
+        "tag": "svg",
+        "cls": "[object SVGAnimatedString]",
+        "text": "",
+        "right": 836
+      },
+      {
+        "tag": "path",
+        "cls": "[object SVGAnimatedString]",
+        "text": "",
+        "right": 832
+      }
+    ]
+  },
+  {
+    "surface": "Desktop intelligence tool",
+    "size": {
+      "width": 768,
+      "height": 600
+    },
+    "documentWidth": 768,
+    "viewport": 768,
+    "dialogLeft": 348,
+    "dialogRight": 768,
+    "dialogTop": 0,
+    "dialogBottom": 600,
+    "viewportHeight": 600,
+    "dialogScroll": 0,
+    "visibleText": "A very long synthetic project name for checking responsive layouts — 2026\n100\nBuild with Agent\nDeploy\nLM Studio is not connected. AI features are unav",
+    "offenders": [
+      {
+        "tag": "DIV",
+        "cls": "",
+        "text": "DashboardModern dashboard with sidebar naviga",
+        "right": 1017
+      },
+      {
+        "tag": "DIV",
+        "cls": "flex gap-2 pb-2",
+        "text": "DashboardModern dashboard with sidebar naviga",
+        "right": 1017
+      },
+      {
+        "tag": "DIV",
+        "cls": "flex-shrink-0",
+        "text": "Admin PanelAdmin panel with sidebar navigatio",
+        "right": 849
+      },
+      {
+        "tag": "DIV",
+        "cls": "shadcn-card bg-card/80 border-card-border/60 text-card-foreground shadow-sm backdrop-",
+        "text": "Admin PanelAdmin panel with sidebar navigatio",
+        "right": 849
+      },
+      {
+        "tag": "DIV",
+        "cls": "space-y-2",
+        "text": "Admin PanelAdmin panel with sidebar navigatio",
+        "right": 836
+      },
+      {
+        "tag": "DIV",
+        "cls": "flex items-start justify-between gap-2",
+        "text": "Admin Panel",
+        "right": 836
+      },
+      {
+        "tag": "DIV",
+        "cls": "flex items-center gap-2",
+        "text": "Admin Panel",
+        "right": 798
+      },
+      {
+        "tag": "SPAN",
+        "cls": "text-xs font-semibold",
+        "text": "Admin Panel",
+        "right": 798
+      },
+      {
+        "tag": "svg",
+        "cls": "[object SVGAnimatedString]",
+        "text": "",
+        "right": 836
+      },
+      {
+        "tag": "path",
+        "cls": "[object SVGAnimatedString]",
+        "text": "",
+        "right": 832
+      }
+    ]
+  },
+  {
+    "surface": "Desktop parallel tool",
+    "size": {
+      "width": 768,
+      "height": 600
+    },
+    "documentWidth": 768,
+    "viewport": 768,
+    "dialogLeft": 348,
+    "dialogRight": 768,
+    "dialogTop": 0,
+    "dialogBottom": 600,
+    "viewportHeight": 600,
+    "dialogScroll": 0,
+    "visibleText": "A very long synthetic project name for checking responsive layouts — 2026\n100\nBuild with Agent\nDeploy\nLM Studio is not connected. AI features are unav",
+    "offenders": [
+      {
+        "tag": "DIV",
+        "cls": "",
+        "text": "DashboardModern dashboard with sidebar naviga",
+        "right": 1017
+      },
+      {
+        "tag": "DIV",
+        "cls": "flex gap-2 pb-2",
+        "text": "DashboardModern dashboard with sidebar naviga",
+        "right": 1017
+      },
+      {
+        "tag": "DIV",
+        "cls": "flex-shrink-0",
+        "text": "Admin PanelAdmin panel with sidebar navigatio",
+        "right": 849
+      },
+      {
+        "tag": "DIV",
+        "cls": "shadcn-card bg-card/80 border-card-border/60 text-card-foreground shadow-sm backdrop-",
+        "text": "Admin PanelAdmin panel with sidebar navigatio",
+        "right": 849
+      },
+      {
+        "tag": "DIV",
+        "cls": "space-y-2",
+        "text": "Admin PanelAdmin panel with sidebar navigatio",
+        "right": 836
+      },
+      {
+        "tag": "DIV",
+        "cls": "flex items-start justify-between gap-2",
+        "text": "Admin Panel",
+        "right": 836
+      },
+      {
+        "tag": "DIV",
+        "cls": "flex items-center gap-2",
+        "text": "Admin Panel",
+        "right": 798
+      },
+      {
+        "tag": "SPAN",
+        "cls": "text-xs font-semibold",
+        "text": "Admin Panel",
+        "right": 798
+      },
+      {
+        "tag": "svg",
+        "cls": "[object SVGAnimatedString]",
+        "text": "",
+        "right": 836
+      },
+      {
+        "tag": "path",
+        "cls": "[object SVGAnimatedString]",
+        "text": "",
+        "right": 832
+      }
+    ]
+  },
+  {
+    "surface": "Desktop smart-model tool",
+    "size": {
+      "width": 768,
+      "height": 600
+    },
+    "documentWidth": 768,
+    "viewport": 768,
+    "dialogLeft": 268,
+    "dialogRight": 768,
+    "dialogTop": 0,
+    "dialogBottom": 600,
+    "viewportHeight": 600,
+    "dialogScroll": 0,
+    "visibleText": "A very long synthetic project name for checking responsive layouts — 2026\n100\nBuild with Agent\nDeploy\nLM Studio is not connected. AI features are unav",
+    "offenders": [
+      {
+        "tag": "DIV",
+        "cls": "",
+        "text": "DashboardModern dashboard with sidebar naviga",
+        "right": 1017
+      },
+      {
+        "tag": "DIV",
+        "cls": "flex gap-2 pb-2",
+        "text": "DashboardModern dashboard with sidebar naviga",
+        "right": 1017
+      },
+      {
+        "tag": "DIV",
+        "cls": "flex-shrink-0",
+        "text": "Admin PanelAdmin panel with sidebar navigatio",
+        "right": 849
+      },
+      {
+        "tag": "DIV",
+        "cls": "shadcn-card bg-card/80 border-card-border/60 text-card-foreground shadow-sm backdrop-",
+        "text": "Admin PanelAdmin panel with sidebar navigatio",
+        "right": 849
+      },
+      {
+        "tag": "DIV",
+        "cls": "space-y-2",
+        "text": "Admin PanelAdmin panel with sidebar navigatio",
+        "right": 836
+      },
+      {
+        "tag": "DIV",
+        "cls": "flex items-start justify-between gap-2",
+        "text": "Admin Panel",
+        "right": 836
+      },
+      {
+        "tag": "DIV",
+        "cls": "flex items-center gap-2",
+        "text": "Admin Panel",
+        "right": 798
+      },
+      {
+        "tag": "SPAN",
+        "cls": "text-xs font-semibold",
+        "text": "Admin Panel",
+        "right": 798
+      },
+      {
+        "tag": "svg",
+        "cls": "[object SVGAnimatedString]",
+        "text": "",
+        "right": 836
+      },
+      {
+        "tag": "path",
+        "cls": "[object SVGAnimatedString]",
+        "text": "",
+        "right": 832
+      }
+    ]
+  },
+  {
+    "surface": "Desktop image-import tool",
+    "size": {
+      "width": 768,
+      "height": 600
+    },
+    "error": "TimeoutError: locator.click: Timeout 5500ms exceeded.\nCall log:\n\u001b[2m  - waiting for locator('[data-testid=\"button-strip-image-import\"]').first()\u001b[22m\n\u001b[2m    - locator resolved to <button data-state=\"closed\" data-component-name=\"Button\" data-testid=\"button-strip-image-import\" data-replit-metadata=\"client/src/components/home/activity-bar.tsx:101:10\" class=\"inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-lg text-sm font-medium focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/40 focus-visible:ring-offset-1 disabled:pointer-events-none disabled:opacity-50 [&_svg]:pointer-events-none [&_svg]:size-4 [&_svg]:shrink-0 hover-elevate active-…>…</button>\u001b[22m\n\u001b[2m  - attempting click action\u001b[22m\n\u001b[2m    - waiting for element to be visible, enabled and stable\u001b[22m\n\u001b[2m    - element is visible, enabled and stable\u001b[22m\n\u001b[2m    - scrolling into view if needed\u001b[22m\n\u001b[2m    - done scrolling\u001b[22m\n\u001b[2m    - <div class=\"p-4\" data-component-name=\"div\" data-replit-metadata=\"client/src/components/guided-prompt-enhancer.tsx:267:8\">…</div> from <div role=\"dialog\" data-component-name=\"div\" aria-label=\"Prompt Enhancement\" data-testid=\"guided-prompt-enhancer\" aria-describedby=\"prompt-enhancer-desc\" data-replit-metadata=\"client/src/components/guided-prompt-enhancer.tsx:259:4\" class=\"fixed bottom-0 left-0 right-0 max-w-3xl mx-auto z-50 animate-in slide-in-from-bottom-2\">…</div> subtree intercepts pointer events\u001b[22m\n\u001b[2m  - retrying click action\u001b[22m\n\u001b[2m    - waiting for element to be visible, enabled and stable\u001b[22m\n\u001b[2m    - element is visible, enabled and stable\u001b[22m\n\u001b[2m    - scrolling into view if needed\u001b[22m\n\u001b[2m    - done scrolling\u001b[22m\n\u001b[2m    - <div class=\"flex gap-2 pb-2\" data-component-name=\"div\" data-replit-metadata=\"client/src/components/guided-prompt-enhancer.tsx:429:14\">…</div> from <div role=\"dialog\" data-component-name=\"div\" aria-label=\"Prompt Enhancement\" data-testid=\"guided-prompt-enhancer\" aria-describedby=\"prompt-enhancer-desc\" data-replit-metadata=\"client/src/components/guided-prompt-enhancer.tsx:259:4\" class=\"fixed bottom-0 left-0 right-0 max-w-3xl mx-auto z-50 animate-in slide-in-from-bottom-2\">…</div> subtree intercepts pointer events\u001b[22m\n\u001b[2m  - retrying click action\u001b[22m\n\u001b[2m    - waiting 20ms\u001b[22m\n\u001b[2m    2 × waiting for element to be visible, enabled and stable\u001b[22m\n\u001b[2m      - element is visible, enabled and stable\u001b[22m\n\u001b[2m      - scrolling into view if needed\u001b[22m\n\u001b[2m      - done scrolling\u001b[22m\n\u001b[2m      - <div class=\"p-4\" data-component-name=\"div\" data-replit-metadata=\"client/src/components/guided-prompt-enhancer.tsx:267:8\">…</div> from <div role=\"dialog\" data-component-name=\"div\" aria-label=\"Prompt Enhancement\" data-testid=\"guided-prompt-enhancer\" aria-describedby=\"prompt-enhancer-desc\" data-replit-metadata=\"client/src/components/guided-prompt-enhancer.tsx:259:4\" class=\"fixed bottom-0 left-0 right-0 max-w-3xl mx-auto z-50 animate-in slide-in-from-bottom-2\">…</div> subtree intercepts pointer events\u001b[22m\n\u001b[2m    - retrying click action\u001b[22m\n\u001b[2m      - waiting 100ms\u001b[22m\n\u001b[2m    2 × waiting for element to be visible, enabled and stable\u001b[22m\n\u001b[2m      - element is visible, enabled and stable\u001b[22m\n\u001b[2m      - scrolling into view if needed\u001b[22m\n\u001b[2m      - done scrolling\u001b[22m\n\u001b[2m      - <div class=\"p-4\" data-component-name=\"div\" data-replit-metadata=\"client/src/components/guided-prompt-enhancer.tsx:267:8\">…</div> from <div role=\"dialog\" data-component-name=\"div\" aria-label=\"Prompt Enhancement\" data-testid=\"guided-prompt-enhancer\" aria-describedby=\"prompt-enhancer-desc\" data-replit-metadata=\"client/src/components/guided-prompt-enhancer.tsx:259:4\" class=\"fixed bottom-0 left-0 right-0 max-w-3xl mx-auto z-50 animate-in slide-in-from-bottom-2\">…</div> subtree intercepts pointer events\u001b[22m\n\u001b[2m    - retrying click action\u001b[22m\n\u001b[2m      - waiting 500ms\u001b[22m\n\u001b[2m      - waiting for element to be visible, enabled and stable\u001b[22m\n\u001b[2m      - element is visible, enabled and stable\u001b[22m\n\u001b[2m      - scrolling into view if needed\u001b[22m\n\u001b[2m      - done scrolling\u001b[22m\n\u001b[2m      - <div class=\"flex gap-2 pb-2\" data-component-name=\"div\" data-replit-metadata=\"client/src/components/guided-prompt-enhancer.tsx:429:14\">…</div> from <div role=\"dialog\" data-component-name=\"div\" aria-label=\"Prompt Enhancement\" data-testid=\"guided-prompt-enhancer\" aria-describedby=\"prompt-enhancer-desc\" data-replit-metadata=\"client/src/components/guided-prompt-enhancer.tsx:259:4\" class=\"fixed bottom-0 left-0 right-0 max-w-3xl mx-auto z-50 animate-in slide-in-from-bottom-2\">…</div> subtree intercepts pointer events\u001b[22m\n\u001b[2m    - retrying click action\u001b[22m\n\u001b[2m      - waiting 500ms\u001b[22m\n\u001b[2m      - waiting for element to be visible, enabled and stable\u001b[22m\n\u001b[2m      - element is visible, enabled and stable\u001b[22m\n\u001b[2m      - scrolling into view if needed\u001b[22m\n\u001b[2m      - done scrolling\u001b[22m\n\u001b[2m      - <div class=\"p-4\" data-component-name=\"div\" data-replit-metadata=\"client/src/components/guided-prompt-enhancer.tsx:267:8\">…</div> from <div role=\"dialog\" data-component-name=\"div\" aria-label=\"Prompt Enhancement\" data-testid=\"guided-prompt-enhancer\" aria-describedby=\"prompt-enhancer-desc\" data-replit-metadata=\"client/src/components/guided-prompt-enhancer.tsx:259:4\" class=\"fixed bottom-0 left-0 right-0 max-w-3xl mx-auto z-50 animate-in slide-in-from-bottom-2\">…</div> subtree intercepts pointer events\u001b[22m\n\u001b[2m    - retrying click action\u001b[22m\n\u001b[2m      - waiting 500ms\u001b[22m\n\u001b[2m      - waiting for element to be visible, enabled and stable\u001b[22m\n\u001b[2m      - element is visible, enabled and stable\u001b[22m\n\u001b[2m      - scrolling into view if needed\u001b[22m\n\u001b[2m      - done scrolling\u001b[22m\n\u001b[2m      - <div class=\"p-4\" data-component-name=\"div\" data-replit-metadata=\"client/src/components/guided-prompt-enhancer.tsx:267:8\">…</div> from <div role=\"dialog\" data-component-name=\"div\" aria-label=\"Prompt Enhancement\" data-testid=\"guided-prompt-enhancer\" aria-describedby=\"prompt-enhancer-desc\" data-replit-metadata=\"client/src/components/guided-prompt-enhancer.tsx:259:4\" class=\"fixed bottom-0 left-0 right-0 max-w-3xl mx-auto z-50 animate-in slide-in-from-bottom-2\">…</div> subtree intercepts pointer events\u001b[22m\n\u001b[2m    - retrying click action\u001b[22m\n\u001b[2m      - waiting 500ms\u001b[22m\n\u001b[2m    - waiting for element to be visible, enabled and stable\u001b[22m\n\u001b[2m    - element is visible, enabled and stable\u001b[22m\n\u001b[2m    - scrolling into view if needed\u001b[22m\n\u001b[2m    - done scrolling\u001b[22m\n\u001b[2m    - <div class=\"p-4\" data-component-name=\"div\" data-replit-metadata=\"client/src/components/guided-prompt-enhancer.tsx:267:8\">…</div> from <div role=\"dialog\" data-component-name=\"div\" aria-label=\"Prompt Enhancement\" data-testid=\"guided-prompt-enhancer\" aria-describedby=\"prompt-enhancer-desc\" data-replit-metadata=\"client/src/components/guided-prompt-enhancer.tsx:259:4\" class=\"fixed bottom-0 left-0 right-0 max-w-3xl mx-auto z-50 animate-in slide-in-from-bottom-2\">…</div> subtree intercepts pointer events\u001b[22m\n\u001b[2m  - retrying click action\u001b[22m\n\u001b[2m    - waiting 500ms\u001b[22m\n\u001b[2m    - waiting for element to be visible, enabled and stable\u001b[22m\n\u001b[2m    - element is visible, enabled and stable\u001b[22m\n\u001b[2m    - scrolling into view if needed\u001b[22m\n\u001b[2m    - done scrolling\u001b[22m\n\u001b[2m    - <div class=\"flex gap-2 pb-2\" data-component-name=\"div\" data-replit-metadata=\"client/src/components/guided-prompt-enhancer.tsx:429:14\">…</div> from <div role=\"dialog\" data-component-name=\"div\" aria-label=\"Prompt Enhancement\" data-testid=\"guided-prompt-enhancer\" aria-describedby=\"prompt-enhancer-desc\" data-replit-metadata=\"client/src/components/guided-prompt-enhancer.tsx:259:4\" class=\"fixed bottom-0 left-0 right-0 max-w-3xl mx-auto z-50 animate-in slide-in-from-bottom-2\">…</div> subtree intercepts pointer events\u001b[22m\n\u001b[2m  - retrying click action\u001b[22m\n\u001b[2m    - waiting 500ms\u001b[22m\n"
+  },
+  {
+    "surface": "Desktop hooks tool",
+    "size": {
+      "width": 768,
+      "height": 600
+    },
+    "error": "TimeoutError: locator.click: Timeout 5500ms exceeded.\nCall log:\n\u001b[2m  - waiting for locator('[data-testid=\"button-strip-hooks\"]').first()\u001b[22m\n\u001b[2m    - locator resolved to <button data-state=\"closed\" data-component-name=\"Button\" data-testid=\"button-strip-hooks\" data-replit-metadata=\"client/src/components/home/activity-bar.tsx:101:10\" class=\"inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-lg text-sm font-medium focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/40 focus-visible:ring-offset-1 disabled:pointer-events-none disabled:opacity-50 [&_svg]:pointer-events-none [&_svg]:size-4 [&_svg]:shrink-0 hover-elevate active-elevate…>…</button>\u001b[22m\n\u001b[2m  - attempting click action\u001b[22m\n\u001b[2m    - waiting for element to be visible, enabled and stable\u001b[22m\n\u001b[2m    - element is visible, enabled and stable\u001b[22m\n\u001b[2m    - scrolling into view if needed\u001b[22m\n\u001b[2m    - done scrolling\u001b[22m\n\u001b[2m    - <div class=\"p-4\" data-component-name=\"div\" data-replit-metadata=\"client/src/components/guided-prompt-enhancer.tsx:267:8\">…</div> from <div role=\"dialog\" data-component-name=\"div\" aria-label=\"Prompt Enhancement\" data-testid=\"guided-prompt-enhancer\" aria-describedby=\"prompt-enhancer-desc\" data-replit-metadata=\"client/src/components/guided-prompt-enhancer.tsx:259:4\" class=\"fixed bottom-0 left-0 right-0 max-w-3xl mx-auto z-50 animate-in slide-in-from-bottom-2\">…</div> subtree intercepts pointer events\u001b[22m\n\u001b[2m  - retrying click action\u001b[22m\n\u001b[2m    - waiting for element to be visible, enabled and stable\u001b[22m\n\u001b[2m    - element is visible, enabled and stable\u001b[22m\n\u001b[2m    - scrolling into view if needed\u001b[22m\n\u001b[2m    - done scrolling\u001b[22m\n\u001b[2m    - <div class=\"flex gap-2 pb-2\" data-component-name=\"div\" data-replit-metadata=\"client/src/components/guided-prompt-enhancer.tsx:429:14\">…</div> from <div role=\"dialog\" data-component-name=\"div\" aria-label=\"Prompt Enhancement\" data-testid=\"guided-prompt-enhancer\" aria-describedby=\"prompt-enhancer-desc\" data-replit-metadata=\"client/src/components/guided-prompt-enhancer.tsx:259:4\" class=\"fixed bottom-0 left-0 right-0 max-w-3xl mx-auto z-50 animate-in slide-in-from-bottom-2\">…</div> subtree intercepts pointer events\u001b[22m\n\u001b[2m  - retrying click action\u001b[22m\n\u001b[2m    - waiting 20ms\u001b[22m\n\u001b[2m    2 × waiting for element to be visible, enabled and stable\u001b[22m\n\u001b[2m      - element is visible, enabled and stable\u001b[22m\n\u001b[2m      - scrolling into view if needed\u001b[22m\n\u001b[2m      - done scrolling\u001b[22m\n\u001b[2m      - <div class=\"p-4\" data-component-name=\"div\" data-replit-metadata=\"client/src/components/guided-prompt-enhancer.tsx:267:8\">…</div> from <div role=\"dialog\" data-component-name=\"div\" aria-label=\"Prompt Enhancement\" data-testid=\"guided-prompt-enhancer\" aria-describedby=\"prompt-enhancer-desc\" data-replit-metadata=\"client/src/components/guided-prompt-enhancer.tsx:259:4\" class=\"fixed bottom-0 left-0 right-0 max-w-3xl mx-auto z-50 animate-in slide-in-from-bottom-2\">…</div> subtree intercepts pointer events\u001b[22m\n\u001b[2m    - retrying click action\u001b[22m\n\u001b[2m      - waiting 100ms\u001b[22m\n\u001b[2m    2 × waiting for element to be visible, enabled and stable\u001b[22m\n\u001b[2m      - element is visible, enabled and stable\u001b[22m\n\u001b[2m      - scrolling into view if needed\u001b[22m\n\u001b[2m      - done scrolling\u001b[22m\n\u001b[2m      - <div class=\"p-4\" data-component-name=\"div\" data-replit-metadata=\"client/src/components/guided-prompt-enhancer.tsx:267:8\">…</div> from <div role=\"dialog\" data-component-name=\"div\" aria-label=\"Prompt Enhancement\" data-testid=\"guided-prompt-enhancer\" aria-describedby=\"prompt-enhancer-desc\" data-replit-metadata=\"client/src/components/guided-prompt-enhancer.tsx:259:4\" class=\"fixed bottom-0 left-0 right-0 max-w-3xl mx-auto z-50 animate-in slide-in-from-bottom-2\">…</div> subtree intercepts pointer events\u001b[22m\n\u001b[2m    - retrying click action\u001b[22m\n\u001b[2m      - waiting 500ms\u001b[22m\n\u001b[2m      - waiting for element to be visible, enabled and stable\u001b[22m\n\u001b[2m      - element is visible, enabled and stable\u001b[22m\n\u001b[2m      - scrolling into view if needed\u001b[22m\n\u001b[2m      - done scrolling\u001b[22m\n\u001b[2m      - <div class=\"flex gap-2 pb-2\" data-component-name=\"div\" data-replit-metadata=\"client/src/components/guided-prompt-enhancer.tsx:429:14\">…</div> from <div role=\"dialog\" data-component-name=\"div\" aria-label=\"Prompt Enhancement\" data-testid=\"guided-prompt-enhancer\" aria-describedby=\"prompt-enhancer-desc\" data-replit-metadata=\"client/src/components/guided-prompt-enhancer.tsx:259:4\" class=\"fixed bottom-0 left-0 right-0 max-w-3xl mx-auto z-50 animate-in slide-in-from-bottom-2\">…</div> subtree intercepts pointer events\u001b[22m\n\u001b[2m    - retrying click action\u001b[22m\n\u001b[2m      - waiting 500ms\u001b[22m\n\u001b[2m      - waiting for element to be visible, enabled and stable\u001b[22m\n\u001b[2m      - element is visible, enabled and stable\u001b[22m\n\u001b[2m      - scrolling into view if needed\u001b[22m\n\u001b[2m      - done scrolling\u001b[22m\n\u001b[2m      - <div class=\"p-4\" data-component-name=\"div\" data-replit-metadata=\"client/src/components/guided-prompt-enhancer.tsx:267:8\">…</div> from <div role=\"dialog\" data-component-name=\"div\" aria-label=\"Prompt Enhancement\" data-testid=\"guided-prompt-enhancer\" aria-describedby=\"prompt-enhancer-desc\" data-replit-metadata=\"client/src/components/guided-prompt-enhancer.tsx:259:4\" class=\"fixed bottom-0 left-0 right-0 max-w-3xl mx-auto z-50 animate-in slide-in-from-bottom-2\">…</div> subtree intercepts pointer events\u001b[22m\n\u001b[2m    - retrying click action\u001b[22m\n\u001b[2m      - waiting 500ms\u001b[22m\n\u001b[2m      - waiting for element to be visible, enabled and stable\u001b[22m\n\u001b[2m      - element is visible, enabled and stable\u001b[22m\n\u001b[2m      - scrolling into view if needed\u001b[22m\n\u001b[2m      - done scrolling\u001b[22m\n\u001b[2m      - <div class=\"p-4\" data-component-name=\"div\" data-replit-metadata=\"client/src/components/guided-prompt-enhancer.tsx:267:8\">…</div> from <div role=\"dialog\" data-component-name=\"div\" aria-label=\"Prompt Enhancement\" data-testid=\"guided-prompt-enhancer\" aria-describedby=\"prompt-enhancer-desc\" data-replit-metadata=\"client/src/components/guided-prompt-enhancer.tsx:259:4\" class=\"fixed bottom-0 left-0 right-0 max-w-3xl mx-auto z-50 animate-in slide-in-from-bottom-2\">…</div> subtree intercepts pointer events\u001b[22m\n\u001b[2m    - retrying click action\u001b[22m\n\u001b[2m      - waiting 500ms\u001b[22m\n\u001b[2m    - waiting for element to be visible, enabled and stable\u001b[22m\n\u001b[2m    - element is visible, enabled and stable\u001b[22m\n\u001b[2m    - scrolling into view if needed\u001b[22m\n\u001b[2m    - done scrolling\u001b[22m\n\u001b[2m    - <div class=\"p-4\" data-component-name=\"div\" data-replit-metadata=\"client/src/components/guided-prompt-enhancer.tsx:267:8\">…</div> from <div role=\"dialog\" data-component-name=\"div\" aria-label=\"Prompt Enhancement\" data-testid=\"guided-prompt-enhancer\" aria-describedby=\"prompt-enhancer-desc\" data-replit-metadata=\"client/src/components/guided-prompt-enhancer.tsx:259:4\" class=\"fixed bottom-0 left-0 right-0 max-w-3xl mx-auto z-50 animate-in slide-in-from-bottom-2\">…</div> subtree intercepts pointer events\u001b[22m\n\u001b[2m  - retrying click action\u001b[22m\n\u001b[2m    - waiting 500ms\u001b[22m\n\u001b[2m    - waiting for element to be visible, enabled and stable\u001b[22m\n\u001b[2m    - element is visible, enabled and stable\u001b[22m\n\u001b[2m    - scrolling into view if needed\u001b[22m\n\u001b[2m    - done scrolling\u001b[22m\n\u001b[2m    - <div class=\"flex gap-2 pb-2\" data-component-name=\"div\" data-replit-metadata=\"client/src/components/guided-prompt-enhancer.tsx:429:14\">…</div> from <div role=\"dialog\" data-component-name=\"div\" aria-label=\"Prompt Enhancement\" data-testid=\"guided-prompt-enhancer\" aria-describedby=\"prompt-enhancer-desc\" data-replit-metadata=\"client/src/components/guided-prompt-enhancer.tsx:259:4\" class=\"fixed bottom-0 left-0 right-0 max-w-3xl mx-auto z-50 animate-in slide-in-from-bottom-2\">…</div> subtree intercepts pointer events\u001b[22m\n\u001b[2m  - retrying click action\u001b[22m\n\u001b[2m    - waiting 500ms\u001b[22m\n"
+  },
+  {
+    "surface": "Desktop research tool",
+    "size": {
+      "width": 768,
+      "height": 600
+    },
+    "error": "TimeoutError: locator.click: Timeout 5500ms exceeded.\nCall log:\n\u001b[2m  - waiting for locator('[data-testid=\"button-strip-research\"]').first()\u001b[22m\n\u001b[2m    - locator resolved to <button data-state=\"closed\" data-component-name=\"Button\" data-testid=\"button-strip-research\" data-replit-metadata=\"client/src/components/home/activity-bar.tsx:101:10\" class=\"inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-lg text-sm font-medium focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/40 focus-visible:ring-offset-1 disabled:pointer-events-none disabled:opacity-50 [&_svg]:pointer-events-none [&_svg]:size-4 [&_svg]:shrink-0 hover-elevate active-elev…>…</button>\u001b[22m\n\u001b[2m  - attempting click action\u001b[22m\n\u001b[2m    - waiting for element to be visible, enabled and stable\u001b[22m\n\u001b[2m    - element is visible, enabled and stable\u001b[22m\n\u001b[2m    - scrolling into view if needed\u001b[22m\n\u001b[2m    - done scrolling\u001b[22m\n\u001b[2m    - <div data-component-name=\"div\" class=\"text-xs text-muted-foreground text-center py-2\" data-replit-metadata=\"client/src/components/guided-prompt-enhancer.tsx:419:12\">Start typing a prompt above to see CLEAR analysis…</div> from <div role=\"dialog\" data-component-name=\"div\" aria-label=\"Prompt Enhancement\" data-testid=\"guided-prompt-enhancer\" aria-describedby=\"prompt-enhancer-desc\" data-replit-metadata=\"client/src/components/guided-prompt-enhancer.tsx:259:4\" class=\"fixed bottom-0 left-0 right-0 max-w-3xl mx-auto z-50 animate-in slide-in-from-bottom-2\">…</div> subtree intercepts pointer events\u001b[22m\n\u001b[2m  - retrying click action\u001b[22m\n\u001b[2m    - waiting for element to be visible, enabled and stable\u001b[22m\n\u001b[2m    - element is visible, enabled and stable\u001b[22m\n\u001b[2m    - scrolling into view if needed\u001b[22m\n\u001b[2m    - done scrolling\u001b[22m\n\u001b[2m    - <div class=\"flex gap-2 pb-2\" data-component-name=\"div\" data-replit-metadata=\"client/src/components/guided-prompt-enhancer.tsx:429:14\">…</div> from <div role=\"dialog\" data-component-name=\"div\" aria-label=\"Prompt Enhancement\" data-testid=\"guided-prompt-enhancer\" aria-describedby=\"prompt-enhancer-desc\" data-replit-metadata=\"client/src/components/guided-prompt-enhancer.tsx:259:4\" class=\"fixed bottom-0 left-0 right-0 max-w-3xl mx-auto z-50 animate-in slide-in-from-bottom-2\">…</div> subtree intercepts pointer events\u001b[22m\n\u001b[2m  - retrying click action\u001b[22m\n\u001b[2m    - waiting 20ms\u001b[22m\n\u001b[2m    2 × waiting for element to be visible, enabled and stable\u001b[22m\n\u001b[2m      - element is visible, enabled and stable\u001b[22m\n\u001b[2m      - scrolling into view if needed\u001b[22m\n\u001b[2m      - done scrolling\u001b[22m\n\u001b[2m      - <div data-component-name=\"div\" class=\"text-xs text-muted-foreground text-center py-2\" data-replit-metadata=\"client/src/components/guided-prompt-enhancer.tsx:419:12\">Start typing a prompt above to see CLEAR analysis…</div> from <div role=\"dialog\" data-component-name=\"div\" aria-label=\"Prompt Enhancement\" data-testid=\"guided-prompt-enhancer\" aria-describedby=\"prompt-enhancer-desc\" data-replit-metadata=\"client/src/components/guided-prompt-enhancer.tsx:259:4\" class=\"fixed bottom-0 left-0 right-0 max-w-3xl mx-auto z-50 animate-in slide-in-from-bottom-2\">…</div> subtree intercepts pointer events\u001b[22m\n\u001b[2m    - retrying click action\u001b[22m\n\u001b[2m      - waiting 100ms\u001b[22m\n\u001b[2m    2 × waiting for element to be visible, enabled and stable\u001b[22m\n\u001b[2m      - element is visible, enabled and stable\u001b[22m\n\u001b[2m      - scrolling into view if needed\u001b[22m\n\u001b[2m      - done scrolling\u001b[22m\n\u001b[2m      - <div data-component-name=\"div\" class=\"text-xs text-muted-foreground text-center py-2\" data-replit-metadata=\"client/src/components/guided-prompt-enhancer.tsx:419:12\">Start typing a prompt above to see CLEAR analysis…</div> from <div role=\"dialog\" data-component-name=\"div\" aria-label=\"Prompt Enhancement\" data-testid=\"guided-prompt-enhancer\" aria-describedby=\"prompt-enhancer-desc\" data-replit-metadata=\"client/src/components/guided-prompt-enhancer.tsx:259:4\" class=\"fixed bottom-0 left-0 right-0 max-w-3xl mx-auto z-50 animate-in slide-in-from-bottom-2\">…</div> subtree intercepts pointer events\u001b[22m\n\u001b[2m    - retrying click action\u001b[22m\n\u001b[2m      - waiting 500ms\u001b[22m\n\u001b[2m      - waiting for element to be visible, enabled and stable\u001b[22m\n\u001b[2m      - element is visible, enabled and stable\u001b[22m\n\u001b[2m      - scrolling into view if needed\u001b[22m\n\u001b[2m      - done scrolling\u001b[22m\n\u001b[2m      - <div class=\"flex gap-2 pb-2\" data-component-name=\"div\" data-replit-metadata=\"client/src/components/guided-prompt-enhancer.tsx:429:14\">…</div> from <div role=\"dialog\" data-component-name=\"div\" aria-label=\"Prompt Enhancement\" data-testid=\"guided-prompt-enhancer\" aria-describedby=\"prompt-enhancer-desc\" data-replit-metadata=\"client/src/components/guided-prompt-enhancer.tsx:259:4\" class=\"fixed bottom-0 left-0 right-0 max-w-3xl mx-auto z-50 animate-in slide-in-from-bottom-2\">…</div> subtree intercepts pointer events\u001b[22m\n\u001b[2m    - retrying click action\u001b[22m\n\u001b[2m      - waiting 500ms\u001b[22m\n\u001b[2m      - waiting for element to be visible, enabled and stable\u001b[22m\n\u001b[2m      - element is visible, enabled and stable\u001b[22m\n\u001b[2m      - scrolling into view if needed\u001b[22m\n\u001b[2m      - done scrolling\u001b[22m\n\u001b[2m      - <div data-component-name=\"div\" class=\"text-xs text-muted-foreground text-center py-2\" data-replit-metadata=\"client/src/components/guided-prompt-enhancer.tsx:419:12\">Start typing a prompt above to see CLEAR analysis…</div> from <div role=\"dialog\" data-component-name=\"div\" aria-label=\"Prompt Enhancement\" data-testid=\"guided-prompt-enhancer\" aria-describedby=\"prompt-enhancer-desc\" data-replit-metadata=\"client/src/components/guided-prompt-enhancer.tsx:259:4\" class=\"fixed bottom-0 left-0 right-0 max-w-3xl mx-auto z-50 animate-in slide-in-from-bottom-2\">…</div> subtree intercepts pointer events\u001b[22m\n\u001b[2m    - retrying click action\u001b[22m\n\u001b[2m      - waiting 500ms\u001b[22m\n\u001b[2m      - waiting for element to be visible, enabled and stable\u001b[22m\n\u001b[2m      - element is visible, enabled and stable\u001b[22m\n\u001b[2m      - scrolling into view if needed\u001b[22m\n\u001b[2m      - done scrolling\u001b[22m\n\u001b[2m      - <div data-component-name=\"div\" class=\"text-xs text-muted-foreground text-center py-2\" data-replit-metadata=\"client/src/components/guided-prompt-enhancer.tsx:419:12\">Start typing a prompt above to see CLEAR analysis…</div> from <div role=\"dialog\" data-component-name=\"div\" aria-label=\"Prompt Enhancement\" data-testid=\"guided-prompt-enhancer\" aria-describedby=\"prompt-enhancer-desc\" data-replit-metadata=\"client/src/components/guided-prompt-enhancer.tsx:259:4\" class=\"fixed bottom-0 left-0 right-0 max-w-3xl mx-auto z-50 animate-in slide-in-from-bottom-2\">…</div> subtree intercepts pointer events\u001b[22m\n\u001b[2m    - retrying click action\u001b[22m\n\u001b[2m      - waiting 500ms\u001b[22m\n\u001b[2m    - waiting for element to be visible, enabled and stable\u001b[22m\n\u001b[2m    - element is visible, enabled and stable\u001b[22m\n\u001b[2m    - scrolling into view if needed\u001b[22m\n\u001b[2m    - done scrolling\u001b[22m\n\u001b[2m    - <div data-component-name=\"div\" class=\"text-xs text-muted-foreground text-center py-2\" data-replit-metadata=\"client/src/components/guided-prompt-enhancer.tsx:419:12\">Start typing a prompt above to see CLEAR analysis…</div> from <div role=\"dialog\" data-component-name=\"div\" aria-label=\"Prompt Enhancement\" data-testid=\"guided-prompt-enhancer\" aria-describedby=\"prompt-enhancer-desc\" data-replit-metadata=\"client/src/components/guided-prompt-enhancer.tsx:259:4\" class=\"fixed bottom-0 left-0 right-0 max-w-3xl mx-auto z-50 animate-in slide-in-from-bottom-2\">…</div> subtree intercepts pointer events\u001b[22m\n\u001b[2m  - retrying click action\u001b[22m\n\u001b[2m    - waiting 500ms\u001b[22m\n\u001b[2m    - waiting for element to be visible, enabled and stable\u001b[22m\n\u001b[2m    - element is visible, enabled and stable\u001b[22m\n\u001b[2m    - scrolling into view if needed\u001b[22m\n\u001b[2m    - done scrolling\u001b[22m\n\u001b[2m    - <div class=\"flex gap-2 pb-2\" data-component-name=\"div\" data-replit-metadata=\"client/src/components/guided-prompt-enhancer.tsx:429:14\">…</div> from <div role=\"dialog\" data-component-name=\"div\" aria-label=\"Prompt Enhancement\" data-testid=\"guided-prompt-enhancer\" aria-describedby=\"prompt-enhancer-desc\" data-replit-metadata=\"client/src/components/guided-prompt-enhancer.tsx:259:4\" class=\"fixed bottom-0 left-0 right-0 max-w-3xl mx-auto z-50 animate-in slide-in-from-bottom-2\">…</div> subtree intercepts pointer events\u001b[22m\n\u001b[2m  - retrying click action\u001b[22m\n\u001b[2m    - waiting 500ms\u001b[22m\n"
+  },
+  {
+    "surface": "Desktop task-board tool",
+    "size": {
+      "width": 768,
+      "height": 600
+    },
+    "error": "TimeoutError: locator.click: Timeout 5500ms exceeded.\nCall log:\n\u001b[2m  - waiting for locator('[data-testid=\"button-strip-task-board\"]').first()\u001b[22m\n\u001b[2m    - locator resolved to <button data-state=\"closed\" data-component-name=\"Button\" data-testid=\"button-strip-task-board\" data-replit-metadata=\"client/src/components/home/activity-bar.tsx:101:10\" class=\"inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-lg text-sm font-medium focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/40 focus-visible:ring-offset-1 disabled:pointer-events-none disabled:opacity-50 [&_svg]:pointer-events-none [&_svg]:size-4 [&_svg]:shrink-0 hover-elevate active-el…>…</button>\u001b[22m\n\u001b[2m  - attempting click action\u001b[22m\n\u001b[2m    - waiting for element to be visible, enabled and stable\u001b[22m\n\u001b[2m    - element is visible, enabled and stable\u001b[22m\n\u001b[2m    - scrolling into view if needed\u001b[22m\n\u001b[2m    - done scrolling\u001b[22m\n\u001b[2m    - <h4 data-component-name=\"h4\" class=\"text-xs font-semibold uppercase text-muted-foreground mb-3\" data-replit-metadata=\"client/src/components/guided-prompt-enhancer.tsx:425:12\">Templates</h4> from <div role=\"dialog\" data-component-name=\"div\" aria-label=\"Prompt Enhancement\" data-testid=\"guided-prompt-enhancer\" aria-describedby=\"prompt-enhancer-desc\" data-replit-metadata=\"client/src/components/guided-prompt-enhancer.tsx:259:4\" class=\"fixed bottom-0 left-0 right-0 max-w-3xl mx-auto z-50 animate-in slide-in-from-bottom-2\">…</div> subtree intercepts pointer events\u001b[22m\n\u001b[2m  - retrying click action\u001b[22m\n\u001b[2m    - waiting for element to be visible, enabled and stable\u001b[22m\n\u001b[2m    - element is visible, enabled and stable\u001b[22m\n\u001b[2m    - scrolling into view if needed\u001b[22m\n\u001b[2m    - done scrolling\u001b[22m\n\u001b[2m    - <div class=\"flex gap-2 pb-2\" data-component-name=\"div\" data-replit-metadata=\"client/src/components/guided-prompt-enhancer.tsx:429:14\">…</div> from <div role=\"dialog\" data-component-name=\"div\" aria-label=\"Prompt Enhancement\" data-testid=\"guided-prompt-enhancer\" aria-describedby=\"prompt-enhancer-desc\" data-replit-metadata=\"client/src/components/guided-prompt-enhancer.tsx:259:4\" class=\"fixed bottom-0 left-0 right-0 max-w-3xl mx-auto z-50 animate-in slide-in-from-bottom-2\">…</div> subtree intercepts pointer events\u001b[22m\n\u001b[2m  - retrying click action\u001b[22m\n\u001b[2m    - waiting 20ms\u001b[22m\n\u001b[2m    2 × waiting for element to be visible, enabled and stable\u001b[22m\n\u001b[2m      - element is visible, enabled and stable\u001b[22m\n\u001b[2m      - scrolling into view if needed\u001b[22m\n\u001b[2m      - done scrolling\u001b[22m\n\u001b[2m      - <h4 data-component-name=\"h4\" class=\"text-xs font-semibold uppercase text-muted-foreground mb-3\" data-replit-metadata=\"client/src/components/guided-prompt-enhancer.tsx:425:12\">Templates</h4> from <div role=\"dialog\" data-component-name=\"div\" aria-label=\"Prompt Enhancement\" data-testid=\"guided-prompt-enhancer\" aria-describedby=\"prompt-enhancer-desc\" data-replit-metadata=\"client/src/components/guided-prompt-enhancer.tsx:259:4\" class=\"fixed bottom-0 left-0 right-0 max-w-3xl mx-auto z-50 animate-in slide-in-from-bottom-2\">…</div> subtree intercepts pointer events\u001b[22m\n\u001b[2m    - retrying click action\u001b[22m\n\u001b[2m      - waiting 100ms\u001b[22m\n\u001b[2m    2 × waiting for element to be visible, enabled and stable\u001b[22m\n\u001b[2m      - element is visible, enabled and stable\u001b[22m\n\u001b[2m      - scrolling into view if needed\u001b[22m\n\u001b[2m      - done scrolling\u001b[22m\n\u001b[2m      - <h4 data-component-name=\"h4\" class=\"text-xs font-semibold uppercase text-muted-foreground mb-3\" data-replit-metadata=\"client/src/components/guided-prompt-enhancer.tsx:425:12\">Templates</h4> from <div role=\"dialog\" data-component-name=\"div\" aria-label=\"Prompt Enhancement\" data-testid=\"guided-prompt-enhancer\" aria-describedby=\"prompt-enhancer-desc\" data-replit-metadata=\"client/src/components/guided-prompt-enhancer.tsx:259:4\" class=\"fixed bottom-0 left-0 right-0 max-w-3xl mx-auto z-50 animate-in slide-in-from-bottom-2\">…</div> subtree intercepts pointer events\u001b[22m\n\u001b[2m    - retrying click action\u001b[22m\n\u001b[2m      - waiting 500ms\u001b[22m\n\u001b[2m      - waiting for element to be visible, enabled and stable\u001b[22m\n\u001b[2m      - element is visible, enabled and stable\u001b[22m\n\u001b[2m      - scrolling into view if needed\u001b[22m\n\u001b[2m      - done scrolling\u001b[22m\n\u001b[2m      - <div class=\"flex gap-2 pb-2\" data-component-name=\"div\" data-replit-metadata=\"client/src/components/guided-prompt-enhancer.tsx:429:14\">…</div> from <div role=\"dialog\" data-component-name=\"div\" aria-label=\"Prompt Enhancement\" data-testid=\"guided-prompt-enhancer\" aria-describedby=\"prompt-enhancer-desc\" data-replit-metadata=\"client/src/components/guided-prompt-enhancer.tsx:259:4\" class=\"fixed bottom-0 left-0 right-0 max-w-3xl mx-auto z-50 animate-in slide-in-from-bottom-2\">…</div> subtree intercepts pointer events\u001b[22m\n\u001b[2m    - retrying click action\u001b[22m\n\u001b[2m      - waiting 500ms\u001b[22m\n\u001b[2m      - waiting for element to be visible, enabled and stable\u001b[22m\n\u001b[2m      - element is visible, enabled and stable\u001b[22m\n\u001b[2m      - scrolling into view if needed\u001b[22m\n\u001b[2m      - done scrolling\u001b[22m\n\u001b[2m      - <h4 data-component-name=\"h4\" class=\"text-xs font-semibold uppercase text-muted-foreground mb-3\" data-replit-metadata=\"client/src/components/guided-prompt-enhancer.tsx:425:12\">Templates</h4> from <div role=\"dialog\" data-component-name=\"div\" aria-label=\"Prompt Enhancement\" data-testid=\"guided-prompt-enhancer\" aria-describedby=\"prompt-enhancer-desc\" data-replit-metadata=\"client/src/components/guided-prompt-enhancer.tsx:259:4\" class=\"fixed bottom-0 left-0 right-0 max-w-3xl mx-auto z-50 animate-in slide-in-from-bottom-2\">…</div> subtree intercepts pointer events\u001b[22m\n\u001b[2m    - retrying click action\u001b[22m\n\u001b[2m      - waiting 500ms\u001b[22m\n\u001b[2m      - waiting for element to be visible, enabled and stable\u001b[22m\n\u001b[2m      - element is visible, enabled and stable\u001b[22m\n\u001b[2m      - scrolling into view if needed\u001b[22m\n\u001b[2m      - done scrolling\u001b[22m\n\u001b[2m      - <h4 data-component-name=\"h4\" class=\"text-xs font-semibold uppercase text-muted-foreground mb-3\" data-replit-metadata=\"client/src/components/guided-prompt-enhancer.tsx:425:12\">Templates</h4> from <div role=\"dialog\" data-component-name=\"div\" aria-label=\"Prompt Enhancement\" data-testid=\"guided-prompt-enhancer\" aria-describedby=\"prompt-enhancer-desc\" data-replit-metadata=\"client/src/components/guided-prompt-enhancer.tsx:259:4\" class=\"fixed bottom-0 left-0 right-0 max-w-3xl mx-auto z-50 animate-in slide-in-from-bottom-2\">…</div> subtree intercepts pointer events\u001b[22m\n\u001b[2m    - retrying click action\u001b[22m\n\u001b[2m      - waiting 500ms\u001b[22m\n\u001b[2m    - waiting for element to be visible, enabled and stable\u001b[22m\n\u001b[2m    - element is visible, enabled and stable\u001b[22m\n\u001b[2m    - scrolling into view if needed\u001b[22m\n\u001b[2m    - done scrolling\u001b[22m\n\u001b[2m    - <h4 data-component-name=\"h4\" class=\"text-xs font-semibold uppercase text-muted-foreground mb-3\" data-replit-metadata=\"client/src/components/guided-prompt-enhancer.tsx:425:12\">Templates</h4> from <div role=\"dialog\" data-component-name=\"div\" aria-label=\"Prompt Enhancement\" data-testid=\"guided-prompt-enhancer\" aria-describedby=\"prompt-enhancer-desc\" data-replit-metadata=\"client/src/components/guided-prompt-enhancer.tsx:259:4\" class=\"fixed bottom-0 left-0 right-0 max-w-3xl mx-auto z-50 animate-in slide-in-from-bottom-2\">…</div> subtree intercepts pointer events\u001b[22m\n\u001b[2m  - retrying click action\u001b[22m\n\u001b[2m    - waiting 500ms\u001b[22m\n\u001b[2m    - waiting for element to be visible, enabled and stable\u001b[22m\n\u001b[2m    - element is visible, enabled and stable\u001b[22m\n\u001b[2m    - scrolling into view if needed\u001b[22m\n\u001b[2m    - done scrolling\u001b[22m\n\u001b[2m    - <div class=\"flex gap-2 pb-2\" data-component-name=\"div\" data-replit-metadata=\"client/src/components/guided-prompt-enhancer.tsx:429:14\">…</div> from <div role=\"dialog\" data-component-name=\"div\" aria-label=\"Prompt Enhancement\" data-testid=\"guided-prompt-enhancer\" aria-describedby=\"prompt-enhancer-desc\" data-replit-metadata=\"client/src/components/guided-prompt-enhancer.tsx:259:4\" class=\"fixed bottom-0 left-0 right-0 max-w-3xl mx-auto z-50 animate-in slide-in-from-bottom-2\">…</div> subtree intercepts pointer events\u001b[22m\n\u001b[2m  - retrying click action\u001b[22m\n\u001b[2m    - waiting 500ms\u001b[22m\n"
+  },
+  {
+    "surface": "Project selector menu",
+    "size": {
+      "width": 768,
+      "height": 600
+    },
+    "documentWidth": 768,
+    "viewport": 768,
+    "dialogLeft": null,
+    "dialogRight": null,
+    "dialogTop": null,
+    "dialogBottom": null,
+    "viewportHeight": 600,
+    "dialogScroll": null,
+    "visibleText": "A very long synthetic project name for checking responsive layouts — 2026\n100\nBuild with Agent\nDeploy\nLM Studio is not connected. AI features are unav",
+    "offenders": [
+      {
+        "tag": "DIV",
+        "cls": "",
+        "text": "DashboardModern dashboard with sidebar naviga",
+        "right": 1017
+      },
+      {
+        "tag": "DIV",
+        "cls": "flex gap-2 pb-2",
+        "text": "DashboardModern dashboard with sidebar naviga",
+        "right": 1017
+      },
+      {
+        "tag": "DIV",
+        "cls": "flex-shrink-0",
+        "text": "Admin PanelAdmin panel with sidebar navigatio",
+        "right": 849
+      },
+      {
+        "tag": "DIV",
+        "cls": "shadcn-card bg-card/80 border-card-border/60 text-card-foreground shadow-sm backdrop-",
+        "text": "Admin PanelAdmin panel with sidebar navigatio",
+        "right": 849
+      },
+      {
+        "tag": "DIV",
+        "cls": "space-y-2",
+        "text": "Admin PanelAdmin panel with sidebar navigatio",
+        "right": 836
+      },
+      {
+        "tag": "DIV",
+        "cls": "flex items-start justify-between gap-2",
+        "text": "Admin Panel",
+        "right": 836
+      },
+      {
+        "tag": "DIV",
+        "cls": "flex items-center gap-2",
+        "text": "Admin Panel",
+        "right": 798
+      },
+      {
+        "tag": "SPAN",
+        "cls": "text-xs font-semibold",
+        "text": "Admin Panel",
+        "right": 798
+      },
+      {
+        "tag": "svg",
+        "cls": "[object SVGAnimatedString]",
+        "text": "",
+        "right": 836
+      },
+      {
+        "tag": "path",
+        "cls": "[object SVGAnimatedString]",
+        "text": "",
+        "right": 832
+      }
+    ]
+  },
+  {
+    "surface": "Project More menu",
+    "size": {
+      "width": 768,
+      "height": 600
+    },
+    "documentWidth": 768,
+    "viewport": 768,
+    "dialogLeft": null,
+    "dialogRight": null,
+    "dialogTop": null,
+    "dialogBottom": null,
+    "viewportHeight": 600,
+    "dialogScroll": null,
+    "visibleText": "A very long synthetic project name for checking responsive layouts — 2026\n100\nBuild with Agent\nDeploy\nLM Studio is not connected. AI features are unav",
+    "offenders": [
+      {
+        "tag": "DIV",
+        "cls": "",
+        "text": "DashboardModern dashboard with sidebar naviga",
+        "right": 1017
+      },
+      {
+        "tag": "DIV",
+        "cls": "flex gap-2 pb-2",
+        "text": "DashboardModern dashboard with sidebar naviga",
+        "right": 1017
+      },
+      {
+        "tag": "DIV",
+        "cls": "flex-shrink-0",
+        "text": "Admin PanelAdmin panel with sidebar navigatio",
+        "right": 849
+      },
+      {
+        "tag": "DIV",
+        "cls": "shadcn-card bg-card/80 border-card-border/60 text-card-foreground shadow-sm backdrop-",
+        "text": "Admin PanelAdmin panel with sidebar navigatio",
+        "right": 849
+      },
+      {
+        "tag": "DIV",
+        "cls": "space-y-2",
+        "text": "Admin PanelAdmin panel with sidebar navigatio",
+        "right": 836
+      },
+      {
+        "tag": "DIV",
+        "cls": "flex items-start justify-between gap-2",
+        "text": "Admin Panel",
+        "right": 836
+      },
+      {
+        "tag": "DIV",
+        "cls": "flex items-center gap-2",
+        "text": "Admin Panel",
+        "right": 798
+      },
+      {
+        "tag": "SPAN",
+        "cls": "text-xs font-semibold",
+        "text": "Admin Panel",
+        "right": 798
+      },
+      {
+        "tag": "svg",
+        "cls": "[object SVGAnimatedString]",
+        "text": "",
+        "right": 836
+      },
+      {
+        "tag": "path",
+        "cls": "[object SVGAnimatedString]",
+        "text": "",
+        "right": 832
+      }
+    ]
+  },
+  {
+    "surface": "Keyboard shortcuts dialog",
+    "size": {
+      "width": 768,
+      "height": 600
+    },
+    "documentWidth": 768,
+    "viewport": 768,
+    "dialogLeft": 192,
+    "dialogRight": 576,
+    "dialogTop": 123,
+    "dialogBottom": 477,
+    "viewportHeight": 600,
+    "dialogScroll": 0,
+    "visibleText": "A very long synthetic project name for checking responsive layouts — 2026\n100\nBuild with Agent\nDeploy\nLM Studio is not connected. AI features are unav",
+    "offenders": [
+      {
+        "tag": "DIV",
+        "cls": "",
+        "text": "DashboardModern dashboard with sidebar naviga",
+        "right": 1017
+      },
+      {
+        "tag": "DIV",
+        "cls": "flex gap-2 pb-2",
+        "text": "DashboardModern dashboard with sidebar naviga",
+        "right": 1017
+      },
+      {
+        "tag": "DIV",
+        "cls": "flex-shrink-0",
+        "text": "Admin PanelAdmin panel with sidebar navigatio",
+        "right": 849
+      },
+      {
+        "tag": "DIV",
+        "cls": "shadcn-card bg-card/80 border-card-border/60 text-card-foreground shadow-sm backdrop-",
+        "text": "Admin PanelAdmin panel with sidebar navigatio",
+        "right": 849
+      },
+      {
+        "tag": "DIV",
+        "cls": "space-y-2",
+        "text": "Admin PanelAdmin panel with sidebar navigatio",
+        "right": 836
+      },
+      {
+        "tag": "DIV",
+        "cls": "flex items-start justify-between gap-2",
+        "text": "Admin Panel",
+        "right": 836
+      },
+      {
+        "tag": "DIV",
+        "cls": "flex items-center gap-2",
+        "text": "Admin Panel",
+        "right": 798
+      },
+      {
+        "tag": "SPAN",
+        "cls": "text-xs font-semibold",
+        "text": "Admin Panel",
+        "right": 798
+      },
+      {
+        "tag": "svg",
+        "cls": "[object SVGAnimatedString]",
+        "text": "",
+        "right": 836
+      },
+      {
+        "tag": "path",
+        "cls": "[object SVGAnimatedString]",
+        "text": "",
+        "right": 832
+      }
+    ]
+  },
+  {
+    "surface": "Project Share dialog",
+    "size": {
+      "width": 768,
+      "height": 600
+    },
+    "documentWidth": 768,
+    "viewport": 768,
+    "dialogLeft": 160,
+    "dialogRight": 608,
+    "dialogTop": 162,
+    "dialogBottom": 438,
+    "viewportHeight": 600,
+    "dialogScroll": 0,
+    "visibleText": "A very long synthetic project name for checking responsive layouts — 2026\n100\nBuild with Agent\nDeploy\nLM Studio is not connected. AI features are unav",
+    "offenders": [
+      {
+        "tag": "DIV",
+        "cls": "",
+        "text": "DashboardModern dashboard with sidebar naviga",
+        "right": 1017
+      },
+      {
+        "tag": "DIV",
+        "cls": "flex gap-2 pb-2",
+        "text": "DashboardModern dashboard with sidebar naviga",
+        "right": 1017
+      },
+      {
+        "tag": "DIV",
+        "cls": "flex-shrink-0",
+        "text": "Admin PanelAdmin panel with sidebar navigatio",
+        "right": 849
+      },
+      {
+        "tag": "DIV",
+        "cls": "shadcn-card bg-card/80 border-card-border/60 text-card-foreground shadow-sm backdrop-",
+        "text": "Admin PanelAdmin panel with sidebar navigatio",
+        "right": 849
+      },
+      {
+        "tag": "DIV",
+        "cls": "space-y-2",
+        "text": "Admin PanelAdmin panel with sidebar navigatio",
+        "right": 836
+      },
+      {
+        "tag": "DIV",
+        "cls": "flex items-start justify-between gap-2",
+        "text": "Admin Panel",
+        "right": 836
+      },
+      {
+        "tag": "DIV",
+        "cls": "flex items-center gap-2",
+        "text": "Admin Panel",
+        "right": 798
+      },
+      {
+        "tag": "SPAN",
+        "cls": "text-xs font-semibold",
+        "text": "Admin Panel",
+        "right": 798
+      },
+      {
+        "tag": "svg",
+        "cls": "[object SVGAnimatedString]",
+        "text": "",
+        "right": 836
+      },
+      {
+        "tag": "path",
+        "cls": "[object SVGAnimatedString]",
+        "text": "",
+        "right": 832
+      }
+    ]
+  },
+  {
+    "surface": "Project Fork dialog",
+    "size": {
+      "width": 768,
+      "height": 600
+    },
+    "documentWidth": 768,
+    "viewport": 768,
+    "dialogLeft": 160,
+    "dialogRight": 608,
+    "dialogTop": 158,
+    "dialogBottom": 442,
+    "viewportHeight": 600,
+    "dialogScroll": 0,
+    "visibleText": "A very long synthetic project name for checking responsive layouts — 2026\n100\nBuild with Agent\nDeploy\nLM Studio is not connected. AI features are unav",
+    "offenders": [
+      {
+        "tag": "DIV",
+        "cls": "",
+        "text": "DashboardModern dashboard with sidebar naviga",
+        "right": 1017
+      },
+      {
+        "tag": "DIV",
+        "cls": "flex gap-2 pb-2",
+        "text": "DashboardModern dashboard with sidebar naviga",
+        "right": 1017
+      },
+      {
+        "tag": "DIV",
+        "cls": "flex-shrink-0",
+        "text": "Admin PanelAdmin panel with sidebar navigatio",
+        "right": 849
+      },
+      {
+        "tag": "DIV",
+        "cls": "shadcn-card bg-card/80 border-card-border/60 text-card-foreground shadow-sm backdrop-",
+        "text": "Admin PanelAdmin panel with sidebar navigatio",
+        "right": 849
+      },
+      {
+        "tag": "DIV",
+        "cls": "space-y-2",
+        "text": "Admin PanelAdmin panel with sidebar navigatio",
+        "right": 836
+      },
+      {
+        "tag": "DIV",
+        "cls": "flex items-start justify-between gap-2",
+        "text": "Admin Panel",
+        "right": 836
+      },
+      {
+        "tag": "DIV",
+        "cls": "flex items-center gap-2",
+        "text": "Admin Panel",
+        "right": 798
+      },
+      {
+        "tag": "SPAN",
+        "cls": "text-xs font-semibold",
+        "text": "Admin Panel",
+        "right": 798
+      },
+      {
+        "tag": "svg",
+        "cls": "[object SVGAnimatedString]",
+        "text": "",
+        "right": 836
+      },
+      {
+        "tag": "path",
+        "cls": "[object SVGAnimatedString]",
+        "text": "",
+        "right": 832
+      }
+    ]
+  },
+  {
+    "surface": "Save as Template dialog",
+    "size": {
+      "width": 768,
+      "height": 600
+    },
+    "documentWidth": 768,
+    "viewport": 768,
+    "dialogLeft": 160,
+    "dialogRight": 608,
+    "dialogTop": 17,
+    "dialogBottom": 583,
+    "viewportHeight": 600,
+    "dialogScroll": 0,
+    "visibleText": "A very long synthetic project name for checking responsive layouts — 2026\n100\nBuild with Agent\nDeploy\nLM Studio is not connected. AI features are unav",
+    "offenders": [
+      {
+        "tag": "DIV",
+        "cls": "",
+        "text": "DashboardModern dashboard with sidebar naviga",
+        "right": 1017
+      },
+      {
+        "tag": "DIV",
+        "cls": "flex gap-2 pb-2",
+        "text": "DashboardModern dashboard with sidebar naviga",
+        "right": 1017
+      },
+      {
+        "tag": "DIV",
+        "cls": "flex-shrink-0",
+        "text": "Admin PanelAdmin panel with sidebar navigatio",
+        "right": 849
+      },
+      {
+        "tag": "DIV",
+        "cls": "shadcn-card bg-card/80 border-card-border/60 text-card-foreground shadow-sm backdrop-",
+        "text": "Admin PanelAdmin panel with sidebar navigatio",
+        "right": 849
+      },
+      {
+        "tag": "DIV",
+        "cls": "space-y-2",
+        "text": "Admin PanelAdmin panel with sidebar navigatio",
+        "right": 836
+      },
+      {
+        "tag": "DIV",
+        "cls": "flex items-start justify-between gap-2",
+        "text": "Admin Panel",
+        "right": 836
+      },
+      {
+        "tag": "DIV",
+        "cls": "flex items-center gap-2",
+        "text": "Admin Panel",
+        "right": 798
+      },
+      {
+        "tag": "SPAN",
+        "cls": "text-xs font-semibold",
+        "text": "Admin Panel",
+        "right": 798
+      },
+      {
+        "tag": "svg",
+        "cls": "[object SVGAnimatedString]",
+        "text": "",
+        "right": 836
+      },
+      {
+        "tag": "path",
+        "cls": "[object SVGAnimatedString]",
+        "text": "",
+        "right": 832
+      }
+    ]
+  },
+  {
+    "surface": "Workspace active",
+    "size": {
+      "width": 1024,
+      "height": 768
+    },
+    "documentWidth": 1024,
+    "viewport": 1024,
+    "dialogLeft": null,
+    "dialogRight": null,
+    "dialogTop": null,
+    "dialogBottom": null,
+    "viewportHeight": 768,
+    "dialogScroll": null,
+    "visibleText": "Live Server Failed\nBuild failed. Falling back to Quick Preview mode.\nA very long synthetic project name for checking responsive layouts — 2026\n100\nBui",
+    "offenders": []
+  },
+  {
+    "surface": "Desktop workspace preview",
+    "size": {
+      "width": 1024,
+      "height": 768
+    },
+    "documentWidth": 1024,
+    "viewport": 1024,
+    "dialogLeft": null,
+    "dialogRight": null,
+    "dialogTop": null,
+    "dialogBottom": null,
+    "viewportHeight": 768,
+    "dialogScroll": null,
+    "visibleText": "Live Server Failed\nBuild failed. Falling back to Quick Preview mode.\nA very long synthetic project name for checking responsive layouts — 2026\n100\nBui",
+    "offenders": []
+  },
+  {
+    "surface": "Desktop workspace team",
+    "size": {
+      "width": 1024,
+      "height": 768
+    },
+    "documentWidth": 1024,
+    "viewport": 1024,
+    "dialogLeft": null,
+    "dialogRight": null,
+    "dialogTop": null,
+    "dialogBottom": null,
+    "viewportHeight": 768,
+    "dialogScroll": null,
+    "visibleText": "Live Server Failed\nBuild failed. Falling back to Quick Preview mode.\nA very long synthetic project name for checking responsive layouts — 2026\n100\nBui",
+    "offenders": []
+  },
+  {
+    "surface": "Desktop workspace console",
+    "size": {
+      "width": 1024,
+      "height": 768
+    },
+    "documentWidth": 1024,
+    "viewport": 1024,
+    "dialogLeft": null,
+    "dialogRight": null,
+    "dialogTop": null,
+    "dialogBottom": null,
+    "viewportHeight": 768,
+    "dialogScroll": null,
+    "visibleText": "Live Server Failed\nBuild failed. Falling back to Quick Preview mode.\nA very long synthetic project name for checking responsive layouts — 2026\n100\nBui",
+    "offenders": []
+  },
+  {
+    "surface": "Desktop files panel",
+    "size": {
+      "width": 1024,
+      "height": 768
+    },
+    "documentWidth": 1024,
+    "viewport": 1024,
+    "dialogLeft": 0,
+    "dialogRight": 320,
+    "dialogTop": 0,
+    "dialogBottom": 768,
+    "viewportHeight": 768,
+    "dialogScroll": 0,
+    "visibleText": "Live Server Failed\nBuild failed. Falling back to Quick Preview mode.\nA very long synthetic project name for checking responsive layouts — 2026\n100\nBui",
+    "offenders": []
+  },
+  {
+    "surface": "Desktop versions panel",
+    "size": {
+      "width": 1024,
+      "height": 768
+    },
+    "documentWidth": 1024,
+    "viewport": 1024,
+    "dialogLeft": 524,
+    "dialogRight": 1024,
+    "dialogTop": 0,
+    "dialogBottom": 768,
+    "viewportHeight": 768,
+    "dialogScroll": 0,
+    "visibleText": "Live Server Failed\nBuild failed. Falling back to Quick Preview mode.\nA very long synthetic project name for checking responsive layouts — 2026\n100\nBui",
+    "offenders": []
+  },
+  {
+    "surface": "Desktop errors panel",
+    "size": {
+      "width": 1024,
+      "height": 768
+    },
+    "documentWidth": 1024,
+    "viewport": 1024,
+    "dialogLeft": 524,
+    "dialogRight": 1024,
+    "dialogTop": 0,
+    "dialogBottom": 768,
+    "viewportHeight": 768,
+    "dialogScroll": 0,
+    "visibleText": "Live Server Failed\nBuild failed. Falling back to Quick Preview mode.\nA very long synthetic project name for checking responsive layouts — 2026\n100\nBui",
+    "offenders": []
+  },
+  {
+    "surface": "Desktop search panel",
+    "size": {
+      "width": 1024,
+      "height": 768
+    },
+    "documentWidth": 1024,
+    "viewport": 1024,
+    "dialogLeft": 564,
+    "dialogRight": 1024,
+    "dialogTop": 0,
+    "dialogBottom": 768,
+    "viewportHeight": 768,
+    "dialogScroll": 0,
+    "visibleText": "Live Server Failed\nBuild failed. Falling back to Quick Preview mode.\nA very long synthetic project name for checking responsive layouts — 2026\n100\nBui",
+    "offenders": []
+  },
+  {
+    "surface": "Desktop security panel",
+    "size": {
+      "width": 1024,
+      "height": 768
+    },
+    "documentWidth": 1024,
+    "viewport": 1024,
+    "dialogLeft": 524,
+    "dialogRight": 1024,
+    "dialogTop": 0,
+    "dialogBottom": 768,
+    "viewportHeight": 768,
+    "dialogScroll": 0,
+    "visibleText": "Live Server Failed\nBuild failed. Falling back to Quick Preview mode.\nA very long synthetic project name for checking responsive layouts — 2026\n100\nBui",
+    "offenders": []
+  },
+  {
+    "surface": "Desktop canvas panel",
+    "size": {
+      "width": 1024,
+      "height": 768
+    },
+    "documentWidth": 1024,
+    "viewport": 1024,
+    "dialogLeft": 51,
+    "dialogRight": 1024,
+    "dialogTop": 0,
+    "dialogBottom": 768,
+    "viewportHeight": 768,
+    "dialogScroll": 0,
+    "visibleText": "A very long synthetic project name for checking responsive layouts — 2026\n100\nBuild with Agent\nDeploy\nLM Studio is not connected. AI features are unav",
+    "offenders": []
+  },
+  {
+    "surface": "Desktop share panel",
+    "size": {
+      "width": 1024,
+      "height": 768
+    },
+    "documentWidth": 1024,
+    "viewport": 1024,
+    "dialogLeft": 256,
+    "dialogRight": 768,
+    "dialogTop": 152,
+    "dialogBottom": 616,
+    "viewportHeight": 768,
+    "dialogScroll": 0,
+    "visibleText": "A very long synthetic project name for checking responsive layouts — 2026\n100\nBuild with Agent\nDeploy\nLM Studio is not connected. AI features are unav",
+    "offenders": []
+  },
+  {
+    "surface": "Desktop More tools expanded",
+    "size": {
+      "width": 1024,
+      "height": 768
+    },
+    "documentWidth": 1024,
+    "viewport": 1024,
+    "dialogLeft": null,
+    "dialogRight": null,
+    "dialogTop": null,
+    "dialogBottom": null,
+    "viewportHeight": 768,
+    "dialogScroll": null,
+    "visibleText": "A very long synthetic project name for checking responsive layouts — 2026\n100\nBuild with Agent\nDeploy\nLM Studio is not connected. AI features are unav",
+    "offenders": []
+  },
+  {
+    "surface": "Desktop components tool",
+    "size": {
+      "width": 1024,
+      "height": 768
+    },
+    "documentWidth": 1024,
+    "viewport": 1024,
+    "dialogLeft": 524,
+    "dialogRight": 1024,
+    "dialogTop": 0,
+    "dialogBottom": 768,
+    "viewportHeight": 768,
+    "dialogScroll": 0,
+    "visibleText": "A very long synthetic project name for checking responsive layouts — 2026\n100\nBuild with Agent\nDeploy\nLM Studio is not connected. AI features are unav",
+    "offenders": []
+  },
+  {
+    "surface": "Desktop database tool",
+    "size": {
+      "width": 1024,
+      "height": 768
+    },
+    "documentWidth": 1024,
+    "viewport": 1024,
+    "dialogLeft": 102,
+    "dialogRight": 1024,
+    "dialogTop": 0,
+    "dialogBottom": 768,
+    "viewportHeight": 768,
+    "dialogScroll": 0,
+    "visibleText": "A very long synthetic project name for checking responsive layouts — 2026\n100\nBuild with Agent\nDeploy\nLM Studio is not connected. AI features are unav",
+    "offenders": []
+  },
+  {
+    "surface": "Desktop prompt tool",
+    "size": {
+      "width": 1024,
+      "height": 768
+    },
+    "documentWidth": 1024,
+    "viewport": 1024,
+    "dialogLeft": null,
+    "dialogRight": null,
+    "dialogTop": null,
+    "dialogBottom": null,
+    "viewportHeight": 768,
+    "dialogScroll": null,
+    "visibleText": "A very long synthetic project name for checking responsive layouts — 2026\n100\nBuild with Agent\nDeploy\nLM Studio is not connected. AI features are unav",
+    "offenders": [
+      {
+        "tag": "DIV",
+        "cls": "",
+        "text": "DashboardModern dashboard with sidebar naviga",
+        "right": 1145
+      },
+      {
+        "tag": "DIV",
+        "cls": "flex gap-2 pb-2",
+        "text": "DashboardModern dashboard with sidebar naviga",
+        "right": 1145
+      },
+      {
+        "tag": "DIV",
+        "cls": "flex-shrink-0",
+        "text": "BlogBlog with article list, article detail pa",
+        "right": 1145
+      },
+      {
+        "tag": "DIV",
+        "cls": "shadcn-card bg-card/80 border-card-border/60 text-card-foreground shadow-sm backdrop-",
+        "text": "BlogBlog with article list, article detail pa",
+        "right": 1145
+      },
+      {
+        "tag": "DIV",
+        "cls": "space-y-2",
+        "text": "BlogBlog with article list, article detail pa",
+        "right": 1132
+      },
+      {
+        "tag": "DIV",
+        "cls": "flex items-start justify-between gap-2",
+        "text": "Blog",
+        "right": 1132
+      },
+      {
+        "tag": "DIV",
+        "cls": "flex items-center gap-2",
+        "text": "Blog",
+        "right": 1048
+      },
+      {
+        "tag": "SPAN",
+        "cls": "text-xs font-semibold",
+        "text": "Blog",
+        "right": 1048
+      },
+      {
+        "tag": "svg",
+        "cls": "[object SVGAnimatedString]",
+        "text": "",
+        "right": 1132
+      },
+      {
+        "tag": "path",
+        "cls": "[object SVGAnimatedString]",
+        "text": "",
+        "right": 1128
+      }
+    ]
+  },
+  {
+    "surface": "Desktop pipeline tool",
+    "size": {
+      "width": 1024,
+      "height": 768
+    },
+    "documentWidth": 1024,
+    "viewport": 1024,
+    "dialogLeft": null,
+    "dialogRight": null,
+    "dialogTop": null,
+    "dialogBottom": null,
+    "viewportHeight": 768,
+    "dialogScroll": null,
+    "visibleText": "A very long synthetic project name for checking responsive layouts — 2026\n100\nBuild with Agent\nDeploy\nLM Studio is not connected. AI features are unav",
+    "offenders": [
+      {
+        "tag": "DIV",
+        "cls": "",
+        "text": "DashboardModern dashboard with sidebar naviga",
+        "right": 1145
+      },
+      {
+        "tag": "DIV",
+        "cls": "flex gap-2 pb-2",
+        "text": "DashboardModern dashboard with sidebar naviga",
+        "right": 1145
+      },
+      {
+        "tag": "DIV",
+        "cls": "flex-shrink-0",
+        "text": "BlogBlog with article list, article detail pa",
+        "right": 1145
+      },
+      {
+        "tag": "DIV",
+        "cls": "shadcn-card bg-card/80 border-card-border/60 text-card-foreground shadow-sm backdrop-",
+        "text": "BlogBlog with article list, article detail pa",
+        "right": 1145
+      },
+      {
+        "tag": "DIV",
+        "cls": "space-y-2",
+        "text": "BlogBlog with article list, article detail pa",
+        "right": 1132
+      },
+      {
+        "tag": "DIV",
+        "cls": "flex items-start justify-between gap-2",
+        "text": "Blog",
+        "right": 1132
+      },
+      {
+        "tag": "DIV",
+        "cls": "flex items-center gap-2",
+        "text": "Blog",
+        "right": 1048
+      },
+      {
+        "tag": "SPAN",
+        "cls": "text-xs font-semibold",
+        "text": "Blog",
+        "right": 1048
+      },
+      {
+        "tag": "svg",
+        "cls": "[object SVGAnimatedString]",
+        "text": "",
+        "right": 1132
+      },
+      {
+        "tag": "path",
+        "cls": "[object SVGAnimatedString]",
+        "text": "",
+        "right": 1128
+      }
+    ]
+  },
+  {
+    "surface": "Desktop testing tool",
+    "size": {
+      "width": 1024,
+      "height": 768
+    },
+    "documentWidth": 1024,
+    "viewport": 1024,
+    "dialogLeft": 524,
+    "dialogRight": 1024,
+    "dialogTop": 0,
+    "dialogBottom": 768,
+    "viewportHeight": 768,
+    "dialogScroll": 0,
+    "visibleText": "A very long synthetic project name for checking responsive layouts — 2026\n100\nBuild with Agent\nDeploy\nLM Studio is not connected. AI features are unav",
+    "offenders": [
+      {
+        "tag": "DIV",
+        "cls": "",
+        "text": "DashboardModern dashboard with sidebar naviga",
+        "right": 1145
+      },
+      {
+        "tag": "DIV",
+        "cls": "flex gap-2 pb-2",
+        "text": "DashboardModern dashboard with sidebar naviga",
+        "right": 1145
+      },
+      {
+        "tag": "DIV",
+        "cls": "flex-shrink-0",
+        "text": "BlogBlog with article list, article detail pa",
+        "right": 1145
+      },
+      {
+        "tag": "DIV",
+        "cls": "shadcn-card bg-card/80 border-card-border/60 text-card-foreground shadow-sm backdrop-",
+        "text": "BlogBlog with article list, article detail pa",
+        "right": 1145
+      },
+      {
+        "tag": "DIV",
+        "cls": "space-y-2",
+        "text": "BlogBlog with article list, article detail pa",
+        "right": 1132
+      },
+      {
+        "tag": "DIV",
+        "cls": "flex items-start justify-between gap-2",
+        "text": "Blog",
+        "right": 1132
+      },
+      {
+        "tag": "DIV",
+        "cls": "flex items-center gap-2",
+        "text": "Blog",
+        "right": 1048
+      },
+      {
+        "tag": "SPAN",
+        "cls": "text-xs font-semibold",
+        "text": "Blog",
+        "right": 1048
+      },
+      {
+        "tag": "svg",
+        "cls": "[object SVGAnimatedString]",
+        "text": "",
+        "right": 1132
+      },
+      {
+        "tag": "path",
+        "cls": "[object SVGAnimatedString]",
+        "text": "",
+        "right": 1128
+      }
+    ]
+  },
+  {
+    "surface": "Desktop features tool",
+    "size": {
+      "width": 1024,
+      "height": 768
+    },
+    "documentWidth": 1024,
+    "viewport": 1024,
+    "dialogLeft": null,
+    "dialogRight": null,
+    "dialogTop": null,
+    "dialogBottom": null,
+    "viewportHeight": 768,
+    "dialogScroll": null,
+    "visibleText": "A very long synthetic project name for checking responsive layouts — 2026\n100\nBuild with Agent\nDeploy\nLM Studio is not connected. AI features are unav",
+    "offenders": [
+      {
+        "tag": "DIV",
+        "cls": "",
+        "text": "DashboardModern dashboard with sidebar naviga",
+        "right": 1145
+      },
+      {
+        "tag": "DIV",
+        "cls": "flex gap-2 pb-2",
+        "text": "DashboardModern dashboard with sidebar naviga",
+        "right": 1145
+      },
+      {
+        "tag": "DIV",
+        "cls": "flex-shrink-0",
+        "text": "BlogBlog with article list, article detail pa",
+        "right": 1145
+      },
+      {
+        "tag": "DIV",
+        "cls": "shadcn-card bg-card/80 border-card-border/60 text-card-foreground shadow-sm backdrop-",
+        "text": "BlogBlog with article list, article detail pa",
+        "right": 1145
+      },
+      {
+        "tag": "DIV",
+        "cls": "space-y-2",
+        "text": "BlogBlog with article list, article detail pa",
+        "right": 1132
+      },
+      {
+        "tag": "DIV",
+        "cls": "flex items-start justify-between gap-2",
+        "text": "Blog",
+        "right": 1132
+      },
+      {
+        "tag": "DIV",
+        "cls": "flex items-center gap-2",
+        "text": "Blog",
+        "right": 1048
+      },
+      {
+        "tag": "SPAN",
+        "cls": "text-xs font-semibold",
+        "text": "Blog",
+        "right": 1048
+      },
+      {
+        "tag": "svg",
+        "cls": "[object SVGAnimatedString]",
+        "text": "",
+        "right": 1132
+      },
+      {
+        "tag": "path",
+        "cls": "[object SVGAnimatedString]",
+        "text": "",
+        "right": 1128
+      }
+    ]
+  },
+  {
+    "surface": "Desktop dashboard tool",
+    "size": {
+      "width": 1024,
+      "height": 768
+    },
+    "documentWidth": 1024,
+    "viewport": 1024,
+    "dialogLeft": null,
+    "dialogRight": null,
+    "dialogTop": null,
+    "dialogBottom": null,
+    "viewportHeight": 768,
+    "dialogScroll": null,
+    "visibleText": "A very long synthetic project name for checking responsive layouts — 2026\n100\nBuild with Agent\nDeploy\nLM Studio is not connected. AI features are unav",
+    "offenders": [
+      {
+        "tag": "DIV",
+        "cls": "",
+        "text": "DashboardModern dashboard with sidebar naviga",
+        "right": 1145
+      },
+      {
+        "tag": "DIV",
+        "cls": "flex gap-2 pb-2",
+        "text": "DashboardModern dashboard with sidebar naviga",
+        "right": 1145
+      },
+      {
+        "tag": "DIV",
+        "cls": "flex-shrink-0",
+        "text": "BlogBlog with article list, article detail pa",
+        "right": 1145
+      },
+      {
+        "tag": "DIV",
+        "cls": "shadcn-card bg-card/80 border-card-border/60 text-card-foreground shadow-sm backdrop-",
+        "text": "BlogBlog with article list, article detail pa",
+        "right": 1145
+      },
+      {
+        "tag": "DIV",
+        "cls": "space-y-2",
+        "text": "BlogBlog with article list, article detail pa",
+        "right": 1132
+      },
+      {
+        "tag": "DIV",
+        "cls": "flex items-start justify-between gap-2",
+        "text": "Blog",
+        "right": 1132
+      },
+      {
+        "tag": "DIV",
+        "cls": "flex items-center gap-2",
+        "text": "Blog",
+        "right": 1048
+      },
+      {
+        "tag": "SPAN",
+        "cls": "text-xs font-semibold",
+        "text": "Blog",
+        "right": 1048
+      },
+      {
+        "tag": "svg",
+        "cls": "[object SVGAnimatedString]",
+        "text": "",
+        "right": 1132
+      },
+      {
+        "tag": "path",
+        "cls": "[object SVGAnimatedString]",
+        "text": "",
+        "right": 1128
+      }
+    ]
+  },
+  {
+    "surface": "Desktop ai-insights tool",
+    "size": {
+      "width": 1024,
+      "height": 768
+    },
+    "documentWidth": 1024,
+    "viewport": 1024,
+    "dialogLeft": 574,
+    "dialogRight": 1024,
+    "dialogTop": 0,
+    "dialogBottom": 768,
+    "viewportHeight": 768,
+    "dialogScroll": 0,
+    "visibleText": "A very long synthetic project name for checking responsive layouts — 2026\n100\nBuild with Agent\nDeploy\nLM Studio is not connected. AI features are unav",
+    "offenders": [
+      {
+        "tag": "DIV",
+        "cls": "",
+        "text": "DashboardModern dashboard with sidebar naviga",
+        "right": 1145
+      },
+      {
+        "tag": "DIV",
+        "cls": "flex gap-2 pb-2",
+        "text": "DashboardModern dashboard with sidebar naviga",
+        "right": 1145
+      },
+      {
+        "tag": "DIV",
+        "cls": "flex-shrink-0",
+        "text": "BlogBlog with article list, article detail pa",
+        "right": 1145
+      },
+      {
+        "tag": "DIV",
+        "cls": "shadcn-card bg-card/80 border-card-border/60 text-card-foreground shadow-sm backdrop-",
+        "text": "BlogBlog with article list, article detail pa",
+        "right": 1145
+      },
+      {
+        "tag": "DIV",
+        "cls": "space-y-2",
+        "text": "BlogBlog with article list, article detail pa",
+        "right": 1132
+      },
+      {
+        "tag": "DIV",
+        "cls": "flex items-start justify-between gap-2",
+        "text": "Blog",
+        "right": 1132
+      },
+      {
+        "tag": "DIV",
+        "cls": "flex items-center gap-2",
+        "text": "Blog",
+        "right": 1048
+      },
+      {
+        "tag": "SPAN",
+        "cls": "text-xs font-semibold",
+        "text": "Blog",
+        "right": 1048
+      },
+      {
+        "tag": "svg",
+        "cls": "[object SVGAnimatedString]",
+        "text": "",
+        "right": 1132
+      },
+      {
+        "tag": "path",
+        "cls": "[object SVGAnimatedString]",
+        "text": "",
+        "right": 1128
+      }
+    ]
+  },
+  {
+    "surface": "Desktop intelligence tool",
+    "size": {
+      "width": 1024,
+      "height": 768
+    },
+    "documentWidth": 1024,
+    "viewport": 1024,
+    "dialogLeft": 604,
+    "dialogRight": 1024,
+    "dialogTop": 0,
+    "dialogBottom": 768,
+    "viewportHeight": 768,
+    "dialogScroll": 0,
+    "visibleText": "A very long synthetic project name for checking responsive layouts — 2026\n100\nBuild with Agent\nDeploy\nLM Studio is not connected. AI features are unav",
+    "offenders": [
+      {
+        "tag": "DIV",
+        "cls": "",
+        "text": "DashboardModern dashboard with sidebar naviga",
+        "right": 1145
+      },
+      {
+        "tag": "DIV",
+        "cls": "flex gap-2 pb-2",
+        "text": "DashboardModern dashboard with sidebar naviga",
+        "right": 1145
+      },
+      {
+        "tag": "DIV",
+        "cls": "flex-shrink-0",
+        "text": "BlogBlog with article list, article detail pa",
+        "right": 1145
+      },
+      {
+        "tag": "DIV",
+        "cls": "shadcn-card bg-card/80 border-card-border/60 text-card-foreground shadow-sm backdrop-",
+        "text": "BlogBlog with article list, article detail pa",
+        "right": 1145
+      },
+      {
+        "tag": "DIV",
+        "cls": "space-y-2",
+        "text": "BlogBlog with article list, article detail pa",
+        "right": 1132
+      },
+      {
+        "tag": "DIV",
+        "cls": "flex items-start justify-between gap-2",
+        "text": "Blog",
+        "right": 1132
+      },
+      {
+        "tag": "DIV",
+        "cls": "flex items-center gap-2",
+        "text": "Blog",
+        "right": 1048
+      },
+      {
+        "tag": "SPAN",
+        "cls": "text-xs font-semibold",
+        "text": "Blog",
+        "right": 1048
+      },
+      {
+        "tag": "svg",
+        "cls": "[object SVGAnimatedString]",
+        "text": "",
+        "right": 1132
+      },
+      {
+        "tag": "path",
+        "cls": "[object SVGAnimatedString]",
+        "text": "",
+        "right": 1128
+      }
+    ]
+  },
+  {
+    "surface": "Desktop parallel tool",
+    "size": {
+      "width": 1024,
+      "height": 768
+    },
+    "documentWidth": 1024,
+    "viewport": 1024,
+    "dialogLeft": 604,
+    "dialogRight": 1024,
+    "dialogTop": 0,
+    "dialogBottom": 768,
+    "viewportHeight": 768,
+    "dialogScroll": 0,
+    "visibleText": "A very long synthetic project name for checking responsive layouts — 2026\n100\nBuild with Agent\nDeploy\nLM Studio is not connected. AI features are unav",
+    "offenders": [
+      {
+        "tag": "DIV",
+        "cls": "",
+        "text": "DashboardModern dashboard with sidebar naviga",
+        "right": 1145
+      },
+      {
+        "tag": "DIV",
+        "cls": "flex gap-2 pb-2",
+        "text": "DashboardModern dashboard with sidebar naviga",
+        "right": 1145
+      },
+      {
+        "tag": "DIV",
+        "cls": "flex-shrink-0",
+        "text": "BlogBlog with article list, article detail pa",
+        "right": 1145
+      },
+      {
+        "tag": "DIV",
+        "cls": "shadcn-card bg-card/80 border-card-border/60 text-card-foreground shadow-sm backdrop-",
+        "text": "BlogBlog with article list, article detail pa",
+        "right": 1145
+      },
+      {
+        "tag": "DIV",
+        "cls": "space-y-2",
+        "text": "BlogBlog with article list, article detail pa",
+        "right": 1132
+      },
+      {
+        "tag": "DIV",
+        "cls": "flex items-start justify-between gap-2",
+        "text": "Blog",
+        "right": 1132
+      },
+      {
+        "tag": "DIV",
+        "cls": "flex items-center gap-2",
+        "text": "Blog",
+        "right": 1048
+      },
+      {
+        "tag": "SPAN",
+        "cls": "text-xs font-semibold",
+        "text": "Blog",
+        "right": 1048
+      },
+      {
+        "tag": "svg",
+        "cls": "[object SVGAnimatedString]",
+        "text": "",
+        "right": 1132
+      },
+      {
+        "tag": "path",
+        "cls": "[object SVGAnimatedString]",
+        "text": "",
+        "right": 1128
+      }
+    ]
+  },
+  {
+    "surface": "Desktop smart-model tool",
+    "size": {
+      "width": 1024,
+      "height": 768
+    },
+    "documentWidth": 1024,
+    "viewport": 1024,
+    "dialogLeft": 524,
+    "dialogRight": 1024,
+    "dialogTop": 0,
+    "dialogBottom": 768,
+    "viewportHeight": 768,
+    "dialogScroll": 0,
+    "visibleText": "A very long synthetic project name for checking responsive layouts — 2026\n100\nBuild with Agent\nDeploy\nLM Studio is not connected. AI features are unav",
+    "offenders": [
+      {
+        "tag": "DIV",
+        "cls": "",
+        "text": "DashboardModern dashboard with sidebar naviga",
+        "right": 1145
+      },
+      {
+        "tag": "DIV",
+        "cls": "flex gap-2 pb-2",
+        "text": "DashboardModern dashboard with sidebar naviga",
+        "right": 1145
+      },
+      {
+        "tag": "DIV",
+        "cls": "flex-shrink-0",
+        "text": "BlogBlog with article list, article detail pa",
+        "right": 1145
+      },
+      {
+        "tag": "DIV",
+        "cls": "shadcn-card bg-card/80 border-card-border/60 text-card-foreground shadow-sm backdrop-",
+        "text": "BlogBlog with article list, article detail pa",
+        "right": 1145
+      },
+      {
+        "tag": "DIV",
+        "cls": "space-y-2",
+        "text": "BlogBlog with article list, article detail pa",
+        "right": 1132
+      },
+      {
+        "tag": "DIV",
+        "cls": "flex items-start justify-between gap-2",
+        "text": "Blog",
+        "right": 1132
+      },
+      {
+        "tag": "DIV",
+        "cls": "flex items-center gap-2",
+        "text": "Blog",
+        "right": 1048
+      },
+      {
+        "tag": "SPAN",
+        "cls": "text-xs font-semibold",
+        "text": "Blog",
+        "right": 1048
+      },
+      {
+        "tag": "svg",
+        "cls": "[object SVGAnimatedString]",
+        "text": "",
+        "right": 1132
+      },
+      {
+        "tag": "path",
+        "cls": "[object SVGAnimatedString]",
+        "text": "",
+        "right": 1128
+      }
+    ]
+  },
+  {
+    "surface": "Desktop image-import tool",
+    "size": {
+      "width": 1024,
+      "height": 768
+    },
+    "documentWidth": 1024,
+    "viewport": 1024,
+    "dialogLeft": 256,
+    "dialogRight": 768,
+    "dialogTop": 153,
+    "dialogBottom": 615,
+    "viewportHeight": 768,
+    "dialogScroll": 0,
+    "visibleText": "A very long synthetic project name for checking responsive layouts — 2026\n100\nBuild with Agent\nDeploy\nLM Studio is not connected. AI features are unav",
+    "offenders": [
+      {
+        "tag": "DIV",
+        "cls": "",
+        "text": "DashboardModern dashboard with sidebar naviga",
+        "right": 1145
+      },
+      {
+        "tag": "DIV",
+        "cls": "flex gap-2 pb-2",
+        "text": "DashboardModern dashboard with sidebar naviga",
+        "right": 1145
+      },
+      {
+        "tag": "DIV",
+        "cls": "flex-shrink-0",
+        "text": "BlogBlog with article list, article detail pa",
+        "right": 1145
+      },
+      {
+        "tag": "DIV",
+        "cls": "shadcn-card bg-card/80 border-card-border/60 text-card-foreground shadow-sm backdrop-",
+        "text": "BlogBlog with article list, article detail pa",
+        "right": 1145
+      },
+      {
+        "tag": "DIV",
+        "cls": "space-y-2",
+        "text": "BlogBlog with article list, article detail pa",
+        "right": 1132
+      },
+      {
+        "tag": "DIV",
+        "cls": "flex items-start justify-between gap-2",
+        "text": "Blog",
+        "right": 1132
+      },
+      {
+        "tag": "DIV",
+        "cls": "flex items-center gap-2",
+        "text": "Blog",
+        "right": 1048
+      },
+      {
+        "tag": "SPAN",
+        "cls": "text-xs font-semibold",
+        "text": "Blog",
+        "right": 1048
+      },
+      {
+        "tag": "svg",
+        "cls": "[object SVGAnimatedString]",
+        "text": "",
+        "right": 1132
+      },
+      {
+        "tag": "path",
+        "cls": "[object SVGAnimatedString]",
+        "text": "",
+        "right": 1128
+      }
+    ]
+  },
+  {
+    "surface": "Desktop hooks tool",
+    "size": {
+      "width": 1024,
+      "height": 768
+    },
+    "documentWidth": 1024,
+    "viewport": 1024,
+    "dialogLeft": 256,
+    "dialogRight": 768,
+    "dialogTop": 249,
+    "dialogBottom": 519,
+    "viewportHeight": 768,
+    "dialogScroll": 0,
+    "visibleText": "A very long synthetic project name for checking responsive layouts — 2026\n100\nBuild with Agent\nDeploy\nLM Studio is not connected. AI features are unav",
+    "offenders": [
+      {
+        "tag": "DIV",
+        "cls": "",
+        "text": "DashboardModern dashboard with sidebar naviga",
+        "right": 1145
+      },
+      {
+        "tag": "DIV",
+        "cls": "flex gap-2 pb-2",
+        "text": "DashboardModern dashboard with sidebar naviga",
+        "right": 1145
+      },
+      {
+        "tag": "DIV",
+        "cls": "flex-shrink-0",
+        "text": "BlogBlog with article list, article detail pa",
+        "right": 1145
+      },
+      {
+        "tag": "DIV",
+        "cls": "shadcn-card bg-card/80 border-card-border/60 text-card-foreground shadow-sm backdrop-",
+        "text": "BlogBlog with article list, article detail pa",
+        "right": 1145
+      },
+      {
+        "tag": "DIV",
+        "cls": "space-y-2",
+        "text": "BlogBlog with article list, article detail pa",
+        "right": 1132
+      },
+      {
+        "tag": "DIV",
+        "cls": "flex items-start justify-between gap-2",
+        "text": "Blog",
+        "right": 1132
+      },
+      {
+        "tag": "DIV",
+        "cls": "flex items-center gap-2",
+        "text": "Blog",
+        "right": 1048
+      },
+      {
+        "tag": "SPAN",
+        "cls": "text-xs font-semibold",
+        "text": "Blog",
+        "right": 1048
+      },
+      {
+        "tag": "svg",
+        "cls": "[object SVGAnimatedString]",
+        "text": "",
+        "right": 1132
+      },
+      {
+        "tag": "path",
+        "cls": "[object SVGAnimatedString]",
+        "text": "",
+        "right": 1128
+      }
+    ]
+  },
+  {
+    "surface": "Desktop research tool",
+    "size": {
+      "width": 1024,
+      "height": 768
+    },
+    "documentWidth": 1024,
+    "viewport": 1024,
+    "dialogLeft": null,
+    "dialogRight": null,
+    "dialogTop": null,
+    "dialogBottom": null,
+    "viewportHeight": 768,
+    "dialogScroll": null,
+    "visibleText": "A very long synthetic project name for checking responsive layouts — 2026\n100\nBuild with Agent\nDeploy\nLM Studio is not connected. AI features are unav",
+    "offenders": [
+      {
+        "tag": "DIV",
+        "cls": "",
+        "text": "DashboardModern dashboard with sidebar naviga",
+        "right": 1145
+      },
+      {
+        "tag": "DIV",
+        "cls": "flex gap-2 pb-2",
+        "text": "DashboardModern dashboard with sidebar naviga",
+        "right": 1145
+      },
+      {
+        "tag": "DIV",
+        "cls": "flex-shrink-0",
+        "text": "BlogBlog with article list, article detail pa",
+        "right": 1145
+      },
+      {
+        "tag": "DIV",
+        "cls": "shadcn-card bg-card/80 border-card-border/60 text-card-foreground shadow-sm backdrop-",
+        "text": "BlogBlog with article list, article detail pa",
+        "right": 1145
+      },
+      {
+        "tag": "DIV",
+        "cls": "space-y-2",
+        "text": "BlogBlog with article list, article detail pa",
+        "right": 1132
+      },
+      {
+        "tag": "DIV",
+        "cls": "flex items-start justify-between gap-2",
+        "text": "Blog",
+        "right": 1132
+      },
+      {
+        "tag": "DIV",
+        "cls": "flex items-center gap-2",
+        "text": "Blog",
+        "right": 1048
+      },
+      {
+        "tag": "SPAN",
+        "cls": "text-xs font-semibold",
+        "text": "Blog",
+        "right": 1048
+      },
+      {
+        "tag": "svg",
+        "cls": "[object SVGAnimatedString]",
+        "text": "",
+        "right": 1132
+      },
+      {
+        "tag": "path",
+        "cls": "[object SVGAnimatedString]",
+        "text": "",
+        "right": 1128
+      }
+    ]
+  },
+  {
+    "surface": "Desktop task-board tool",
+    "size": {
+      "width": 1024,
+      "height": 768
+    },
+    "documentWidth": 1024,
+    "viewport": 1024,
+    "dialogLeft": 124,
+    "dialogRight": 1024,
+    "dialogTop": 0,
+    "dialogBottom": 768,
+    "viewportHeight": 768,
+    "dialogScroll": 0,
+    "visibleText": "A very long synthetic project name for checking responsive layouts — 2026\n100\nBuild with Agent\nDeploy\nLM Studio is not connected. AI features are unav",
+    "offenders": [
+      {
+        "tag": "DIV",
+        "cls": "",
+        "text": "DashboardModern dashboard with sidebar naviga",
+        "right": 1145
+      },
+      {
+        "tag": "DIV",
+        "cls": "flex gap-2 pb-2",
+        "text": "DashboardModern dashboard with sidebar naviga",
+        "right": 1145
+      },
+      {
+        "tag": "DIV",
+        "cls": "flex-shrink-0",
+        "text": "BlogBlog with article list, article detail pa",
+        "right": 1145
+      },
+      {
+        "tag": "DIV",
+        "cls": "shadcn-card bg-card/80 border-card-border/60 text-card-foreground shadow-sm backdrop-",
+        "text": "BlogBlog with article list, article detail pa",
+        "right": 1145
+      },
+      {
+        "tag": "DIV",
+        "cls": "space-y-2",
+        "text": "BlogBlog with article list, article detail pa",
+        "right": 1132
+      },
+      {
+        "tag": "DIV",
+        "cls": "flex items-start justify-between gap-2",
+        "text": "Blog",
+        "right": 1132
+      },
+      {
+        "tag": "DIV",
+        "cls": "flex items-center gap-2",
+        "text": "Blog",
+        "right": 1048
+      },
+      {
+        "tag": "SPAN",
+        "cls": "text-xs font-semibold",
+        "text": "Blog",
+        "right": 1048
+      },
+      {
+        "tag": "svg",
+        "cls": "[object SVGAnimatedString]",
+        "text": "",
+        "right": 1132
+      },
+      {
+        "tag": "path",
+        "cls": "[object SVGAnimatedString]",
+        "text": "",
+        "right": 1128
+      }
+    ]
+  },
+  {
+    "surface": "Project selector menu",
+    "size": {
+      "width": 1024,
+      "height": 768
+    },
+    "documentWidth": 1024,
+    "viewport": 1024,
+    "dialogLeft": null,
+    "dialogRight": null,
+    "dialogTop": null,
+    "dialogBottom": null,
+    "viewportHeight": 768,
+    "dialogScroll": null,
+    "visibleText": "A very long synthetic project name for checking responsive layouts — 2026\n100\nBuild with Agent\nDeploy\nLM Studio is not connected. AI features are unav",
+    "offenders": [
+      {
+        "tag": "DIV",
+        "cls": "",
+        "text": "DashboardModern dashboard with sidebar naviga",
+        "right": 1145
+      },
+      {
+        "tag": "DIV",
+        "cls": "flex gap-2 pb-2",
+        "text": "DashboardModern dashboard with sidebar naviga",
+        "right": 1145
+      },
+      {
+        "tag": "DIV",
+        "cls": "flex-shrink-0",
+        "text": "BlogBlog with article list, article detail pa",
+        "right": 1145
+      },
+      {
+        "tag": "DIV",
+        "cls": "shadcn-card bg-card/80 border-card-border/60 text-card-foreground shadow-sm backdrop-",
+        "text": "BlogBlog with article list, article detail pa",
+        "right": 1145
+      },
+      {
+        "tag": "DIV",
+        "cls": "space-y-2",
+        "text": "BlogBlog with article list, article detail pa",
+        "right": 1132
+      },
+      {
+        "tag": "DIV",
+        "cls": "flex items-start justify-between gap-2",
+        "text": "Blog",
+        "right": 1132
+      },
+      {
+        "tag": "DIV",
+        "cls": "flex items-center gap-2",
+        "text": "Blog",
+        "right": 1048
+      },
+      {
+        "tag": "SPAN",
+        "cls": "text-xs font-semibold",
+        "text": "Blog",
+        "right": 1048
+      },
+      {
+        "tag": "svg",
+        "cls": "[object SVGAnimatedString]",
+        "text": "",
+        "right": 1132
+      },
+      {
+        "tag": "path",
+        "cls": "[object SVGAnimatedString]",
+        "text": "",
+        "right": 1128
+      }
+    ]
+  },
+  {
+    "surface": "Project More menu",
+    "size": {
+      "width": 1024,
+      "height": 768
+    },
+    "documentWidth": 1024,
+    "viewport": 1024,
+    "dialogLeft": null,
+    "dialogRight": null,
+    "dialogTop": null,
+    "dialogBottom": null,
+    "viewportHeight": 768,
+    "dialogScroll": null,
+    "visibleText": "A very long synthetic project name for checking responsive layouts — 2026\n100\nBuild with Agent\nDeploy\nLM Studio is not connected. AI features are unav",
+    "offenders": [
+      {
+        "tag": "DIV",
+        "cls": "",
+        "text": "DashboardModern dashboard with sidebar naviga",
+        "right": 1145
+      },
+      {
+        "tag": "DIV",
+        "cls": "flex gap-2 pb-2",
+        "text": "DashboardModern dashboard with sidebar naviga",
+        "right": 1145
+      },
+      {
+        "tag": "DIV",
+        "cls": "flex-shrink-0",
+        "text": "BlogBlog with article list, article detail pa",
+        "right": 1145
+      },
+      {
+        "tag": "DIV",
+        "cls": "shadcn-card bg-card/80 border-card-border/60 text-card-foreground shadow-sm backdrop-",
+        "text": "BlogBlog with article list, article detail pa",
+        "right": 1145
+      },
+      {
+        "tag": "DIV",
+        "cls": "space-y-2",
+        "text": "BlogBlog with article list, article detail pa",
+        "right": 1132
+      },
+      {
+        "tag": "DIV",
+        "cls": "flex items-start justify-between gap-2",
+        "text": "Blog",
+        "right": 1132
+      },
+      {
+        "tag": "DIV",
+        "cls": "flex items-center gap-2",
+        "text": "Blog",
+        "right": 1048
+      },
+      {
+        "tag": "SPAN",
+        "cls": "text-xs font-semibold",
+        "text": "Blog",
+        "right": 1048
+      },
+      {
+        "tag": "svg",
+        "cls": "[object SVGAnimatedString]",
+        "text": "",
+        "right": 1132
+      },
+      {
+        "tag": "path",
+        "cls": "[object SVGAnimatedString]",
+        "text": "",
+        "right": 1128
+      }
+    ]
+  },
+  {
+    "surface": "Keyboard shortcuts dialog",
+    "size": {
+      "width": 1024,
+      "height": 768
+    },
+    "documentWidth": 1024,
+    "viewport": 1024,
+    "dialogLeft": 320,
+    "dialogRight": 704,
+    "dialogTop": 207,
+    "dialogBottom": 561,
+    "viewportHeight": 768,
+    "dialogScroll": 0,
+    "visibleText": "A very long synthetic project name for checking responsive layouts — 2026\n100\nBuild with Agent\nDeploy\nLM Studio is not connected. AI features are unav",
+    "offenders": [
+      {
+        "tag": "DIV",
+        "cls": "",
+        "text": "DashboardModern dashboard with sidebar naviga",
+        "right": 1145
+      },
+      {
+        "tag": "DIV",
+        "cls": "flex gap-2 pb-2",
+        "text": "DashboardModern dashboard with sidebar naviga",
+        "right": 1145
+      },
+      {
+        "tag": "DIV",
+        "cls": "flex-shrink-0",
+        "text": "BlogBlog with article list, article detail pa",
+        "right": 1145
+      },
+      {
+        "tag": "DIV",
+        "cls": "shadcn-card bg-card/80 border-card-border/60 text-card-foreground shadow-sm backdrop-",
+        "text": "BlogBlog with article list, article detail pa",
+        "right": 1145
+      },
+      {
+        "tag": "DIV",
+        "cls": "space-y-2",
+        "text": "BlogBlog with article list, article detail pa",
+        "right": 1132
+      },
+      {
+        "tag": "DIV",
+        "cls": "flex items-start justify-between gap-2",
+        "text": "Blog",
+        "right": 1132
+      },
+      {
+        "tag": "DIV",
+        "cls": "flex items-center gap-2",
+        "text": "Blog",
+        "right": 1048
+      },
+      {
+        "tag": "SPAN",
+        "cls": "text-xs font-semibold",
+        "text": "Blog",
+        "right": 1048
+      },
+      {
+        "tag": "svg",
+        "cls": "[object SVGAnimatedString]",
+        "text": "",
+        "right": 1132
+      },
+      {
+        "tag": "path",
+        "cls": "[object SVGAnimatedString]",
+        "text": "",
+        "right": 1128
+      }
+    ]
+  },
+  {
+    "surface": "Project Share dialog",
+    "size": {
+      "width": 1024,
+      "height": 768
+    },
+    "documentWidth": 1024,
+    "viewport": 1024,
+    "dialogLeft": 288,
+    "dialogRight": 736,
+    "dialogTop": 246,
+    "dialogBottom": 522,
+    "viewportHeight": 768,
+    "dialogScroll": 0,
+    "visibleText": "A very long synthetic project name for checking responsive layouts — 2026\n100\nBuild with Agent\nDeploy\nLM Studio is not connected. AI features are unav",
+    "offenders": [
+      {
+        "tag": "DIV",
+        "cls": "",
+        "text": "DashboardModern dashboard with sidebar naviga",
+        "right": 1145
+      },
+      {
+        "tag": "DIV",
+        "cls": "flex gap-2 pb-2",
+        "text": "DashboardModern dashboard with sidebar naviga",
+        "right": 1145
+      },
+      {
+        "tag": "DIV",
+        "cls": "flex-shrink-0",
+        "text": "BlogBlog with article list, article detail pa",
+        "right": 1145
+      },
+      {
+        "tag": "DIV",
+        "cls": "shadcn-card bg-card/80 border-card-border/60 text-card-foreground shadow-sm backdrop-",
+        "text": "BlogBlog with article list, article detail pa",
+        "right": 1145
+      },
+      {
+        "tag": "DIV",
+        "cls": "space-y-2",
+        "text": "BlogBlog with article list, article detail pa",
+        "right": 1132
+      },
+      {
+        "tag": "DIV",
+        "cls": "flex items-start justify-between gap-2",
+        "text": "Blog",
+        "right": 1132
+      },
+      {
+        "tag": "DIV",
+        "cls": "flex items-center gap-2",
+        "text": "Blog",
+        "right": 1048
+      },
+      {
+        "tag": "SPAN",
+        "cls": "text-xs font-semibold",
+        "text": "Blog",
+        "right": 1048
+      },
+      {
+        "tag": "svg",
+        "cls": "[object SVGAnimatedString]",
+        "text": "",
+        "right": 1132
+      },
+      {
+        "tag": "path",
+        "cls": "[object SVGAnimatedString]",
+        "text": "",
+        "right": 1128
+      }
+    ]
+  },
+  {
+    "surface": "Project Fork dialog",
+    "size": {
+      "width": 1024,
+      "height": 768
+    },
+    "documentWidth": 1024,
+    "viewport": 1024,
+    "dialogLeft": 288,
+    "dialogRight": 736,
+    "dialogTop": 242,
+    "dialogBottom": 526,
+    "viewportHeight": 768,
+    "dialogScroll": 0,
+    "visibleText": "A very long synthetic project name for checking responsive layouts — 2026\n100\nBuild with Agent\nDeploy\nLM Studio is not connected. AI features are unav",
+    "offenders": [
+      {
+        "tag": "DIV",
+        "cls": "",
+        "text": "DashboardModern dashboard with sidebar naviga",
+        "right": 1145
+      },
+      {
+        "tag": "DIV",
+        "cls": "flex gap-2 pb-2",
+        "text": "DashboardModern dashboard with sidebar naviga",
+        "right": 1145
+      },
+      {
+        "tag": "DIV",
+        "cls": "flex-shrink-0",
+        "text": "BlogBlog with article list, article detail pa",
+        "right": 1145
+      },
+      {
+        "tag": "DIV",
+        "cls": "shadcn-card bg-card/80 border-card-border/60 text-card-foreground shadow-sm backdrop-",
+        "text": "BlogBlog with article list, article detail pa",
+        "right": 1145
+      },
+      {
+        "tag": "DIV",
+        "cls": "space-y-2",
+        "text": "BlogBlog with article list, article detail pa",
+        "right": 1132
+      },
+      {
+        "tag": "DIV",
+        "cls": "flex items-start justify-between gap-2",
+        "text": "Blog",
+        "right": 1132
+      },
+      {
+        "tag": "DIV",
+        "cls": "flex items-center gap-2",
+        "text": "Blog",
+        "right": 1048
+      },
+      {
+        "tag": "SPAN",
+        "cls": "text-xs font-semibold",
+        "text": "Blog",
+        "right": 1048
+      },
+      {
+        "tag": "svg",
+        "cls": "[object SVGAnimatedString]",
+        "text": "",
+        "right": 1132
+      },
+      {
+        "tag": "path",
+        "cls": "[object SVGAnimatedString]",
+        "text": "",
+        "right": 1128
+      }
+    ]
+  },
+  {
+    "surface": "Save as Template dialog",
+    "size": {
+      "width": 1024,
+      "height": 768
+    },
+    "documentWidth": 1024,
+    "viewport": 1024,
+    "dialogLeft": 288,
+    "dialogRight": 736,
+    "dialogTop": 101,
+    "dialogBottom": 667,
+    "viewportHeight": 768,
+    "dialogScroll": 0,
+    "visibleText": "A very long synthetic project name for checking responsive layouts — 2026\n100\nBuild with Agent\nDeploy\nLM Studio is not connected. AI features are unav",
+    "offenders": [
+      {
+        "tag": "DIV",
+        "cls": "",
+        "text": "DashboardModern dashboard with sidebar naviga",
+        "right": 1145
+      },
+      {
+        "tag": "DIV",
+        "cls": "flex gap-2 pb-2",
+        "text": "DashboardModern dashboard with sidebar naviga",
+        "right": 1145
+      },
+      {
+        "tag": "DIV",
+        "cls": "flex-shrink-0",
+        "text": "BlogBlog with article list, article detail pa",
+        "right": 1145
+      },
+      {
+        "tag": "DIV",
+        "cls": "shadcn-card bg-card/80 border-card-border/60 text-card-foreground shadow-sm backdrop-",
+        "text": "BlogBlog with article list, article detail pa",
+        "right": 1145
+      },
+      {
+        "tag": "DIV",
+        "cls": "space-y-2",
+        "text": "BlogBlog with article list, article detail pa",
+        "right": 1132
+      },
+      {
+        "tag": "DIV",
+        "cls": "flex items-start justify-between gap-2",
+        "text": "Blog",
+        "right": 1132
+      },
+      {
+        "tag": "DIV",
+        "cls": "flex items-center gap-2",
+        "text": "Blog",
+        "right": 1048
+      },
+      {
+        "tag": "SPAN",
+        "cls": "text-xs font-semibold",
+        "text": "Blog",
+        "right": 1048
+      },
+      {
+        "tag": "svg",
+        "cls": "[object SVGAnimatedString]",
+        "text": "",
+        "right": 1132
+      },
+      {
+        "tag": "path",
+        "cls": "[object SVGAnimatedString]",
+        "text": "",
+        "right": 1128
+      }
+    ]
+  }
+]

@@ -210,7 +210,7 @@ export default function BusinessHubPage() {
   }
 
   return (
-    <div className="h-full flex flex-col bg-background" data-testid="business-hub-page">
+    <div className="min-h-dvh md:h-dvh flex flex-col bg-background" data-testid="business-hub-page">
       {(isOffline || serperUnavailable || cloudUnavailable) && (
         <div className="space-y-0" data-testid="banner-business-hub-offline">
           {isOffline && (
@@ -238,7 +238,7 @@ export default function BusinessHubPage() {
         </div>
       )}
       <div className="border-b border-border/30 px-6 py-4 space-y-3">
-        <div className="flex items-center gap-4">
+        <div className="flex flex-wrap items-center gap-3 sm:gap-4">
           <Link href="/">
             <Button variant="ghost" size="icon" className="h-9 w-9 rounded-xl" data-testid="button-back">
               <ArrowLeft className="h-4 w-4" />
@@ -274,7 +274,7 @@ export default function BusinessHubPage() {
               )}
             </p>
           </div>
-          <div className="flex items-center gap-3 shrink-0">
+           <div className="flex w-full items-center justify-end gap-3 sm:w-auto sm:shrink-0">
             {hub && (
               <div className="hidden md:block">
                 <BudgetDisplay budget={hub.budget} budgetSpent={hub.budgetSpent} />
@@ -299,15 +299,15 @@ export default function BusinessHubPage() {
         )}
       </div>
 
-      <div className="flex-1 overflow-hidden flex">
-        <div className="w-72 border-r border-border/30 flex flex-col shrink-0 bg-muted/20">
+      <div className="flex-1 min-h-0 min-w-0 flex flex-col md:flex-row md:overflow-hidden">
+        <div className="w-full md:w-72 border-b md:border-b-0 md:border-r border-border/30 flex flex-col shrink-0 bg-muted/20 md:overflow-hidden">
           <div className="px-4 py-3.5 border-b border-border/30">
             <h3 className="font-medium text-sm flex items-center gap-2.5 tracking-tight">
               <Users className="h-4 w-4 text-muted-foreground" />
               Executive Team
             </h3>
           </div>
-          <div className="flex-1 overflow-y-auto p-3 space-y-2.5">
+          <div className="max-h-[30dvh] md:max-h-none md:flex-1 overflow-y-auto p-3 space-y-2.5">
             {executives.map((exec) => (
               <ExecutiveCard
                 key={exec.id}
@@ -383,12 +383,12 @@ export default function BusinessHubPage() {
           )}
         </div>
 
-        <div className="flex-1 flex flex-col overflow-hidden">
-          <div className="border-b border-border/30 px-5 py-2.5 flex items-center gap-1.5">
+        <div className="flex-1 min-w-0 min-h-[20rem] md:min-h-0 flex flex-col overflow-hidden">
+          <div className="border-b border-border/30 px-3 sm:px-5 py-2.5 flex min-w-0 items-center gap-1.5 overflow-x-auto">
             <Button
               variant={activePanel === "activity" ? "secondary" : "ghost"}
               size="sm"
-              className="rounded-xl"
+              className="shrink-0 rounded-xl"
               onClick={() => setActivePanel("activity")}
               data-testid="panel-tab-team"
             >
@@ -401,7 +401,7 @@ export default function BusinessHubPage() {
             <Button
               variant={activePanel === "deliverables" ? "secondary" : "ghost"}
               size="sm"
-              className="rounded-xl"
+              className="shrink-0 rounded-xl"
               onClick={() => setActivePanel("deliverables")}
               data-testid="panel-tab-deliverables"
             >
@@ -414,7 +414,7 @@ export default function BusinessHubPage() {
             <Button
               variant={activePanel === "goals" ? "secondary" : "ghost"}
               size="sm"
-              className="rounded-xl"
+              className="shrink-0 rounded-xl"
               onClick={() => setActivePanel("goals")}
               data-testid="panel-tab-goals"
             >

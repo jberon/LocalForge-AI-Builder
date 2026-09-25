@@ -142,9 +142,7 @@ export function MobileHomeScreen({
             size="icon"
             onClick={() => navigate("/settings")}
             data-testid="button-mobile-settings"
-            tabIndex={composerRevealed ? 0 : -1}
-            aria-hidden={composerRevealed ? undefined : true}
-            className={`transition-opacity duration-300 ease-out ${composerRevealed ? "opacity-100" : "opacity-0 pointer-events-none"}`}
+            aria-label="Settings"
           >
             <Settings className="h-4 w-4" />
           </Button>

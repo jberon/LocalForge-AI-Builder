@@ -1,0 +1,930 @@
+[
+  {
+    "phase": "before",
+    "path": "/",
+    "width": 320,
+    "height": 680,
+    "documentWidth": 320,
+    "viewport": 320,
+    "offenders": [],
+    "visibleText": "",
+    "error": null
+  },
+  {
+    "phase": "before",
+    "path": "/settings",
+    "width": 320,
+    "height": 680,
+    "documentWidth": 392,
+    "viewport": 320,
+    "offenders": [
+      {
+        "tag": "div",
+        "cls": "flex items-center gap-2",
+        "text": "Test ConnectionSave",
+        "right": 392
+      },
+      {
+        "tag": "button",
+        "cls": "inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-lg text-sm font-me",
+        "text": "Save",
+        "right": 392
+      }
+    ],
+    "visibleText": "Settings\nSettings\nConnection\nConnection\nModels\nHardware\nCloud\nInterface\nPrivacy\nLM Studio Connection\nConnect to your local LM Studio server ",
+    "error": null
+  },
+  {
+    "phase": "before",
+    "path": "/analytics",
+    "width": 320,
+    "height": 680,
+    "documentWidth": 320,
+    "viewport": 320,
+    "offenders": [],
+    "visibleText": "Error\n\nAn unexpected error occurred. Try refreshing the page.\n\nSuggestions\n\nTry again: Temporary issues often resolve on retry.\nSimplify: Tr",
+    "error": null
+  },
+  {
+    "phase": "before",
+    "path": "/agents",
+    "width": 320,
+    "height": 680,
+    "documentWidth": 440,
+    "viewport": 320,
+    "offenders": [],
+    "visibleText": "Home\nControl Center\nReconnecting...\nNew Project\nAgents\nProjects\n1\nActivity\nMetrics\n\nNo active agents\n\nAgents autonomously build, test, and r",
+    "error": null
+  },
+  {
+    "phase": "before",
+    "path": "/preview/layout-fixture",
+    "width": 320,
+    "height": 680,
+    "documentWidth": 662,
+    "viewport": 320,
+    "offenders": [
+      {
+        "tag": "div",
+        "cls": "flex items-center gap-2",
+        "text": "AI ReviewCopy LinkDownload ZIPBack to Editor",
+        "right": 662
+      },
+      {
+        "tag": "button",
+        "cls": "inline-flex items-center justify-center gap-2 whitespace-nowrap font-medium focus-visible:",
+        "text": "Copy Link",
+        "right": 407
+      },
+      {
+        "tag": "svg",
+        "cls": "[object SVGAnimatedString]",
+        "text": "",
+        "right": 324
+      },
+      {
+        "tag": "button",
+        "cls": "inline-flex items-center justify-center gap-2 whitespace-nowrap font-medium focus-visible:",
+        "text": "Download ZIP",
+        "right": 550
+      },
+      {
+        "tag": "svg",
+        "cls": "[object SVGAnimatedString]",
+        "text": "",
+        "right": 444
+      },
+      {
+        "tag": "path",
+        "cls": "[object SVGAnimatedString]",
+        "text": "",
+        "right": 442
+      },
+      {
+        "tag": "polyline",
+        "cls": "[object SVGAnimatedString]",
+        "text": "",
+        "right": 439
+      },
+      {
+        "tag": "button",
+        "cls": "inline-flex items-center justify-center gap-2 whitespace-nowrap font-medium focus-visible:",
+        "text": "Back to Editor",
+        "right": 662
+      }
+    ],
+    "visibleText": "A very long synthetic project name for checking responsive layouts — 2026\nFull-Stack Project\nAI Review\nCopy Link\nDownload ZIP\nBack to Editor",
+    "error": null
+  },
+  {
+    "phase": "before",
+    "path": "/platform-editor",
+    "width": 320,
+    "height": 680,
+    "documentWidth": 540,
+    "viewport": 320,
+    "offenders": [
+      {
+        "tag": "div",
+        "cls": "flex items-center gap-2",
+        "text": "Browse FilesChangesSnapshotsSettings",
+        "right": 540
+      },
+      {
+        "tag": "button",
+        "cls": "inline-flex items-center justify-center gap-2 whitespace-nowrap font-medium focus-visible:",
+        "text": "Snapshots",
+        "right": 411
+      },
+      {
+        "tag": "svg",
+        "cls": "[object SVGAnimatedString]",
+        "text": "",
+        "right": 328
+      },
+      {
+        "tag": "path",
+        "cls": "[object SVGAnimatedString]",
+        "text": "",
+        "right": 326
+      },
+      {
+        "tag": "button",
+        "cls": "inline-flex items-center justify-center gap-2 whitespace-nowrap font-medium focus-visible:",
+        "text": "",
+        "right": 461
+      },
+      {
+        "tag": "svg",
+        "cls": "[object SVGAnimatedString]",
+        "text": "",
+        "right": 448
+      },
+      {
+        "tag": "path",
+        "cls": "[object SVGAnimatedString]",
+        "text": "",
+        "right": 446
+      },
+      {
+        "tag": "path",
+        "cls": "[object SVGAnimatedString]",
+        "text": "",
+        "right": 445
+      }
+    ],
+    "visibleText": "Platform Editor\nBrowse Files\nChanges\nSnapshots\nSettings\nSystem\n\nWelcome to the Platform Editor. Describe what you want to change about Local",
+    "error": null
+  },
+  {
+    "phase": "before",
+    "path": "/business-hub/layout-fixture",
+    "width": 320,
+    "height": 680,
+    "documentWidth": 320,
+    "viewport": 320,
+    "offenders": [
+      {
+        "tag": "div",
+        "cls": "border-b border-border/30 px-5 py-2.5 flex items-center gap-1.5",
+        "text": "ActivityDeliverablesGoals",
+        "right": 328
+      },
+      {
+        "tag": "button",
+        "cls": "inline-flex items-center justify-center gap-2 whitespace-nowrap font-medium focus-visible:",
+        "text": "Activity",
+        "right": 405
+      },
+      {
+        "tag": "svg",
+        "cls": "[object SVGAnimatedString]",
+        "text": "",
+        "right": 337
+      },
+      {
+        "tag": "path",
+        "cls": "[object SVGAnimatedString]",
+        "text": "",
+        "right": 336
+      },
+      {
+        "tag": "button",
+        "cls": "inline-flex items-center justify-center gap-2 whitespace-nowrap font-medium focus-visible:",
+        "text": "Deliverables",
+        "right": 535
+      },
+      {
+        "tag": "svg",
+        "cls": "[object SVGAnimatedString]",
+        "text": "",
+        "right": 440
+      },
+      {
+        "tag": "path",
+        "cls": "[object SVGAnimatedString]",
+        "text": "",
+        "right": 437
+      },
+      {
+        "tag": "path",
+        "cls": "[object SVGAnimatedString]",
+        "text": "",
+        "right": 437
+      }
+    ],
+    "visibleText": "AI features are unavailable while disconnected.\nBusiness Hub\n\nAI executive team for your app\n\nStart Team\nExecutive Team\nBudget ($)\nSettings\n",
+    "error": null
+  },
+  {
+    "phase": "before",
+    "path": "/knowledge-base/layout-fixture",
+    "width": 320,
+    "height": 680,
+    "documentWidth": 369,
+    "viewport": 320,
+    "offenders": [
+      {
+        "tag": "div",
+        "cls": "ml-auto flex items-center gap-2",
+        "text": "Add Entry",
+        "right": 369
+      },
+      {
+        "tag": "button",
+        "cls": "inline-flex items-center justify-center gap-2 whitespace-nowrap font-medium focus-visible:",
+        "text": "Add Entry",
+        "right": 369
+      }
+    ],
+    "visibleText": "Research and topic suggestions require an active connection. Existing entries are still available.\nBack\nKnowledge Base\nAdd Entry\nBuild Your ",
+    "error": null
+  },
+  {
+    "phase": "before",
+    "path": "/nonexistent",
+    "width": 320,
+    "height": 680,
+    "documentWidth": 320,
+    "viewport": 320,
+    "offenders": [],
+    "visibleText": "404 Page Not Found\n\nDid you forget to add the page to the router?",
+    "error": null
+  },
+  {
+    "phase": "before",
+    "path": "/",
+    "width": 390,
+    "height": 844,
+    "documentWidth": 390,
+    "viewport": 390,
+    "offenders": [],
+    "visibleText": "",
+    "error": null
+  },
+  {
+    "phase": "before",
+    "path": "/settings",
+    "width": 390,
+    "height": 844,
+    "documentWidth": 392,
+    "viewport": 390,
+    "offenders": [],
+    "visibleText": "Settings\nSettings\nConnection\nConnection\nModels\nHardware\nCloud\nInterface\nPrivacy\nLM Studio Connection\nConnect to your local LM Studio server ",
+    "error": null
+  },
+  {
+    "phase": "before",
+    "path": "/analytics",
+    "width": 390,
+    "height": 844,
+    "documentWidth": 390,
+    "viewport": 390,
+    "offenders": [],
+    "visibleText": "Error\n\nAn unexpected error occurred. Try refreshing the page.\n\nSuggestions\n\nTry again: Temporary issues often resolve on retry.\nSimplify: Tr",
+    "error": null
+  },
+  {
+    "phase": "before",
+    "path": "/agents",
+    "width": 390,
+    "height": 844,
+    "documentWidth": 440,
+    "viewport": 390,
+    "offenders": [],
+    "visibleText": "Home\nControl Center\nReconnecting...\nNew Project\nAgents\nProjects\n1\nActivity\nMetrics\n\nNo active agents\n\nAgents autonomously build, test, and r",
+    "error": null
+  },
+  {
+    "phase": "before",
+    "path": "/preview/layout-fixture",
+    "width": 390,
+    "height": 844,
+    "documentWidth": 662,
+    "viewport": 390,
+    "offenders": [
+      {
+        "tag": "div",
+        "cls": "flex items-center gap-2",
+        "text": "AI ReviewCopy LinkDownload ZIPBack to Editor",
+        "right": 662
+      },
+      {
+        "tag": "button",
+        "cls": "inline-flex items-center justify-center gap-2 whitespace-nowrap font-medium focus-visible:",
+        "text": "Copy Link",
+        "right": 407
+      },
+      {
+        "tag": "button",
+        "cls": "inline-flex items-center justify-center gap-2 whitespace-nowrap font-medium focus-visible:",
+        "text": "Download ZIP",
+        "right": 550
+      },
+      {
+        "tag": "svg",
+        "cls": "[object SVGAnimatedString]",
+        "text": "",
+        "right": 444
+      },
+      {
+        "tag": "path",
+        "cls": "[object SVGAnimatedString]",
+        "text": "",
+        "right": 442
+      },
+      {
+        "tag": "polyline",
+        "cls": "[object SVGAnimatedString]",
+        "text": "",
+        "right": 439
+      },
+      {
+        "tag": "button",
+        "cls": "inline-flex items-center justify-center gap-2 whitespace-nowrap font-medium focus-visible:",
+        "text": "Back to Editor",
+        "right": 662
+      },
+      {
+        "tag": "div",
+        "cls": "",
+        "text": "Source FilesLongUnbrokenComponentFilenameForResponsiveLayout",
+        "right": 492
+      }
+    ],
+    "visibleText": "A very long synthetic project name for checking responsive layouts — 2026\nFull-Stack Project\nAI Review\nCopy Link\nDownload ZIP\nBack to Editor",
+    "error": null
+  },
+  {
+    "phase": "before",
+    "path": "/platform-editor",
+    "width": 390,
+    "height": 844,
+    "documentWidth": 540,
+    "viewport": 390,
+    "offenders": [
+      {
+        "tag": "div",
+        "cls": "flex items-center gap-2",
+        "text": "Browse FilesChangesSnapshotsSettings",
+        "right": 540
+      },
+      {
+        "tag": "button",
+        "cls": "inline-flex items-center justify-center gap-2 whitespace-nowrap font-medium focus-visible:",
+        "text": "Snapshots",
+        "right": 411
+      },
+      {
+        "tag": "button",
+        "cls": "inline-flex items-center justify-center gap-2 whitespace-nowrap font-medium focus-visible:",
+        "text": "",
+        "right": 461
+      },
+      {
+        "tag": "svg",
+        "cls": "[object SVGAnimatedString]",
+        "text": "",
+        "right": 448
+      },
+      {
+        "tag": "path",
+        "cls": "[object SVGAnimatedString]",
+        "text": "",
+        "right": 446
+      },
+      {
+        "tag": "path",
+        "cls": "[object SVGAnimatedString]",
+        "text": "",
+        "right": 445
+      },
+      {
+        "tag": "path",
+        "cls": "[object SVGAnimatedString]",
+        "text": "",
+        "right": 443
+      },
+      {
+        "tag": "button",
+        "cls": "inline-flex items-center justify-center gap-2 whitespace-nowrap font-medium focus-visible:",
+        "text": "Settings",
+        "right": 540
+      }
+    ],
+    "visibleText": "Platform Editor\nBrowse Files\nChanges\nSnapshots\nSettings\nSystem\n\nWelcome to the Platform Editor. Describe what you want to change about Local",
+    "error": null
+  },
+  {
+    "phase": "before",
+    "path": "/business-hub/layout-fixture",
+    "width": 390,
+    "height": 844,
+    "documentWidth": 390,
+    "viewport": 390,
+    "offenders": [
+      {
+        "tag": "button",
+        "cls": "inline-flex items-center justify-center gap-2 whitespace-nowrap font-medium focus-visible:",
+        "text": "Activity",
+        "right": 405
+      },
+      {
+        "tag": "button",
+        "cls": "inline-flex items-center justify-center gap-2 whitespace-nowrap font-medium focus-visible:",
+        "text": "Deliverables",
+        "right": 535
+      },
+      {
+        "tag": "svg",
+        "cls": "[object SVGAnimatedString]",
+        "text": "",
+        "right": 440
+      },
+      {
+        "tag": "path",
+        "cls": "[object SVGAnimatedString]",
+        "text": "",
+        "right": 437
+      },
+      {
+        "tag": "path",
+        "cls": "[object SVGAnimatedString]",
+        "text": "",
+        "right": 437
+      },
+      {
+        "tag": "path",
+        "cls": "[object SVGAnimatedString]",
+        "text": "",
+        "right": 430
+      },
+      {
+        "tag": "path",
+        "cls": "[object SVGAnimatedString]",
+        "text": "",
+        "right": 434
+      },
+      {
+        "tag": "path",
+        "cls": "[object SVGAnimatedString]",
+        "text": "",
+        "right": 434
+      }
+    ],
+    "visibleText": "AI features are unavailable while disconnected.\nBusiness Hub\n\nAI executive team for your app\n\nStart Team\nExecutive Team\nBudget ($)\nSettings\n",
+    "error": null
+  },
+  {
+    "phase": "before",
+    "path": "/knowledge-base/layout-fixture",
+    "width": 390,
+    "height": 844,
+    "documentWidth": 390,
+    "viewport": 390,
+    "offenders": [],
+    "visibleText": "Research and topic suggestions require an active connection. Existing entries are still available.\nBack\nKnowledge Base\nAdd Entry\nBuild Your ",
+    "error": null
+  },
+  {
+    "phase": "before",
+    "path": "/nonexistent",
+    "width": 390,
+    "height": 844,
+    "documentWidth": 390,
+    "viewport": 390,
+    "offenders": [],
+    "visibleText": "404 Page Not Found\n\nDid you forget to add the page to the router?",
+    "error": null
+  },
+  {
+    "phase": "before",
+    "path": "/",
+    "width": 768,
+    "height": 600,
+    "documentWidth": 768,
+    "viewport": 768,
+    "offenders": [],
+    "visibleText": "",
+    "error": null
+  },
+  {
+    "phase": "before",
+    "path": "/settings",
+    "width": 768,
+    "height": 600,
+    "documentWidth": 768,
+    "viewport": 768,
+    "offenders": [],
+    "visibleText": "Settings\nSettings\nConnection\nConnection\nModels\nHardware\nCloud\nInterface\nPrivacy\nLM Studio Connection\nConnect to your local LM Studio server ",
+    "error": null
+  },
+  {
+    "phase": "before",
+    "path": "/analytics",
+    "width": 768,
+    "height": 600,
+    "documentWidth": 768,
+    "viewport": 768,
+    "offenders": [],
+    "visibleText": "Error\n\nAn unexpected error occurred. Try refreshing the page.\n\nSuggestions\n\nTry again: Temporary issues often resolve on retry.\nSimplify: Tr",
+    "error": null
+  },
+  {
+    "phase": "before",
+    "path": "/agents",
+    "width": 768,
+    "height": 600,
+    "documentWidth": 768,
+    "viewport": 768,
+    "offenders": [],
+    "visibleText": "Home\nControl Center\nReconnecting...\nRefactor\nBatch Launch\nNew Project\nAgents\nProjects\n1\nActivity\nMetrics\n\nNo active agents\n\nAgents autonomou",
+    "error": null
+  },
+  {
+    "phase": "before",
+    "path": "/preview/layout-fixture",
+    "width": 768,
+    "height": 600,
+    "documentWidth": 768,
+    "viewport": 768,
+    "offenders": [
+      {
+        "tag": "span",
+        "cls": "text-sm text-muted-foreground",
+        "text": "src/components/LongUnbrokenComponentFilenameForResponsiveLay",
+        "right": 817
+      }
+    ],
+    "visibleText": "A very long synthetic project name for checking responsive layouts — 2026\nFull-Stack Project\nAI Review\nCopy Link\nDownload ZIP\nBack to Editor",
+    "error": null
+  },
+  {
+    "phase": "before",
+    "path": "/platform-editor",
+    "width": 768,
+    "height": 600,
+    "documentWidth": 768,
+    "viewport": 768,
+    "offenders": [],
+    "visibleText": "Platform Editor\nBrowse Files\nChanges\nSnapshots\nSettings\nSystem\n\nWelcome to the Platform Editor. Describe what you want to change about Local",
+    "error": null
+  },
+  {
+    "phase": "before",
+    "path": "/business-hub/layout-fixture",
+    "width": 768,
+    "height": 600,
+    "documentWidth": 768,
+    "viewport": 768,
+    "offenders": [],
+    "visibleText": "AI features are unavailable while disconnected.\nBusiness Hub\n\nAI executive team for your app\n\nStart Team\nExecutive Team\nBudget ($)\nSettings\n",
+    "error": null
+  },
+  {
+    "phase": "before",
+    "path": "/knowledge-base/layout-fixture",
+    "width": 768,
+    "height": 600,
+    "documentWidth": 768,
+    "viewport": 768,
+    "offenders": [],
+    "visibleText": "Research and topic suggestions require an active connection. Existing entries are still available.\nBack\nKnowledge Base\nAdd Entry\nBuild Your ",
+    "error": null
+  },
+  {
+    "phase": "before",
+    "path": "/nonexistent",
+    "width": 768,
+    "height": 600,
+    "documentWidth": 768,
+    "viewport": 768,
+    "offenders": [],
+    "visibleText": "404 Page Not Found\n\nDid you forget to add the page to the router?",
+    "error": null
+  },
+  {
+    "phase": "before",
+    "path": "/",
+    "width": 1024,
+    "height": 768,
+    "documentWidth": 1024,
+    "viewport": 1024,
+    "offenders": [],
+    "visibleText": "",
+    "error": null
+  },
+  {
+    "phase": "before",
+    "path": "/settings",
+    "width": 1024,
+    "height": 768,
+    "documentWidth": 1024,
+    "viewport": 1024,
+    "offenders": [],
+    "visibleText": "Settings\nSettings\nConnection\nConnection\nModels\nHardware\nCloud\nInterface\nPrivacy\nLM Studio Connection\nConnect to your local LM Studio server ",
+    "error": null
+  },
+  {
+    "phase": "before",
+    "path": "/analytics",
+    "width": 1024,
+    "height": 768,
+    "documentWidth": 1024,
+    "viewport": 1024,
+    "offenders": [],
+    "visibleText": "Error\n\nAn unexpected error occurred. Try refreshing the page.\n\nSuggestions\n\nTry again: Temporary issues often resolve on retry.\nSimplify: Tr",
+    "error": null
+  },
+  {
+    "phase": "before",
+    "path": "/agents",
+    "width": 1024,
+    "height": 768,
+    "documentWidth": 1024,
+    "viewport": 1024,
+    "offenders": [],
+    "visibleText": "Home\nControl Center\nReconnecting...\nRefactor\nBatch Launch\nNew Project\nAgents\nProjects\n1\nActivity\nMetrics\n\nNo active agents\n\nAgents autonomou",
+    "error": null
+  },
+  {
+    "phase": "before",
+    "path": "/preview/layout-fixture",
+    "width": 1024,
+    "height": 768,
+    "documentWidth": 1024,
+    "viewport": 1024,
+    "offenders": [],
+    "visibleText": "A very long synthetic project name for checking responsive layouts — 2026\nFull-Stack Project\nAI Review\nCopy Link\nDownload ZIP\nBack to Editor",
+    "error": null
+  },
+  {
+    "phase": "before",
+    "path": "/platform-editor",
+    "width": 1024,
+    "height": 768,
+    "documentWidth": 1024,
+    "viewport": 1024,
+    "offenders": [],
+    "visibleText": "Platform Editor\nBrowse Files\nChanges\nSnapshots\nSettings\nSystem\n\nWelcome to the Platform Editor. Describe what you want to change about Local",
+    "error": null
+  },
+  {
+    "phase": "before",
+    "path": "/business-hub/layout-fixture",
+    "width": 1024,
+    "height": 768,
+    "documentWidth": 1024,
+    "viewport": 1024,
+    "offenders": [],
+    "visibleText": "AI features are unavailable while disconnected.\nBusiness Hub\n\nAI executive team for your app\n\nStart Team\nExecutive Team\nBudget ($)\nSettings\n",
+    "error": null
+  },
+  {
+    "phase": "before",
+    "path": "/knowledge-base/layout-fixture",
+    "width": 1024,
+    "height": 768,
+    "documentWidth": 1024,
+    "viewport": 1024,
+    "offenders": [],
+    "visibleText": "Research and topic suggestions require an active connection. Existing entries are still available.\nBack\nKnowledge Base\nAdd Entry\nBuild Your ",
+    "error": null
+  },
+  {
+    "phase": "before",
+    "path": "/nonexistent",
+    "width": 1024,
+    "height": 768,
+    "documentWidth": 1024,
+    "viewport": 1024,
+    "offenders": [],
+    "visibleText": "404 Page Not Found\n\nDid you forget to add the page to the router?",
+    "error": null
+  },
+  {
+    "phase": "before",
+    "path": "/",
+    "width": 1440,
+    "height": 900,
+    "documentWidth": 1440,
+    "viewport": 1440,
+    "offenders": [],
+    "visibleText": "",
+    "error": null
+  },
+  {
+    "phase": "before",
+    "path": "/settings",
+    "width": 1440,
+    "height": 900,
+    "documentWidth": 1440,
+    "viewport": 1440,
+    "offenders": [],
+    "visibleText": "Settings\nSettings\nConnection\nConnection\nModels\nHardware\nCloud\nInterface\nPrivacy\nLM Studio Connection\nConnect to your local LM Studio server ",
+    "error": null
+  },
+  {
+    "phase": "before",
+    "path": "/analytics",
+    "width": 1440,
+    "height": 900,
+    "documentWidth": 1440,
+    "viewport": 1440,
+    "offenders": [],
+    "visibleText": "Error\n\nAn unexpected error occurred. Try refreshing the page.\n\nSuggestions\n\nTry again: Temporary issues often resolve on retry.\nSimplify: Tr",
+    "error": null
+  },
+  {
+    "phase": "before",
+    "path": "/agents",
+    "width": 1440,
+    "height": 900,
+    "documentWidth": 1440,
+    "viewport": 1440,
+    "offenders": [],
+    "visibleText": "Home\nControl Center\nReconnecting...\nRefactor\nBatch Launch\nNew Project\nAgents\nProjects\n1\nActivity\nMetrics\n\nNo active agents\n\nAgents autonomou",
+    "error": null
+  },
+  {
+    "phase": "before",
+    "path": "/preview/layout-fixture",
+    "width": 1440,
+    "height": 900,
+    "documentWidth": 1440,
+    "viewport": 1440,
+    "offenders": [],
+    "visibleText": "A very long synthetic project name for checking responsive layouts — 2026\nFull-Stack Project\nAI Review\nCopy Link\nDownload ZIP\nBack to Editor",
+    "error": null
+  },
+  {
+    "phase": "before",
+    "path": "/platform-editor",
+    "width": 1440,
+    "height": 900,
+    "documentWidth": 1440,
+    "viewport": 1440,
+    "offenders": [],
+    "visibleText": "Platform Editor\nBrowse Files\nChanges\nSnapshots\nSettings\nSystem\n\nWelcome to the Platform Editor. Describe what you want to change about Local",
+    "error": null
+  },
+  {
+    "phase": "before",
+    "path": "/business-hub/layout-fixture",
+    "width": 1440,
+    "height": 900,
+    "documentWidth": 1440,
+    "viewport": 1440,
+    "offenders": [],
+    "visibleText": "AI features are unavailable while disconnected.\nBusiness Hub\n\nAI executive team for your app\n\nStart Team\nExecutive Team\nBudget ($)\nSettings\n",
+    "error": null
+  },
+  {
+    "phase": "before",
+    "path": "/knowledge-base/layout-fixture",
+    "width": 1440,
+    "height": 900,
+    "documentWidth": 1440,
+    "viewport": 1440,
+    "offenders": [],
+    "visibleText": "Research and topic suggestions require an active connection. Existing entries are still available.\nBack\nKnowledge Base\nAdd Entry\nBuild Your ",
+    "error": null
+  },
+  {
+    "phase": "before",
+    "path": "/nonexistent",
+    "width": 1440,
+    "height": 900,
+    "documentWidth": 1440,
+    "viewport": 1440,
+    "offenders": [],
+    "visibleText": "404 Page Not Found\n\nDid you forget to add the page to the router?",
+    "error": null
+  },
+  {
+    "phase": "before",
+    "path": "/",
+    "width": 768,
+    "height": 360,
+    "documentWidth": 768,
+    "viewport": 768,
+    "offenders": [],
+    "visibleText": "",
+    "error": null
+  },
+  {
+    "phase": "before",
+    "path": "/settings",
+    "width": 768,
+    "height": 360,
+    "documentWidth": 768,
+    "viewport": 768,
+    "offenders": [],
+    "visibleText": "Settings\nSettings\nConnection\nConnection\nModels\nHardware\nCloud\nInterface\nPrivacy\nLM Studio Connection\nConnect to your local LM Studio server ",
+    "error": null
+  },
+  {
+    "phase": "before",
+    "path": "/analytics",
+    "width": 768,
+    "height": 360,
+    "documentWidth": 768,
+    "viewport": 768,
+    "offenders": [],
+    "visibleText": "Error\n\nAn unexpected error occurred. Try refreshing the page.\n\nSuggestions\n\nTry again: Temporary issues often resolve on retry.\nSimplify: Tr",
+    "error": null
+  },
+  {
+    "phase": "before",
+    "path": "/agents",
+    "width": 768,
+    "height": 360,
+    "documentWidth": 768,
+    "viewport": 768,
+    "offenders": [],
+    "visibleText": "Home\nControl Center\nReconnecting...\nRefactor\nBatch Launch\nNew Project\nAgents\nProjects\n1\nActivity\nMetrics\n\nNo active agents\n\nAgents autonomou",
+    "error": null
+  },
+  {
+    "phase": "before",
+    "path": "/preview/layout-fixture",
+    "width": 768,
+    "height": 360,
+    "documentWidth": 768,
+    "viewport": 768,
+    "offenders": [
+      {
+        "tag": "span",
+        "cls": "text-sm text-muted-foreground",
+        "text": "src/components/LongUnbrokenComponentFilenameForResponsiveLay",
+        "right": 817
+      }
+    ],
+    "visibleText": "A very long synthetic project name for checking responsive layouts — 2026\nFull-Stack Project\nAI Review\nCopy Link\nDownload ZIP\nBack to Editor",
+    "error": null
+  },
+  {
+    "phase": "before",
+    "path": "/platform-editor",
+    "width": 768,
+    "height": 360,
+    "documentWidth": 768,
+    "viewport": 768,
+    "offenders": [],
+    "visibleText": "Platform Editor\nBrowse Files\nChanges\nSnapshots\nSettings\nSystem\n\nWelcome to the Platform Editor. Describe what you want to change about Local",
+    "error": null
+  },
+  {
+    "phase": "before",
+    "path": "/business-hub/layout-fixture",
+    "width": 768,
+    "height": 360,
+    "documentWidth": 768,
+    "viewport": 768,
+    "offenders": [],
+    "visibleText": "AI features are unavailable while disconnected.\nBusiness Hub\n\nAI executive team for your app\n\nStart Team\nExecutive Team\nBudget ($)\nSettings\n",
+    "error": null
+  },
+  {
+    "phase": "before",
+    "path": "/knowledge-base/layout-fixture",
+    "width": 768,
+    "height": 360,
+    "documentWidth": 768,
+    "viewport": 768,
+    "offenders": [],
+    "visibleText": "Research and topic suggestions require an active connection. Existing entries are still available.\nBack\nKnowledge Base\nAdd Entry\nBuild Your ",
+    "error": null
+  },
+  {
+    "phase": "before",
+    "path": "/nonexistent",
+    "width": 768,
+    "height": 360,
+    "documentWidth": 768,
+    "viewport": 768,
+    "offenders": [],
+    "visibleText": "404 Page Not Found\n\nDid you forget to add the page to the router?",
+    "error": null
+  }
+]

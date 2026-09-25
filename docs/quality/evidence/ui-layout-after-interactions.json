@@ -1,0 +1,726 @@
+[
+  {
+    "path": "/settings",
+    "size": {
+      "width": 320,
+      "height": 680
+    },
+    "level": "beginner",
+    "theme": "dark",
+    "tab": "tab-connection",
+    "documentWidth": 320,
+    "viewport": 320
+  },
+  {
+    "path": "/settings",
+    "size": {
+      "width": 320,
+      "height": 680
+    },
+    "level": "beginner",
+    "theme": "dark",
+    "tab": "tab-interface",
+    "documentWidth": 320,
+    "viewport": 320
+  },
+  {
+    "path": "/settings",
+    "size": {
+      "width": 320,
+      "height": 680
+    },
+    "level": "intermediate",
+    "theme": "dark",
+    "tab": "tab-connection",
+    "documentWidth": 320,
+    "viewport": 320
+  },
+  {
+    "path": "/settings",
+    "size": {
+      "width": 320,
+      "height": 680
+    },
+    "level": "intermediate",
+    "theme": "dark",
+    "tab": "tab-models",
+    "documentWidth": 320,
+    "viewport": 320
+  },
+  {
+    "path": "/settings",
+    "size": {
+      "width": 320,
+      "height": 680
+    },
+    "level": "intermediate",
+    "theme": "dark",
+    "tab": "tab-hardware",
+    "documentWidth": 320,
+    "viewport": 320
+  },
+  {
+    "path": "/settings",
+    "size": {
+      "width": 320,
+      "height": 680
+    },
+    "level": "intermediate",
+    "theme": "dark",
+    "tab": "tab-cloud",
+    "documentWidth": 320,
+    "viewport": 320
+  },
+  {
+    "path": "/settings",
+    "size": {
+      "width": 320,
+      "height": 680
+    },
+    "level": "intermediate",
+    "theme": "dark",
+    "tab": "tab-interface",
+    "documentWidth": 320,
+    "viewport": 320
+  },
+  {
+    "path": "/settings",
+    "size": {
+      "width": 320,
+      "height": 680
+    },
+    "level": "advanced",
+    "theme": "dark",
+    "tab": "tab-connection",
+    "documentWidth": 320,
+    "viewport": 320
+  },
+  {
+    "path": "/settings",
+    "size": {
+      "width": 320,
+      "height": 680
+    },
+    "level": "advanced",
+    "theme": "dark",
+    "tab": "tab-models",
+    "documentWidth": 320,
+    "viewport": 320
+  },
+  {
+    "path": "/settings",
+    "size": {
+      "width": 320,
+      "height": 680
+    },
+    "level": "advanced",
+    "theme": "dark",
+    "tab": "tab-hardware",
+    "documentWidth": 320,
+    "viewport": 320
+  },
+  {
+    "path": "/settings",
+    "size": {
+      "width": 320,
+      "height": 680
+    },
+    "level": "advanced",
+    "theme": "dark",
+    "tab": "tab-cloud",
+    "documentWidth": 320,
+    "viewport": 320
+  },
+  {
+    "path": "/settings",
+    "size": {
+      "width": 320,
+      "height": 680
+    },
+    "level": "advanced",
+    "theme": "dark",
+    "tab": "tab-interface",
+    "documentWidth": 320,
+    "viewport": 320
+  },
+  {
+    "path": "/settings",
+    "size": {
+      "width": 320,
+      "height": 680
+    },
+    "level": "advanced",
+    "theme": "dark",
+    "tab": "tab-privacy",
+    "documentWidth": 320,
+    "viewport": 320
+  },
+  {
+    "path": "/settings",
+    "size": {
+      "width": 390,
+      "height": 844
+    },
+    "level": "beginner",
+    "theme": "light",
+    "tab": "tab-connection",
+    "documentWidth": 390,
+    "viewport": 390
+  },
+  {
+    "path": "/settings",
+    "size": {
+      "width": 390,
+      "height": 844
+    },
+    "level": "beginner",
+    "theme": "light",
+    "tab": "tab-interface",
+    "documentWidth": 390,
+    "viewport": 390
+  },
+  {
+    "path": "/settings",
+    "size": {
+      "width": 390,
+      "height": 844
+    },
+    "level": "intermediate",
+    "theme": "light",
+    "tab": "tab-connection",
+    "documentWidth": 390,
+    "viewport": 390
+  },
+  {
+    "path": "/settings",
+    "size": {
+      "width": 390,
+      "height": 844
+    },
+    "level": "intermediate",
+    "theme": "light",
+    "tab": "tab-models",
+    "documentWidth": 390,
+    "viewport": 390
+  },
+  {
+    "path": "/settings",
+    "size": {
+      "width": 390,
+      "height": 844
+    },
+    "level": "intermediate",
+    "theme": "light",
+    "tab": "tab-hardware",
+    "documentWidth": 390,
+    "viewport": 390
+  },
+  {
+    "path": "/settings",
+    "size": {
+      "width": 390,
+      "height": 844
+    },
+    "level": "intermediate",
+    "theme": "light",
+    "tab": "tab-cloud",
+    "documentWidth": 390,
+    "viewport": 390
+  },
+  {
+    "path": "/settings",
+    "size": {
+      "width": 390,
+      "height": 844
+    },
+    "level": "intermediate",
+    "theme": "light",
+    "tab": "tab-interface",
+    "documentWidth": 390,
+    "viewport": 390
+  },
+  {
+    "path": "/settings",
+    "size": {
+      "width": 390,
+      "height": 844
+    },
+    "level": "advanced",
+    "theme": "light",
+    "tab": "tab-connection",
+    "documentWidth": 390,
+    "viewport": 390
+  },
+  {
+    "path": "/settings",
+    "size": {
+      "width": 390,
+      "height": 844
+    },
+    "level": "advanced",
+    "theme": "light",
+    "tab": "tab-models",
+    "documentWidth": 390,
+    "viewport": 390
+  },
+  {
+    "path": "/settings",
+    "size": {
+      "width": 390,
+      "height": 844
+    },
+    "level": "advanced",
+    "theme": "light",
+    "tab": "tab-hardware",
+    "documentWidth": 390,
+    "viewport": 390
+  },
+  {
+    "path": "/settings",
+    "size": {
+      "width": 390,
+      "height": 844
+    },
+    "level": "advanced",
+    "theme": "light",
+    "tab": "tab-cloud",
+    "documentWidth": 390,
+    "viewport": 390
+  },
+  {
+    "path": "/settings",
+    "size": {
+      "width": 390,
+      "height": 844
+    },
+    "level": "advanced",
+    "theme": "light",
+    "tab": "tab-interface",
+    "documentWidth": 390,
+    "viewport": 390
+  },
+  {
+    "path": "/settings",
+    "size": {
+      "width": 390,
+      "height": 844
+    },
+    "level": "advanced",
+    "theme": "light",
+    "tab": "tab-privacy",
+    "documentWidth": 390,
+    "viewport": 390
+  },
+  {
+    "path": "/settings",
+    "size": {
+      "width": 768,
+      "height": 600
+    },
+    "level": "beginner",
+    "theme": "light",
+    "tab": "tab-connection",
+    "documentWidth": 768,
+    "viewport": 768
+  },
+  {
+    "path": "/settings",
+    "size": {
+      "width": 768,
+      "height": 600
+    },
+    "level": "beginner",
+    "theme": "light",
+    "tab": "tab-interface",
+    "documentWidth": 768,
+    "viewport": 768
+  },
+  {
+    "path": "/settings",
+    "size": {
+      "width": 768,
+      "height": 600
+    },
+    "level": "intermediate",
+    "theme": "light",
+    "tab": "tab-connection",
+    "documentWidth": 768,
+    "viewport": 768
+  },
+  {
+    "path": "/settings",
+    "size": {
+      "width": 768,
+      "height": 600
+    },
+    "level": "intermediate",
+    "theme": "light",
+    "tab": "tab-models",
+    "documentWidth": 768,
+    "viewport": 768
+  },
+  {
+    "path": "/settings",
+    "size": {
+      "width": 768,
+      "height": 600
+    },
+    "level": "intermediate",
+    "theme": "light",
+    "tab": "tab-hardware",
+    "documentWidth": 768,
+    "viewport": 768
+  },
+  {
+    "path": "/settings",
+    "size": {
+      "width": 768,
+      "height": 600
+    },
+    "level": "intermediate",
+    "theme": "light",
+    "tab": "tab-cloud",
+    "documentWidth": 768,
+    "viewport": 768
+  },
+  {
+    "path": "/settings",
+    "size": {
+      "width": 768,
+      "height": 600
+    },
+    "level": "intermediate",
+    "theme": "light",
+    "tab": "tab-interface",
+    "documentWidth": 768,
+    "viewport": 768
+  },
+  {
+    "path": "/settings",
+    "size": {
+      "width": 768,
+      "height": 600
+    },
+    "level": "advanced",
+    "theme": "light",
+    "tab": "tab-connection",
+    "documentWidth": 768,
+    "viewport": 768
+  },
+  {
+    "path": "/settings",
+    "size": {
+      "width": 768,
+      "height": 600
+    },
+    "level": "advanced",
+    "theme": "light",
+    "tab": "tab-models",
+    "documentWidth": 768,
+    "viewport": 768
+  },
+  {
+    "path": "/settings",
+    "size": {
+      "width": 768,
+      "height": 600
+    },
+    "level": "advanced",
+    "theme": "light",
+    "tab": "tab-hardware",
+    "documentWidth": 768,
+    "viewport": 768
+  },
+  {
+    "path": "/settings",
+    "size": {
+      "width": 768,
+      "height": 600
+    },
+    "level": "advanced",
+    "theme": "light",
+    "tab": "tab-cloud",
+    "documentWidth": 768,
+    "viewport": 768
+  },
+  {
+    "path": "/settings",
+    "size": {
+      "width": 768,
+      "height": 600
+    },
+    "level": "advanced",
+    "theme": "light",
+    "tab": "tab-interface",
+    "documentWidth": 768,
+    "viewport": 768
+  },
+  {
+    "path": "/settings",
+    "size": {
+      "width": 768,
+      "height": 600
+    },
+    "level": "advanced",
+    "theme": "light",
+    "tab": "tab-privacy",
+    "documentWidth": 768,
+    "viewport": 768
+  },
+  {
+    "path": "/settings",
+    "size": {
+      "width": 1024,
+      "height": 768
+    },
+    "level": "beginner",
+    "theme": "dark",
+    "tab": "tab-connection",
+    "documentWidth": 1024,
+    "viewport": 1024
+  },
+  {
+    "path": "/settings",
+    "size": {
+      "width": 1024,
+      "height": 768
+    },
+    "level": "beginner",
+    "theme": "dark",
+    "tab": "tab-interface",
+    "documentWidth": 1024,
+    "viewport": 1024
+  },
+  {
+    "path": "/settings",
+    "size": {
+      "width": 1024,
+      "height": 768
+    },
+    "level": "intermediate",
+    "theme": "dark",
+    "tab": "tab-connection",
+    "documentWidth": 1024,
+    "viewport": 1024
+  },
+  {
+    "path": "/settings",
+    "size": {
+      "width": 1024,
+      "height": 768
+    },
+    "level": "intermediate",
+    "theme": "dark",
+    "tab": "tab-models",
+    "documentWidth": 1024,
+    "viewport": 1024
+  },
+  {
+    "path": "/settings",
+    "size": {
+      "width": 1024,
+      "height": 768
+    },
+    "level": "intermediate",
+    "theme": "dark",
+    "tab": "tab-hardware",
+    "documentWidth": 1024,
+    "viewport": 1024
+  },
+  {
+    "path": "/settings",
+    "size": {
+      "width": 1024,
+      "height": 768
+    },
+    "level": "intermediate",
+    "theme": "dark",
+    "tab": "tab-cloud",
+    "documentWidth": 1024,
+    "viewport": 1024
+  },
+  {
+    "path": "/settings",
+    "size": {
+      "width": 1024,
+      "height": 768
+    },
+    "level": "intermediate",
+    "theme": "dark",
+    "tab": "tab-interface",
+    "documentWidth": 1024,
+    "viewport": 1024
+  },
+  {
+    "path": "/settings",
+    "size": {
+      "width": 1024,
+      "height": 768
+    },
+    "level": "advanced",
+    "theme": "dark",
+    "tab": "tab-connection",
+    "documentWidth": 1024,
+    "viewport": 1024
+  },
+  {
+    "path": "/settings",
+    "size": {
+      "width": 1024,
+      "height": 768
+    },
+    "level": "advanced",
+    "theme": "dark",
+    "tab": "tab-models",
+    "documentWidth": 1024,
+    "viewport": 1024
+  },
+  {
+    "path": "/settings",
+    "size": {
+      "width": 1024,
+      "height": 768
+    },
+    "level": "advanced",
+    "theme": "dark",
+    "tab": "tab-hardware",
+    "documentWidth": 1024,
+    "viewport": 1024
+  },
+  {
+    "path": "/settings",
+    "size": {
+      "width": 1024,
+      "height": 768
+    },
+    "level": "advanced",
+    "theme": "dark",
+    "tab": "tab-cloud",
+    "documentWidth": 1024,
+    "viewport": 1024
+  },
+  {
+    "path": "/settings",
+    "size": {
+      "width": 1024,
+      "height": 768
+    },
+    "level": "advanced",
+    "theme": "dark",
+    "tab": "tab-interface",
+    "documentWidth": 1024,
+    "viewport": 1024
+  },
+  {
+    "path": "/settings",
+    "size": {
+      "width": 1024,
+      "height": 768
+    },
+    "level": "advanced",
+    "theme": "dark",
+    "tab": "tab-privacy",
+    "documentWidth": 1024,
+    "viewport": 1024
+  },
+  {
+    "path": "/?project=layout-fixture",
+    "size": {
+      "width": 320,
+      "height": 680
+    },
+    "documentWidth": 320,
+    "viewport": 320,
+    "visibleText": "A very long synthetic project name for checking responsive layouts — 2026\nDeploy\nLM Studio is not connected. AI features are unavailable.\nRetry\nDream Team\nWhat will you create?\n\nDescribe your vision and let AI build it f"
+  },
+  {
+    "path": "/?project=layout-fixture",
+    "surface": "Build with Agent dialog",
+    "size": {
+      "width": 320,
+      "height": 680
+    },
+    "documentWidth": 320,
+    "viewport": 320,
+    "dialogWidth": 288,
+    "dialogLeft": 16,
+    "dialogRight": 304,
+    "dialogHeight": 552,
+    "viewportHeight": 680
+  },
+  {
+    "path": "/?project=layout-fixture",
+    "size": {
+      "width": 320,
+      "height": 360
+    },
+    "documentWidth": 320,
+    "viewport": 320,
+    "visibleText": "A very long synthetic project name for checking responsive layouts — 2026\nDeploy\nLM Studio is not connected. AI features are unavailable.\nRetry\nDream Team\nWhat will you create?\n\nDescribe your vision and let AI build it f"
+  },
+  {
+    "path": "/?project=layout-fixture",
+    "surface": "Build with Agent dialog",
+    "size": {
+      "width": 320,
+      "height": 360
+    },
+    "documentWidth": 320,
+    "viewport": 320,
+    "dialogWidth": 288,
+    "dialogLeft": 16,
+    "dialogRight": 304,
+    "dialogHeight": 328,
+    "viewportHeight": 360
+  },
+  {
+    "path": "/?project=layout-fixture",
+    "size": {
+      "width": 768,
+      "height": 600
+    },
+    "documentWidth": 768,
+    "viewport": 768,
+    "visibleText": "Live Server Failed\nBuild failed. Falling back to Quick Preview mode.\nA very long synthetic project name for checking responsive layouts — 2026\n100\nBuild with Agent\nDeploy\nLM Studio is not connected. AI features are unava"
+  },
+  {
+    "path": "/?project=layout-fixture",
+    "surface": "Build with Agent dialog",
+    "size": {
+      "width": 768,
+      "height": 600
+    },
+    "documentWidth": 768,
+    "viewport": 768,
+    "dialogWidth": 512,
+    "dialogLeft": 128,
+    "dialogRight": 640,
+    "dialogHeight": 420,
+    "viewportHeight": 600
+  },
+  {
+    "path": "/?project=layout-fixture",
+    "size": {
+      "width": 1440,
+      "height": 900
+    },
+    "documentWidth": 1440,
+    "viewport": 1440,
+    "visibleText": "Live Server Failed\nBuild failed. Falling back to Quick Preview mode.\nA very long synthetic project name for checking responsive layouts — 2026\n100\nBuild with Agent\nDeploy\nLM Studio is not connected. AI features are unava"
+  },
+  {
+    "path": "/?project=layout-fixture",
+    "surface": "Build with Agent dialog",
+    "size": {
+      "width": 1440,
+      "height": 900
+    },
+    "documentWidth": 1440,
+    "viewport": 1440,
+    "dialogWidth": 512,
+    "dialogLeft": 464,
+    "dialogRight": 976,
+    "dialogHeight": 420,
+    "viewportHeight": 900
+  }
+]

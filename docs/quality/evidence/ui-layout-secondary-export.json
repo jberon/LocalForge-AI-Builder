@@ -1,0 +1,20 @@
+[
+  {
+    "surface": "Preview export dialog",
+    "size": {
+      "width": 768,
+      "height": 600
+    },
+    "documentWidth": 768,
+    "viewport": 768,
+    "dialogLeft": 128,
+    "dialogRight": 640,
+    "dialogTop": 94,
+    "dialogBottom": 506,
+    "viewportHeight": 600,
+    "dialogScroll": 0,
+    "visibleText": "A very long synthetic project name for checking responsive layouts — 2026\nLocalForge Preview\nAI Review\nCopy Link\nOpen in New Tab\nDownload\nBack to Edit",
+    "offenders": [],
+    "sidebar": null
+  }
+]

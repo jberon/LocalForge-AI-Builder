@@ -300,7 +300,7 @@ export function MobileHomeLayout({
             onOpenSelfTesting={() => togglePanel('showSelfTesting')}
             onOpenSmartModel={() => togglePanel('showSmartModel')}
             onOpenImageImport={() => setPanel('showImageImport', true)}
-            onOpenSettings={() => setPanel('showHomeSettings', true)}
+            onOpenSettings={() => navigate("/settings")}
             onCheckConnection={checkConnection}
             onNavigateHome={() => setActiveProjectId(null)}
             onNavigateAnalytics={() => navigate("/analytics")}
@@ -395,7 +395,7 @@ export function MobileHomeLayout({
       <CommandPalette
         onNewProject={() => createProject()}
         onDownload={activeProject ? handleDownload : undefined}
-        onOpenSettings={() => setPanel('showHomeSettings', true)}
+        onOpenSettings={() => navigate("/settings")}
         onOpenDreamTeam={() => {}}
         onRefreshConnection={checkConnection}
         onToggleTheme={toggleTheme}

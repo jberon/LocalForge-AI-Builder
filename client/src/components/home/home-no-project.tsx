@@ -112,33 +112,44 @@ export function HomeNoProject({
         isGenerating={isGenerating || isPlanning}
         isDarkMode={isDarkMode}
       />
+      <HomeUtilityPanels />
+    </>
+  );
+}
+
+export function HomeUtilityPanels() {
+  const w = useWorkspace();
+  return (
+    <>
       <HomeSettingsDialog
-        open={showHomeSettings}
-        onOpenChange={(v) => setPanel('showHomeSettings', v)}
-        settings={settings}
-        setSettings={setSettings}
-        checkConnection={checkConnection}
-        toast={toast}
+        open={w.panels.showHomeSettings}
+        onOpenChange={(v) => w.panels.setPanel('showHomeSettings', v)}
+        settings={w.settings}
+        setSettings={w.setSettings}
+        checkConnection={w.checkConnection}
+        toast={w.toast}
       />
-      <HooksConfigDialog
-        open={showHooksConfig}
-        onOpenChange={(v) => setPanel('showHooksConfig', v)}
-        projectId={activeProjectId}
-      />
+      {!w.activeProjectId && (
+        <HooksConfigDialog
+          open={w.panels.showHooksConfig}
+          onOpenChange={(v) => w.panels.setPanel('showHooksConfig', v)}
+          projectId={w.activeProjectId}
+        />
+      )}
       <FeatureManifestPanel
-        open={showFeatureManifest}
-        onOpenChange={(v) => setPanel('showFeatureManifest', v)}
-        projectId={activeProjectId}
+        open={w.panels.showFeatureManifest}
+        onOpenChange={(v) => w.panels.setPanel('showFeatureManifest', v)}
+        projectId={w.activeProjectId}
       />
       <BuildProgressPanel
-        open={showBuildProgress}
-        onOpenChange={(v) => setPanel('showBuildProgress', v)}
-        projectId={activeProjectId}
+        open={w.panels.showBuildProgress}
+        onOpenChange={(v) => w.panels.setPanel('showBuildProgress', v)}
+        projectId={w.activeProjectId}
       />
       <ProjectDashboardPanel
-        open={showProjectDashboard}
-        onOpenChange={(v) => setPanel('showProjectDashboard', v)}
-        projectId={activeProjectId}
+        open={w.panels.showProjectDashboard}
+        onOpenChange={(v) => w.panels.setPanel('showProjectDashboard', v)}
+        projectId={w.activeProjectId}
       />
     </>
   );

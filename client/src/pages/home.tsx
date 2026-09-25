@@ -1,3 +1,4 @@
+import { useEffect, useState } from "react";
 import { ResizablePanelGroup, ResizablePanel, ResizableHandle } from "@/components/ui/resizable";
 import { SuccessCelebration } from "@/components/success-celebration";
 import { CommandPalette } from "@/components/command-palette";
@@ -16,7 +17,7 @@ import { SidePanels } from "@/components/home/side-panels";
 import { DesktopChatPanel } from "@/components/home/desktop-chat-panel";
 import { DesktopContentPanel } from "@/components/home/desktop-content-panel";
 import { EnhancedErrorBoundary, NetworkErrorBoundary } from "@/components/enhanced-error-boundary";
-import { HomeNoProject } from "@/components/home/home-no-project";
+import { HomeNoProject, HomeUtilityPanels } from "@/components/home/home-no-project";
 import { GuidedPromptEnhancer } from "@/components/guided-prompt-enhancer";
 import { useProjectWorkspace } from "@/hooks/use-project-workspace";
 
@@ -34,6 +35,18 @@ export default function Home() {
 
 function HomeInner() {
   const w = useProjectWorkspace();
+  // The compact desktop still uses two panels. Give chat enough space for
+  // legible controls instead of defaulting to 30% at 768-1023px.
+  const [compactDesktop, setCompactDesktop] = useState(() =>
+    typeof window.matchMedia === "function" && window.matchMedia("(max-width: 1023px)").matches,
+  );
+  useEffect(() => {
+    if (typeof window.matchMedia !== "function") return;
+    const media = window.matchMedia("(max-width: 1023px)");
+    const sync = () => setCompactDesktop(media.matches);
+    media.addEventListener("change", sync);
+    return () => media.removeEventListener("change", sync);
+  }, []);
 
   usePromptQueueExecutor({
     isGenerating: w.isGenerating,
@@ -179,7 +192,7 @@ function HomeInner() {
 
           <div className="flex-1 overflow-hidden relative">
             <ResizablePanelGroup direction="horizontal">
-              <ResizablePanel defaultSize={30} minSize={20} maxSize={45}>
+              <ResizablePanel defaultSize={compactDesktop ? 42 : 30} minSize={compactDesktop ? 38 : 20} maxSize={compactDesktop ? 55 : 45}>
                 <NetworkErrorBoundary
                   endpoint={w.settings?.endpoint}
                   onRetry={w.checkConnection}
@@ -326,6 +339,7 @@ function HomeInner() {
           isDarkMode={w.isDarkMode}
         />
         <SidePanels />
+        <HomeUtilityPanels />
 
         <GuidedPromptEnhancer
           currentPrompt={w.promptEnhancerInput}

@@ -289,7 +289,7 @@ export function AgentControlCenter({
         </div>
       </div>
 
-      <div className="flex items-center gap-1 mb-4 border-b border-border/40" role="tablist" aria-label="Control center navigation">
+      <div className="flex w-full min-w-0 items-center gap-1 mb-4 border-b border-border/40 overflow-x-auto" role="tablist" aria-label="Control center navigation">
         {tabs.map(tab => (
           <button
             key={tab.id}
@@ -297,7 +297,7 @@ export function AgentControlCenter({
             aria-selected={activeTab === tab.id}
             aria-controls={`tabpanel-${tab.id}`}
             id={`tab-${tab.id}`}
-            className={`flex items-center gap-1.5 px-3 py-2 text-sm font-medium transition-colors border-b-2 -mb-px ${activeTab === tab.id ? "text-foreground border-primary" : "text-muted-foreground border-transparent hover:text-foreground"}`}
+            className={`flex shrink-0 items-center gap-1.5 px-3 py-2 text-sm font-medium transition-colors border-b-2 -mb-px ${activeTab === tab.id ? "text-foreground border-primary" : "text-muted-foreground border-transparent hover:text-foreground"}`}
             onClick={() => setActiveTab(tab.id)}
             data-testid={`tab-${tab.id}`}
           >

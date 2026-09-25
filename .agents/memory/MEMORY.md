@@ -16,5 +16,6 @@
 - [Version history surface](dual-version-history-systems.md) — consolidated to ONE server/Postgres "Versions" panel; header menu re-points to it; legacy localStorage shown read-only; don't add a 2nd canonical store.
 - [Thinking-panel reset trap](ai-thinking-panel-reset-trap.md) — AIThinkingPanel/DreamTeamThinkingTab wipe history when isActive flips false; toggle detail via hidden class, never unmount.
 - [Quality isolation](quality-isolation-boundary.md) — live tests require disposable fixtures; Node network guards and intercepted browser checks do not prove end-to-end isolation.
+- [Visual layout evidence](visual-layout-evidence.md) — pair overflow metrics with screenshots; compressed or overlapping text can still fit the viewport.
 - [Redacted settings validation](settings-redaction-validation.md) — test save/reload/edit/save and legacy upgrades; blank redacted inputs must not silently delete or redirect saved credentials.
 - [History compatibility](history-compatibility.md) — preserve legacy duplicates and file-only history; stronger database constraints require a non-destructive migration review.

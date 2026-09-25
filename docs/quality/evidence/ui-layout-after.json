@@ -1,0 +1,835 @@
+[
+  {
+    "phase": "after",
+    "path": "/",
+    "width": 320,
+    "height": 680,
+    "documentWidth": 320,
+    "viewport": 320,
+    "offenders": [],
+    "visibleText": "LM Studio is not connected. AI features are unavailable.\nRetry\nL\nLocalForge\nOffline\nWhat do you want to make?\nRecent Apps\nView All\nA very lo",
+    "error": null
+  },
+  {
+    "phase": "after",
+    "path": "/settings",
+    "width": 320,
+    "height": 680,
+    "documentWidth": 320,
+    "viewport": 320,
+    "offenders": [],
+    "visibleText": "Settings\nSettings\nConnection\nConnection\nModels\nHardware\nCloud\nInterface\nPrivacy\nLM Studio Connection\nConnect to your local LM Studio server ",
+    "error": null
+  },
+  {
+    "phase": "after",
+    "path": "/analytics",
+    "width": 320,
+    "height": 680,
+    "documentWidth": 320,
+    "viewport": 320,
+    "offenders": [],
+    "visibleText": "Analytics Studio\n\nSelf-service analytics for your LocalForge usage\n\nRefresh\nAsk anything about your data\nWhat's my success rate?\nShow trends",
+    "error": null
+  },
+  {
+    "phase": "after",
+    "path": "/agents",
+    "width": 320,
+    "height": 680,
+    "documentWidth": 320,
+    "viewport": 320,
+    "offenders": [],
+    "visibleText": "Home\nControl Center\nReconnecting...\nNew Project\nAgents\nProjects\n1\nActivity\nMetrics\n\nNo active agents\n\nAgents autonomously build, test, and r",
+    "error": null
+  },
+  {
+    "phase": "after",
+    "path": "/preview/layout-fixture",
+    "width": 320,
+    "height": 680,
+    "documentWidth": 320,
+    "viewport": 320,
+    "offenders": [
+      {
+        "tag": "div",
+        "cls": "",
+        "text": "Source FilesLongUnbrokenComponentFilenameForResponsiveLayout",
+        "right": 492
+      },
+      {
+        "tag": "div",
+        "cls": "p-2",
+        "text": "Source FilesLongUnbrokenComponentFilenameForResponsiveLayout",
+        "right": 492
+      },
+      {
+        "tag": "div",
+        "cls": "mb-4",
+        "text": "Source FilesLongUnbrokenComponentFilenameForResponsiveLayout",
+        "right": 484
+      },
+      {
+        "tag": "p",
+        "cls": "text-xs font-medium text-muted-foreground px-2 mb-1",
+        "text": "Source Files",
+        "right": 484
+      },
+      {
+        "tag": "button",
+        "cls": "w-full flex items-center gap-2 px-2 py-1.5 text-sm rounded-md text-left hover-elevate bg-p",
+        "text": "LongUnbrokenComponentFilenameForResponsiveLayoutTesting.tsx",
+        "right": 484
+      },
+      {
+        "tag": "span",
+        "cls": "min-w-0 truncate",
+        "text": "LongUnbrokenComponentFilenameForResponsiveLayoutTesting.tsx",
+        "right": 476
+      },
+      {
+        "tag": "button",
+        "cls": "w-full flex items-center gap-2 px-2 py-1.5 text-sm rounded-md text-left hover-elevate ",
+        "text": "App.tsx",
+        "right": 484
+      }
+    ],
+    "visibleText": "A very long synthetic project name for checking responsive layouts — 2026\nAI Review\nCopy Link\nDownload ZIP\nBack to Editor\n2 Files Generated\n",
+    "error": null
+  },
+  {
+    "phase": "after",
+    "path": "/preview/layout-single",
+    "width": 320,
+    "height": 680,
+    "documentWidth": 320,
+    "viewport": 320,
+    "offenders": [],
+    "visibleText": "A very long synthetic project name for checking responsive layouts — 2026\nAI Review\nCopy Link\nOpen in New Tab\nDownload\nBack to Editor",
+    "error": null
+  },
+  {
+    "phase": "after",
+    "path": "/platform-editor",
+    "width": 320,
+    "height": 680,
+    "documentWidth": 320,
+    "viewport": 320,
+    "offenders": [
+      {
+        "tag": "button",
+        "cls": "inline-flex items-center justify-center gap-2 whitespace-nowrap font-medium focus-visible:",
+        "text": "Snapshots",
+        "right": 369
+      },
+      {
+        "tag": "button",
+        "cls": "inline-flex items-center justify-center gap-2 whitespace-nowrap font-medium focus-visible:",
+        "text": "",
+        "right": 419
+      },
+      {
+        "tag": "svg",
+        "cls": "[object SVGAnimatedString]",
+        "text": "",
+        "right": 406
+      },
+      {
+        "tag": "path",
+        "cls": "[object SVGAnimatedString]",
+        "text": "",
+        "right": 404
+      },
+      {
+        "tag": "path",
+        "cls": "[object SVGAnimatedString]",
+        "text": "",
+        "right": 403
+      },
+      {
+        "tag": "path",
+        "cls": "[object SVGAnimatedString]",
+        "text": "",
+        "right": 401
+      },
+      {
+        "tag": "button",
+        "cls": "inline-flex items-center justify-center gap-2 whitespace-nowrap font-medium focus-visible:",
+        "text": "Settings",
+        "right": 498
+      }
+    ],
+    "visibleText": "Platform Editor\nBrowse Files\nChanges\nSnapshots\nSettings\nSystem\n\nWelcome to the Platform Editor. Describe what you want to change about Local",
+    "error": null
+  },
+  {
+    "phase": "after",
+    "path": "/business-hub/layout-fixture",
+    "width": 320,
+    "height": 680,
+    "documentWidth": 320,
+    "viewport": 320,
+    "offenders": [
+      {
+        "tag": "button",
+        "cls": "inline-flex items-center justify-center gap-2 whitespace-nowrap font-medium focus-visible:",
+        "text": "Goals",
+        "right": 332
+      }
+    ],
+    "visibleText": "AI features are unavailable while disconnected.\nBusiness Hub\n\nAI executive team for your app\n\nStart Team\nExecutive Team\nBudget ($)\nSettings\n",
+    "error": null
+  },
+  {
+    "phase": "after",
+    "path": "/knowledge-base/layout-fixture",
+    "width": 320,
+    "height": 680,
+    "documentWidth": 320,
+    "viewport": 320,
+    "offenders": [],
+    "visibleText": "Research and topic suggestions require an active connection. Existing entries are still available.\nBack\nKnowledge Base\nAdd Entry\nBuild Your ",
+    "error": null
+  },
+  {
+    "phase": "after",
+    "path": "/nonexistent",
+    "width": 320,
+    "height": 680,
+    "documentWidth": 320,
+    "viewport": 320,
+    "offenders": [],
+    "visibleText": "404 Page Not Found\n\nDid you forget to add the page to the router?",
+    "error": null
+  },
+  {
+    "phase": "after",
+    "path": "/",
+    "width": 390,
+    "height": 844,
+    "documentWidth": 390,
+    "viewport": 390,
+    "offenders": [],
+    "visibleText": "LM Studio is not connected. AI features are unavailable.\nRetry\nL\nLocalForge\nOffline\nWhat do you want to make?\nRecent Apps\nView All\nA very lo",
+    "error": null
+  },
+  {
+    "phase": "after",
+    "path": "/settings",
+    "width": 390,
+    "height": 844,
+    "documentWidth": 390,
+    "viewport": 390,
+    "offenders": [],
+    "visibleText": "Settings\nSettings\nConnection\nConnection\nModels\nHardware\nCloud\nInterface\nPrivacy\nLM Studio Connection\nConnect to your local LM Studio server ",
+    "error": null
+  },
+  {
+    "phase": "after",
+    "path": "/analytics",
+    "width": 390,
+    "height": 844,
+    "documentWidth": 390,
+    "viewport": 390,
+    "offenders": [],
+    "visibleText": "Analytics Studio\n\nSelf-service analytics for your LocalForge usage\n\nRefresh\nAsk anything about your data\nWhat's my success rate?\nShow trends",
+    "error": null
+  },
+  {
+    "phase": "after",
+    "path": "/agents",
+    "width": 390,
+    "height": 844,
+    "documentWidth": 390,
+    "viewport": 390,
+    "offenders": [],
+    "visibleText": "Home\nControl Center\nReconnecting...\nNew Project\nAgents\nProjects\n1\nActivity\nMetrics\n\nNo active agents\n\nAgents autonomously build, test, and r",
+    "error": null
+  },
+  {
+    "phase": "after",
+    "path": "/preview/layout-fixture",
+    "width": 390,
+    "height": 844,
+    "documentWidth": 390,
+    "viewport": 390,
+    "offenders": [
+      {
+        "tag": "div",
+        "cls": "",
+        "text": "Source FilesLongUnbrokenComponentFilenameForResponsiveLayout",
+        "right": 492
+      },
+      {
+        "tag": "div",
+        "cls": "p-2",
+        "text": "Source FilesLongUnbrokenComponentFilenameForResponsiveLayout",
+        "right": 492
+      },
+      {
+        "tag": "div",
+        "cls": "mb-4",
+        "text": "Source FilesLongUnbrokenComponentFilenameForResponsiveLayout",
+        "right": 484
+      },
+      {
+        "tag": "p",
+        "cls": "text-xs font-medium text-muted-foreground px-2 mb-1",
+        "text": "Source Files",
+        "right": 484
+      },
+      {
+        "tag": "button",
+        "cls": "w-full flex items-center gap-2 px-2 py-1.5 text-sm rounded-md text-left hover-elevate bg-p",
+        "text": "LongUnbrokenComponentFilenameForResponsiveLayoutTesting.tsx",
+        "right": 484
+      },
+      {
+        "tag": "span",
+        "cls": "min-w-0 truncate",
+        "text": "LongUnbrokenComponentFilenameForResponsiveLayoutTesting.tsx",
+        "right": 476
+      },
+      {
+        "tag": "button",
+        "cls": "w-full flex items-center gap-2 px-2 py-1.5 text-sm rounded-md text-left hover-elevate ",
+        "text": "App.tsx",
+        "right": 484
+      }
+    ],
+    "visibleText": "A very long synthetic project name for checking responsive layouts — 2026\nAI Review\nCopy Link\nDownload ZIP\nBack to Editor\n2 Files Generated\n",
+    "error": null
+  },
+  {
+    "phase": "after",
+    "path": "/preview/layout-single",
+    "width": 390,
+    "height": 844,
+    "documentWidth": 390,
+    "viewport": 390,
+    "offenders": [],
+    "visibleText": "A very long synthetic project name for checking responsive layouts — 2026\nAI Review\nCopy Link\nOpen in New Tab\nDownload\nBack to Editor",
+    "error": null
+  },
+  {
+    "phase": "after",
+    "path": "/platform-editor",
+    "width": 390,
+    "height": 844,
+    "documentWidth": 390,
+    "viewport": 390,
+    "offenders": [
+      {
+        "tag": "button",
+        "cls": "inline-flex items-center justify-center gap-2 whitespace-nowrap font-medium focus-visible:",
+        "text": "",
+        "right": 419
+      },
+      {
+        "tag": "svg",
+        "cls": "[object SVGAnimatedString]",
+        "text": "",
+        "right": 406
+      },
+      {
+        "tag": "path",
+        "cls": "[object SVGAnimatedString]",
+        "text": "",
+        "right": 404
+      },
+      {
+        "tag": "path",
+        "cls": "[object SVGAnimatedString]",
+        "text": "",
+        "right": 403
+      },
+      {
+        "tag": "path",
+        "cls": "[object SVGAnimatedString]",
+        "text": "",
+        "right": 401
+      },
+      {
+        "tag": "button",
+        "cls": "inline-flex items-center justify-center gap-2 whitespace-nowrap font-medium focus-visible:",
+        "text": "Settings",
+        "right": 498
+      }
+    ],
+    "visibleText": "Platform Editor\nBrowse Files\nChanges\nSnapshots\nSettings\nSystem\n\nWelcome to the Platform Editor. Describe what you want to change about Local",
+    "error": null
+  },
+  {
+    "phase": "after",
+    "path": "/business-hub/layout-fixture",
+    "width": 390,
+    "height": 844,
+    "documentWidth": 390,
+    "viewport": 390,
+    "offenders": [],
+    "visibleText": "AI features are unavailable while disconnected.\nBusiness Hub\n\nAI executive team for your app\n\nStart Team\nExecutive Team\nBudget ($)\nSettings\n",
+    "error": null
+  },
+  {
+    "phase": "after",
+    "path": "/knowledge-base/layout-fixture",
+    "width": 390,
+    "height": 844,
+    "documentWidth": 390,
+    "viewport": 390,
+    "offenders": [],
+    "visibleText": "Research and topic suggestions require an active connection. Existing entries are still available.\nBack\nKnowledge Base\nAdd Entry\nBuild Your ",
+    "error": null
+  },
+  {
+    "phase": "after",
+    "path": "/nonexistent",
+    "width": 390,
+    "height": 844,
+    "documentWidth": 390,
+    "viewport": 390,
+    "offenders": [],
+    "visibleText": "404 Page Not Found\n\nDid you forget to add the page to the router?",
+    "error": null
+  },
+  {
+    "phase": "after",
+    "path": "/",
+    "width": 768,
+    "height": 600,
+    "documentWidth": 768,
+    "viewport": 768,
+    "offenders": [],
+    "visibleText": "LM Studio is not connected. AI features are unavailable.\nRetry\nL\nToggle Sidebar\nCreate App\nImport code or design\nStart from template\nHome\nPr",
+    "error": null
+  },
+  {
+    "phase": "after",
+    "path": "/settings",
+    "width": 768,
+    "height": 600,
+    "documentWidth": 768,
+    "viewport": 768,
+    "offenders": [],
+    "visibleText": "Settings\nSettings\nConnection\nConnection\nModels\nHardware\nCloud\nInterface\nPrivacy\nLM Studio Connection\nConnect to your local LM Studio server ",
+    "error": null
+  },
+  {
+    "phase": "after",
+    "path": "/analytics",
+    "width": 768,
+    "height": 600,
+    "documentWidth": 768,
+    "viewport": 768,
+    "offenders": [],
+    "visibleText": "Analytics Studio\n\nSelf-service analytics for your LocalForge usage\n\nRefresh\nAsk anything about your data\nWhat's my success rate?\nShow trends",
+    "error": null
+  },
+  {
+    "phase": "after",
+    "path": "/agents",
+    "width": 768,
+    "height": 600,
+    "documentWidth": 768,
+    "viewport": 768,
+    "offenders": [],
+    "visibleText": "Home\nControl Center\nReconnecting...\nRefactor\nBatch Launch\nNew Project\nAgents\nProjects\n1\nActivity\nMetrics\n\nNo active agents\n\nAgents autonomou",
+    "error": null
+  },
+  {
+    "phase": "after",
+    "path": "/preview/layout-fixture",
+    "width": 768,
+    "height": 600,
+    "documentWidth": 768,
+    "viewport": 768,
+    "offenders": [],
+    "visibleText": "A very long synthetic project name for checking responsive layouts — 2026\nFull-Stack Project\nAI Review\nCopy Link\nDownload ZIP\nBack to Editor",
+    "error": null
+  },
+  {
+    "phase": "after",
+    "path": "/preview/layout-single",
+    "width": 768,
+    "height": 600,
+    "documentWidth": 768,
+    "viewport": 768,
+    "offenders": [],
+    "visibleText": "A very long synthetic project name for checking responsive layouts — 2026\nLocalForge Preview\nAI Review\nCopy Link\nOpen in New Tab\nDownload\nBa",
+    "error": null
+  },
+  {
+    "phase": "after",
+    "path": "/platform-editor",
+    "width": 768,
+    "height": 600,
+    "documentWidth": 768,
+    "viewport": 768,
+    "offenders": [],
+    "visibleText": "Platform Editor\nBrowse Files\nChanges\nSnapshots\nSettings\nSystem\n\nWelcome to the Platform Editor. Describe what you want to change about Local",
+    "error": null
+  },
+  {
+    "phase": "after",
+    "path": "/business-hub/layout-fixture",
+    "width": 768,
+    "height": 600,
+    "documentWidth": 768,
+    "viewport": 768,
+    "offenders": [],
+    "visibleText": "AI features are unavailable while disconnected.\nBusiness Hub\n\nAI executive team for your app\n\nStart Team\nExecutive Team\nBudget ($)\nSettings\n",
+    "error": null
+  },
+  {
+    "phase": "after",
+    "path": "/knowledge-base/layout-fixture",
+    "width": 768,
+    "height": 600,
+    "documentWidth": 768,
+    "viewport": 768,
+    "offenders": [],
+    "visibleText": "Research and topic suggestions require an active connection. Existing entries are still available.\nBack\nKnowledge Base\nAdd Entry\nBuild Your ",
+    "error": null
+  },
+  {
+    "phase": "after",
+    "path": "/nonexistent",
+    "width": 768,
+    "height": 600,
+    "documentWidth": 768,
+    "viewport": 768,
+    "offenders": [],
+    "visibleText": "404 Page Not Found\n\nDid you forget to add the page to the router?",
+    "error": null
+  },
+  {
+    "phase": "after",
+    "path": "/",
+    "width": 1024,
+    "height": 768,
+    "documentWidth": 1024,
+    "viewport": 1024,
+    "offenders": [],
+    "visibleText": "LM Studio is not connected. AI features are unavailable.\nRetry\nL\nToggle Sidebar\nCreate App\nImport code or design\nStart from template\nHome\nPr",
+    "error": null
+  },
+  {
+    "phase": "after",
+    "path": "/settings",
+    "width": 1024,
+    "height": 768,
+    "documentWidth": 1024,
+    "viewport": 1024,
+    "offenders": [],
+    "visibleText": "Settings\nSettings\nConnection\nConnection\nModels\nHardware\nCloud\nInterface\nPrivacy\nLM Studio Connection\nConnect to your local LM Studio server ",
+    "error": null
+  },
+  {
+    "phase": "after",
+    "path": "/analytics",
+    "width": 1024,
+    "height": 768,
+    "documentWidth": 1024,
+    "viewport": 1024,
+    "offenders": [],
+    "visibleText": "Analytics Studio\n\nSelf-service analytics for your LocalForge usage\n\nRefresh\nAsk anything about your data\nWhat's my success rate?\nShow trends",
+    "error": null
+  },
+  {
+    "phase": "after",
+    "path": "/agents",
+    "width": 1024,
+    "height": 768,
+    "documentWidth": 1024,
+    "viewport": 1024,
+    "offenders": [],
+    "visibleText": "Home\nControl Center\nReconnecting...\nRefactor\nBatch Launch\nNew Project\nAgents\nProjects\n1\nActivity\nMetrics\n\nNo active agents\n\nAgents autonomou",
+    "error": null
+  },
+  {
+    "phase": "after",
+    "path": "/preview/layout-fixture",
+    "width": 1024,
+    "height": 768,
+    "documentWidth": 1024,
+    "viewport": 1024,
+    "offenders": [],
+    "visibleText": "A very long synthetic project name for checking responsive layouts — 2026\nFull-Stack Project\nAI Review\nCopy Link\nDownload ZIP\nBack to Editor",
+    "error": null
+  },
+  {
+    "phase": "after",
+    "path": "/preview/layout-single",
+    "width": 1024,
+    "height": 768,
+    "documentWidth": 1024,
+    "viewport": 1024,
+    "offenders": [],
+    "visibleText": "A very long synthetic project name for checking responsive layouts — 2026\nLocalForge Preview\nAI Review\nCopy Link\nOpen in New Tab\nDownload\nBa",
+    "error": null
+  },
+  {
+    "phase": "after",
+    "path": "/platform-editor",
+    "width": 1024,
+    "height": 768,
+    "documentWidth": 1024,
+    "viewport": 1024,
+    "offenders": [],
+    "visibleText": "Platform Editor\nBrowse Files\nChanges\nSnapshots\nSettings\nSystem\n\nWelcome to the Platform Editor. Describe what you want to change about Local",
+    "error": null
+  },
+  {
+    "phase": "after",
+    "path": "/business-hub/layout-fixture",
+    "width": 1024,
+    "height": 768,
+    "documentWidth": 1024,
+    "viewport": 1024,
+    "offenders": [],
+    "visibleText": "AI features are unavailable while disconnected.\nBusiness Hub\n\nAI executive team for your app\n\nStart Team\nExecutive Team\nBudget ($)\nSettings\n",
+    "error": null
+  },
+  {
+    "phase": "after",
+    "path": "/knowledge-base/layout-fixture",
+    "width": 1024,
+    "height": 768,
+    "documentWidth": 1024,
+    "viewport": 1024,
+    "offenders": [],
+    "visibleText": "Research and topic suggestions require an active connection. Existing entries are still available.\nBack\nKnowledge Base\nAdd Entry\nBuild Your ",
+    "error": null
+  },
+  {
+    "phase": "after",
+    "path": "/nonexistent",
+    "width": 1024,
+    "height": 768,
+    "documentWidth": 1024,
+    "viewport": 1024,
+    "offenders": [],
+    "visibleText": "404 Page Not Found\n\nDid you forget to add the page to the router?",
+    "error": null
+  },
+  {
+    "phase": "after",
+    "path": "/",
+    "width": 1440,
+    "height": 900,
+    "documentWidth": 1440,
+    "viewport": 1440,
+    "offenders": [],
+    "visibleText": "LM Studio is not connected. AI features are unavailable.\nRetry\nL\nToggle Sidebar\nCreate App\nImport code or design\nStart from template\nHome\nPr",
+    "error": null
+  },
+  {
+    "phase": "after",
+    "path": "/settings",
+    "width": 1440,
+    "height": 900,
+    "documentWidth": 1440,
+    "viewport": 1440,
+    "offenders": [],
+    "visibleText": "Settings\nSettings\nConnection\nConnection\nModels\nHardware\nCloud\nInterface\nPrivacy\nLM Studio Connection\nConnect to your local LM Studio server ",
+    "error": null
+  },
+  {
+    "phase": "after",
+    "path": "/analytics",
+    "width": 1440,
+    "height": 900,
+    "documentWidth": 1440,
+    "viewport": 1440,
+    "offenders": [],
+    "visibleText": "Analytics Studio\n\nSelf-service analytics for your LocalForge usage\n\nRefresh\nAsk anything about your data\nWhat's my success rate?\nShow trends",
+    "error": null
+  },
+  {
+    "phase": "after",
+    "path": "/agents",
+    "width": 1440,
+    "height": 900,
+    "documentWidth": 1440,
+    "viewport": 1440,
+    "offenders": [],
+    "visibleText": "Home\nControl Center\nReconnecting...\nRefactor\nBatch Launch\nNew Project\nAgents\nProjects\n1\nActivity\nMetrics\n\nNo active agents\n\nAgents autonomou",
+    "error": null
+  },
+  {
+    "phase": "after",
+    "path": "/preview/layout-fixture",
+    "width": 1440,
+    "height": 900,
+    "documentWidth": 1440,
+    "viewport": 1440,
+    "offenders": [],
+    "visibleText": "A very long synthetic project name for checking responsive layouts — 2026\nFull-Stack Project\nAI Review\nCopy Link\nDownload ZIP\nBack to Editor",
+    "error": null
+  },
+  {
+    "phase": "after",
+    "path": "/preview/layout-single",
+    "width": 1440,
+    "height": 900,
+    "documentWidth": 1440,
+    "viewport": 1440,
+    "offenders": [],
+    "visibleText": "A very long synthetic project name for checking responsive layouts — 2026\nLocalForge Preview\nAI Review\nCopy Link\nOpen in New Tab\nDownload\nBa",
+    "error": null
+  },
+  {
+    "phase": "after",
+    "path": "/platform-editor",
+    "width": 1440,
+    "height": 900,
+    "documentWidth": 1440,
+    "viewport": 1440,
+    "offenders": [],
+    "visibleText": "Platform Editor\nBrowse Files\nChanges\nSnapshots\nSettings\nSystem\n\nWelcome to the Platform Editor. Describe what you want to change about Local",
+    "error": null
+  },
+  {
+    "phase": "after",
+    "path": "/business-hub/layout-fixture",
+    "width": 1440,
+    "height": 900,
+    "documentWidth": 1440,
+    "viewport": 1440,
+    "offenders": [],
+    "visibleText": "AI features are unavailable while disconnected.\nBusiness Hub\n\nAI executive team for your app\n\nStart Team\nExecutive Team\nBudget ($)\nSettings\n",
+    "error": null
+  },
+  {
+    "phase": "after",
+    "path": "/knowledge-base/layout-fixture",
+    "width": 1440,
+    "height": 900,
+    "documentWidth": 1440,
+    "viewport": 1440,
+    "offenders": [],
+    "visibleText": "Research and topic suggestions require an active connection. Existing entries are still available.\nBack\nKnowledge Base\nAdd Entry\nBuild Your ",
+    "error": null
+  },
+  {
+    "phase": "after",
+    "path": "/nonexistent",
+    "width": 1440,
+    "height": 900,
+    "documentWidth": 1440,
+    "viewport": 1440,
+    "offenders": [],
+    "visibleText": "404 Page Not Found\n\nDid you forget to add the page to the router?",
+    "error": null
+  },
+  {
+    "phase": "after",
+    "path": "/",
+    "width": 768,
+    "height": 360,
+    "documentWidth": 768,
+    "viewport": 768,
+    "offenders": [],
+    "visibleText": "LM Studio is not connected. AI features are unavailable.\nRetry\nL\nToggle Sidebar\nCreate App\nImport code or design\nStart from template\nHome\nPr",
+    "error": null
+  },
+  {
+    "phase": "after",
+    "path": "/settings",
+    "width": 768,
+    "height": 360,
+    "documentWidth": 768,
+    "viewport": 768,
+    "offenders": [],
+    "visibleText": "Settings\nSettings\nConnection\nConnection\nModels\nHardware\nCloud\nInterface\nPrivacy\nLM Studio Connection\nConnect to your local LM Studio server ",
+    "error": null
+  },
+  {
+    "phase": "after",
+    "path": "/analytics",
+    "width": 768,
+    "height": 360,
+    "documentWidth": 768,
+    "viewport": 768,
+    "offenders": [],
+    "visibleText": "Analytics Studio\n\nSelf-service analytics for your LocalForge usage\n\nRefresh\nAsk anything about your data\nWhat's my success rate?\nShow trends",
+    "error": null
+  },
+  {
+    "phase": "after",
+    "path": "/agents",
+    "width": 768,
+    "height": 360,
+    "documentWidth": 768,
+    "viewport": 768,
+    "offenders": [],
+    "visibleText": "Home\nControl Center\nReconnecting...\nRefactor\nBatch Launch\nNew Project\nAgents\nProjects\n1\nActivity\nMetrics\n\nNo active agents\n\nAgents autonomou",
+    "error": null
+  },
+  {
+    "phase": "after",
+    "path": "/preview/layout-fixture",
+    "width": 768,
+    "height": 360,
+    "documentWidth": 768,
+    "viewport": 768,
+    "offenders": [],
+    "visibleText": "A very long synthetic project name for checking responsive layouts — 2026\nFull-Stack Project\nAI Review\nCopy Link\nDownload ZIP\nBack to Editor",
+    "error": null
+  },
+  {
+    "phase": "after",
+    "path": "/preview/layout-single",
+    "width": 768,
+    "height": 360,
+    "documentWidth": 768,
+    "viewport": 768,
+    "offenders": [],
+    "visibleText": "A very long synthetic project name for checking responsive layouts — 2026\nLocalForge Preview\nAI Review\nCopy Link\nOpen in New Tab\nDownload\nBa",
+    "error": null
+  },
+  {
+    "phase": "after",
+    "path": "/platform-editor",
+    "width": 768,
+    "height": 360,
+    "documentWidth": 768,
+    "viewport": 768,
+    "offenders": [],
+    "visibleText": "Platform Editor\nBrowse Files\nChanges\nSnapshots\nSettings\nSystem\n\nWelcome to the Platform Editor. Describe what you want to change about Local",
+    "error": null
+  },
+  {
+    "phase": "after",
+    "path": "/business-hub/layout-fixture",
+    "width": 768,
+    "height": 360,
+    "documentWidth": 768,
+    "viewport": 768,
+    "offenders": [],
+    "visibleText": "AI features are unavailable while disconnected.\nBusiness Hub\n\nAI executive team for your app\n\nStart Team\nExecutive Team\nBudget ($)\nSettings\n",
+    "error": null
+  },
+  {
+    "phase": "after",
+    "path": "/knowledge-base/layout-fixture",
+    "width": 768,
+    "height": 360,
+    "documentWidth": 768,
+    "viewport": 768,
+    "offenders": [],
+    "visibleText": "Research and topic suggestions require an active connection. Existing entries are still available.\nBack\nKnowledge Base\nAdd Entry\nBuild Your ",
+    "error": null
+  },
+  {
+    "phase": "after",
+    "path": "/nonexistent",
+    "width": 768,
+    "height": 360,
+    "documentWidth": 768,
+    "viewport": 768,
+    "offenders": [],
+    "visibleText": "404 Page Not Found\n\nDid you forget to add the page to the router?",
+    "error": null
+  }
+]

@@ -103,21 +103,21 @@ export function ConnectionTab({
 
           <Separator />
 
-          <div className="flex items-center justify-between gap-4">
-            <div className="flex items-center gap-3">
+          <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
+            <div className="flex min-w-0 items-center gap-3">
               <div className={`w-2.5 h-2.5 rounded-full ${isConnected ? 'bg-green-500' : 'bg-red-500'}`} />
-              <div>
+              <div className="min-w-0">
                 <p className="text-sm font-medium" data-testid="text-connection-status">
                   {isConnected ? "Connected" : "Not Connected"}
                 </p>
                 {isConnected && loadedModel && (
-                  <p className="text-xs text-muted-foreground" data-testid="text-loaded-model">
+                  <p className="text-xs text-muted-foreground break-words [overflow-wrap:anywhere]" data-testid="text-loaded-model">
                     Model: {loadedModel}
                   </p>
                 )}
               </div>
             </div>
-            <div className="flex items-center gap-2">
+            <div className="flex flex-wrap items-center gap-2">
               <Button
                 variant="outline"
                 onClick={() => checkConnection()}

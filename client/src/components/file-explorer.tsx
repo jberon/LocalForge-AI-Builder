@@ -221,7 +221,7 @@ function TreeNode({
             {getFileIcon(node.name)}
           </>
         )}
-        <span className="truncate text-sm flex-1">{node.name}</span>
+        <span className="min-w-0 truncate text-sm flex-1" title={node.name}>{node.name}</span>
         
         {node.type === "file" && onDelete && (
           <DropdownMenu>

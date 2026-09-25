@@ -72,11 +72,11 @@ export function HomeHeader() {
   };
 
   return (
-    <header className={`flex items-center justify-between gap-3 px-4 border-b border-border/40 bg-background/80 backdrop-blur-xl shrink-0 ${isMobile ? 'h-12 min-h-[48px]' : 'h-12 min-h-[48px]'}`} data-testid="header-bar">
-      <div className="flex items-center gap-3 min-w-0">
+    <header className={`flex items-center justify-between border-b border-border/40 bg-background/80 backdrop-blur-xl shrink-0 h-12 min-h-[48px] ${isMobile ? "gap-1 px-2" : "gap-3 px-4"}`} data-testid="header-bar">
+      <div className="flex flex-1 items-center gap-1 sm:gap-3 min-w-0">
         <DropdownMenu>
           <DropdownMenuTrigger asChild>
-            <button className={`flex items-center gap-2 min-w-0 hover-elevate rounded-lg ${isMobile ? 'px-2.5 py-2 min-h-[36px]' : 'px-2.5 py-1.5'} transition-colors duration-200`} data-testid="button-project-selector">
+            <button className={`flex items-center gap-2 min-w-0 max-w-[40vw] sm:max-w-none hover-elevate rounded-lg ${isMobile ? 'px-2 py-2 min-h-[36px]' : 'px-2.5 py-1.5'} transition-colors duration-200`} title={activeProject?.name || "New Project"} data-testid="button-project-selector">
               <span className="text-page-title text-foreground truncate" data-testid="text-chat-project-name">
                 {activeProject?.name || "New Project"}
               </span>
@@ -96,7 +96,7 @@ export function HomeHeader() {
                 className={project.id === activeProjectId ? "bg-accent" : ""}
                 data-testid={`menu-project-${project.id}`}
               >
-                <span className="truncate">{project.name}</span>
+                 <span className="truncate" title={project.name}>{project.name}</span>
               </DropdownMenuItem>
             ))}
           </DropdownMenuContent>
@@ -105,7 +105,7 @@ export function HomeHeader() {
         {activeProjectId && (
           <DeployStatusBadge projectId={activeProjectId} />
         )}
-        {activeProjectId && securityScore !== null && (
+        {activeProjectId && securityScore !== null && !isMobile && (
           <Tooltip>
             <TooltipTrigger asChild>
               <button
@@ -132,17 +132,18 @@ export function HomeHeader() {
         )}
       </div>
 
-      <div className="flex items-center gap-1.5">
+       <div className="flex shrink-0 items-center gap-1 sm:gap-1.5">
         {activeProject && (
           <BuildWithAgentButton
             projectId={activeProject.id}
             projectName={activeProject.name}
             variant="ghost"
-            size="sm"
+             size={isMobile ? "icon" : "sm"}
+             className={isMobile ? "h-8 w-8" : undefined}
           />
         )}
 
-        <Tooltip>
+        {!isMobile && <Tooltip>
           <TooltipTrigger asChild>
             <Link href="/settings">
               <Button
@@ -158,16 +159,31 @@ export function HomeHeader() {
           <TooltipContent data-testid="tooltip-header-settings">
             Settings
           </TooltipContent>
-        </Tooltip>
+        </Tooltip>}
 
         {activeProject && (
           <DropdownMenu>
             <DropdownMenuTrigger asChild>
-              <Button variant="ghost" size="icon" className="h-8 w-8 transition-colors duration-200" data-testid="button-header-more">
+              <Button variant="ghost" size="icon" aria-label="More project options" className="h-8 w-8 transition-colors duration-200" data-testid="button-header-more">
                 <MoreHorizontal className="h-4 w-4" />
               </Button>
             </DropdownMenuTrigger>
             <DropdownMenuContent align="end" className="w-52">
+              {isMobile && (
+                <>
+                  <DropdownMenuItem onClick={() => navigate("/settings")} data-testid="menu-mobile-settings">
+                    <Settings className="h-4 w-4 mr-2" />
+                    Settings
+                  </DropdownMenuItem>
+                  {securityScore !== null && (
+                    <DropdownMenuItem onClick={() => w.panels.setPanel("showSecurityPanel", true)} data-testid="menu-mobile-security-score">
+                      <ShieldCheck className="h-4 w-4 mr-2" />
+                      Security score: {securityScore}/100
+                    </DropdownMenuItem>
+                  )}
+                  <DropdownMenuSeparator />
+                </>
+              )}
               <DropdownMenuLabel className="text-xs text-muted-foreground font-normal">Experience Level</DropdownMenuLabel>
               <DropdownMenuItem
                 onClick={() => setLevel("beginner")}
