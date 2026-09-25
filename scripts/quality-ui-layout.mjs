@@ -5,6 +5,7 @@ import { join } from "node:path";
 // This is an intercepted *visual* fixture against an already-running dev server,
 // not an end-to-end test. No API request or external request may reach the network.
 const base = "http://127.0.0.1:5000";
+const desktopZoom = process.argv[2] === "desktop-zoom";
 const secondaryOnly = process.argv[2] === "secondary";
 const secondaryScope = process.argv[3] || "all";
 const secondaryWidth = Number(process.argv[4]) || 0;
@@ -73,15 +74,15 @@ const sizes = [
   { width: 1440, height: 900 }, { width: 768, height: 360 },
 ];
 const browser = await chromium.launch({
-  headless: true,
+  headless: !desktopZoom,
   executablePath: "/repl/tools/bin/chromium",
-  args: ["--no-sandbox", "--disable-background-networking"],
+  args: ["--no-sandbox", "--disable-background-networking", ...(desktopZoom ? ["--window-size=1440,1000"] : [])],
 });
 const observations = [];
 const interactions = [];
 const secondary = [];
 try {
-  const context = await browser.newContext({ viewport: sizes[0], serviceWorkers: "block" });
+  const context = await browser.newContext({ viewport: desktopZoom ? null : sizes[0], serviceWorkers: "block" });
   await context.route("**/*", async (route) => {
     const req = route.request();
     const url = new URL(req.url());
@@ -96,7 +97,11 @@ try {
     if (req.method() !== "GET") return route.abort("blockedbyclient");
     return route.continue();
   });
-  if (!secondaryOnly) {
+  if (desktopZoom) {
+    const { checkDesktopZoom } = await import("./quality-desktop-zoom.mjs");
+    await checkDesktopZoom(context, base, output);
+  }
+  if (!secondaryOnly && !desktopZoom) {
   for (const size of sizes) {
     await context.setDefaultTimeout(4000);
     const page = await context.newPage();
@@ -520,7 +525,7 @@ try {
 } finally {
   await browser.close();
 }
-if (!secondaryOnly) {
+if (!secondaryOnly && !desktopZoom) {
   writeFileSync(join(output, `ui-layout-${phase}.json`), JSON.stringify(observations, null, 2) + "\n");
   writeFileSync(join(output, `ui-layout-${phase}-interactions.json`), JSON.stringify(interactions, null, 2) + "\n");
 }

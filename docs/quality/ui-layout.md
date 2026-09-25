@@ -1,5 +1,7 @@
 # LocalForge layout qualification — intercepted visual fixture
 
+**Desktop-builder scope update (2026-09-25):** The user confirmed that development with LocalForge takes place on a computer using that computer's models; generated apps may still target phones. Physical iPhone/Safari, touch keyboard and safe-area qualification are outside this builder check, not passed or waived for phone-targeted generated apps. The subsequent [actual desktop 200% zoom check](desktop-zoom.md) supplements the viewport-emulation evidence below.
+
 This pass addresses cramped text, off-screen controls and accidental horizontal page scrolling. It is **not** an integrated end-to-end qualification. The Playwright fixture in `scripts/quality-ui-layout.mjs` targets an already-running development preview at `127.0.0.1:5000`, intercepts every `/api/*` request before navigation, aborts external requests, denies all API mutations, and uses inert synthetic projects. The source files in the fixture are comments; no real project was edited or AI/provider workflow deliberately invoked. Opening the project may attempt an automatic live preview; the mutation is blocked and the resulting “Failed to fetch” / “Live Server Failed” state is a fixture limitation, not a product finding.
 
 ## Coverage and results

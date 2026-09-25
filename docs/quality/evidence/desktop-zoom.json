@@ -1,0 +1,255 @@
+{
+  "baseline": {
+    "width": 1432,
+    "height": 909,
+    "dpr": 1,
+    "outerWidth": 1440
+  },
+  "zoomed": {
+    "width": 716,
+    "height": 454,
+    "dpr": 2,
+    "outerWidth": 1440
+  },
+  "results": [
+    {
+      "surface": "home",
+      "width": 716,
+      "height": 454,
+      "dpr": 2,
+      "documentWidth": 708,
+      "text": "LM Studio is not connected. AI features are unavailable.\nRetry\nL\nLocalForge\nOffline\nWhat do you want to make?\nRecent Apps\nView All\nA very long synthetic project name for checking r",
+      "scrollY": 0,
+      "heading": null,
+      "overlays": [],
+      "screenshot": "desktop-zoom-home.jpg"
+    },
+    {
+      "surface": "workspace",
+      "width": 716,
+      "height": 454,
+      "dpr": 2,
+      "documentWidth": 716,
+      "text": "A very long synthetic project name for checking responsive layouts — 2026\nDeploy\nLM Studio is not connected. AI features are unavailable.\nRetry\nDream Team\nWhat will you create?\n\nDe",
+      "scrollY": 0,
+      "heading": null,
+      "overlays": [],
+      "screenshot": "desktop-zoom-workspace.jpg"
+    },
+    {
+      "surface": "agent-dialog",
+      "width": 716,
+      "height": 454,
+      "dpr": 2,
+      "documentWidth": 716,
+      "text": "A very long synthetic project name for checking responsive layouts — 2026\nDeploy\nLM Studio is not connected. AI features are unavailable.\nRetry\nDream Team\nWhat will you create?\n\nDe",
+      "scrollY": 0,
+      "heading": null,
+      "overlays": [
+        {
+          "left": 102,
+          "right": 614,
+          "top": 16,
+          "bottom": 438.5
+        }
+      ],
+      "screenshot": "desktop-zoom-agent-dialog.jpg"
+    },
+    {
+      "surface": "settings-connection",
+      "width": 716,
+      "height": 454,
+      "dpr": 2,
+      "documentWidth": 708,
+      "text": "Settings\nSettings\nConnection\nConnection\nModels\nHardware\nCloud\nInterface\nPrivacy\nLM Studio Connection\nConnect to your local LM Studio server for AI-powered code generation.\n\nQuick S",
+      "scrollY": 0,
+      "heading": null,
+      "overlays": [],
+      "screenshot": "desktop-zoom-settings-connection.jpg"
+    },
+    {
+      "surface": "settings-connection-scrolled",
+      "width": 716,
+      "height": 454,
+      "dpr": 2,
+      "documentWidth": 708,
+      "text": "Settings\nSettings\nConnection\nConnection\nModels\nHardware\nCloud\nInterface\nPrivacy\nLM Studio Connection\nConnect to your local LM Studio server for AI-powered code generation.\n\nQuick S",
+      "scrollY": 721.5,
+      "heading": null,
+      "overlays": [],
+      "screenshot": "desktop-zoom-settings-connection-scrolled.jpg"
+    },
+    {
+      "surface": "settings-models",
+      "width": 716,
+      "height": 454,
+      "dpr": 2,
+      "documentWidth": 708,
+      "text": "Settings\nSettings\nModels\nConnection\nModels\nHardware\nCloud\nInterface\nPrivacy\nAuto-Detect Models\nDetect from LM Studio\nScan your LM Studio for loaded models and auto-match them to th",
+      "scrollY": 0,
+      "heading": null,
+      "overlays": [],
+      "screenshot": "desktop-zoom-settings-models.jpg"
+    },
+    {
+      "surface": "settings-models-scrolled",
+      "width": 716,
+      "height": 454,
+      "dpr": 2,
+      "documentWidth": 708,
+      "text": "Settings\nSettings\nModels\nConnection\nModels\nHardware\nCloud\nInterface\nPrivacy\nAuto-Detect Models\nDetect from LM Studio\nScan your LM Studio for loaded models and auto-match them to th",
+      "scrollY": 744.5,
+      "heading": null,
+      "overlays": [],
+      "screenshot": "desktop-zoom-settings-models-scrolled.jpg"
+    },
+    {
+      "surface": "settings-hardware",
+      "width": 716,
+      "height": 454,
+      "dpr": 2,
+      "documentWidth": 716,
+      "text": "Settings\nSettings\nHardware\nConnection\nModels\nHardware\nCloud\nInterface\nPrivacy\nDetecting hardware...",
+      "scrollY": 0,
+      "heading": null,
+      "overlays": [],
+      "screenshot": "desktop-zoom-settings-hardware.jpg"
+    },
+    {
+      "surface": "settings-hardware-scrolled",
+      "width": 716,
+      "height": 454,
+      "dpr": 2,
+      "documentWidth": 716,
+      "text": "Settings\nSettings\nHardware\nConnection\nModels\nHardware\nCloud\nInterface\nPrivacy\nDetecting hardware...",
+      "scrollY": 0,
+      "heading": null,
+      "overlays": [],
+      "screenshot": "desktop-zoom-settings-hardware-scrolled.jpg"
+    },
+    {
+      "surface": "settings-cloud",
+      "width": 716,
+      "height": 454,
+      "dpr": 2,
+      "documentWidth": 716,
+      "text": "Settings\nSettings\nCloud\nConnection\nModels\nHardware\nCloud\nInterface\nPrivacy\nCloud LLM Providers\nEnable cloud LLM providers instead of local LM Studio for code generation. Cloud prov",
+      "scrollY": 0,
+      "heading": null,
+      "overlays": [],
+      "screenshot": "desktop-zoom-settings-cloud.jpg"
+    },
+    {
+      "surface": "settings-cloud-scrolled",
+      "width": 716,
+      "height": 454,
+      "dpr": 2,
+      "documentWidth": 716,
+      "text": "Settings\nSettings\nCloud\nConnection\nModels\nHardware\nCloud\nInterface\nPrivacy\nCloud LLM Providers\nEnable cloud LLM providers instead of local LM Studio for code generation. Cloud prov",
+      "scrollY": 0,
+      "heading": null,
+      "overlays": [],
+      "screenshot": "desktop-zoom-settings-cloud-scrolled.jpg"
+    },
+    {
+      "surface": "settings-interface",
+      "width": 716,
+      "height": 454,
+      "dpr": 2,
+      "documentWidth": 708,
+      "text": "Settings\nSettings\nInterface\nConnection\nModels\nHardware\nCloud\nInterface\nPrivacy\nExperience Level\nControl which features are visible. Higher levels unlock more advanced tools.\n\nBegin",
+      "scrollY": 0,
+      "heading": null,
+      "overlays": [],
+      "screenshot": "desktop-zoom-settings-interface.jpg"
+    },
+    {
+      "surface": "settings-interface-scrolled",
+      "width": 716,
+      "height": 454,
+      "dpr": 2,
+      "documentWidth": 708,
+      "text": "Settings\nSettings\nInterface\nConnection\nModels\nHardware\nCloud\nInterface\nPrivacy\nExperience Level\nControl which features are visible. Higher levels unlock more advanced tools.\n\nBegin",
+      "scrollY": 800,
+      "heading": null,
+      "overlays": [],
+      "screenshot": "desktop-zoom-settings-interface-scrolled.jpg"
+    },
+    {
+      "surface": "settings-privacy",
+      "width": 716,
+      "height": 454,
+      "dpr": 2,
+      "documentWidth": 708,
+      "text": "Settings\nSettings\nPrivacy\nConnection\nModels\nHardware\nCloud\nInterface\nPrivacy\nAir-Gap Mode\nControl whether LocalForge can make external network requests.\nAir-Gap Mode\n\nBlock all ext",
+      "scrollY": 0,
+      "heading": null,
+      "overlays": [],
+      "screenshot": "desktop-zoom-settings-privacy.jpg"
+    },
+    {
+      "surface": "settings-privacy-scrolled",
+      "width": 716,
+      "height": 454,
+      "dpr": 2,
+      "documentWidth": 708,
+      "text": "Settings\nSettings\nPrivacy\nConnection\nModels\nHardware\nCloud\nInterface\nPrivacy\nAir-Gap Mode\nControl whether LocalForge can make external network requests.\nAir-Gap Mode\n\nBlock all ext",
+      "scrollY": 800,
+      "heading": null,
+      "overlays": [],
+      "screenshot": "desktop-zoom-settings-privacy-scrolled.jpg"
+    },
+    {
+      "surface": "preview",
+      "width": 716,
+      "height": 454,
+      "dpr": 2,
+      "documentWidth": 716,
+      "text": "A very long synthetic project name for checking responsive layouts — 2026\nLocalForge Preview\nAI Review\nCopy Link\nOpen in New Tab\nDownload\nBack to Editor",
+      "scrollY": 0,
+      "heading": {
+        "width": 570.78125,
+        "height": 49.5
+      },
+      "overlays": [],
+      "screenshot": "desktop-zoom-preview.jpg"
+    },
+    {
+      "surface": "export-dialog",
+      "width": 716,
+      "height": 454,
+      "dpr": 2,
+      "documentWidth": 716,
+      "text": "A very long synthetic project name for checking responsive layouts — 2026\nLocalForge Preview\nAI Review\nCopy Link\nOpen in New Tab\nDownload\nBack to Editor\nExport Project\n\nChoose an e",
+      "scrollY": 0,
+      "heading": {
+        "width": 570.78125,
+        "height": 49.5
+      },
+      "overlays": [
+        {
+          "left": 102,
+          "right": 614,
+          "top": 20.875,
+          "bottom": 433.625
+        }
+      ],
+      "screenshot": "desktop-zoom-export-dialog.jpg"
+    },
+    {
+      "surface": "preview-multifile",
+      "width": 716,
+      "height": 454,
+      "dpr": 2,
+      "documentWidth": 716,
+      "text": "A very long synthetic project name for checking responsive layouts — 2026\nFull-Stack Project\nAI Review\nCopy Link\nDownload ZIP\nBack to Editor\n2 Files Generated\n\nSource Files\n\nLongUn",
+      "scrollY": 0,
+      "heading": {
+        "width": 567.3359375,
+        "height": 49.5
+      },
+      "overlays": [],
+      "screenshot": "desktop-zoom-preview-multifile.jpg"
+    }
+  ]
+}

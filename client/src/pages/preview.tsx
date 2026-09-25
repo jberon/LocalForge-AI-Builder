@@ -277,7 +277,7 @@ try {
     return (
       <div className="flex flex-col h-dvh bg-background" data-testid="preview-page-multifile">
         <header className="flex flex-wrap items-center gap-2 px-4 py-2 border-b bg-background shrink-0">
-          <div className="flex min-w-0 w-full items-center gap-2 sm:flex-1">
+          <div className="flex min-w-0 w-full items-center gap-2 sm:flex-[1_1_20rem]">
             <h1 className="min-w-0 font-semibold text-lg leading-snug [overflow-wrap:anywhere]" data-testid="text-project-name">{project.name}</h1>
             <span className="hidden sm:inline-flex shrink-0 text-xs text-muted-foreground bg-primary/10 px-2 py-0.5 rounded">
               Full-Stack Project
@@ -422,7 +422,7 @@ try {
   return (
     <div className="flex flex-col h-dvh" data-testid="preview-page">
       <header className="flex flex-wrap items-center gap-2 px-4 py-2 border-b bg-background shrink-0">
-        <div className="flex min-w-0 w-full items-center gap-2 sm:flex-1">
+        <div className="flex min-w-0 w-full items-center gap-2 sm:flex-[1_1_20rem]">
           <h1 className="min-w-0 font-semibold text-lg leading-snug [overflow-wrap:anywhere]" data-testid="text-project-name">{project.name}</h1>
           <span className="hidden sm:inline text-xs shrink-0 text-muted-foreground">LocalForge Preview</span>
         </div>
