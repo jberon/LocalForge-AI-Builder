@@ -14,8 +14,8 @@ vi.mock("@/components/dream-team-thinking-tab", () => ({
   DreamTeamThinkingTab: () => <div data-testid="dream-team-thinking" />,
 }));
 
-vi.mock("@/components/error-recovery", () => ({
-  ErrorRecovery: ({ error }: any) => <div data-testid="error-recovery">{error}</div>,
+vi.mock("@/components/smart-error-recovery", () => ({
+  SmartErrorRecovery: ({ error }: any) => <div data-testid="error-recovery">{error}</div>,
 }));
 
 vi.mock("@/components/plan-mode-task-list", () => ({

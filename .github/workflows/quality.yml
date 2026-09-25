@@ -1,0 +1,62 @@
+name: Quality
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  quality:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+          cache: npm
+      - run: npm ci
+      - name: Audit production dependency advisories
+        run: npm audit --omit=dev --audit-level=critical
+      - name: Typecheck application
+        run: npm run check
+        env:
+          NODE_OPTIONS: --max-old-space-size=4096
+      - name: Typecheck tests
+        run: npm run check:tests
+        env:
+          NODE_OPTIONS: --max-old-space-size=4096
+      - name: Build
+        run: npm run build
+        env:
+          NODE_OPTIONS: --max-old-space-size=4096
+      - name: Unit tests and coverage
+        run: npm run test:coverage
+      - name: Upload coverage artifacts
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: unit-coverage
+          path: coverage/
+          if-no-files-found: warn
+
+  disposable-database:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+          cache: npm
+      - run: npm ci
+      - name: Install PostgreSQL 16 binaries for private socket-only cluster
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y postgresql-16
+          echo /usr/lib/postgresql/16/bin >> "$GITHUB_PATH"
+      - name: Migrate and test disposable database across restart
+        run: bash scripts/quality-db.sh

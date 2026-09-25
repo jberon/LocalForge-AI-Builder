@@ -19,6 +19,7 @@ export type CloudProvider = "openai" | "anthropic" | "google" | "groq" | "togeth
 export interface CloudProviderConfig {
   provider: CloudProvider;
   apiKey: string;
+  hasApiKey?: boolean;
   baseUrl?: string;
   model?: string;
   enabled: boolean;
@@ -205,7 +206,7 @@ export function CloudTab({
                             type={showApiKeys[provider] ? "text" : "password"}
                             value={config.apiKey}
                             onChange={(e) => updateCloudProvider(provider, { apiKey: e.target.value })}
-                            placeholder={`Enter your ${info.name} API key`}
+                             placeholder={config.hasApiKey && !config.apiKey ? "Configured — enter a new key to replace" : `Enter your ${info.name} API key`}
                             className="pr-10"
                             data-testid={`input-settings-${provider}-api-key`}
                           />
@@ -223,7 +224,7 @@ export function CloudTab({
                         <Button
                           variant="outline"
                           onClick={() => testCloudConnection(provider)}
-                          disabled={!config.apiKey || testingProvider === provider}
+                           disabled={(!config.apiKey && !config.hasApiKey) || testingProvider === provider}
                           data-testid={`button-test-settings-${provider}`}
                         >
                           {testingProvider === provider ? <Loader2 className="w-4 h-4 animate-spin" /> : "Test"}

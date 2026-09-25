@@ -1,4 +1,4 @@
-import { useState, useEffect } from "react";
+import { useState, useEffect, useRef } from "react";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Switch } from "@/components/ui/switch";
@@ -23,6 +23,7 @@ import { SiOpenai, SiAnthropic, SiGoogle } from "react-icons/si";
 import { useToast } from "@/hooks/use-toast";
 import { TestModeCard, type TestModeStatus } from "@/components/settings/test-mode-card";
 import { ProviderAccordionItem } from "@/components/settings/provider-accordion-item";
+import { stripCloudSecrets, toCloudSettingsPayload } from "@/lib/cloud-settings-payload";
 import { PreferencesTabContent } from "@/components/settings/preferences-tab-content";
 
 export type CloudProvider = "openai" | "anthropic" | "google" | "groq" | "together" | "custom";
@@ -30,6 +31,7 @@ export type CloudProvider = "openai" | "anthropic" | "google" | "groq" | "togeth
 export interface CloudProviderConfig {
   provider: CloudProvider;
   apiKey: string;
+  hasApiKey?: boolean;
   baseUrl?: string;
   model?: string;
   enabled: boolean;
@@ -120,6 +122,7 @@ const DEFAULT_SETTINGS: CloudLLMSettings = {
 export function CloudLLMSettings({ settings, onSettingsChange }: CloudLLMSettingsProps) {
   const [isOpen, setIsOpen] = useState(false);
   const [localSettings, setLocalSettings] = useState<CloudLLMSettings>(settings || DEFAULT_SETTINGS);
+  const cloudDraftDirtyRef = useRef(false);
   const [testingProvider, setTestingProvider] = useState<CloudProvider | null>(null);
   const [testResults, setTestResults] = useState<Record<CloudProvider, "success" | "error" | null>>({
     openai: null, anthropic: null, google: null, groq: null, together: null, custom: null
@@ -130,6 +133,25 @@ export function CloudLLMSettings({ settings, onSettingsChange }: CloudLLMSetting
   const [testModeStatus, setTestModeStatus] = useState<TestModeStatus>({ available: false, active: false, connected: false });
   const [testModeLoading, setTestModeLoading] = useState(false);
   const { toast } = useToast();
+
+  useEffect(() => {
+    // Older Settings pages wrote raw provider keys into browser preferences.
+    // Remove them even if this dialog is the first cloud UI visited after upgrade.
+    const key = "localforge-cloud-settings";
+    try {
+      const raw = localStorage.getItem(key);
+      if (raw) {
+        const parsed = JSON.parse(raw);
+        if (!parsed || typeof parsed !== "object" || !parsed.providers || !parsed.primaryProvider) {
+          localStorage.removeItem(key);
+        } else {
+          localStorage.setItem(key, JSON.stringify(stripCloudSecrets(parsed)));
+        }
+      }
+    } catch {
+      localStorage.removeItem(key);
+    }
+  }, []);
 
   useEffect(() => {
     if (settings) {
@@ -155,8 +177,29 @@ export function CloudLLMSettings({ settings, onSettingsChange }: CloudLLMSetting
       fetch("/api/llm/cloud-settings")
         .then(res => res.ok ? res.json() : null)
         .then(data => {
-          if (data && Object.keys(data).length > 0) {
-            setLocalSettings(prev => ({ ...prev, ...data }));
+          if (cloudDraftDirtyRef.current) return;
+          if (data?.provider === "none") {
+            setLocalSettings(prev => cloudDraftDirtyRef.current ? prev : stripCloudSecrets({ ...prev, useCloud: false }));
+          } else if (data?.provider && data.provider in PROVIDER_INFO) {
+            const provider = data.provider as CloudProvider;
+            setLocalSettings(prev => {
+              if (cloudDraftDirtyRef.current) return prev;
+              const cleaned = stripCloudSecrets({ ...prev, useCloud: false });
+              return {
+                ...cleaned,
+                useCloud: true,
+                primaryProvider: provider,
+                providers: {
+                  ...cleaned.providers,
+                  [provider]: {
+                    ...cleaned.providers[provider],
+                    enabled: true,
+                    hasApiKey: data.hasApiKey === true,
+                    model: data.model ?? cleaned.providers[provider].model,
+                  },
+                },
+              };
+            });
           }
         })
         .catch((err) => {
@@ -214,6 +257,7 @@ export function CloudLLMSettings({ settings, onSettingsChange }: CloudLLMSetting
   };
 
   const updateProvider = (provider: CloudProvider, updates: Partial<CloudProviderConfig>) => {
+    cloudDraftDirtyRef.current = true;
     setLocalSettings(prev => ({
       ...prev,
       providers: {
@@ -228,32 +272,35 @@ export function CloudLLMSettings({ settings, onSettingsChange }: CloudLLMSetting
       const response = await fetch("/api/llm/cloud-settings", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(localSettings),
+        body: JSON.stringify(toCloudSettingsPayload(localSettings)),
       });
       
       if (response.ok) {
-        onSettingsChange(localSettings);
+        const cleaned = stripCloudSecrets(localSettings);
+        setLocalSettings(cleaned);
+        onSettingsChange(cleaned);
+        cloudDraftDirtyRef.current = false;
         toast({
           title: "Settings Saved",
           description: "Cloud LLM settings have been updated successfully.",
         });
         setIsOpen(false);
       } else {
-        throw new Error("Failed to save settings");
+        const error = await response.json().catch(() => null);
+        throw new Error(error?.error || `Cloud settings sync failed (${response.status})`);
       }
-    } catch {
-      onSettingsChange(localSettings);
+    } catch (error) {
       toast({
-        title: "Settings Saved Locally",
-        description: "Settings saved. They will sync when the server is available.",
+        title: "Cloud settings not saved",
+        description: error instanceof Error ? error.message : "Could not save cloud settings",
+        variant: "destructive",
       });
-      setIsOpen(false);
     }
   };
 
   const testConnection = async (provider: CloudProvider) => {
     const config = localSettings.providers[provider];
-    if (!config.apiKey) {
+    if (!config.apiKey && !config.hasApiKey) {
       toast({
         title: "Missing API Key",
         description: `Please enter an API key for ${PROVIDER_INFO[provider].name}`,
@@ -303,7 +350,7 @@ export function CloudLLMSettings({ settings, onSettingsChange }: CloudLLMSetting
   };
 
   const enabledProviders = Object.entries(localSettings.providers)
-    .filter(([, config]) => config.enabled && config.apiKey)
+    .filter(([, config]) => config.enabled && (config.apiKey || config.hasApiKey))
     .map(([provider]) => provider as CloudProvider);
 
   return (
@@ -350,7 +397,10 @@ export function CloudLLMSettings({ settings, onSettingsChange }: CloudLLMSetting
                   <CardTitle className="text-base">Use Cloud LLM</CardTitle>
                   <Switch
                     checked={localSettings.useCloud}
-                    onCheckedChange={(checked) => setLocalSettings(prev => ({ ...prev, useCloud: checked }))}
+                    onCheckedChange={(checked) => {
+                      cloudDraftDirtyRef.current = true;
+                      setLocalSettings(prev => ({ ...prev, useCloud: checked }));
+                    }}
                     data-testid="switch-use-cloud"
                   />
                 </div>
@@ -392,9 +442,10 @@ export function CloudLLMSettings({ settings, onSettingsChange }: CloudLLMSetting
             <PreferencesTabContent
               localSettings={localSettings}
               enabledProviders={enabledProviders}
-              onPrimaryProviderChange={(provider) =>
-                setLocalSettings(prev => ({ ...prev, primaryProvider: provider }))
-              }
+              onPrimaryProviderChange={(provider) => {
+                cloudDraftDirtyRef.current = true;
+                setLocalSettings(prev => ({ ...prev, primaryProvider: provider }));
+              }}
             />
           </TabsContent>
         </Tabs>

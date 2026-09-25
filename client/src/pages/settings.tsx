@@ -13,6 +13,7 @@ import type { LLMSettings, DualModelSettings as DualModelSettingsType } from "@s
 import { ConnectionTab } from "@/components/settings/connection-tab";
 import { ModelsTab } from "@/components/settings/models-tab";
 import { CloudTab, PROVIDER_INFO, DEFAULT_CLOUD_SETTINGS } from "@/components/settings/cloud-tab";
+import { stripCloudSecrets, toCloudSettingsPayload } from "@/lib/cloud-settings-payload";
 import type { CloudProvider, CloudProviderConfig, CloudSettings } from "@/components/settings/cloud-tab";
 import { InterfaceTab } from "@/components/settings/interface-tab";
 import { PrivacyTab } from "@/components/settings/privacy-tab";
@@ -95,10 +96,16 @@ function loadCloudSettings(): CloudSettings {
     if (saved) {
       const parsed = JSON.parse(saved);
       const result = cloudSettingsSchema.safeParse(parsed);
-      if (result.success) return result.data as CloudSettings;
+      if (result.success) {
+        const cleaned = stripCloudSecrets(result.data as CloudSettings);
+        localStorage.setItem(CLOUD_SETTINGS_KEY, JSON.stringify(cleaned));
+        return cleaned;
+      }
+      localStorage.removeItem(CLOUD_SETTINGS_KEY);
     }
   } catch (err) {
     console.warn("[settings] Failed to load cloud settings from localStorage", err);
+    localStorage.removeItem(CLOUD_SETTINGS_KEY);
   }
   return DEFAULT_CLOUD_SETTINGS;
 }
@@ -117,6 +124,7 @@ export default function SettingsPage() {
   const [settings, setSettings] = useState<LLMSettings>(loadSettings);
   const [dualModel, setDualModel] = useState<DualModelSettingsType>(loadDualModelSettings);
   const [cloudSettings, setCloudSettings] = useState<CloudSettings>(loadCloudSettings);
+  const cloudDraftDirtyRef = useRef(false);
   const [showApiKeys, setShowApiKeys] = useState<Record<string, boolean>>({});
   const [testingProvider, setTestingProvider] = useState<CloudProvider | null>(null);
   const [testResults, setTestResults] = useState<Record<string, "success" | "error" | null>>({});
@@ -137,8 +145,29 @@ export default function SettingsPage() {
     fetch("/api/llm/cloud-settings")
       .then(res => res.ok ? res.json() : null)
       .then(data => {
-        if (data && Object.keys(data).length > 0) {
-          setCloudSettings(prev => ({ ...prev, ...data }));
+        if (cloudDraftDirtyRef.current) return;
+        if (data?.provider === "none") {
+          setCloudSettings(prev => cloudDraftDirtyRef.current ? prev : stripCloudSecrets({ ...prev, useCloud: false }));
+        } else if (data?.provider && data.provider in PROVIDER_INFO) {
+          const provider = data.provider as CloudProvider;
+          setCloudSettings(prev => {
+            if (cloudDraftDirtyRef.current) return prev;
+            const cleaned = stripCloudSecrets({ ...prev, useCloud: false });
+            return {
+              ...cleaned,
+              useCloud: true,
+              primaryProvider: provider,
+              providers: {
+                ...cleaned.providers,
+                [provider]: {
+                  ...cleaned.providers[provider],
+                  enabled: true,
+                  hasApiKey: data.hasApiKey === true,
+                  model: data.model ?? cleaned.providers[provider].model,
+                },
+              },
+            };
+          });
         }
       })
       .catch((err) => {
@@ -159,16 +188,23 @@ export default function SettingsPage() {
   }, [dualModel, settings, toast]);
 
   const saveCloudSettings = useCallback(async () => {
-    localStorage.setItem(CLOUD_SETTINGS_KEY, JSON.stringify(cloudSettings));
     try {
-      await fetch("/api/llm/cloud-settings", {
+      const response = await fetch("/api/llm/cloud-settings", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(cloudSettings),
+        body: JSON.stringify(toCloudSettingsPayload(cloudSettings)),
       });
+      if (!response.ok) {
+        const error = await response.json().catch(() => null);
+        throw new Error(error?.error || `Cloud settings sync failed (${response.status})`);
+      }
+      const cleaned = stripCloudSecrets(cloudSettings);
+      localStorage.setItem(CLOUD_SETTINGS_KEY, JSON.stringify(cleaned));
+      setCloudSettings(cleaned);
+      cloudDraftDirtyRef.current = false;
       toast({ title: "Cloud settings saved", description: "Cloud provider configurations updated." });
-    } catch {
-      toast({ title: "Saved locally", description: "Settings saved. They will sync when the server is available." });
+    } catch (error) {
+      toast({ title: "Cloud settings not saved", description: error instanceof Error ? error.message : "Could not save cloud settings", variant: "destructive" });
     }
   }, [cloudSettings, toast]);
 
@@ -178,7 +214,7 @@ export default function SettingsPage() {
 
   const testCloudConnection = useCallback(async (provider: CloudProvider) => {
     const config = cloudSettings.providers[provider];
-    if (!config.apiKey) {
+    if (!config.apiKey && !config.hasApiKey) {
       toast({ title: "Missing API Key", description: `Please enter an API key for ${PROVIDER_INFO[provider].name}`, variant: "destructive" });
       return;
     }
@@ -232,6 +268,7 @@ export default function SettingsPage() {
   }, [cloudSettings, toast]);
 
   const updateCloudProvider = useCallback((provider: CloudProvider, updates: Partial<CloudProviderConfig>) => {
+    cloudDraftDirtyRef.current = true;
     setCloudSettings(prev => ({
       ...prev,
       providers: {
@@ -454,7 +491,10 @@ export default function SettingsPage() {
             <TabsContent value="cloud">
               <CloudTab
                 cloudSettings={cloudSettings}
-                setCloudSettings={setCloudSettings}
+                setCloudSettings={updater => {
+                  cloudDraftDirtyRef.current = true;
+                  setCloudSettings(updater);
+                }}
                 showApiKeys={showApiKeys}
                 toggleApiKeyVisibility={toggleApiKeyVisibility}
                 testingProvider={testingProvider}

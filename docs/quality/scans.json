@@ -1,0 +1,865 @@
+[
+  {
+    "scanner": "dependencies",
+    "status": "fulfilled",
+    "counts": {
+      "critical": 0,
+      "high": 10,
+      "info": 0,
+      "low": 8,
+      "moderate": 29
+    },
+    "findings": [
+      {
+        "id": "GHSA-4x5r-pxfx-6jf8@@babel/core-7.28.4",
+        "severity": {
+          "level": "low",
+          "type": "CVSS_V3",
+          "vector": "CVSS:3.1/AV:L/AC:H/PR:N/UI:N/S:C/C:L/I:N/A:N"
+        },
+        "package": "@babel/core",
+        "version": "7.28.4",
+        "fix": {
+          "available": true,
+          "requiresMajorUpdate": false,
+          "version": "7.29.6"
+        }
+      },
+      {
+        "id": "GHSA-82fw-gwwq-j7x9@@vitest/mocker-4.1.8",
+        "severity": {
+          "level": "moderate",
+          "type": "CVSS_V3",
+          "vector": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:H/I:N/A:N"
+        },
+        "package": "@vitest/mocker",
+        "version": "4.1.8",
+        "fix": {
+          "available": true,
+          "requiresMajorUpdate": false,
+          "version": "4.1.11"
+        }
+      },
+      {
+        "id": "GHSA-v422-hmwv-36x6@body-parser-2.2.2",
+        "severity": {
+          "level": "low",
+          "type": "CVSS_V3",
+          "vector": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:N/I:N/A:L"
+        },
+        "package": "body-parser",
+        "version": "2.2.2",
+        "fix": {
+          "available": true,
+          "requiresMajorUpdate": false,
+          "version": "2.3.0"
+        }
+      },
+      {
+        "id": "GHSA-3jxr-9vmj-r5cp@brace-expansion-2.1.1",
+        "severity": {
+          "level": "moderate",
+          "type": "CVSS_V3",
+          "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:L"
+        },
+        "package": "brace-expansion",
+        "version": "2.1.1",
+        "fix": {
+          "available": true,
+          "requiresMajorUpdate": false,
+          "version": "2.1.2"
+        }
+      },
+      {
+        "id": "GHSA-mh99-v99m-4gvg@brace-expansion-2.1.1",
+        "severity": {
+          "level": "high",
+          "type": "CVSS_V3",
+          "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H"
+        },
+        "package": "brace-expansion",
+        "version": "2.1.1",
+        "fix": {
+          "available": true,
+          "requiresMajorUpdate": false,
+          "version": "2.1.3"
+        }
+      },
+      {
+        "id": "GHSA-rgw5-rvv9-x895@brace-expansion-2.1.1",
+        "severity": {
+          "level": "high",
+          "type": "CVSS_V3",
+          "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H"
+        },
+        "package": "brace-expansion",
+        "version": "2.1.1",
+        "fix": {
+          "available": true,
+          "requiresMajorUpdate": false,
+          "version": "2.1.4"
+        }
+      },
+      {
+        "id": "GHSA-73wf-gq98-2v4g@browserslist-4.24.2",
+        "severity": {
+          "level": "high",
+          "type": "CVSS_V3",
+          "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H"
+        },
+        "package": "browserslist",
+        "version": "4.24.2",
+        "fix": {
+          "available": true,
+          "requiresMajorUpdate": false,
+          "version": "4.28.7"
+        }
+      },
+      {
+        "id": "GHSA-c83g-rgw3-j3cx@browserslist-4.24.2",
+        "severity": {
+          "level": "high",
+          "type": "CVSS_V3",
+          "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H"
+        },
+        "package": "browserslist",
+        "version": "4.24.2",
+        "fix": {
+          "available": true,
+          "requiresMajorUpdate": false,
+          "version": "4.28.7"
+        }
+      },
+      {
+        "id": "GHSA-39q2-94rc-95cp@dompurify-3.2.7",
+        "severity": {
+          "level": "moderate",
+          "type": "CVSS_V4",
+          "vector": "CVSS:4.0/AV:N/AC:L/AT:N/PR:N/UI:P/VC:L/VI:L/VA:N/SC:N/SI:N/SA:N"
+        },
+        "package": "dompurify",
+        "version": "3.2.7",
+        "fix": {
+          "available": true,
+          "requiresMajorUpdate": false,
+          "version": "3.4.0"
+        }
+      },
+      {
+        "id": "GHSA-55q2-fjhq-7xh7@dompurify-3.2.7",
+        "severity": {
+          "level": "moderate",
+          "type": "CVSS_V4",
+          "vector": "CVSS:4.0/AV:N/AC:L/AT:N/PR:L/UI:P/VC:N/VI:N/VA:N/SC:L/SI:L/SA:N"
+        },
+        "package": "dompurify",
+        "version": "3.2.7",
+        "fix": {
+          "available": true,
+          "requiresMajorUpdate": false,
+          "version": "3.4.13"
+        }
+      },
+      {
+        "id": "GHSA-76mc-f452-cxcm@dompurify-3.2.7",
+        "severity": {
+          "level": "moderate",
+          "type": "CVSS_V3",
+          "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:R/S:C/C:L/I:L/A:N"
+        },
+        "package": "dompurify",
+        "version": "3.2.7",
+        "fix": {
+          "available": true,
+          "requiresMajorUpdate": false,
+          "version": "3.4.7"
+        }
+      },
+      {
+        "id": "GHSA-c2j3-45gr-mqc4@dompurify-3.2.7",
+        "severity": {
+          "level": "low",
+          "type": "CVSS_V4",
+          "vector": "CVSS:4.0/AV:N/AC:H/AT:N/PR:N/UI:A/VC:N/VI:N/VA:N/SC:L/SI:L/SA:N"
+        },
+        "package": "dompurify",
+        "version": "3.2.7",
+        "fix": {
+          "available": true,
+          "requiresMajorUpdate": false,
+          "version": "3.4.12"
+        }
+      },
+      {
+        "id": "GHSA-cj63-jhhr-wcxv@dompurify-3.2.7",
+        "severity": {
+          "level": "moderate",
+          "type": "CVSS_V4",
+          "vector": "CVSS:4.0/AV:N/AC:L/AT:N/PR:N/UI:P/VC:N/VI:L/VA:N/SC:L/SI:L/SA:N"
+        },
+        "package": "dompurify",
+        "version": "3.2.7",
+        "fix": {
+          "available": true,
+          "requiresMajorUpdate": false,
+          "version": "3.3.2"
+        }
+      },
+      {
+        "id": "GHSA-cjmm-f4jc-qw8r@dompurify-3.2.7",
+        "severity": {
+          "level": "moderate",
+          "type": "CVSS_V4",
+          "vector": "CVSS:4.0/AV:N/AC:L/AT:N/PR:N/UI:P/VC:N/VI:N/VA:N/SC:L/SI:L/SA:N"
+        },
+        "package": "dompurify",
+        "version": "3.2.7",
+        "fix": {
+          "available": true,
+          "requiresMajorUpdate": false,
+          "version": "3.3.2"
+        }
+      },
+      {
+        "id": "GHSA-cmwh-pvxp-8882@dompurify-3.2.7",
+        "severity": {
+          "level": "moderate",
+          "type": "CVSS_V4",
+          "vector": "CVSS:4.0/AV:N/AC:L/AT:N/PR:L/UI:P/VC:N/VI:N/VA:N/SC:L/SI:L/SA:N"
+        },
+        "package": "dompurify",
+        "version": "3.2.7",
+        "fix": {
+          "available": true,
+          "requiresMajorUpdate": false,
+          "version": "3.4.11"
+        }
+      },
+      {
+        "id": "GHSA-crv5-9vww-q3g8@dompurify-3.2.7",
+        "severity": {
+          "level": "moderate",
+          "type": "CVSS_V3",
+          "vector": "CVSS:3.1/AV:N/AC:H/PR:N/UI:R/S:U/C:H/I:H/A:N"
+        },
+        "package": "dompurify",
+        "version": "3.2.7",
+        "fix": {
+          "available": true,
+          "requiresMajorUpdate": false,
+          "version": "3.4.0"
+        }
+      },
+      {
+        "id": "GHSA-gvmj-g25r-r7wr@dompurify-3.2.7",
+        "severity": {
+          "level": "low",
+          "type": "CVSS_V4",
+          "vector": "CVSS:4.0/AV:N/AC:L/AT:N/PR:N/UI:A/VC:N/VI:N/VA:N/SC:L/SI:L/SA:N/E:P"
+        },
+        "package": "dompurify",
+        "version": "3.2.7",
+        "fix": {
+          "available": true,
+          "requiresMajorUpdate": false,
+          "version": "3.4.8"
+        }
+      },
+      {
+        "id": "GHSA-h7mw-gpvr-xq4m@dompurify-3.2.7",
+        "severity": {
+          "level": "moderate",
+          "type": "CVSS_V4",
+          "vector": "CVSS:4.0/AV:N/AC:L/AT:P/PR:N/UI:P/VC:N/VI:H/VA:N/SC:N/SI:N/SA:N"
+        },
+        "package": "dompurify",
+        "version": "3.2.7",
+        "fix": {
+          "available": true,
+          "requiresMajorUpdate": false,
+          "version": "3.4.0"
+        }
+      },
+      {
+        "id": "GHSA-h8r8-wccr-v5f2@dompurify-3.2.7",
+        "severity": {
+          "level": "moderate",
+          "type": "CVSS_V4",
+          "vector": "CVSS:4.0/AV:N/AC:L/AT:N/PR:N/UI:N/VC:N/VI:N/VA:N/SC:L/SI:L/SA:N"
+        },
+        "package": "dompurify",
+        "version": "3.2.7",
+        "fix": {
+          "available": true,
+          "requiresMajorUpdate": false,
+          "version": "3.3.2"
+        }
+      },
+      {
+        "id": "GHSA-hpcv-96wg-7vj8@dompurify-3.2.7",
+        "severity": {
+          "level": "moderate",
+          "type": "CVSS_V3",
+          "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:R/S:C/C:L/I:L/A:N"
+        },
+        "package": "dompurify",
+        "version": "3.2.7",
+        "fix": {
+          "available": true,
+          "requiresMajorUpdate": false,
+          "version": "3.4.6"
+        }
+      },
+      {
+        "id": "GHSA-r47g-fvhr-h676@dompurify-3.2.7",
+        "severity": {
+          "level": "moderate",
+          "type": "CVSS_V3",
+          "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:R/S:C/C:L/I:L/A:N"
+        },
+        "package": "dompurify",
+        "version": "3.2.7",
+        "fix": {
+          "available": true,
+          "requiresMajorUpdate": false,
+          "version": "3.4.6"
+        }
+      },
+      {
+        "id": "GHSA-rp9w-3fw7-7cwq@dompurify-3.2.7",
+        "severity": {
+          "level": "moderate",
+          "type": "CVSS_V4",
+          "vector": "CVSS:4.0/AV:N/AC:L/AT:N/PR:N/UI:A/VC:N/VI:N/VA:N/SC:L/SI:L/SA:N"
+        },
+        "package": "dompurify",
+        "version": "3.2.7",
+        "fix": {
+          "available": true,
+          "requiresMajorUpdate": false,
+          "version": "3.4.7"
+        }
+      },
+      {
+        "id": "GHSA-v2wj-7wpq-c8vv@dompurify-3.2.7",
+        "severity": {
+          "level": "moderate",
+          "type": "CVSS_V3",
+          "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:R/S:C/C:L/I:L/A:N"
+        },
+        "package": "dompurify",
+        "version": "3.2.7",
+        "fix": {
+          "available": true,
+          "requiresMajorUpdate": false,
+          "version": "3.3.2"
+        }
+      },
+      {
+        "id": "GHSA-v9jr-rg53-9pgp@dompurify-3.2.7",
+        "severity": {
+          "level": "moderate",
+          "type": "CVSS_V3",
+          "vector": "CVSS:3.1/AV:N/AC:H/PR:N/UI:R/S:C/C:H/I:L/A:N"
+        },
+        "package": "dompurify",
+        "version": "3.2.7",
+        "fix": {
+          "available": true,
+          "requiresMajorUpdate": false,
+          "version": "3.4.0"
+        }
+      },
+      {
+        "id": "GHSA-vxr8-fq34-vvx9@dompurify-3.2.7",
+        "severity": {
+          "level": "low",
+          "type": "CVSS_V4",
+          "vector": "CVSS:4.0/AV:N/AC:L/AT:P/PR:N/UI:A/VC:N/VI:N/VA:N/SC:L/SI:L/SA:N"
+        },
+        "package": "dompurify",
+        "version": "3.2.7",
+        "fix": {
+          "available": true,
+          "requiresMajorUpdate": false,
+          "version": "3.4.9"
+        }
+      },
+      {
+        "id": "GHSA-x4vx-rjvf-j5p4@dompurify-3.2.7",
+        "severity": {
+          "level": "moderate"
+        },
+        "package": "dompurify",
+        "version": "3.2.7"
+      },
+      {
+        "id": "GHSA-hmw2-7cc7-3qxx@form-data-4.0.5",
+        "severity": {
+          "level": "high",
+          "type": "CVSS_V3",
+          "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:H/A:N"
+        },
+        "package": "form-data",
+        "version": "4.0.5",
+        "fix": {
+          "available": true,
+          "requiresMajorUpdate": false,
+          "version": "4.0.6"
+        }
+      },
+      {
+        "id": "GHSA-28wg-ghj8-5hjv@nanoid-3.3.12",
+        "severity": {
+          "level": "moderate",
+          "type": "CVSS_V3",
+          "vector": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:N/I:N/A:H"
+        },
+        "package": "nanoid",
+        "version": "3.3.12",
+        "fix": {
+          "available": true,
+          "requiresMajorUpdate": false,
+          "version": "3.3.16"
+        }
+      },
+      {
+        "id": "GHSA-2v37-7h3g-55p8@nanoid-3.3.12",
+        "severity": {
+          "level": "moderate",
+          "type": "CVSS_V3",
+          "vector": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:N/I:N/A:H"
+        },
+        "package": "nanoid",
+        "version": "3.3.12",
+        "fix": {
+          "available": true,
+          "requiresMajorUpdate": false,
+          "version": "3.3.18"
+        }
+      },
+      {
+        "id": "GHSA-fxqj-rqcc-2cmp@postcss-8.5.15",
+        "severity": {
+          "level": "moderate",
+          "type": "CVSS_V4",
+          "vector": "CVSS:4.0/AV:N/AC:L/AT:P/PR:N/UI:N/VC:L/VI:N/VA:N/SC:N/SI:N/SA:N"
+        },
+        "package": "postcss",
+        "version": "8.5.15",
+        "fix": {
+          "available": true,
+          "requiresMajorUpdate": false,
+          "version": "8.5.23"
+        }
+      },
+      {
+        "id": "GHSA-r28c-9q8g-f849@postcss-8.5.15",
+        "severity": {
+          "level": "high",
+          "type": "CVSS_V3",
+          "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:N/A:N"
+        },
+        "package": "postcss",
+        "version": "8.5.15",
+        "fix": {
+          "available": true,
+          "requiresMajorUpdate": false,
+          "version": "8.5.18"
+        }
+      },
+      {
+        "id": "GHSA-w9m9-85wc-3x92@postcss-selector-parser-6.1.2",
+        "severity": {
+          "level": "moderate",
+          "type": "CVSS_V3",
+          "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:R/S:U/C:N/I:N/A:L"
+        },
+        "package": "postcss-selector-parser",
+        "version": "6.1.2",
+        "fix": {
+          "available": true,
+          "requiresMajorUpdate": false,
+          "version": "6.1.3"
+        }
+      },
+      {
+        "id": "GHSA-4mjr-xmp4-gh2g@qs-6.15.2",
+        "severity": {
+          "level": "moderate",
+          "type": "CVSS_V3",
+          "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:L"
+        },
+        "package": "qs",
+        "version": "6.15.2",
+        "fix": {
+          "available": true,
+          "requiresMajorUpdate": false,
+          "version": "6.16.0"
+        }
+      },
+      {
+        "id": "GHSA-x5fp-wj9c-mxmx@qs-6.15.2",
+        "severity": {
+          "level": "low",
+          "type": "CVSS_V3",
+          "vector": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:N/I:N/A:L"
+        },
+        "package": "qs",
+        "version": "6.15.2",
+        "fix": {
+          "available": true,
+          "requiresMajorUpdate": false,
+          "version": "6.16.0"
+        }
+      },
+      {
+        "id": "GHSA-35p6-xmwp-9g52@undici-7.27.2",
+        "severity": {
+          "level": "low",
+          "type": "CVSS_V3",
+          "vector": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:N/I:L/A:N"
+        },
+        "package": "undici",
+        "version": "7.27.2",
+        "fix": {
+          "available": true,
+          "requiresMajorUpdate": false,
+          "version": "7.28.0"
+        }
+      },
+      {
+        "id": "GHSA-4cwx-7wf7-3272@undici-7.27.2",
+        "severity": {
+          "level": "high",
+          "type": "CVSS_V3",
+          "vector": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:H/I:N/A:H"
+        },
+        "package": "undici",
+        "version": "7.27.2",
+        "fix": {
+          "available": true,
+          "requiresMajorUpdate": false,
+          "version": "7.29.0"
+        }
+      },
+      {
+        "id": "GHSA-8xcm-r25x-g524@undici-7.27.2",
+        "severity": {
+          "level": "moderate",
+          "type": "CVSS_V3",
+          "vector": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:L/I:L/A:N"
+        },
+        "package": "undici",
+        "version": "7.27.2",
+        "fix": {
+          "available": true,
+          "requiresMajorUpdate": false,
+          "version": "7.29.0"
+        }
+      },
+      {
+        "id": "GHSA-g8m3-5g58-fq7m@undici-7.27.2",
+        "severity": {
+          "level": "low",
+          "type": "CVSS_V3",
+          "vector": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:N/I:L/A:N"
+        },
+        "package": "undici",
+        "version": "7.27.2",
+        "fix": {
+          "available": true,
+          "requiresMajorUpdate": false,
+          "version": "7.28.0"
+        }
+      },
+      {
+        "id": "GHSA-hm92-r4w5-c3mj@undici-7.27.2",
+        "severity": {
+          "level": "high",
+          "type": "CVSS_V3",
+          "vector": "CVSS:3.1/AV:N/AC:H/PR:L/UI:N/S:U/C:H/I:H/A:H"
+        },
+        "package": "undici",
+        "version": "7.27.2",
+        "fix": {
+          "available": true,
+          "requiresMajorUpdate": false,
+          "version": "7.28.0"
+        }
+      },
+      {
+        "id": "GHSA-jr45-8vmc-qm54@undici-7.27.2",
+        "severity": {
+          "level": "moderate",
+          "type": "CVSS_V3",
+          "vector": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:H/I:N/A:N"
+        },
+        "package": "undici",
+        "version": "7.27.2",
+        "fix": {
+          "available": true,
+          "requiresMajorUpdate": false,
+          "version": "7.29.0"
+        }
+      },
+      {
+        "id": "GHSA-m8rv-5g2x-5cg5@undici-7.27.2",
+        "severity": {
+          "level": "moderate",
+          "type": "CVSS_V3",
+          "vector": "CVSS:3.1/AV:N/AC:H/PR:N/UI:R/S:U/C:L/I:L/A:N"
+        },
+        "package": "undici",
+        "version": "7.27.2",
+        "fix": {
+          "available": true,
+          "requiresMajorUpdate": false,
+          "version": "7.29.0"
+        }
+      },
+      {
+        "id": "GHSA-p88m-4jfj-68fv@undici-7.27.2",
+        "severity": {
+          "level": "moderate",
+          "type": "CVSS_V3",
+          "vector": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:N/I:H/A:N"
+        },
+        "package": "undici",
+        "version": "7.27.2",
+        "fix": {
+          "available": true,
+          "requiresMajorUpdate": false,
+          "version": "7.28.0"
+        }
+      },
+      {
+        "id": "GHSA-pr7r-676h-xcf6@undici-7.27.2",
+        "severity": {
+          "level": "moderate",
+          "type": "CVSS_V3",
+          "vector": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:H/I:N/A:N"
+        },
+        "package": "undici",
+        "version": "7.27.2",
+        "fix": {
+          "available": true,
+          "requiresMajorUpdate": false,
+          "version": "7.28.0"
+        }
+      },
+      {
+        "id": "GHSA-v3r7-h72x-cjcm@undici-7.27.2",
+        "severity": {
+          "level": "moderate",
+          "type": "CVSS_V3",
+          "vector": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:L/I:L/A:N"
+        },
+        "package": "undici",
+        "version": "7.27.2",
+        "fix": {
+          "available": true,
+          "requiresMajorUpdate": false,
+          "version": "7.29.0"
+        }
+      },
+      {
+        "id": "GHSA-vmh5-mc38-953g@undici-7.27.2",
+        "severity": {
+          "level": "high",
+          "type": "CVSS_V3",
+          "vector": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:H/I:H/A:N"
+        },
+        "package": "undici",
+        "version": "7.27.2",
+        "fix": {
+          "available": true,
+          "requiresMajorUpdate": false,
+          "version": "7.28.0"
+        }
+      },
+      {
+        "id": "GHSA-vxpw-j846-p89q@undici-7.27.2",
+        "severity": {
+          "level": "high",
+          "type": "CVSS_V3",
+          "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H"
+        },
+        "package": "undici",
+        "version": "7.27.2",
+        "fix": {
+          "available": true,
+          "requiresMajorUpdate": false,
+          "version": "7.28.0"
+        }
+      },
+      {
+        "id": "GHSA-82fw-gwwq-j7x9@vitest-4.1.8",
+        "severity": {
+          "level": "moderate",
+          "type": "CVSS_V3",
+          "vector": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:H/I:N/A:N"
+        },
+        "package": "vitest",
+        "version": "4.1.8",
+        "fix": {
+          "available": true,
+          "requiresMajorUpdate": false,
+          "version": "4.1.11"
+        }
+      }
+    ]
+  },
+  {
+    "scanner": "static",
+    "status": "fulfilled",
+    "findings": [
+      {
+        "id": "secrets.misc.generic_postgres_string.generic_postgres_string",
+        "severity": "MEDIUM",
+        "path": "/home/runner/workspace/client/src/components/launch-guide.tsx",
+        "line": 72,
+        "message": "A secret is hard-coded in the application. Secrets stored in source code, such as credentials, identifiers, and other types of sensitive data, can be leaked and used by internal or external malicious actors. It is recommended to rotate the secret and retrieve them from a secure secret vault or Hardware Security Module (HSM), alternatively environment variables can be used if allowed by your company policy."
+      },
+      {
+        "id": "secrets.misc.generic_postgres_string.generic_postgres_string",
+        "severity": "MEDIUM",
+        "path": "/home/runner/workspace/client/src/components/publishing/templates.ts",
+        "line": 44,
+        "message": "A secret is hard-coded in the application. Secrets stored in source code, such as credentials, identifiers, and other types of sensitive data, can be leaked and used by internal or external malicious actors. It is recommended to rotate the secret and retrieve them from a secure secret vault or Hardware Security Module (HSM), alternatively environment variables can be used if allowed by your company policy."
+      },
+      {
+        "id": "secrets.misc.generic_postgres_string.generic_postgres_string",
+        "severity": "MEDIUM",
+        "path": "/home/runner/workspace/server/generators/cicd.ts",
+        "line": 221,
+        "message": "A secret is hard-coded in the application. Secrets stored in source code, such as credentials, identifiers, and other types of sensitive data, can be leaked and used by internal or external malicious actors. It is recommended to rotate the secret and retrieve them from a secure secret vault or Hardware Security Module (HSM), alternatively environment variables can be used if allowed by your company policy."
+      },
+      {
+        "id": "secrets.misc.generic_postgres_string.generic_postgres_string",
+        "severity": "MEDIUM",
+        "path": "/home/runner/workspace/server/generators/docker.ts",
+        "line": 31,
+        "message": "A secret is hard-coded in the application. Secrets stored in source code, such as credentials, identifiers, and other types of sensitive data, can be leaked and used by internal or external malicious actors. It is recommended to rotate the secret and retrieve them from a secure secret vault or Hardware Security Module (HSM), alternatively environment variables can be used if allowed by your company policy."
+      },
+      {
+        "id": "secrets.misc.generic_postgres_string.generic_postgres_string",
+        "severity": "MEDIUM",
+        "path": "/home/runner/workspace/server/generators/package.ts",
+        "line": 83,
+        "message": "A secret is hard-coded in the application. Secrets stored in source code, such as credentials, identifiers, and other types of sensitive data, can be leaked and used by internal or external malicious actors. It is recommended to rotate the secret and retrieve them from a secure secret vault or Hardware Security Module (HSM), alternatively environment variables can be used if allowed by your company policy."
+      },
+      {
+        "id": "secrets.misc.generic_postgres_string.generic_postgres_string",
+        "severity": "MEDIUM",
+        "path": "/home/runner/workspace/server/routes/package.ts",
+        "line": 99,
+        "message": "A secret is hard-coded in the application. Secrets stored in source code, such as credentials, identifiers, and other types of sensitive data, can be leaked and used by internal or external malicious actors. It is recommended to rotate the secret and retrieve them from a secure secret vault or Hardware Security Module (HSM), alternatively environment variables can be used if allowed by your company policy."
+      },
+      {
+        "id": "secrets.misc.generic_postgres_string.generic_postgres_string",
+        "severity": "MEDIUM",
+        "path": "/home/runner/workspace/server/services/env-detection.service.ts",
+        "line": 102,
+        "message": "A secret is hard-coded in the application. Secrets stored in source code, such as credentials, identifiers, and other types of sensitive data, can be leaked and used by internal or external malicious actors. It is recommended to rotate the secret and retrieve them from a secure secret vault or Hardware Security Module (HSM), alternatively environment variables can be used if allowed by your company policy."
+      },
+      {
+        "id": "javascript.node-stdlib.cryptography.crypto-weak-algorithm.crypto-weak-algorithm",
+        "severity": "MEDIUM",
+        "path": "/home/runner/workspace/server/services/local-project-builder.service.ts",
+        "line": 127,
+        "message": "The use of a weak cryptographic algorithm (e.g., SHA-1 or MD5) has been identified. These algorithms are considered insecure due to vulnerabilities that make them susceptible to collision attacks, allowing attackers to compromise data integrity or security. Replace SHA-1 or MD5 with secure hashing algorithms, such as: SHA-256 or higher (e.g., SHA-3)."
+      },
+      {
+        "id": "javascript.express.file.fs-express.fs-express",
+        "severity": "HIGH",
+        "path": "/home/runner/workspace/server/services/self-edit.service.ts",
+        "line": 118,
+        "message": "The application builds a file path from potentially untrusted data, which can lead to a path traversal vulnerability. An attacker can manipulate the path which the application uses to access files. If the application does not validate user input and sanitize file paths, sensitive files such as configuration or user data can be accessed, potentially creating or overwriting files. To prevent this vulnerability, validate and sanitize any input that is used to create references to file paths. Also, enforce strict file access controls. For example, choose privileges allowing public-facing applications to access only the required files."
+      },
+      {
+        "id": "javascript.express.file.fs-express.fs-express",
+        "severity": "HIGH",
+        "path": "/home/runner/workspace/server/services/self-edit.service.ts",
+        "line": 140,
+        "message": "The application builds a file path from potentially untrusted data, which can lead to a path traversal vulnerability. An attacker can manipulate the path which the application uses to access files. If the application does not validate user input and sanitize file paths, sensitive files such as configuration or user data can be accessed, potentially creating or overwriting files. To prevent this vulnerability, validate and sanitize any input that is used to create references to file paths. Also, enforce strict file access controls. For example, choose privileges allowing public-facing applications to access only the required files."
+      },
+      {
+        "id": "javascript.express.file.fs-express.fs-express",
+        "severity": "HIGH",
+        "path": "/home/runner/workspace/server/services/self-edit.service.ts",
+        "line": 172,
+        "message": "The application builds a file path from potentially untrusted data, which can lead to a path traversal vulnerability. An attacker can manipulate the path which the application uses to access files. If the application does not validate user input and sanitize file paths, sensitive files such as configuration or user data can be accessed, potentially creating or overwriting files. To prevent this vulnerability, validate and sanitize any input that is used to create references to file paths. Also, enforce strict file access controls. For example, choose privileges allowing public-facing applications to access only the required files."
+      },
+      {
+        "id": "javascript.express.file.fs-express.fs-express",
+        "severity": "HIGH",
+        "path": "/home/runner/workspace/server/services/self-edit.service.ts",
+        "line": 196,
+        "message": "The application builds a file path from potentially untrusted data, which can lead to a path traversal vulnerability. An attacker can manipulate the path which the application uses to access files. If the application does not validate user input and sanitize file paths, sensitive files such as configuration or user data can be accessed, potentially creating or overwriting files. To prevent this vulnerability, validate and sanitize any input that is used to create references to file paths. Also, enforce strict file access controls. For example, choose privileges allowing public-facing applications to access only the required files."
+      },
+      {
+        "id": "javascript.express.file.fs-express.fs-express",
+        "severity": "HIGH",
+        "path": "/home/runner/workspace/server/services/self-edit.service.ts",
+        "line": 213,
+        "message": "The application builds a file path from potentially untrusted data, which can lead to a path traversal vulnerability. An attacker can manipulate the path which the application uses to access files. If the application does not validate user input and sanitize file paths, sensitive files such as configuration or user data can be accessed, potentially creating or overwriting files. To prevent this vulnerability, validate and sanitize any input that is used to create references to file paths. Also, enforce strict file access controls. For example, choose privileges allowing public-facing applications to access only the required files."
+      },
+      {
+        "id": "javascript.express.file.fs-express.fs-express",
+        "severity": "HIGH",
+        "path": "/home/runner/workspace/server/services/self-edit.service.ts",
+        "line": 215,
+        "message": "The application builds a file path from potentially untrusted data, which can lead to a path traversal vulnerability. An attacker can manipulate the path which the application uses to access files. If the application does not validate user input and sanitize file paths, sensitive files such as configuration or user data can be accessed, potentially creating or overwriting files. To prevent this vulnerability, validate and sanitize any input that is used to create references to file paths. Also, enforce strict file access controls. For example, choose privileges allowing public-facing applications to access only the required files."
+      },
+      {
+        "id": "javascript.express.file.fs-express.fs-express",
+        "severity": "HIGH",
+        "path": "/home/runner/workspace/server/services/self-edit.service.ts",
+        "line": 401,
+        "message": "The application builds a file path from potentially untrusted data, which can lead to a path traversal vulnerability. An attacker can manipulate the path which the application uses to access files. If the application does not validate user input and sanitize file paths, sensitive files such as configuration or user data can be accessed, potentially creating or overwriting files. To prevent this vulnerability, validate and sanitize any input that is used to create references to file paths. Also, enforce strict file access controls. For example, choose privileges allowing public-facing applications to access only the required files."
+      },
+      {
+        "id": "javascript.express.file.fs-express.fs-express",
+        "severity": "HIGH",
+        "path": "/home/runner/workspace/server/services/self-edit.service.ts",
+        "line": 403,
+        "message": "The application builds a file path from potentially untrusted data, which can lead to a path traversal vulnerability. An attacker can manipulate the path which the application uses to access files. If the application does not validate user input and sanitize file paths, sensitive files such as configuration or user data can be accessed, potentially creating or overwriting files. To prevent this vulnerability, validate and sanitize any input that is used to create references to file paths. Also, enforce strict file access controls. For example, choose privileges allowing public-facing applications to access only the required files."
+      }
+    ]
+  },
+  {
+    "scanner": "privacy",
+    "status": "fulfilled",
+    "findings": [
+      {
+        "id": "ab93a7a32373c52609d8fd9a24a7aff1",
+        "severity": "MEDIUM",
+        "path": "server/middleware/rate-limit.ts",
+        "line": 64,
+        "message": "IP Address sent to Logs"
+      },
+      {
+        "id": "d4f3126b4f5bc4f215e26629af6c2cad",
+        "severity": "MEDIUM",
+        "path": "server/lib/sse.ts",
+        "line": 151,
+        "message": "IP Address sent to Logs"
+      },
+      {
+        "id": "f0330a35dc4032ebb65ab64356e54362",
+        "severity": "MEDIUM",
+        "path": "server/middleware/rate-limiter.ts",
+        "line": 37,
+        "message": "IP Address sent to Logs"
+      },
+      {
+        "id": "000260dc388c7fab5870ca9b393113c0",
+        "severity": "LOW",
+        "path": "server/services/business-hub/business-hub.service.ts",
+        "line": 206,
+        "message": "Budget sent to Logs"
+      }
+    ]
+  }
+]

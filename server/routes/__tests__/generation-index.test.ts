@@ -262,6 +262,7 @@ describe("Generation Index - Utility Functions", () => {
         webSearchEnabled: false,
         serperApiKey: "",
         productionMode: true,
+        performanceProfile: "balanced" as const,
       };
       const result = getModelForPhase(settings, "planner");
       expect(result.model).toBe("planner-model");
@@ -281,6 +282,7 @@ describe("Generation Index - Utility Functions", () => {
         webSearchEnabled: false,
         serperApiKey: "",
         productionMode: true,
+        performanceProfile: "balanced" as const,
       };
       const result = getModelForPhase(settings, "builder");
       expect(result.model).toBe("builder-model");
@@ -300,6 +302,7 @@ describe("Generation Index - Utility Functions", () => {
         webSearchEnabled: false,
         serperApiKey: "",
         productionMode: true,
+        performanceProfile: "balanced" as const,
       };
       const result = getModelForPhase(settings, "planner");
       expect(result.model).toBe("default-model");
@@ -319,6 +322,7 @@ describe("Generation Index - Utility Functions", () => {
         webSearchEnabled: false,
         serperApiKey: "",
         productionMode: true,
+        performanceProfile: "balanced" as const,
       };
       const result = getModelForPhase(settings, "planner");
       expect(result.model).toBe("fallback-model");

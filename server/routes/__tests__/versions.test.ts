@@ -195,26 +195,26 @@ describe("POST /:id/versions/:versionId/restore", () => {
 
 describe("DELETE /:id/versions/:versionId", () => {
   it("deletes a version", async () => {
-    mockStorage.getProjectVersions.mockResolvedValue([{ id: "v1" }, { id: "v2" }]);
     mockStorage.deleteVersion.mockResolvedValue(true);
     const req = createMockReq({ params: { id: "proj-1", versionId: "v1" } });
     const res = createMockRes();
     await getHandler("delete", "/:id/versions/:versionId")(req, res);
-    expect(mockStorage.deleteVersion).toHaveBeenCalledWith("v1");
+    expect(mockStorage.deleteVersion).toHaveBeenCalledWith("proj-1", "v1");
+    expect(mockStorage.getProjectVersions).not.toHaveBeenCalled();
     expect(res._json).toEqual({ success: true });
   });
 
-  it("returns 404 when version not in project versions", async () => {
-    mockStorage.getProjectVersions.mockResolvedValue([{ id: "v2" }]);
+  it("does not use a stale list membership check for another project's version", async () => {
+    mockStorage.deleteVersion.mockResolvedValue(false);
     const req = createMockReq({ params: { id: "proj-1", versionId: "v1" } });
     const res = createMockRes();
     await getHandler("delete", "/:id/versions/:versionId")(req, res);
     expect(res.status).toHaveBeenCalledWith(404);
-    expect(res._json.error).toBe("Version not found for this project");
+    expect(mockStorage.deleteVersion).toHaveBeenCalledWith("proj-1", "v1");
+    expect(res._json.error).toBe("Version not found");
   });
 
   it("returns 404 when deleteVersion returns false", async () => {
-    mockStorage.getProjectVersions.mockResolvedValue([{ id: "v1" }]);
     mockStorage.deleteVersion.mockResolvedValue(false);
     const req = createMockReq({ params: { id: "proj-1", versionId: "v1" } });
     const res = createMockRes();
@@ -224,7 +224,7 @@ describe("DELETE /:id/versions/:versionId", () => {
   });
 
   it("returns 500 on storage error", async () => {
-    mockStorage.getProjectVersions.mockRejectedValue(new Error("delete error"));
+    mockStorage.deleteVersion.mockRejectedValue(new Error("delete error"));
     const req = createMockReq({ params: { id: "proj-1", versionId: "v1" } });
     const res = createMockRes();
     await getHandler("delete", "/:id/versions/:versionId")(req, res);

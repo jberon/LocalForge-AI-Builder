@@ -3,7 +3,7 @@ import { describe, it, expect, vi, beforeEach } from "vitest";
 vi.mock("../../lib/base-service", () => {
   class MockManagedMap<K, V> extends Map<K, V> {
     constructor() { super(); }
-    values() { return Array.from(super.values()); }
+    values() { return super.values(); }
   }
 
   class MockBaseService {

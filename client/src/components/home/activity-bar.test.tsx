@@ -2,13 +2,11 @@ import { render, screen, fireEvent } from "@testing-library/react";
 import { describe, it, expect, vi } from "vitest";
 import { ActivityBar } from "./activity-bar";
 import { TooltipProvider } from "@/components/ui/tooltip";
+import { WorkspaceProvider, type WorkspaceState } from "@/contexts/workspace-context";
 
 vi.mock("@/components/theme-toggle", () => ({
   ThemeToggle: () => <div data-testid="theme-toggle" />,
 }));
-
-const renderWithTooltip = (ui: React.ReactElement) =>
-  render(<TooltipProvider>{ui}</TooltipProvider>);
 
 describe("ActivityBar", () => {
   const defaultProps = {
@@ -35,41 +33,49 @@ describe("ActivityBar", () => {
     isGenerating: false,
     isPlanning: false,
   };
+  const renderBar = (overrides: Partial<typeof defaultProps> = {}) => {
+    const state = { ...defaultProps, ...overrides };
+    return render(
+      <WorkspaceProvider value={{ ...state, appErrors: [], panels: state } as unknown as WorkspaceState}>
+        <TooltipProvider><ActivityBar /></TooltipProvider>
+      </WorkspaceProvider>
+    );
+  };
 
   it("renders home button", () => {
-    renderWithTooltip(<ActivityBar {...defaultProps} />);
+    renderBar();
     expect(screen.getByTestId("button-strip-home")).toBeInTheDocument();
   });
 
   it("renders file explorer button", () => {
-    renderWithTooltip(<ActivityBar {...defaultProps} />);
+    renderBar();
     expect(screen.getByTestId("button-strip-files")).toBeInTheDocument();
   });
 
   it("calls setActiveProjectId when home is clicked", () => {
-    renderWithTooltip(<ActivityBar {...defaultProps} />);
+    renderBar();
     fireEvent.click(screen.getByTestId("button-strip-home"));
     expect(defaultProps.setActiveProjectId).toHaveBeenCalledWith(null);
   });
 
   it("calls togglePanel when file explorer is clicked", () => {
-    renderWithTooltip(<ActivityBar {...defaultProps} />);
+    renderBar();
     fireEvent.click(screen.getByTestId("button-strip-files"));
     expect(defaultProps.togglePanel).toHaveBeenCalledWith("showFileExplorer");
   });
 
   it("shows connected indicator when LLM is connected", () => {
-    renderWithTooltip(<ActivityBar {...defaultProps} />);
+    renderBar();
     expect(screen.getByTestId("indicator-strip-connected")).toBeInTheDocument();
   });
 
   it("shows reconnect button when disconnected", () => {
-    renderWithTooltip(<ActivityBar {...defaultProps} llmConnected={false} />);
+    renderBar({ llmConnected: false });
     expect(screen.getByTestId("button-strip-reconnect")).toBeInTheDocument();
   });
 
   it("renders theme toggle", () => {
-    renderWithTooltip(<ActivityBar {...defaultProps} />);
+    renderBar();
     expect(screen.getByTestId("theme-toggle")).toBeInTheDocument();
   });
 });

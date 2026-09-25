@@ -134,8 +134,26 @@ export function getCloudSettings(): CloudLLMSettings {
   return { ...cloudSettings };
 }
 
+// Only this representation may be sent to the browser. Never return the key,
+// even partially masked with its prefix/suffix.
+export function getPublicCloudSettings() {
+  const { provider, model, temperature, apiKey } = cloudSettings;
+  // A custom endpoint can itself contain credentials in its URL.
+  return { provider, model, temperature, hasApiKey: !!apiKey };
+}
+
 export function setCloudSettings(settings: CloudLLMSettings): void {
-  cloudSettings = { ...settings };
+  const sameProvider = settings.provider === cloudSettings.provider;
+  const incomingKey = settings.apiKey;
+  const changedCustomEndpoint = sameProvider && settings.provider === "custom"
+    && settings.customEndpoint !== undefined && settings.customEndpoint !== cloudSettings.customEndpoint;
+  // Empty/masked fields are the UI's "leave existing credential unchanged"
+  // signal. A credential is never copied across providers or custom origins.
+  const apiKey = incomingKey && incomingKey !== "********"
+    ? incomingKey
+    : sameProvider && !changedCustomEndpoint ? cloudSettings.apiKey : undefined;
+  const customEndpoint = settings.customEndpoint ?? (sameProvider ? cloudSettings.customEndpoint : undefined);
+  cloudSettings = { ...settings, apiKey, customEndpoint };
 }
 
 export function isCloudProviderActive(): boolean {

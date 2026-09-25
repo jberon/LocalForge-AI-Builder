@@ -1,5 +1,7 @@
 import { describe, it, expect, vi, beforeEach } from "vitest";
 import { render, screen } from "@testing-library/react";
+import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
+import { ExperienceLevelProvider } from "@/contexts/experience-level-context";
 
 const mockNavigate = vi.fn();
 
@@ -71,41 +73,49 @@ vi.mock("@/components/settings/privacy-tab", () => ({
 
 import SettingsPage from "./settings";
 
+const renderSettings = () => render(
+  <QueryClientProvider client={new QueryClient({ defaultOptions: { queries: { retry: false } } })}>
+    <ExperienceLevelProvider><SettingsPage /></ExperienceLevelProvider>
+  </QueryClientProvider>
+);
+
 describe("SettingsPage", () => {
   beforeEach(() => {
     vi.clearAllMocks();
     localStorage.clear();
+    localStorage.setItem("localforge-experience-level", "advanced");
     globalThis.fetch = vi.fn().mockResolvedValue({ ok: false, json: () => Promise.resolve({}) });
   });
 
   it("renders without crashing", () => {
-    render(<SettingsPage />);
+    renderSettings();
     expect(screen.getByTestId("settings-page")).toBeInTheDocument();
   });
 
   it("shows settings title", () => {
-    render(<SettingsPage />);
+    renderSettings();
     expect(screen.getByTestId("text-settings-title").textContent).toBe("Settings");
   });
 
-  it("shows description text", () => {
-    render(<SettingsPage />);
-    expect(screen.getByText("Manage your LocalForge configuration")).toBeInTheDocument();
+  it("shows settings breadcrumb context", () => {
+    renderSettings();
+    expect(screen.getByTestId("settings-breadcrumbs")).toHaveTextContent("Settings");
+    expect(screen.getByTestId("text-breadcrumb-active")).toHaveTextContent("Connection");
   });
 
   it("shows back to home button", () => {
-    render(<SettingsPage />);
+    renderSettings();
     expect(screen.getByTestId("button-back-to-home")).toBeInTheDocument();
   });
 
   it("navigates home when back button clicked", () => {
-    render(<SettingsPage />);
+    renderSettings();
     screen.getByTestId("button-back-to-home").click();
     expect(mockNavigate).toHaveBeenCalledWith("/");
   });
 
   it("renders all tab triggers", () => {
-    render(<SettingsPage />);
+    renderSettings();
     expect(screen.getByTestId("tab-connection")).toBeInTheDocument();
     expect(screen.getByTestId("tab-models")).toBeInTheDocument();
     expect(screen.getByTestId("tab-cloud")).toBeInTheDocument();
@@ -114,7 +124,7 @@ describe("SettingsPage", () => {
   });
 
   it("renders tab content components", () => {
-    render(<SettingsPage />);
+    renderSettings();
     expect(screen.getByTestId("connection-tab")).toBeInTheDocument();
     expect(screen.getByTestId("models-tab")).toBeInTheDocument();
     expect(screen.getByTestId("cloud-tab")).toBeInTheDocument();

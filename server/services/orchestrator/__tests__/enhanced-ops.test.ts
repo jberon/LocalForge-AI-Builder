@@ -129,7 +129,7 @@ describe("recordToMemory", () => {
 
   it("records file metadata for each file", async () => {
     vi.mocked(projectMemoryService.recordFileMetadata).mockResolvedValue(undefined);
-    vi.mocked(projectMemoryService.recordChange).mockResolvedValue(undefined);
+    vi.mocked(projectMemoryService.recordChange).mockImplementation(async () => undefined as never);
 
     await recordToMemory("proj-1", [
       { path: "src/App.tsx", purpose: "main component", content: "line1\nline2" },
@@ -143,8 +143,8 @@ describe("recordToMemory", () => {
 
   it("records a decision when provided", async () => {
     vi.mocked(projectMemoryService.recordFileMetadata).mockResolvedValue(undefined);
-    vi.mocked(projectMemoryService.recordDecision).mockResolvedValue(undefined);
-    vi.mocked(projectMemoryService.recordChange).mockResolvedValue(undefined);
+    vi.mocked(projectMemoryService.recordDecision).mockImplementation(async () => undefined as never);
+    vi.mocked(projectMemoryService.recordChange).mockImplementation(async () => undefined as never);
 
     await recordToMemory("proj-1", [], {
       category: "architecture",

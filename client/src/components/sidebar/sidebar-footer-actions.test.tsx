@@ -1,6 +1,7 @@
 import { render, screen, fireEvent } from "@testing-library/react";
 import { describe, it, expect, vi } from "vitest";
 import { SidebarFooterActions } from "./sidebar-footer-actions";
+import { ExperienceLevelProvider } from "@/contexts/experience-level-context";
 
 vi.mock("@/components/health-dashboard", () => ({
   HealthDashboard: () => <div data-testid="health-dashboard" />,
@@ -15,6 +16,10 @@ vi.mock("@shared/version", () => ({
 }));
 
 describe("SidebarFooterActions", () => {
+  const renderFooter = (props: any) => {
+    localStorage.setItem("localforge-experience-level", "intermediate");
+    return render(<ExperienceLevelProvider><SidebarFooterActions {...props} /></ExperienceLevelProvider>);
+  };
   const defaultProps: any = {
     settings: {
       endpoint: "http://127.0.0.1:1234/v1",
@@ -33,42 +38,42 @@ describe("SidebarFooterActions", () => {
   };
 
   it("renders health dashboard", () => {
-    render(<SidebarFooterActions {...defaultProps} />);
+    renderFooter(defaultProps);
     expect(screen.getByTestId("health-dashboard")).toBeInTheDocument();
   });
 
   it("renders settings dialog", () => {
-    render(<SidebarFooterActions {...defaultProps} />);
+    renderFooter(defaultProps);
     expect(screen.getByTestId("settings-dialog")).toBeInTheDocument();
   });
 
   it("renders version number", () => {
-    render(<SidebarFooterActions {...defaultProps} />);
+    renderFooter(defaultProps);
     expect(screen.getByTestId("version-number")).toHaveTextContent("v1.0.0");
   });
 
   it("renders check for updates button", () => {
-    render(<SidebarFooterActions {...defaultProps} />);
+    renderFooter(defaultProps);
     expect(screen.getByTestId("button-github-releases")).toBeInTheDocument();
     expect(screen.getByText("Check for Updates")).toBeInTheDocument();
   });
 
   it("renders database button when handler provided", () => {
     const onOpenDatabase = vi.fn();
-    render(<SidebarFooterActions {...defaultProps} onOpenDatabase={onOpenDatabase} />);
+    renderFooter({ ...defaultProps, onOpenDatabase });
     fireEvent.click(screen.getByTestId("button-sidebar-database"));
     expect(onOpenDatabase).toHaveBeenCalled();
   });
 
   it("renders analytics button when handler provided", () => {
     const onOpenAnalytics = vi.fn();
-    render(<SidebarFooterActions {...defaultProps} onOpenAnalytics={onOpenAnalytics} />);
+    renderFooter({ ...defaultProps, onOpenAnalytics });
     fireEvent.click(screen.getByTestId("button-sidebar-analytics"));
     expect(onOpenAnalytics).toHaveBeenCalled();
   });
 
   it("shows author credit", () => {
-    render(<SidebarFooterActions {...defaultProps} />);
+    renderFooter(defaultProps);
     expect(screen.getByText("Built by Josh Beron")).toBeInTheDocument();
   });
 });

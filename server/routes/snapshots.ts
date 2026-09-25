@@ -9,8 +9,14 @@ const router = Router();
 
 router.get("/:id/snapshots", asyncHandler(async (req, res) => {
   try {
-    const limit = Math.min(parseInt(req.query.limit as string) || 50, 200);
-    const offset = parseInt(req.query.offset as string) || 0;
+    const pagination = z.object({
+      limit: z.coerce.number().int().min(1).max(200).default(50),
+      offset: z.coerce.number().int().min(0).default(0),
+    }).safeParse(req.query);
+    if (!pagination.success) {
+      return res.status(400).json({ error: "Invalid pagination", details: pagination.error.errors });
+    }
+    const { limit, offset } = pagination.data;
     const snapshots = await snapshotService.getTimeline(req.params.id, limit, offset);
     res.json(snapshots);
   } catch (error: unknown) {

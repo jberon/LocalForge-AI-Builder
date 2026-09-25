@@ -11,15 +11,15 @@ vi.mock("../lib/service-registry", () => ({
 
 describe("Event Subscribers", () => {
   let bus: EventBus;
-  let mockStopSession: ReturnType<typeof vi.fn>;
-  let mockRecordSuccessfulGeneration: ReturnType<typeof vi.fn>;
-  let mockRecordError: ReturnType<typeof vi.fn>;
+  let mockStopSession: ReturnType<typeof vi.fn<(id: string) => void>>;
+  let mockRecordSuccessfulGeneration: ReturnType<typeof vi.fn<(id: string, code: string) => void>>;
+  let mockRecordError: ReturnType<typeof vi.fn<(error: object) => void>>;
 
   beforeEach(() => {
     bus = new EventBus();
-    mockStopSession = vi.fn();
-    mockRecordSuccessfulGeneration = vi.fn();
-    mockRecordError = vi.fn();
+    mockStopSession = vi.fn<(id: string) => void>();
+    mockRecordSuccessfulGeneration = vi.fn<(id: string, code: string) => void>();
+    mockRecordError = vi.fn<(error: object) => void>();
 
     bus.on("generation:completed", (payload) => {
       try {
@@ -86,7 +86,7 @@ describe("Event Subscribers", () => {
   it("errors in subscribers do not crash", () => {
     bus.destroy();
     bus = new EventBus();
-    const throwingFn = vi.fn(() => { throw new Error("service unavailable"); });
+    const throwingFn = vi.fn((_id: string) => { throw new Error("service unavailable"); });
     bus.on("generation:completed", (payload) => {
       try {
         throwingFn(payload.projectId);

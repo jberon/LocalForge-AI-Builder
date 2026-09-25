@@ -34,6 +34,8 @@ vi.mock("drizzle-orm", async () => {
 import { JobPersistenceService } from "../job-persistence";
 import { db } from "../../../db";
 import type { AgentJob } from "@shared/agent-types";
+if (!db) throw new Error("Expected the mocked database to be available");
+const mockedDb = db;
 
 function makeJob(overrides: Partial<AgentJob> = {}): AgentJob {
   return {
@@ -74,11 +76,11 @@ describe("JobPersistenceService", () => {
     it("should insert job data into database", async () => {
       const job = makeJob();
       await service.persistJobToDb(job);
-      expect(db.insert).toHaveBeenCalled();
+      expect(mockedDb.insert).toHaveBeenCalled();
     });
 
     it("should not throw when db insert fails", async () => {
-      vi.mocked(db.insert).mockReturnValueOnce({
+      vi.mocked(mockedDb.insert).mockReturnValueOnce({
         values: vi.fn().mockReturnValue({
           onConflictDoUpdate: vi.fn().mockRejectedValue(new Error("DB error")),
         }),
@@ -90,7 +92,7 @@ describe("JobPersistenceService", () => {
 
   describe("restoreJobsFromDb", () => {
     it("should restore jobs from database", async () => {
-      vi.mocked(db.select).mockReturnValueOnce({
+      vi.mocked(mockedDb.select).mockReturnValueOnce({
         from: vi.fn().mockReturnValue({
           where: vi.fn().mockResolvedValue([
             {
@@ -117,7 +119,7 @@ describe("JobPersistenceService", () => {
     });
 
     it("should change running status to queued on restore", async () => {
-      vi.mocked(db.select).mockReturnValueOnce({
+      vi.mocked(mockedDb.select).mockReturnValueOnce({
         from: vi.fn().mockReturnValue({
           where: vi.fn().mockResolvedValue([
             {
@@ -142,7 +144,7 @@ describe("JobPersistenceService", () => {
     });
 
     it("should return empty array when db fails", async () => {
-      vi.mocked(db.select).mockReturnValueOnce({
+      vi.mocked(mockedDb.select).mockReturnValueOnce({
         from: vi.fn().mockReturnValue({
           where: vi.fn().mockRejectedValue(new Error("DB error")),
         }),
@@ -157,7 +159,7 @@ describe("JobPersistenceService", () => {
       const jobs = [makeJob({ id: "j1" }), makeJob({ id: "j2" })];
       const count = await service.saveAllJobsToDb(jobs);
       expect(count).toBe(2);
-      expect(db.insert).toHaveBeenCalledTimes(2);
+      expect(mockedDb.insert).toHaveBeenCalledTimes(2);
     });
 
     it("should handle empty iterable", async () => {

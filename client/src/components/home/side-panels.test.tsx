@@ -1,6 +1,7 @@
 import { render, screen } from "@testing-library/react";
 import { describe, it, expect, vi } from "vitest";
 import { SidePanels } from "./side-panels";
+import { WorkspaceProvider, type WorkspaceState } from "@/contexts/workspace-context";
 
 vi.mock("@/components/file-explorer", () => ({
   FileExplorer: () => <div data-testid="file-explorer" />,
@@ -56,6 +57,7 @@ describe("SidePanels", () => {
     setPanel: vi.fn(),
     activeProjectId: null,
     activeProject: null,
+    projects: [],
     settings: { endpoint: "", model: "", temperature: 0.7, useDualModels: false, plannerModel: "", plannerTemperature: 0.3, builderModel: "", builderTemperature: 0.5, webSearchEnabled: false, serperApiKey: "", productionMode: true },
     selectedFile: null,
     setSelectedFile: vi.fn(),
@@ -66,24 +68,32 @@ describe("SidePanels", () => {
     startDreamTeamDiscussion: vi.fn(),
     toast: vi.fn(),
   };
+  const renderPanels = (overrides: Record<string, unknown> = {}) => {
+    const state = { ...defaultProps, ...overrides };
+    return render(
+      <WorkspaceProvider value={{ ...state, panels: state } as WorkspaceState}>
+        <SidePanels />
+      </WorkspaceProvider>
+    );
+  };
 
   it("renders without crashing", () => {
-    const { container } = render(<SidePanels {...defaultProps} />);
+    const { container } = renderPanels();
     expect(container).toBeTruthy();
   });
 
   it("shows file explorer sheet when open", () => {
-    render(<SidePanels {...defaultProps} showFileExplorer={true} />);
+    renderPanels({ showFileExplorer: true });
     expect(screen.getByText("Files")).toBeInTheDocument();
   });
 
   it("shows database explorer sheet when open", () => {
-    render(<SidePanels {...defaultProps} showDatabasePanel={true} />);
+    renderPanels({ showDatabasePanel: true });
     expect(screen.getByText("Database Explorer")).toBeInTheDocument();
   });
 
   it("shows no files message when no generated files", () => {
-    render(<SidePanels {...defaultProps} showFileExplorer={true} />);
+    renderPanels({ showFileExplorer: true });
     expect(screen.getByText("No files generated yet")).toBeInTheDocument();
   });
 });

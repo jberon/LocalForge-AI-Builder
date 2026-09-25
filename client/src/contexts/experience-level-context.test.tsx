@@ -81,7 +81,7 @@ describe("ExperienceLevelContext", () => {
       </ExperienceLevelProvider>
     );
     expect(screen.getByTestId("prompt-input-visible").textContent).toBe("true");
-    expect(screen.getByTestId("plan-build-visible").textContent).toBe("false");
+    expect(screen.getByTestId("plan-build-visible").textContent).toBe("true");
     expect(screen.getByTestId("intelligence-visible").textContent).toBe("false");
   });
 

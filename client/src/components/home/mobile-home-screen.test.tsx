@@ -1,6 +1,7 @@
 import { render, screen, fireEvent } from "@testing-library/react";
 import { describe, it, expect, vi } from "vitest";
 import { MobileHomeScreen } from "./mobile-home-screen";
+import { WorkspaceProvider, type WorkspaceState } from "@/contexts/workspace-context";
 
 vi.mock("wouter", () => ({
   useLocation: () => ["/", vi.fn()],
@@ -29,41 +30,54 @@ describe("MobileHomeScreen", () => {
     testModeActive: false,
     testModeConnected: false,
   };
+  const renderMobile = () => render(
+    <WorkspaceProvider value={{
+      connectionState: "connected",
+      activeProvider: "local",
+      testModeActive: false,
+      testModeConnected: false,
+      loadedModel: "test-model",
+      settings: { endpoint: "http://localhost:1234/v1" },
+      telemetry: null,
+    } as unknown as WorkspaceState}>
+      <MobileHomeScreen {...defaultProps} />
+    </WorkspaceProvider>
+  );
 
   it("renders without crashing", () => {
-    render(<MobileHomeScreen {...defaultProps} />);
+    renderMobile();
     expect(screen.getByTestId("mobile-home-screen")).toBeInTheDocument();
   });
 
   it("renders new blank project button", () => {
-    render(<MobileHomeScreen {...defaultProps} />);
+    renderMobile();
     expect(screen.getByTestId("button-new-project-mobile")).toBeInTheDocument();
     expect(screen.getByText("New Blank Project")).toBeInTheDocument();
   });
 
   it("calls onCreateProject when new project button clicked", () => {
-    render(<MobileHomeScreen {...defaultProps} />);
+    renderMobile();
     fireEvent.click(screen.getByTestId("button-new-project-mobile"));
     expect(defaultProps.onCreateProject).toHaveBeenCalled();
   });
 
   it("renders prompt textarea", () => {
-    render(<MobileHomeScreen {...defaultProps} />);
+    renderMobile();
     expect(screen.getByTestId("textarea-home-prompt")).toBeInTheDocument();
   });
 
   it("shows no projects message when empty", () => {
-    render(<MobileHomeScreen {...defaultProps} />);
+    renderMobile();
     expect(screen.getByTestId("text-no-projects-mobile")).toBeInTheDocument();
   });
 
   it("shows welcome greeting when no projects", () => {
-    render(<MobileHomeScreen {...defaultProps} />);
+    renderMobile();
     expect(screen.getByTestId("text-greeting-mobile")).toHaveTextContent("Welcome to LocalForge");
   });
 
   it("shows connection status", () => {
-    render(<MobileHomeScreen {...defaultProps} />);
-    expect(screen.getByTestId("indicator-connection-status-mobile")).toBeInTheDocument();
+    renderMobile();
+    expect(screen.getByTestId("connection-pill")).toBeInTheDocument();
   });
 });

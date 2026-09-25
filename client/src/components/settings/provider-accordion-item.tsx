@@ -50,7 +50,7 @@ export function ProviderAccordionItem({
           <Icon className="w-5 h-5" />
           <div className="flex-1 text-left">
             <span className="font-medium">{info.name}</span>
-            {config.enabled && config.apiKey && (
+            {config.enabled && (config.apiKey || config.hasApiKey) && (
               <Badge variant="outline" className="ml-2 text-xs">
                 {testResult === "success" ? (
                   <Check className="w-3 h-3 mr-1 text-green-500" />
@@ -82,7 +82,7 @@ export function ProviderAccordionItem({
                   type={showApiKey ? "text" : "password"}
                   value={config.apiKey}
                   onChange={(e) => onUpdate(provider, { apiKey: e.target.value })}
-                  placeholder={`Enter your ${info.name} API key`}
+                  placeholder={config.hasApiKey && !config.apiKey ? "Configured — enter a new key to replace" : `Enter your ${info.name} API key`}
                   className="pr-10"
                   data-testid={`input-${provider}-api-key`}
                 />
@@ -100,7 +100,7 @@ export function ProviderAccordionItem({
               <Button
                 variant="outline"
                 onClick={() => onTestConnection(provider)}
-                disabled={!config.apiKey || testingProvider === provider}
+                disabled={(!config.apiKey && !config.hasApiKey) || testingProvider === provider}
                 data-testid={`button-test-${provider}`}
               >
                 {testingProvider === provider ? (

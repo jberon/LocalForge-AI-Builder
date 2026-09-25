@@ -1,5 +1,6 @@
 import { describe, it, expect, vi, beforeEach } from "vitest";
 import { render, screen } from "@testing-library/react";
+import { ExperienceLevelProvider } from "@/contexts/experience-level-context";
 
 vi.mock("wouter", () => ({
   useLocation: () => ["/", vi.fn()],
@@ -181,6 +182,8 @@ vi.mock("@/components/home/desktop-content-panel", () => ({
 
 import Home from "./home";
 
+const renderHome = () => render(<ExperienceLevelProvider><Home /></ExperienceLevelProvider>);
+
 describe("Home Page", () => {
   beforeEach(() => {
     vi.clearAllMocks();
@@ -188,12 +191,12 @@ describe("Home Page", () => {
   });
 
   it("renders without crashing", () => {
-    render(<Home />);
+    renderHome();
     expect(screen.getByTestId("home-no-project")).toBeInTheDocument();
   });
 
   it("shows HomeNoProject when no project is selected", () => {
-    render(<Home />);
+    renderHome();
     expect(screen.getByTestId("home-no-project")).toBeInTheDocument();
   });
 });

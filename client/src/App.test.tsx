@@ -36,8 +36,8 @@ vi.mock("@/components/ui/tooltip", () => ({
   ),
 }));
 
-vi.mock("@/components/error-boundary", () => ({
-  ErrorBoundary: ({ children }: { children: React.ReactNode }) => (
+vi.mock("@/components/enhanced-error-boundary", () => ({
+  EnhancedErrorBoundary: ({ children }: { children: React.ReactNode }) => (
     <div data-testid="error-boundary">{children}</div>
   ),
 }));

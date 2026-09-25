@@ -16,6 +16,7 @@ describe("ConnectionTab", () => {
     webSearchEnabled: false,
     serperApiKey: "",
     productionMode: true,
+    performanceProfile: "balanced" as const,
   };
 
   it("renders without crashing", () => {

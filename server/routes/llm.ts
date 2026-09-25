@@ -14,6 +14,7 @@ import {
   getCircuitBreakerStatus,
   resetCircuitBreaker,
   getCloudSettings,
+  getPublicCloudSettings,
   setCloudSettings,
   isCloudProviderActive,
   checkCloudConnection,
@@ -406,19 +407,35 @@ router.post("/assist", llmRateLimiter, asyncHandler(async (req, res) => {
 }));
 
 router.post("/test-cloud", asyncHandler(async (req, res) => {
-  const { provider, apiKey, baseUrl, model } = req.body;
+  const { provider, baseUrl, model } = req.body;
+  const savedSettings = getCloudSettings();
+  const usesSavedKey = !req.body.apiKey && provider === savedSettings.provider && !!savedSettings.apiKey;
+  const apiKey = req.body.apiKey || (usesSavedKey ? savedSettings.apiKey : undefined);
   
   if (!provider || !apiKey) {
     return res.status(400).json({ error: "Provider and API key are required" });
   }
 
-  let testUrl = baseUrl;
+  // Never send a retained key to an endpoint supplied by this request.
+  // Custom providers must use the endpoint previously saved with the key.
+  const savedEndpoints: Record<string, string> = {
+    openai: "https://api.openai.com/v1",
+    anthropic: "https://api.anthropic.com/v1",
+    google: "https://generativelanguage.googleapis.com/v1beta",
+    groq: "https://api.groq.com/openai/v1",
+    together: "https://api.together.xyz/v1",
+  };
+  const trustedBaseUrl = provider === "custom" ? savedSettings.customEndpoint : savedEndpoints[provider];
+  if (usesSavedKey && (!trustedBaseUrl || (baseUrl && baseUrl !== trustedBaseUrl))) {
+    return res.status(400).json({ error: "Saved credentials can only be tested against their configured endpoint" });
+  }
+  let testUrl = usesSavedKey ? trustedBaseUrl : baseUrl;
   let headers: Record<string, string> = {};
   let testBody: Record<string, unknown> = {};
 
   switch (provider) {
     case "openai":
-      testUrl = baseUrl || "https://api.openai.com/v1";
+      testUrl = testUrl || "https://api.openai.com/v1";
       headers = {
         "Authorization": `Bearer ${apiKey}`,
         "Content-Type": "application/json",
@@ -431,7 +448,7 @@ router.post("/test-cloud", asyncHandler(async (req, res) => {
       break;
       
     case "anthropic":
-      testUrl = baseUrl || "https://api.anthropic.com/v1";
+      testUrl = testUrl || "https://api.anthropic.com/v1";
       headers = {
         "x-api-key": apiKey,
         "anthropic-version": "2023-06-01",
@@ -445,8 +462,8 @@ router.post("/test-cloud", asyncHandler(async (req, res) => {
       break;
       
     case "google":
-      testUrl = `${baseUrl || "https://generativelanguage.googleapis.com/v1beta"}/models/${model || "gemini-pro"}:generateContent?key=${apiKey}`;
-      headers = { "Content-Type": "application/json" };
+      testUrl = `${testUrl || "https://generativelanguage.googleapis.com/v1beta"}/models/${model || "gemini-pro"}:generateContent`;
+      headers = { "Content-Type": "application/json", "x-goog-api-key": apiKey };
       testBody = {
         contents: [{ parts: [{ text: "Hi" }] }],
         generationConfig: { maxOutputTokens: 5 },
@@ -456,7 +473,7 @@ router.post("/test-cloud", asyncHandler(async (req, res) => {
     case "groq":
     case "together":
     case "custom":
-      testUrl = baseUrl || (provider === "groq" ? "https://api.groq.com/openai/v1" : "https://api.together.xyz/v1");
+      testUrl = testUrl || (provider === "groq" ? "https://api.groq.com/openai/v1" : "https://api.together.xyz/v1");
       headers = {
         "Authorization": `Bearer ${apiKey}`,
         "Content-Type": "application/json",
@@ -485,23 +502,46 @@ router.post("/test-cloud", asyncHandler(async (req, res) => {
     method: "POST",
     headers,
     body: JSON.stringify(testBody),
+    redirect: "error",
   });
 
   if (response.ok) {
     logger.info("Cloud LLM connection test successful", { provider });
     res.json({ connected: true, provider });
   } else {
-    const errorText = await response.text();
-    logger.warn("Cloud LLM connection test failed", { provider, status: response.status, error: errorText });
-    res.status(400).json({ connected: false, error: errorText });
+    // Upstream errors may echo a bearer header or a key-bearing Google URL.
+    logger.warn("Cloud LLM connection test failed", { provider, status: response.status });
+    res.status(400).json({ connected: false, error: `Provider connection failed (${response.status})` });
   }
 }));
 
 router.get("/cloud-settings", asyncHandler(async (_req, res) => {
-  res.json(getCloudSettings());
+  res.json(getPublicCloudSettings());
 }));
 
 router.post("/cloud-settings", asyncHandler(async (req, res) => {
+  if (!["none", "replit", "openai", "anthropic", "google", "groq", "together", "custom"].includes(req.body?.provider)) {
+    return res.status(400).json({ error: "Invalid cloud provider" });
+  }
+  if (req.body.apiKey != null && typeof req.body.apiKey !== "string") {
+    return res.status(400).json({ error: "Invalid API key" });
+  }
+  if (req.body.customEndpoint != null && typeof req.body.customEndpoint !== "string") {
+    return res.status(400).json({ error: "Invalid custom endpoint" });
+  }
+  const existing = getCloudSettings();
+  const sameProvider = existing.provider === req.body.provider;
+  const newKey = typeof req.body.apiKey === "string" && !!req.body.apiKey && req.body.apiKey !== "********";
+  if (sameProvider && req.body.provider === "custom"
+    && req.body.customEndpoint !== undefined && req.body.customEndpoint !== existing.customEndpoint && !newKey) {
+    return res.status(400).json({ error: "A new API key is required when changing a custom endpoint" });
+  }
+  if (req.body.provider !== "none" && req.body.provider !== "replit" && !newKey && !(sameProvider && existing.apiKey)) {
+    return res.status(400).json({ error: "An API key is required for the selected cloud provider" });
+  }
+  if (req.body.provider === "custom" && !req.body.customEndpoint && !(sameProvider && existing.customEndpoint)) {
+    return res.status(400).json({ error: "A custom endpoint is required" });
+  }
   setCloudSettings(req.body);
   logger.info("Cloud LLM settings updated", { provider: req.body.provider });
   res.json({ success: true });

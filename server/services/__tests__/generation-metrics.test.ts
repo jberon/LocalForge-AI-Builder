@@ -19,8 +19,8 @@ const selectMock = vi.fn(() => ({ from: fromMock }));
 
 vi.mock("../../db", () => ({
   db: {
-    insert: (...args: unknown[]) => insertMock(...args),
-    select: (...args: unknown[]) => selectMock(...args),
+    insert: () => insertMock(),
+    select: () => selectMock(),
   },
 }));
 

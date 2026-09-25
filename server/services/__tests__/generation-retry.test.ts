@@ -172,7 +172,7 @@ describe("GenerationRetryService", () => {
         succeeded: true,
         attempts: [{
           attempt: 1,
-          failureType: "syntax-error",
+          failureType: "syntax-error" as const,
           adjustment: { reasoning: "Lower temp", temperatureDelta: -0.1, addContext: true, switchModelTier: false },
           originalModel: "model-a",
           usedModel: "model-a",

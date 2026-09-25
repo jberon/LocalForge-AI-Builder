@@ -5,15 +5,19 @@ export default defineConfig({
   test: {
     globals: true,
     environment: "node",
-    include: ["server/**/*.test.ts", "shared/**/*.test.ts", "client/src/hooks/**/*.test.ts", "client/src/**/*.logic.test.ts"],
-    exclude: ["node_modules", ".cache"],
+    include: ["server/**/*.test.{ts,tsx}"],
+    exclude: ["**/node_modules/**", "**/.cache/**", "server/__tests__/integration/**", "server/__tests__/quality-db/**", "server/services/__tests__/api-integration.test.ts"],
     coverage: {
       provider: "v8",
-      reporter: ["text", "text-summary"],
-      include: ["server/lib/**/*.ts", "server/routes/**/*.ts", "server/services/**/*.ts"],
-      exclude: ["**/*.test.ts", "**/*.d.ts"],
+      reporter: ["text", "json", "html"],
+      reportsDirectory: "./coverage/server",
+      include: ["server/**/*.ts"],
+      exclude: ["**/*.test.ts", "**/*.test.tsx", "**/*.d.ts"],
+      thresholds: { statements: 54, branches: 42, functions: 58, lines: 55 },
     },
     testTimeout: 10000,
+    maxWorkers: 1,
+    fileParallelism: false,
   },
   resolve: {
     alias: {

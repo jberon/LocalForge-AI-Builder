@@ -1,0 +1,23 @@
+# Test infrastructure
+
+Run `npm run check` for application TypeScript and `npm run check:tests` for tests and their imported source. Unit suites are disjoint: `npm run test:client` covers `client/src/**/*.test.{ts,tsx}` in jsdom; `npm run test:server` covers `server/**/*.test.{ts,tsx}` in Node except the two live API files; `npm run test:shared` covers `shared/**/*.test.{ts,tsx}` in Node. `npm test` runs all three sequentially. `vitest.server.config.ts` is a compatibility alias for the server-only default config. Do not invoke Vitest without an explicit config when you need the client or shared suite.
+
+`npm run test:coverage` runs those same suites sequentially, writing separate V8 text, JSON and HTML reports to `coverage/{client,server,shared}`. Coverage includes untested source files within each tree (not just imported files). Per-suite **global** V8 thresholds now enforce modest floors measured from the successful baseline:
+
+| Suite | Statements | Branches | Functions | Lines |
+| --- | ---: | ---: | ---: | ---: |
+| Client | 20% | 16% | 17% | 21% |
+| Server | 54% | 42% | 58% | 55% |
+| Shared | 81% | 76% | 9% | 81% |
+
+These are rounded *down* from observed 20.05/16.82/17.20/21.02, 54.37/42.95/58.41/55.17 and 81.00/76.00/9.61/81.52 respectively. The floors allow minor report rounding but make a substantive regression fail CI; low client and shared-function percentages are visible debt, **not** quality targets. Increase them with measured new coverage; do not silently lower a floor or auto-update it. CI runs typechecks (with a 4096 MiB Node heap), build and unit coverage suites. See `docs/quality/baseline.md` for measured results.
+
+The quality runner uses one worker and disables file-level parallelism, caps the Node heap at 768 MiB, uses a disposable HOME, fixes the timezone to UTC, disables default `dotenv/config` loading and passes only allowlisted environment variables to unit workers. A preload blocks outgoing TCP sockets except loopback ports opened by a server in that same test process, allowing mocked Express/Supertest/ephemeral-port tests while rejecting access to a running application, database or cloud endpoint. This is a safety boundary for normal commands, not a substitute for reviewing newly added tests that explicitly load local files, env files or spawn subprocesses.
+
+Two existing tests use **hardcoded localhost:5000** and mutate state: `server/__tests__/integration/api-endpoints.test.ts` creates/deletes projects and changes budgets; `server/services/__tests__/api-integration.test.ts` enqueues jobs and posts feedback. Neither is collected by any unit command. `npm run test:integration:live` refuses to run unless `QUALITY_DISPOSABLE_SERVER=I_CONFIRM_PORT_5000_IS_DISPOSABLE` is explicitly set. Only use it after starting a separate disposable server **on port 5000** with throwaway storage/database; never use the normal preview or a real user database. The integration command does not start or verify the server, and does not run in CI. The Playwright `npm run test:e2e` command similarly points at a live server; use an isolated target and review test side effects first.
+
+`server/__tests__/quality-db/**` is excluded from units and instead runs in a **separate CI job** using `bash scripts/quality-db.sh`. CI installs PostgreSQL 16 binaries, then the script clears inherited DB/libpq variables, creates a private `/tmp/quality-db.*` cluster with Unix sockets only (no TCP listener), checks the cluster identity, migrates, tests, restarts and verifies persistence before deleting it. No application database or live-server tests are used. The isolated DB job has not been reproduced on GitHub's runner here; if package availability differs, fix the binary installation rather than using a shared PostgreSQL service or app database.
+
+CI also runs `npm audit --omit=dev --audit-level=critical`: this **fails on new critical advisories** in the lockfile's production dependency tree without modifying dependencies or sending application secrets. At baseline `npm audit --omit=dev` reports 13 advisories (2 low, 6 moderate, **5 high**, 0 critical), so a high-level gate would fail immediately. High advisories remain an explicit security remediation backlog, not an acceptable end state; review and upgrade affected packages selectively after compatibility checks, then raise the gate to `high`. `--omit=dev` does not mean audit ignores test packages incorrectly listed under `dependencies`.
+
+Known baseline gaps: application `check` intentionally excludes tests; `check:tests` checks them separately. See `docs/quality/baseline.md` for the initial failures and subsequent corrected checks, coverage measurements and dependency-gate results.

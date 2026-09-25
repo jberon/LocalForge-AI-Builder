@@ -72,6 +72,7 @@ const defaultSettings = {
   webSearchEnabled: false,
   serperApiKey: "",
   productionMode: true,
+  performanceProfile: "balanced" as const,
 };
 
 describe("AnalyticsPage", () => {

@@ -1,0 +1,13 @@
+# Client streaming audit
+
+## Scope and behavior
+
+`client/src/hooks/use-sse-stream.ts` is a standalone fetch-based SSE hook; a search of `client/src` found no production callers of `useSSEStream` at the time of this audit. Its tests import the production hook and use local `ReadableStream`/fetch stubs; they do not call any AI provider. Run the focused check with `npx vitest run --config vitest.client.config.ts client/src/hooks/use-sse-stream.test.ts --maxWorkers=1`.
+
+The hook now decodes UTF-8 incrementally, assembles frames across arbitrary chunk boundaries (LF, CRLF, and CR), joins multiple `data:` fields with newlines, ignores comments, and only dispatches on a blank-line terminator. A malformed JSON frame or invalid event object raises `onError` rather than silently losing events. All non-2xx responses fail before parsing events, including SSE-formatted error responses. A `done`/`complete` event completes once; an `error` event calls `onError` then completes once, retaining its previous loading-state contract. Terminal events cancel the still-open response body; clean EOF completes once but does not dispatch an unterminated frame. Cancellation, superseding starts, and unmount invalidate the request so late fetch/read results cannot fire callbacks or overwrite the new stream's state.
+
+Reconnects are capped by `maxReconnectAttempts` with exponential backoff. Only a GET/HEAD that has delivered **no** event may be retried after a transport failure; POST and partially delivered streams are never replayed because generation endpoints may commit side effects and replay would duplicate output. HTTP errors and malformed payloads are not retryable. Cancelling interrupts the backoff timer. A retry starts with a fresh decoder and frame parser.
+
+## Limitations outside this hook
+
+This hook is **not** used by the other generation readers. `use-generation.ts`, `use-sse-generation-handlers.ts` (dream-team, production, chat), and `use-auto-heal.ts` each parse their own fetch streams using `split("\n\n")` and per-line JSON parsing. Their independent parsers do not support CRLF delimiters or multiline `data:` frames and can discard malformed JSON or unfinished trailing frames. `use-generation.ts` has abort support, but these readers do not inherit the lifecycle and replay policy above. `use-business-hub-stream.ts` and `components/agents/use-agent-sse.ts` use native `EventSource` rather than this hook; browser-managed reconnect semantics differ. These modules were read but deliberately not changed in this scoped task; apply the same safety checks separately before consolidating them.

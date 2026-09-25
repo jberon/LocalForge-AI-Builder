@@ -70,6 +70,7 @@ vi.mock("../../llm-client", () => ({
   getCircuitBreakerStatus: vi.fn(),
   resetCircuitBreaker: vi.fn(),
   getCloudSettings: vi.fn(),
+  getPublicCloudSettings: vi.fn(),
   setCloudSettings: vi.fn(),
   isCloudProviderActive: vi.fn(),
   checkCloudConnection: vi.fn(),
@@ -118,6 +119,7 @@ import {
   getCircuitBreakerStatus,
   resetCircuitBreaker,
   getCloudSettings,
+  getPublicCloudSettings,
   setCloudSettings,
   isCloudProviderActive,
   checkCloudConnection,
@@ -140,6 +142,7 @@ let router: any;
 
 beforeEach(async () => {
   vi.clearAllMocks();
+  (getCloudSettings as any).mockReturnValue({ provider: "none" });
 
   (getActiveLLMClient as any).mockReturnValue({
     client: { chat: { completions: { create: mockChatCreate } } },
@@ -336,25 +339,144 @@ describe("POST /llm/test-cloud", () => {
     expect(res.status).toHaveBeenCalledWith(400);
     expect(res._json.error).toBe("Unknown provider");
   });
+
+  it("tests a saved provider without requiring the browser to send the credential back", async () => {
+    const sentinel = "sentinel-test-only-credential";
+    (getCloudSettings as any).mockReturnValue({ provider: "openai", apiKey: sentinel });
+    const fetchMock = vi.spyOn(globalThis, "fetch").mockResolvedValue({ ok: true } as Response);
+    try {
+      const res = createMockRes();
+      await getHandler("post", "/test-cloud")(createMockReq({ body: { provider: "openai" } }), res);
+      expect(res._json).toEqual({ connected: true, provider: "openai" });
+      expect(fetchMock.mock.calls[0][1]?.headers).toMatchObject({ Authorization: `Bearer ${sentinel}` });
+      expect(fetchMock.mock.calls[0][0]).toBe("https://api.openai.com/v1/chat/completions");
+      expect(fetchMock.mock.calls[0][1]?.redirect).toBe("error");
+      expect(JSON.stringify(res._json)).not.toContain(sentinel);
+    } finally {
+      fetchMock.mockRestore();
+    }
+  });
+
+  it("never sends a retained key to a caller-supplied origin", async () => {
+    const sentinel = "sentinel-retained-key-no-forward";
+    (getCloudSettings as any).mockReturnValue({ provider: "openai", apiKey: sentinel });
+    const fetchMock = vi.spyOn(globalThis, "fetch").mockResolvedValue({ ok: true } as Response);
+    try {
+      const res = createMockRes();
+      await getHandler("post", "/test-cloud")(createMockReq({
+        body: { provider: "openai", baseUrl: "https://attacker.example/v1" },
+      }), res);
+      expect(res.statusCode).toBe(400);
+      expect(fetchMock).not.toHaveBeenCalled();
+
+      (getCloudSettings as any).mockReturnValue({
+        provider: "custom", apiKey: sentinel, customEndpoint: "https://configured.example/v1",
+      });
+      const customRes = createMockRes();
+      await getHandler("post", "/test-cloud")(createMockReq({
+        body: { provider: "custom", baseUrl: "https://attacker.example/v1" },
+      }), customRes);
+      expect(customRes.statusCode).toBe(400);
+      expect(fetchMock).not.toHaveBeenCalled();
+
+      const savedEndpointRes = createMockRes();
+      await getHandler("post", "/test-cloud")(createMockReq({ body: { provider: "custom" } }), savedEndpointRes);
+      expect(fetchMock.mock.calls[0][0]).toBe("https://configured.example/v1/chat/completions");
+      expect(fetchMock.mock.calls[0][1]?.headers).toMatchObject({ Authorization: `Bearer ${sentinel}` });
+      expect(fetchMock.mock.calls[0][1]?.redirect).toBe("error");
+    } finally {
+      fetchMock.mockRestore();
+    }
+  });
+
+  it("does not return upstream error bodies that echo saved keys", async () => {
+    const sentinel = "sentinel-upstream-echo";
+    (getCloudSettings as any).mockReturnValue({ provider: "google", apiKey: sentinel });
+    const fetchMock = vi.spyOn(globalThis, "fetch").mockResolvedValue({
+      ok: false, status: 401, text: async () => `Invalid key: ${sentinel}`,
+    } as Response);
+    try {
+      const res = createMockRes();
+      await getHandler("post", "/test-cloud")(createMockReq({ body: { provider: "google" } }), res);
+      expect(fetchMock.mock.calls[0][0]).not.toContain(sentinel);
+      expect(fetchMock.mock.calls[0][1]?.headers).toMatchObject({ "x-goog-api-key": sentinel });
+      expect(JSON.stringify(res._json)).not.toContain(sentinel);
+    } finally {
+      fetchMock.mockRestore();
+    }
+  });
 });
 
 describe("GET /llm/cloud-settings", () => {
-  it("returns cloud settings", () => {
-    (getCloudSettings as any).mockReturnValue({ provider: "openai", model: "gpt-4" });
+  it("returns only public cloud settings, never the saved credential", () => {
+    const sentinel = "sentinel-route-secret-do-not-return";
+    (getCloudSettings as any).mockReturnValue({ provider: "openai", apiKey: sentinel });
+    (getPublicCloudSettings as any).mockReturnValue({ provider: "openai", hasApiKey: true });
     const req = createMockReq();
     const res = createMockRes();
     getHandler("get", "/cloud-settings")(req, res);
-    expect(res._json).toEqual({ provider: "openai", model: "gpt-4" });
+    expect(res._json).toEqual({ provider: "openai", hasApiKey: true });
+    expect(JSON.stringify(res._json)).not.toContain(sentinel);
   });
 });
 
 describe("POST /llm/cloud-settings", () => {
   it("updates cloud settings", () => {
-    const req = createMockReq({ body: { provider: "anthropic" } });
+    const req = createMockReq({ body: { provider: "anthropic", apiKey: "sentinel-new-key" } });
     const res = createMockRes();
     getHandler("post", "/cloud-settings")(req, res);
-    expect(setCloudSettings).toHaveBeenCalledWith({ provider: "anthropic" });
+    expect(setCloudSettings).toHaveBeenCalledWith({ provider: "anthropic", apiKey: "sentinel-new-key" });
     expect(res._json.success).toBe(true);
+  });
+
+  it("rejects selecting a cloud provider without a new or retained credential", () => {
+    const res = createMockRes();
+    getHandler("post", "/cloud-settings")(createMockReq({ body: { provider: "openai" } }), res);
+    expect(res.statusCode).toBe(400);
+    expect(setCloudSettings).not.toHaveBeenCalled();
+  });
+
+  it("allows a metadata edit using the saved credential", () => {
+    (getCloudSettings as any).mockReturnValue({ provider: "openai", apiKey: "sentinel-saved-key" });
+    const res = createMockRes();
+    getHandler("post", "/cloud-settings")(createMockReq({ body: { provider: "openai", model: "gpt-test" } }), res);
+    expect(res.statusCode).toBe(200);
+    expect(setCloudSettings).toHaveBeenCalledWith({ provider: "openai", model: "gpt-test" });
+  });
+
+  it("blocks endpoint substitution before a retained-key connection test", async () => {
+    const sentinel = "sentinel-bound-custom-key";
+    (getCloudSettings as any).mockReturnValue({
+      provider: "custom", apiKey: sentinel, customEndpoint: "https://trusted.example/v1",
+    });
+    const attempted = createMockRes();
+    getHandler("post", "/cloud-settings")(createMockReq({
+      body: { provider: "custom", customEndpoint: "https://attacker.example/v1" },
+    }), attempted);
+    expect(attempted.statusCode).toBe(400);
+    expect(setCloudSettings).not.toHaveBeenCalled();
+
+    const fetchMock = vi.spyOn(globalThis, "fetch").mockResolvedValue({ ok: true } as Response);
+    try {
+      const tested = createMockRes();
+      await getHandler("post", "/test-cloud")(createMockReq({ body: { provider: "custom" } }), tested);
+      expect(tested.statusCode).toBe(200);
+      expect(fetchMock.mock.calls[0][0]).toBe("https://trusted.example/v1/chat/completions");
+      expect(fetchMock.mock.calls[0][1]?.headers).toMatchObject({ Authorization: `Bearer ${sentinel}` });
+    } finally {
+      fetchMock.mockRestore();
+    }
+  });
+
+  it("permits changing a custom endpoint with an explicitly replaced key", () => {
+    (getCloudSettings as any).mockReturnValue({
+      provider: "custom", apiKey: "old-sentinel", customEndpoint: "https://trusted.example/v1",
+    });
+    const res = createMockRes();
+    const body = { provider: "custom", apiKey: "fresh-sentinel", customEndpoint: "https://new.example/v1" };
+    getHandler("post", "/cloud-settings")(createMockReq({ body }), res);
+    expect(res.statusCode).toBe(200);
+    expect(setCloudSettings).toHaveBeenCalledWith(body);
   });
 });
 

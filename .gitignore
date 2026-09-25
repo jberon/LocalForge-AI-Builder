@@ -17,6 +17,7 @@ attached_assets/
 # Playwright artifacts
 test-results/
 playwright-report/
+coverage/
 
 # LocalForge local setup marker
 .localforge-setup-done

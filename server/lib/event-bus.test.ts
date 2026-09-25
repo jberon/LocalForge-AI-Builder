@@ -76,12 +76,12 @@ describe("EventBus", () => {
       const handler = vi.fn();
       const unsubscribe = bus.on("error:detected", handler);
 
-      bus.emit("error:detected", { errorId: "err1", message: "Test error" });
+      bus.emit("error:detected", { projectId: "proj-1", error: "Test error", errorId: "err1", message: "Test error" });
       expect(handler).toHaveBeenCalledTimes(1);
 
       unsubscribe();
 
-      bus.emit("error:detected", { errorId: "err2", message: "Another error" });
+      bus.emit("error:detected", { projectId: "proj-1", error: "Another error", errorId: "err2", message: "Another error" });
       expect(handler).toHaveBeenCalledTimes(1);
     });
   });
@@ -109,7 +109,7 @@ describe("EventBus", () => {
 
       bus.off("feedback:received", handler1);
 
-      bus.emit("feedback:received", { feedbackId: "fb1", type: "positive", content: "Good" });
+      bus.emit("feedback:received", { projectId: "proj-1", feedbackId: "fb1", type: "positive", content: "Good" });
 
       expect(handler1).not.toHaveBeenCalled();
       expect(handler2).toHaveBeenCalledTimes(1);
@@ -386,7 +386,7 @@ describe("EventBus", () => {
       bus.on("error:detected", handlers.detected);
       bus.on("error:fixed", handlers.fixed);
 
-      bus.emit("error:detected", { errorId: "e1", message: "Error occurred" });
+      bus.emit("error:detected", { projectId: "proj-1", error: "Error occurred", errorId: "e1", message: "Error occurred" });
       bus.emit("error:fixed", { errorId: "e1", fix: "Applied fix" });
 
       expect(handlers.detected).toHaveBeenCalled();
@@ -414,6 +414,7 @@ describe("EventBus", () => {
       bus.on("feedback:received", handler);
 
       bus.emit("feedback:received", {
+        projectId: "proj-1",
         feedbackId: "fb1",
         type: "suggestion",
         content: "Great feature",

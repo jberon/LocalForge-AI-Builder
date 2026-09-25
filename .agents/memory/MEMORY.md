@@ -15,3 +15,4 @@
 - [home/* tests stale after context refactor](home-component-test-context-refactor.md) — some home/*.test.tsx fail "useWorkspace must be used within a WorkspaceProvider" pre-existing (props→context refactor); mock the context, don't revert.
 - [Version history surface](dual-version-history-systems.md) — consolidated to ONE server/Postgres "Versions" panel; header menu re-points to it; legacy localStorage shown read-only; don't add a 2nd canonical store.
 - [Thinking-panel reset trap](ai-thinking-panel-reset-trap.md) — AIThinkingPanel/DreamTeamThinkingTab wipe history when isActive flips false; toggle detail via hidden class, never unmount.
+- [Quality isolation](quality-isolation-boundary.md) — live tests require disposable fixtures; Node network guards and intercepted browser checks do not prove end-to-end isolation.

@@ -76,12 +76,12 @@ function createSettings(overrides: Partial<LLMSettings> = {}): LLMSettings {
 }
 
 describe("BaseOrchestrator", () => {
-  let onEvent: ReturnType<typeof vi.fn>;
+  let onEvent: ReturnType<typeof vi.fn<(event: { type: string; data?: string }) => void>>;
   let orchestrator: TestOrchestrator;
 
   beforeEach(() => {
     vi.clearAllMocks();
-    onEvent = vi.fn();
+    onEvent = vi.fn<(event: { type: string; data?: string }) => void>();
     orchestrator = new TestOrchestrator(createSettings(), onEvent);
   });
 

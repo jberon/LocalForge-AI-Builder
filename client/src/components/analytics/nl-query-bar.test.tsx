@@ -6,7 +6,7 @@ describe("NaturalLanguageQueryBar", () => {
   const baseProps = {
     overview: undefined,
     events: [],
-    settings: { endpoint: "http://localhost:1234/v1", model: "gpt-4", temperature: 0.7, useDualModels: false, plannerModel: "", plannerTemperature: 0.3, builderModel: "", builderTemperature: 0.5, webSearchEnabled: false, serperApiKey: "", productionMode: true },
+    settings: { endpoint: "http://localhost:1234/v1", model: "gpt-4", temperature: 0.7, useDualModels: false, plannerModel: "", plannerTemperature: 0.3, builderModel: "", builderTemperature: 0.5, webSearchEnabled: false, serperApiKey: "", productionMode: true, performanceProfile: "balanced" as const },
   };
 
   it("renders search input", () => {

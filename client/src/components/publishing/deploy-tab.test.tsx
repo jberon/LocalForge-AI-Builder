@@ -32,9 +32,9 @@ describe("DeployTab", () => {
     expect(screen.getByText(/Cloud Deployment/i)).toBeInTheDocument();
   });
 
-  it("shows publish button when not published", () => {
+  it("shows publish button when not published", async () => {
     renderWithQuery(<DeployTab projectId="test-1" hasFiles={true} />);
-    expect(screen.getByTestId("button-publish")).toBeInTheDocument();
+    expect(await screen.findByTestId("button-publish")).toBeInTheDocument();
   });
 
   it("shows deploy settings toggle", () => {
@@ -47,9 +47,9 @@ describe("DeployTab", () => {
     expect(screen.getByTestId("button-deploy-cloud")).toBeInTheDocument();
   });
 
-  it("disables publish when no files", () => {
+  it("disables publish when no files", async () => {
     renderWithQuery(<DeployTab projectId="test-1" hasFiles={false} />);
-    const btn = screen.getByTestId("button-publish");
+    const btn = await screen.findByTestId("button-publish");
     expect(btn).toBeDisabled();
   });
 });

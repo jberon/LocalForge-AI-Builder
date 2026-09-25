@@ -22,7 +22,7 @@ export interface IStorage {
   getProjectVersions(projectId: string): Promise<ProjectVersion[]>;
   createVersion(projectId: string, name: string, description?: string, isAutoSave?: boolean): Promise<ProjectVersion | undefined>;
   restoreVersion(projectId: string, versionId: string): Promise<Project | undefined>;
-  deleteVersion(versionId: string): Promise<boolean>;
+  deleteVersion(projectId: string, versionId: string): Promise<boolean>;
 
   getPromptTemplates(category?: string): Promise<PromptTemplate[]>;
   getPromptTemplate(id: string): Promise<PromptTemplate | undefined>;
@@ -210,11 +210,11 @@ export class MemoryStorage implements IStorage {
       name,
       description,
       snapshot: {
-        messages: project.messages,
+        messages: structuredClone(project.messages),
         generatedCode: project.generatedCode,
-        generatedFiles: project.generatedFiles,
-        dataModel: project.dataModel,
-        plan: project.plan,
+        generatedFiles: structuredClone(project.generatedFiles),
+        dataModel: structuredClone(project.dataModel),
+        plan: structuredClone(project.plan),
       },
       createdAt: Date.now(),
       isAutoSave,
@@ -230,17 +230,19 @@ export class MemoryStorage implements IStorage {
     if (!project) return undefined;
     const restored = {
       ...project,
-      messages: version.snapshot.messages,
+      messages: structuredClone(version.snapshot.messages),
       generatedCode: version.snapshot.generatedCode,
-      generatedFiles: version.snapshot.generatedFiles,
-      dataModel: version.snapshot.dataModel,
+      generatedFiles: structuredClone(version.snapshot.generatedFiles),
+      dataModel: structuredClone(version.snapshot.dataModel),
+      plan: structuredClone(version.snapshot.plan),
       updatedAt: Date.now(),
     };
     this.projects.set(projectId, restored);
     return restored;
   }
 
-  async deleteVersion(versionId: string): Promise<boolean> {
+  async deleteVersion(projectId: string, versionId: string): Promise<boolean> {
+    if (this.versions.get(versionId)?.projectId !== projectId) return false;
     return this.versions.delete(versionId);
   }
 
@@ -961,9 +963,9 @@ export class DatabaseStorage implements IStorage {
     return row ? dbToProject(row) : undefined;
   }
 
-  async deleteVersion(versionId: string): Promise<boolean> {
+  async deleteVersion(projectId: string, versionId: string): Promise<boolean> {
     const result = await db!.delete(projectVersions)
-      .where(eq(projectVersions.id, versionId))
+      .where(and(eq(projectVersions.id, versionId), eq(projectVersions.projectId, projectId)))
       .returning();
     return result.length > 0;
   }

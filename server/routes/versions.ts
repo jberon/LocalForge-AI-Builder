@@ -61,14 +61,7 @@ router.post("/:id/versions/:versionId/restore", asyncHandler(async (req, res) =>
 
 router.delete("/:id/versions/:versionId", asyncHandler(async (req, res) => {
   try {
-    const versions = await storage.getProjectVersions(req.params.id as string);
-    const versionExists = versions.some(v => v.id === (req.params.versionId as string));
-    
-    if (!versionExists) {
-      return res.status(404).json({ error: "Version not found for this project" });
-    }
-    
-    const deleted = await storage.deleteVersion(req.params.versionId as string);
+    const deleted = await storage.deleteVersion(req.params.id as string, req.params.versionId as string);
     
     if (!deleted) {
       return res.status(404).json({ error: "Version not found" });
