@@ -13,7 +13,7 @@ import type { LLMSettings, DualModelSettings as DualModelSettingsType } from "@s
 import { ConnectionTab } from "@/components/settings/connection-tab";
 import { ModelsTab } from "@/components/settings/models-tab";
 import { CloudTab, PROVIDER_INFO, DEFAULT_CLOUD_SETTINGS } from "@/components/settings/cloud-tab";
-import { stripCloudSecrets, toCloudSettingsPayload } from "@/lib/cloud-settings-payload";
+import { confirmCloudKey, pendingCloudKeyReentry, rememberLegacyCloudKeys, stripCloudSecrets, toCloudSettingsPayload } from "@/lib/cloud-settings-payload";
 import type { CloudProvider, CloudProviderConfig, CloudSettings } from "@/components/settings/cloud-tab";
 import { InterfaceTab } from "@/components/settings/interface-tab";
 import { PrivacyTab } from "@/components/settings/privacy-tab";
@@ -95,6 +95,7 @@ function loadCloudSettings(): CloudSettings {
     const saved = localStorage.getItem(CLOUD_SETTINGS_KEY);
     if (saved) {
       const parsed = JSON.parse(saved);
+      if (parsed && typeof parsed === "object") rememberLegacyCloudKeys(parsed);
       const result = cloudSettingsSchema.safeParse(parsed);
       if (result.success) {
         const cleaned = stripCloudSecrets(result.data as CloudSettings);
@@ -124,6 +125,7 @@ export default function SettingsPage() {
   const [settings, setSettings] = useState<LLMSettings>(loadSettings);
   const [dualModel, setDualModel] = useState<DualModelSettingsType>(loadDualModelSettings);
   const [cloudSettings, setCloudSettings] = useState<CloudSettings>(loadCloudSettings);
+  const [reentryProviders, setReentryProviders] = useState<string[]>(pendingCloudKeyReentry);
   const cloudDraftDirtyRef = useRef(false);
   const [showApiKeys, setShowApiKeys] = useState<Record<string, boolean>>({});
   const [testingProvider, setTestingProvider] = useState<CloudProvider | null>(null);
@@ -145,6 +147,7 @@ export default function SettingsPage() {
     fetch("/api/llm/cloud-settings")
       .then(res => res.ok ? res.json() : null)
       .then(data => {
+        if (data?.hasApiKey && data.provider) setReentryProviders(confirmCloudKey(data.provider));
         if (cloudDraftDirtyRef.current) return;
         if (data?.provider === "none") {
           setCloudSettings(prev => cloudDraftDirtyRef.current ? prev : stripCloudSecrets({ ...prev, useCloud: false }));
@@ -198,9 +201,11 @@ export default function SettingsPage() {
         const error = await response.json().catch(() => null);
         throw new Error(error?.error || `Cloud settings sync failed (${response.status})`);
       }
-      const cleaned = stripCloudSecrets(cloudSettings);
+      const confirmedProvider = cloudSettings.useCloud ? cloudSettings.primaryProvider : undefined;
+      const cleaned = stripCloudSecrets(cloudSettings, confirmedProvider);
       localStorage.setItem(CLOUD_SETTINGS_KEY, JSON.stringify(cleaned));
       setCloudSettings(cleaned);
+      if (confirmedProvider) setReentryProviders(confirmCloudKey(confirmedProvider));
       cloudDraftDirtyRef.current = false;
       toast({ title: "Cloud settings saved", description: "Cloud provider configurations updated." });
     } catch (error) {
@@ -491,6 +496,7 @@ export default function SettingsPage() {
             <TabsContent value="cloud">
               <CloudTab
                 cloudSettings={cloudSettings}
+                reentryProviders={reentryProviders}
                 setCloudSettings={updater => {
                   cloudDraftDirtyRef.current = true;
                   setCloudSettings(updater);

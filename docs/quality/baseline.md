@@ -78,3 +78,17 @@ These are observed baseline percentages, **not enforced thresholds**. Particular
 After this measurement, the four coverage metric floors were set per suite (client 20/16/17/21, server 54/42/58/55, shared 81/76/9/81; order statements/branches/functions/lines). Each is floored from its observed V8 total above, not inferred from test count. The existing coverage JSON was checked against all twelve floors without re-running broad suites. CI additionally gates critical production dependency advisories; `npm audit --omit=dev --audit-level=critical` returned exit 0 while the full production-dependency audit recorded **13 advisories (2 low, 6 moderate, 5 high, 0 critical)**. The five high findings must be triaged and fixed before raising the gate to high, not silently ignored. No dependency upgrades were made.
 
 Following concurrent cloud caller changes, `NODE_OPTIONS=--max-old-space-size=4096 npm run check` and `NODE_OPTIONS=--max-old-space-size=4096 npm run build` both passed again; raw logs are `/tmp/quality-source-tsc-final.log` and `/tmp/quality-build-final.log`. The build still emits three esbuild warnings; source typechecking has zero diagnostics. The new separate disposable PostgreSQL CI job was inspected against its isolation checks but not executed as part of this final verification.
+
+## Final combined verification after local-access, SQL route and dependency changes (same date)
+
+Executed sequentially against the combined workspace, without a live server or browser. Raw output remains outside the repository in `/tmp/quality-{coverage,source-tsc,tests-tsc,build}-combined.log`; production audit JSON is in `/tmp/quality-audit-combined.json`.
+
+| Command | Result |
+| --- | --- |
+| `npm run test:coverage` | **Pass**, including all existing coverage floors: client **176 files / 991 tests**, server **246 files / 4,194 tests**, shared **5 files / 120 tests**. This includes new SQL/local-access and client tests; the independent disposable-database job is not part of the unit runner. |
+| `NODE_OPTIONS=--max-old-space-size=4096 npm run check` | **Pass**, 0 diagnostics. |
+| `NODE_OPTIONS=--max-old-space-size=4096 npm run check:tests` | **Pass**, 0 diagnostics. |
+| `NODE_OPTIONS=--max-old-space-size=4096 npm run build` | **Pass**, with the same three esbuild warnings (two CJS `import.meta`, one `require.resolve("esbuild")`). |
+| `npm audit --omit=dev --audit-level=high --json` | **Pass**, production dependency tree: **8 advisories (2 low, 6 moderate, 0 high, 0 critical)** after the targeted lockfile updates. CI now fails on new high/critical advisories; this does not clear lower-severity findings. |
+
+Final combined V8 totals (statements / branches / functions / lines), all above or at the unchanged floored thresholds: client **20.05 / 16.86 / 17.25 / 21.02%**, server **54.53 / 43.40 / 58.49 / 55.32%**, shared **81.00 / 76.00 / 9.61 / 81.52%**. The earlier baseline rows above remain historical snapshots; no floors were lowered and no tests were weakened for this verification.

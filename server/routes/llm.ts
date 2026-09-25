@@ -526,12 +526,15 @@ router.post("/cloud-settings", asyncHandler(async (req, res) => {
   if (req.body.apiKey != null && typeof req.body.apiKey !== "string") {
     return res.status(400).json({ error: "Invalid API key" });
   }
-  if (req.body.customEndpoint != null && typeof req.body.customEndpoint !== "string") {
+  if (req.body.customEndpoint !== undefined && typeof req.body.customEndpoint !== "string") {
     return res.status(400).json({ error: "Invalid custom endpoint" });
   }
   const existing = getCloudSettings();
   const sameProvider = existing.provider === req.body.provider;
   const newKey = typeof req.body.apiKey === "string" && !!req.body.apiKey && req.body.apiKey !== "********";
+  if (req.body.provider === "custom" && req.body.customEndpoint !== undefined && !req.body.customEndpoint.trim()) {
+    return res.status(400).json({ error: "A non-empty custom endpoint is required" });
+  }
   if (sameProvider && req.body.provider === "custom"
     && req.body.customEndpoint !== undefined && req.body.customEndpoint !== existing.customEndpoint && !newKey) {
     return res.status(400).json({ error: "A new API key is required when changing a custom endpoint" });

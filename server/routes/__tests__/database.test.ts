@@ -1,9 +1,12 @@
 import { describe, it, expect, vi, beforeEach } from "vitest";
 
 const mockExecute = vi.fn();
+const mockTxExecute = vi.fn();
+const mockTransaction = vi.fn(async (callback: (tx: { execute: typeof mockTxExecute }) => Promise<unknown>) =>
+  callback({ execute: mockTxExecute }));
 
 vi.mock("../../db", () => ({
-  db: { execute: mockExecute },
+  db: { execute: mockExecute, transaction: mockTransaction },
 }));
 vi.mock("../../lib/logger", () => ({
   default: { info: vi.fn(), warn: vi.fn(), error: vi.fn(), debug: vi.fn() },
@@ -29,6 +32,7 @@ let router: any;
 beforeEach(async () => {
   vi.clearAllMocks();
   mockExecute.mockResolvedValue({ rows: [] });
+  mockTxExecute.mockResolvedValue({ rows: [] });
   const mod = await import("../database");
   router = mod.default;
 });
@@ -109,7 +113,8 @@ describe("GET /database/tables/:tableName/data", () => {
 describe("POST /database/query", () => {
   it("executes a valid SELECT query", async () => {
     const rows = [{ id: 1 }];
-    mockExecute
+    mockTxExecute
+      .mockResolvedValueOnce(undefined)
       .mockResolvedValueOnce(undefined)
       .mockResolvedValueOnce({ rows });
 
@@ -119,6 +124,12 @@ describe("POST /database/query", () => {
     expect(res._json.rows).toEqual(rows);
     expect(res._json.rowCount).toBe(1);
     expect(res._json.duration).toBeTypeOf("number");
+    expect(mockTransaction).toHaveBeenCalledOnce();
+    expect(mockExecute).not.toHaveBeenCalled();
+    const statements = mockTxExecute.mock.calls.map(([statement]) => statement.toQuery({ escapeName: (s: string) => s, escapeParam: () => "$1", escapeString: (s: string) => s }).sql);
+    expect(statements[0]).toBe("SET TRANSACTION READ ONLY");
+    expect(statements[1]).toContain("SET LOCAL statement_timeout");
+    expect(statements[2]).toContain("SELECT * FROM (SELECT * FROM users) AS viewer_page LIMIT 1000");
   });
 
   it("returns 400 when query is missing", async () => {
@@ -162,18 +173,16 @@ describe("POST /database/query", () => {
   });
 
   it("allows EXPLAIN queries", async () => {
-    mockExecute
-      .mockResolvedValueOnce(undefined)
-      .mockResolvedValueOnce({ rows: [{ "QUERY PLAN": "Seq Scan" }] });
-
     const req = createMockReq({ body: { query: "EXPLAIN SELECT * FROM users" } });
     const res = createMockRes();
     await getHandler("post", "/query")(req, res);
-    expect(res._json.rows).toBeDefined();
+    expect(res.statusCode).toBe(403);
+    expect(mockTransaction).not.toHaveBeenCalled();
   });
 
   it("allows WITH queries", async () => {
-    mockExecute
+    mockTxExecute
+      .mockResolvedValueOnce(undefined)
       .mockResolvedValueOnce(undefined)
       .mockResolvedValueOnce({ rows: [] });
 
@@ -184,7 +193,8 @@ describe("POST /database/query", () => {
   });
 
   it("returns 400 when query execution fails", async () => {
-    mockExecute
+    mockTxExecute
+      .mockResolvedValueOnce(undefined)
       .mockResolvedValueOnce(undefined)
       .mockRejectedValueOnce(new Error("relation does not exist"));
 
@@ -197,7 +207,8 @@ describe("POST /database/query", () => {
 
   it("handles array results from drizzle", async () => {
     const rows = [{ id: 1 }, { id: 2 }];
-    mockExecute
+    mockTxExecute
+      .mockResolvedValueOnce(undefined)
       .mockResolvedValueOnce(undefined)
       .mockResolvedValueOnce(rows);
 
@@ -206,6 +217,69 @@ describe("POST /database/query", () => {
     await getHandler("post", "/query")(req, res);
     expect(res._json.rows).toEqual(rows);
     expect(res._json.rowCount).toBe(2);
+  });
+
+  it.each([
+    "WITH x AS (DELETE FROM users RETURNING *) SELECT * FROM x",
+    "SELECT * INTO copied_users FROM users",
+    "SELECT * FROM users FOR UPDATE",
+    "SELECT 1; DELETE FROM users",
+    "SELECT 1 -- comment",
+    "SELECT $$unsafe$$",
+    "SELECT pg_sleep(10)",
+    "SELECT * FROM users LIMIT all",
+    "SELECT * FROM users LIMIT 1001",
+    "SELECT * FROM users OFFSET -1",
+    "SELECT * FROM users OFFSET 100001",
+  ])("rejects unsupported SQL without executing: %s", async (query) => {
+    const res = createMockRes();
+    await getHandler("post", "/query")(createMockReq({ body: { query } }), res);
+    expect(res.statusCode).toBe(403);
+    expect(mockTransaction).not.toHaveBeenCalled();
+    expect(mockExecute).not.toHaveBeenCalled();
+  });
+
+  it("treats keywords and semicolons in strings as data, but enforces an outer cap", async () => {
+    const res = createMockRes();
+    await getHandler("post", "/query")(createMockReq({
+      body: { query: "SELECT 'DELETE; LIMIT 99999' AS value FROM users LIMIT 2 OFFSET 1;" },
+    }), res);
+    expect(res.statusCode).toBe(200);
+    const statement = mockTxExecute.mock.calls[2][0].toQuery({
+      escapeName: (s: string) => s, escapeParam: () => "$1", escapeString: (s: string) => s,
+    }).sql;
+    expect(statement).toContain("LIMIT 2 OFFSET 1) AS viewer_page LIMIT 1000");
+  });
+
+  it("reports timeout and rolls back a failed read-only transaction", async () => {
+    let rolledBack = false;
+    mockTransaction.mockImplementationOnce(async (callback) => {
+      try { return await callback({ execute: mockTxExecute }); }
+      catch (error) { rolledBack = true; throw error; }
+    });
+    mockTxExecute.mockResolvedValueOnce(undefined).mockResolvedValueOnce(undefined)
+      .mockRejectedValueOnce(new Error("canceling statement due to statement timeout"));
+    const res = createMockRes();
+    await getHandler("post", "/query")(createMockReq({ body: { query: "SELECT * FROM users" } }), res);
+    expect(rolledBack).toBe(true);
+    expect(res.statusCode).toBe(400);
+    expect(res._json.error).toContain("statement timeout");
+    expect(mockExecute).not.toHaveBeenCalled();
+  });
+});
+
+describe("GET /database/tables/:tableName/data pagination", () => {
+  it.each([
+    { limit: "NaN" }, { limit: "1.5" }, { limit: "-1" }, { limit: "1001" },
+    { limit: ["10"] }, { offset: "Infinity" }, { offset: "1abc" },
+    { offset: "-1" }, { offset: "100001" },
+  ])("rejects invalid pagination before any SQL: %j", async (query) => {
+    const res = createMockRes();
+    await getHandler("get", "/tables/:tableName/data")(createMockReq({
+      params: { tableName: "users" }, query,
+    }), res);
+    expect(res.statusCode).toBe(400);
+    expect(mockExecute).not.toHaveBeenCalled();
   });
 });
 

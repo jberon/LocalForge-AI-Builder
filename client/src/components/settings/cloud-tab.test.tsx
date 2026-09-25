@@ -74,4 +74,22 @@ describe("CloudTab", () => {
 
     expect(screen.getAllByText(/Cloud LLM Providers/i).length).toBeGreaterThan(0);
   });
+
+  it("visibly asks for re-entry when a browser-only key has no server confirmation", () => {
+    render(
+      <CloudTab
+        cloudSettings={DEFAULT_CLOUD_SETTINGS}
+        reentryProviders={["custom"]}
+        setCloudSettings={vi.fn()}
+        showApiKeys={{}}
+        toggleApiKeyVisibility={vi.fn()}
+        testingProvider={null}
+        testResults={{}}
+        testCloudConnection={vi.fn()}
+        updateCloudProvider={vi.fn()}
+        saveCloudSettings={vi.fn()}
+      />
+    );
+    expect(screen.getByRole("alert")).toHaveTextContent("Re-enter the key for custom");
+  });
 });

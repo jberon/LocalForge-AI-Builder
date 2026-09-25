@@ -11,6 +11,42 @@ type CloudSettingsSelection<P extends string> = {
   providers: Record<P, ProviderConfig>;
 };
 
+export const CLOUD_REENTRY_KEY = "localforge-cloud-key-reentry";
+const PROVIDERS = ["openai", "anthropic", "google", "groq", "together", "custom"];
+
+export function pendingCloudKeyReentry(): string[] {
+  try {
+    const value = JSON.parse(localStorage.getItem(CLOUD_REENTRY_KEY) || "[]");
+    return Array.isArray(value) ? value.filter((provider): provider is string => PROVIDERS.includes(provider)) : [];
+  } catch {
+    return [];
+  }
+}
+
+// Only provider names are persisted: never write a removed key into the notice.
+export function rememberLegacyCloudKeys(value: {
+  primaryProvider?: string;
+  apiKey?: string;
+  providers?: Record<string, { apiKey?: string }>;
+}): string[] {
+  const pending = new Set(pendingCloudKeyReentry());
+  for (const provider of PROVIDERS) {
+    if (value.providers?.[provider]?.apiKey || (value.primaryProvider === provider && value.apiKey)) {
+      pending.add(provider);
+    }
+  }
+  const result = [...pending];
+  if (result.length) localStorage.setItem(CLOUD_REENTRY_KEY, JSON.stringify(result));
+  return result;
+}
+
+export function confirmCloudKey(provider: string): string[] {
+  const pending = pendingCloudKeyReentry().filter(name => name !== provider);
+  if (pending.length) localStorage.setItem(CLOUD_REENTRY_KEY, JSON.stringify(pending));
+  else localStorage.removeItem(CLOUD_REENTRY_KEY);
+  return pending;
+}
+
 // The server stores one active provider, not the browser's multi-provider form.
 // Omit an empty key: the server retains the saved key for the same provider.
 export function toCloudSettingsPayload<P extends string>(settings: CloudSettingsSelection<P>) {
@@ -21,7 +57,10 @@ export function toCloudSettingsPayload<P extends string>(settings: CloudSettings
     provider: settings.primaryProvider,
     ...(config.apiKey ? { apiKey: config.apiKey } : {}),
     model: config.model,
-    customEndpoint: settings.primaryProvider === "custom" ? config.baseUrl : undefined,
+    // A blank input means "keep the already-saved custom endpoint". Never
+    // roundtrip the endpoint URL, which may contain credentials.
+    ...(settings.primaryProvider === "custom" && config.baseUrl?.trim()
+      ? { customEndpoint: config.baseUrl.trim() } : {}),
   };
 }
 
@@ -31,10 +70,10 @@ export function stripCloudSecrets<T extends {
   useCloud: boolean;
   primaryProvider: string;
   providers: Record<string, { apiKey: string; hasApiKey?: boolean; baseUrl?: string; enabled?: boolean; model?: string; provider?: string }>;
-}>(settings: T): T {
+}>(settings: T, confirmedProvider?: string): T {
   // Allowlist both levels: legacy GETs were merged into the preferences object,
   // including secret-bearing top-level customEndpoint and provider URL fields.
-  const allowedProviders = new Set(["openai", "anthropic", "google", "groq", "together", "custom"]);
+  const allowedProviders = new Set(PROVIDERS);
   const primaryProvider = allowedProviders.has(settings.primaryProvider) ? settings.primaryProvider : "openai";
   return {
     useCloud: settings.useCloud === true,
@@ -48,7 +87,7 @@ export function stripCloudSecrets<T extends {
           enabled: config.enabled === true,
           model: typeof config.model === "string" ? config.model : undefined,
           apiKey: "",
-          hasApiKey: settings.useCloud === true && primaryProvider === provider && !!(config.apiKey || config.hasApiKey),
+          hasApiKey: settings.useCloud === true && confirmedProvider === provider && primaryProvider === provider,
           baseUrl: "",
         },
       ])),

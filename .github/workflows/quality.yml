@@ -18,7 +18,7 @@ jobs:
           cache: npm
       - run: npm ci
       - name: Audit production dependency advisories
-        run: npm audit --omit=dev --audit-level=critical
+        run: npm audit --omit=dev --audit-level=high
       - name: Typecheck application
         run: npm run check
         env:

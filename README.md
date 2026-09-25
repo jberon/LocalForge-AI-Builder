@@ -2,6 +2,8 @@
 
 Privacy-first, AI-powered web application builder. Generates working React code from natural language descriptions using local or cloud LLMs. Built with React 18, Vite, Express, and PostgreSQL.
 
+**Security target: private, single-user use on your own computer.** Both `npm run dev` and `npm start` bind the app to `127.0.0.1` by default, not your LAN. Local requests must have a loopback Host; API requests with a browser Origin or Fetch Metadata must come from the same local origin. This is a browser-request safeguard, **not authentication**: local processes and other users on the computer can access the API. Only open trusted projects; generated code, preview content and dependencies are **not sandboxed**. Replit preview uses an explicitly separate proxy-compatible mode when `REPL_ID` is present; it does **not** provide hosted authentication or make public deployment safe. See [local-private guarantees and limitations](docs/quality/local-private.md).
+
 For an architectural overview and user preferences see [`replit.md`](./replit.md).
 
 ## Easiest install (recommended)
@@ -90,44 +92,14 @@ npm start
 
 The compiled bundle lives in `dist/`. The production server reads the same `.env` file.
 
-## Deploying on Replit (optional)
+## Replit preview (not a supported public deployment)
 
-You only need this if you want a **public, always-online** copy of LocalForge at
-a URL. For private use with your local models, run it locally (above) — you don't
-need to deploy and nothing is billed.
-
-> **Local models don't work on a cloud deployment.** A deployed app runs in
-> Replit's cloud, where `localhost` is the cloud server, not your computer, so it
-> can't reach an LM Studio on your machine. In the cloud it uses Replit AI (Test
-> Mode) or a cloud API key instead. Local models only work when you run LocalForge
-> locally.
-
-**Nothing is charged until you click Publish.** The Publish pane shows the exact
-cost before you confirm.
-
-### Choosing a deployment type
-
-| Type | Best for | Tradeoffs |
-| --- | --- | --- |
-| **Reserved VM** | Long **Deep Build** generations (multi-minute SSE streams) and always-on **Autopilot / Business Hub** background loops | Always running, flat monthly cost regardless of traffic |
-| **Autoscale** | Light, bursty use | Usage-based and scales to zero (cheaper), but caps how long a single request can run — long generations can be cut off, and background loops won't run while idle |
-
-### Switching between them
-
-The deployment type lives in `.replit` under `[deployment]`:
-
-```toml
-[deployment]
-deploymentTarget = "vm"          # or "autoscale"
-run   = ["npm", "run", "start"]  # keep this — it sets NODE_ENV=production
-build = ["npm", "run", "build"]
-```
-
-You can also change it from the **Publish** pane → **Advanced** before publishing.
-
-> **Keep the run command as `npm run start`.** The server only serves the built
-> frontend when `NODE_ENV=production`; a bare `node dist/index.cjs` leaves it unset
-> and the live site comes up with a working API but no UI.
+Replit preview requires proxy-compatible binding, but the application has no
+hosted-user authentication or per-user project authorization. **Do not publish
+or expose this instance as a public service.** For private use, run it locally
+(above). Replit preview is only for development/testing, not a private local
+instance. A Replit-hosted process cannot connect to LM Studio on your own
+computer using `localhost`.
 
 ## Migrating data from Replit
 

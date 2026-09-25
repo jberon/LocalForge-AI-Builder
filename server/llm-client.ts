@@ -152,7 +152,7 @@ export function setCloudSettings(settings: CloudLLMSettings): void {
   const apiKey = incomingKey && incomingKey !== "********"
     ? incomingKey
     : sameProvider && !changedCustomEndpoint ? cloudSettings.apiKey : undefined;
-  const customEndpoint = settings.customEndpoint ?? (sameProvider ? cloudSettings.customEndpoint : undefined);
+  const customEndpoint = settings.customEndpoint?.trim() || (sameProvider ? cloudSettings.customEndpoint : undefined);
   cloudSettings = { ...settings, apiKey, customEndpoint };
 }
 

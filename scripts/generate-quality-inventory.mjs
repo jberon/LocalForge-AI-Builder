@@ -23,7 +23,7 @@ function walk(dir) {
 const paths = [...new Set([...roots.flatMap(walk), ...rootFiles.filter((p) => existsSync(join(root, p)))])].sort();
 const pathSet = new Set(paths);
 const text = (p) => readFileSync(join(root, p), "utf8");
-const reviews = ["data-safety.md", "security-review.md", "streaming.md", "secret-redaction.md"];
+const reviews = ["data-safety.md", "security-review.md", "streaming.md", "secret-redaction.md", "local-final-review.md"];
 const reviewedBy = new Map();
 for (const doc of reviews) {
   const body = text(`docs/quality/${doc}`);

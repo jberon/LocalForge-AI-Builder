@@ -104,6 +104,7 @@ export const DEFAULT_CLOUD_SETTINGS: CloudSettings = {
 
 interface CloudTabProps {
   cloudSettings: CloudSettings;
+  reentryProviders?: string[];
   setCloudSettings: (updater: (s: CloudSettings) => CloudSettings) => void;
   showApiKeys: Record<string, boolean>;
   toggleApiKeyVisibility: (provider: string) => void;
@@ -117,6 +118,7 @@ interface CloudTabProps {
 
 export function CloudTab({
   cloudSettings,
+  reentryProviders = [],
   setCloudSettings,
   showApiKeys,
   toggleApiKeyVisibility,
@@ -129,6 +131,11 @@ export function CloudTab({
 }: CloudTabProps) {
   return (
     <div className="space-y-4" data-testid="section-cloud">
+      {reentryProviders.length > 0 && (
+        <p role="alert" className="rounded-md border border-amber-500 p-3 text-sm">
+          Previously saved browser-only API keys were removed for safety. Re-enter the key for {reentryProviders.join(", ")} to use or test that provider.
+        </p>
+      )}
       <Card>
         <CardHeader>
           <div className="flex items-center justify-between gap-2">

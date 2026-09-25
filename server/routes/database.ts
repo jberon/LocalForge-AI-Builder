@@ -14,6 +14,93 @@ function getDb() {
 
 const router = Router();
 
+const MAX_PAGE_SIZE = 1000;
+const MAX_OFFSET = 100000;
+
+function pageInteger(value: unknown, fallback: number, min: number, max: number): number | null {
+  if (value === undefined) return fallback;
+  if (typeof value !== "string" || !/^(0|[1-9][0-9]*)$/.test(value)) return null;
+  const number = Number(value);
+  return Number.isSafeInteger(number) && number >= min && number <= max ? number : null;
+}
+
+// Tokenize rather than looking for substrings: keywords inside SQL string literals or
+// quoted identifiers are not SQL operations. Reject constructs this small lexer cannot
+// safely classify (comments, dollar strings, and unknown punctuation).
+function queryTokens(input: string): string[] | null {
+  const tokens: string[] = [];
+  for (let i = 0; i < input.length;) {
+    const rest = input.slice(i);
+    if (/^\s/.test(rest)) { i++; continue; }
+    if (rest.startsWith("--") || rest.startsWith("/*") || rest.startsWith("*/") || rest[0] === "$") return null;
+    if (rest[0] === "'" || rest[0] === '"') {
+      // PostgreSQL E'...' and U&'...' have different escaping rules.
+      if (tokens.at(-1) === "E" || tokens.at(-1) === "U" ||
+        (tokens.at(-1) === "&" && tokens.at(-2) === "U")) return null;
+      const quote = rest[0];
+      i++;
+      let closed = false;
+      while (i < input.length) {
+        if (input[i] === quote) {
+          if (input[i + 1] === quote) { i += 2; continue; }
+          i++;
+          closed = true;
+          break;
+        }
+        i++;
+      }
+      if (!closed) return null;
+      tokens.push(quote === "'" ? "<string>" : "<identifier>");
+      continue;
+    }
+    const word = /^(?:[a-zA-Z_][a-zA-Z_0-9]*|[0-9]+)/.exec(rest);
+    if (word) { tokens.push(word[0].toUpperCase()); i += word[0].length; continue; }
+    if ("(),.*=<>!+-/%;:|&[]".includes(rest[0])) {
+      tokens.push(rest[0]);
+      i++;
+      continue;
+    }
+    return null;
+  }
+  return tokens;
+}
+
+function safeViewerQuery(query: string): { query: string } | { error: string } {
+  const tokens = queryTokens(query);
+  if (!tokens || !["SELECT", "WITH"].includes(tokens[0])) {
+    return { error: "Only read-only SELECT queries are supported" };
+  }
+  const semicolon = tokens.indexOf(";");
+  if (semicolon >= 0 && (semicolon !== tokens.length - 1 || tokens.lastIndexOf(";") !== semicolon)) {
+    return { error: "Only single-statement queries are allowed" };
+  }
+  const body = semicolon >= 0 ? tokens.slice(0, -1) : tokens;
+  if (body.some(token => [
+    "INSERT", "UPDATE", "DELETE", "MERGE", "CREATE", "ALTER", "DROP",
+    "TRUNCATE", "COPY", "CALL", "DO", "EXECUTE", "SET", "RESET", "LOCK",
+    "INTO", "FOR", "FETCH", "EXPLAIN", "ANALYZE", "VACUUM", "SET_CONFIG",
+  ].includes(token))) {
+    return { error: "Only read-only SELECT queries are supported" };
+  }
+  if (body.some(token => token === "PG_SLEEP" || token.startsWith("PG_ADVISORY_") ||
+    token.startsWith("DBLINK") || token === "GENERATE_SERIES")) {
+    return { error: "Query contains potentially expensive operations" };
+  }
+  // LIMIT and OFFSET expressions are deliberately unsupported. Even with an outer
+  // row cap, an unbounded inner OFFSET can consume excessive resources.
+  for (let i = 0; i < body.length; i++) {
+    if (body[i] === "LIMIT" || body[i] === "OFFSET") {
+      const number = pageInteger(body[i + 1], -1, body[i] === "LIMIT" ? 1 : 0,
+        body[i] === "LIMIT" ? MAX_PAGE_SIZE : MAX_OFFSET);
+      if (number === null || number === -1) return { error: "Invalid LIMIT or OFFSET" };
+    }
+  }
+  if (tokens.includes(":")) return { error: "Query parameters are not supported" };
+  // Parenthesized subqueries, CTEs, and UNIONs may each have their own LIMIT;
+  // an outer limit is mandatory regardless of any client-supplied limit.
+  return { query: `SELECT * FROM (${query.trim().replace(/;\s*$/, "")}) AS viewer_page LIMIT ${MAX_PAGE_SIZE}` };
+}
+
 router.get("/tables", asyncHandler(async (req, res) => {
   const result = await getDb().execute(sql`
     SELECT 
@@ -80,8 +167,16 @@ router.get("/tables/:tableName/schema", asyncHandler(async (req, res) => {
 router.get("/tables/:tableName/data", asyncHandler(async (req, res) => {
   const { tableName } = req.params;
   const { limit = "50", offset = "0", orderBy, orderDir = "asc" } = req.query;
+  const pageLimit = pageInteger(limit, 50, 1, MAX_PAGE_SIZE);
+  const pageOffset = pageInteger(offset, 0, 0, MAX_OFFSET);
+  if (pageLimit === null || pageOffset === null) {
+    return res.status(400).json({ error: "Invalid limit or offset" });
+  }
 
   const validTableName = (tableName as string).replace(/[^a-zA-Z0-9_]/g, "");
+  if (!validTableName || validTableName !== tableName) {
+    return res.status(400).json({ error: "Invalid table name" });
+  }
   
   let query = `SELECT * FROM "${validTableName}"`;
   
@@ -91,7 +186,7 @@ router.get("/tables/:tableName/data", asyncHandler(async (req, res) => {
     query += ` ORDER BY "${validOrderBy}" ${validDir}`;
   }
   
-  query += ` LIMIT ${parseInt(limit as string, 10)} OFFSET ${parseInt(offset as string, 10)}`;
+  query += ` LIMIT ${pageLimit} OFFSET ${pageOffset}`;
 
   const countResult = await getDb().execute(sql.raw(`SELECT COUNT(*) as count FROM "${validTableName}"`));
   const dataResult = await getDb().execute(sql.raw(query));
@@ -99,13 +194,13 @@ router.get("/tables/:tableName/data", asyncHandler(async (req, res) => {
   res.json({
     data: dataResult.rows,
     total: parseInt(String((countResult.rows[0] as Record<string, unknown>)?.count || 0), 10),
-    limit: parseInt(limit as string, 10),
-    offset: parseInt(offset as string, 10),
+    limit: pageLimit,
+    offset: pageOffset,
   });
 }));
 
 router.post("/query", asyncHandler(async (req, res) => {
-  const { query } = req.body;
+  const query = req.body?.query;
   
   if (!query || typeof query !== "string") {
     return res.status(400).json({ error: "Query is required" });
@@ -115,49 +210,21 @@ router.post("/query", asyncHandler(async (req, res) => {
     return res.status(400).json({ error: "Query too long (max 5000 characters)" });
   }
 
-  const trimmedQuery = query.trim().toUpperCase();
-  const isReadOnly = trimmedQuery.startsWith("SELECT") || 
-                     trimmedQuery.startsWith("EXPLAIN") ||
-                     trimmedQuery.startsWith("WITH");
-
-  if (!isReadOnly) {
-    return res.status(403).json({ 
-      error: "Only read-only queries (SELECT, EXPLAIN, WITH) are allowed through this endpoint" 
-    });
-  }
-
-  const dangerousPatterns = [
-    /pg_sleep/i,
-    /information_schema\.tables\s+cross\s+join/i,
-    /generate_series.*,\s*generate_series/i,
-  ];
-  
-  for (const pattern of dangerousPatterns) {
-    if (pattern.test(query)) {
-      return res.status(403).json({ 
-        error: "Query contains potentially expensive operations" 
-      });
-    }
-  }
-
-  const statementCount = query.split(";").filter(s => s.trim().length > 0).length;
-  if (statementCount > 1) {
-    return res.status(403).json({ 
-      error: "Only single-statement queries are allowed" 
-    });
-  }
-
-  let safeQuery = query.replace(/;?\s*$/, "");
-  if (!trimmedQuery.includes("LIMIT")) {
-    safeQuery = `${safeQuery} LIMIT 1000`;
+  const checked = safeViewerQuery(query);
+  if ("error" in checked) {
+    return res.status(403).json({ error: checked.error });
   }
 
   const startTime = Date.now();
   
   try {
-    // Set statement timeout and execute query
-    await getDb().execute(sql`SET LOCAL statement_timeout = '10s'`);
-    const result = await getDb().execute(sql.raw(safeQuery));
+    // Drizzle pins tx.execute to the connection that began this transaction.
+    // SET LOCAL on a pooled global execute would not protect the subsequent query.
+    const result = await getDb().transaction(async (tx) => {
+      await tx.execute(sql`SET TRANSACTION READ ONLY`);
+      await tx.execute(sql`SET LOCAL statement_timeout = '10s'`);
+      return tx.execute(sql.raw(checked.query));
+    });
     const duration = Date.now() - startTime;
 
     // Handle both array and object results from Drizzle

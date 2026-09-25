@@ -23,7 +23,7 @@ import { SiOpenai, SiAnthropic, SiGoogle } from "react-icons/si";
 import { useToast } from "@/hooks/use-toast";
 import { TestModeCard, type TestModeStatus } from "@/components/settings/test-mode-card";
 import { ProviderAccordionItem } from "@/components/settings/provider-accordion-item";
-import { stripCloudSecrets, toCloudSettingsPayload } from "@/lib/cloud-settings-payload";
+import { confirmCloudKey, pendingCloudKeyReentry, rememberLegacyCloudKeys, stripCloudSecrets, toCloudSettingsPayload } from "@/lib/cloud-settings-payload";
 import { PreferencesTabContent } from "@/components/settings/preferences-tab-content";
 
 export type CloudProvider = "openai" | "anthropic" | "google" | "groq" | "together" | "custom";
@@ -122,6 +122,7 @@ const DEFAULT_SETTINGS: CloudLLMSettings = {
 export function CloudLLMSettings({ settings, onSettingsChange }: CloudLLMSettingsProps) {
   const [isOpen, setIsOpen] = useState(false);
   const [localSettings, setLocalSettings] = useState<CloudLLMSettings>(settings || DEFAULT_SETTINGS);
+  const [reentryProviders, setReentryProviders] = useState<string[]>(pendingCloudKeyReentry);
   const cloudDraftDirtyRef = useRef(false);
   const [testingProvider, setTestingProvider] = useState<CloudProvider | null>(null);
   const [testResults, setTestResults] = useState<Record<CloudProvider, "success" | "error" | null>>({
@@ -145,6 +146,7 @@ export function CloudLLMSettings({ settings, onSettingsChange }: CloudLLMSetting
         if (!parsed || typeof parsed !== "object" || !parsed.providers || !parsed.primaryProvider) {
           localStorage.removeItem(key);
         } else {
+          setReentryProviders(rememberLegacyCloudKeys(parsed));
           localStorage.setItem(key, JSON.stringify(stripCloudSecrets(parsed)));
         }
       }
@@ -177,6 +179,7 @@ export function CloudLLMSettings({ settings, onSettingsChange }: CloudLLMSetting
       fetch("/api/llm/cloud-settings")
         .then(res => res.ok ? res.json() : null)
         .then(data => {
+          if (data?.hasApiKey && data.provider) setReentryProviders(confirmCloudKey(data.provider));
           if (cloudDraftDirtyRef.current) return;
           if (data?.provider === "none") {
             setLocalSettings(prev => cloudDraftDirtyRef.current ? prev : stripCloudSecrets({ ...prev, useCloud: false }));
@@ -276,9 +279,11 @@ export function CloudLLMSettings({ settings, onSettingsChange }: CloudLLMSetting
       });
       
       if (response.ok) {
-        const cleaned = stripCloudSecrets(localSettings);
+        const confirmedProvider = localSettings.useCloud ? localSettings.primaryProvider : undefined;
+        const cleaned = stripCloudSecrets(localSettings, confirmedProvider);
         setLocalSettings(cleaned);
         onSettingsChange(cleaned);
+        if (confirmedProvider) setReentryProviders(confirmCloudKey(confirmedProvider));
         cloudDraftDirtyRef.current = false;
         toast({
           title: "Settings Saved",
@@ -371,6 +376,12 @@ export function CloudLLMSettings({ settings, onSettingsChange }: CloudLLMSetting
             Connect to cloud LLM providers for additional model options. Your API keys are stored securely.
           </DialogDescription>
         </DialogHeader>
+
+        {reentryProviders.length > 0 && (
+          <p role="alert" className="rounded-md border border-amber-500 p-3 text-sm">
+            Previously saved browser-only API keys were removed for safety. Re-enter the key for {reentryProviders.join(", ")} to use or test that provider.
+          </p>
+        )}
 
         <TestModeCard
           status={testModeStatus}

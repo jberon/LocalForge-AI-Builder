@@ -6,6 +6,7 @@ import { registerRoutes } from "./routes";
 import { serveStatic } from "./static";
 import { createServer } from "http";
 import { securityHeaders } from "./middleware/security";
+import { getListenConfig, localAccess } from "./middleware/local-access";
 import logger from "./lib/logger";
 import { setupGracefulShutdown } from "./lib/graceful-shutdown";
 import { heapMonitorService } from "./services/heap-monitor.service";
@@ -15,6 +16,10 @@ import { seedFeatureData } from "./seed-features";
 
 const app = express();
 const httpServer = createServer(app);
+const listenConfig = getListenConfig({
+  PORT: process.env.PORT,
+  REPL_ID: process.env.REPL_ID,
+});
 
 declare module "http" {
   interface IncomingMessage {
@@ -23,6 +28,8 @@ declare module "http" {
 }
 
 app.use(securityHeaders);
+// Run before body parsing, routes, static files and Vite's catch-all.
+app.use(localAccess(listenConfig));
 
 app.use(
   express.json({
@@ -92,15 +99,9 @@ app.use((req, res, next) => {
     await setupVite(httpServer, app);
   }
 
-  // ALWAYS serve the app on the port specified in the environment variable PORT
-  // Other ports are firewalled. Default to 5000 if not specified.
-  // this serves both the API and the client.
-  // It is the only port that is not firewalled.
-  const port = parseInt(process.env.PORT || "5000", 10);
-  
-  // In production (desktop app), bind to localhost only for security
-  // In development, bind to 0.0.0.0 for external access
-  const host = process.env.NODE_ENV === "production" ? "127.0.0.1" : "0.0.0.0";
+  // Both development and production are private by default. Replit's preview
+  // proxy requires its own explicitly detected all-interface mode.
+  const { port, host } = listenConfig;
   
   setupGracefulShutdown({
     httpServer,
