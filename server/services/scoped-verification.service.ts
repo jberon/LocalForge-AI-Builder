@@ -1,18 +1,23 @@
-import { createHash } from "node:crypto";
+import { createHash, randomUUID } from "node:crypto";
 import ts from "typescript";
 import { build, transform } from "esbuild";
 import { existsSync, realpathSync } from "node:fs";
 import { dirname, resolve, sep, posix } from "node:path";
 import { storage } from "../storage";
-import type { GeneratedFile, Project } from "@shared/schema";
+import type { GeneratedFile, Project, ProductBrief } from "@shared/schema";
 import { applyScopedPatch, localEndpoint, ScopedBuildError, workingDigest } from "./scoped-build.service";
 import { briefDigest, hasCurrentBriefApproval } from "./product-brief.service";
+import { BOUNDARY_IDS, nativeRuntimeAdapter } from "./scoped-native-adapter.service";
+import type { ScopedBuild } from "./scoped-build.service";
 
 type Check = { id: string; kind: string; status: "passed" | "failed" | "blocked" | "skipped"; message: string };
 type RuntimeResult = { checks: Check[] };
 export type VerificationAdapter = {
   /** Only a separately attested OS-isolated adapter may return checks here. */
-  verify(files: GeneratedFile[], signal: AbortSignal): Promise<RuntimeResult>;
+  verify(files: GeneratedFile[], signal: AbortSignal, context?: {
+    starter?: ScopedBuild["starter"];
+    criteria: ProductBrief["criteria"];
+  }): Promise<RuntimeResult>;
 };
 export type ExecutionCapability = { available: boolean; checks: Check[] };
 export function preflightExecutionBoundary(): ExecutionCapability {
@@ -23,9 +28,9 @@ export function preflightExecutionBoundary(): ExecutionCapability {
   const present = mac && existsSync(launcher);
   return { available: false, checks: [
     { id: "boundary:launcher", kind: "isolation", status: "blocked",
-      message: present ? `${launcher} exists, but no audited child+browser runner has verified its profile.`
+      message: present ? `${launcher} exists; the native child+browser runner has not yet passed its controlled denial probes in this attempt.`
         : `No supported attested launcher (${process.platform}; macOS ${launcher} available: ${present}).` },
-    ...["child-secret-denial", "child-write-denial", "outbound-denial", "disposable-storage", "cpu-memory-time-limits", "browser-boundary"]
+    ...BOUNDARY_IDS.filter(kind => kind !== "launcher")
       .map(kind => ({ id: `boundary:${kind}`, kind: "isolation", status: "blocked" as const,
         message: "Not verified with a controlled OS-enforced probe; generated code must not execute." })),
   ] };
@@ -33,12 +38,26 @@ export function preflightExecutionBoundary(): ExecutionCapability {
 const hash = (value: unknown) => createHash("sha256").update(JSON.stringify(value)).digest("hex");
 const locks = new Map<string, AbortController>();
 const runtimeKinds = ["starter-contract", "persistence", "interaction", "responsive"];
+export function normalizeRuntimeEvidence(reported: Check[], machineCriterionIds: string[]): Check[] {
+  const required = new Set([...BOUNDARY_IDS.map(kind => `boundary:${kind}`),
+    ...runtimeKinds.map(kind => `runtime:${kind}`), ...machineCriterionIds.map(id => `criterion:${id}`)]);
+  if (!Array.isArray(reported) || new Set(reported.map(c => c.id)).size !== reported.length ||
+      reported.some(c => !required.has(c.id) || !["passed", "failed", "blocked", "skipped"].includes(c.status) ||
+        typeof c.message !== "string" || c.message.length > 1500))
+    throw new ScopedBuildError("Execution adapter returned invalid check identities or statuses");
+  const direct = reported.filter(c => c.id.startsWith("boundary:") || c.id.startsWith("runtime:"));
+  return [...direct, ...[...BOUNDARY_IDS.map(kind => `boundary:${kind}`),
+    ...runtimeKinds.map(kind => `runtime:${kind}`)].filter(id => !direct.some(c => c.id === id)).map(id => ({
+      id, kind: id.split(":")[0], status: "blocked" as const, message: "Execution adapter omitted a required isolation or runtime check.",
+    }))];
+}
 
 /**
  * No host execution is an acceptable fallback. Replit currently has no verified
  * outbound-deny, secret-free, resource-limited child+browser sandbox. Neither
  * Node socket interception nor a Docker command on PATH establishes one.
- * Production deliberately reports blocked until an audited adapter is supplied.
+ * This explicit blocked fixture is used in synthetic lifecycle tests; the
+ * production path selects the native adapter and still fails closed on Replit.
  */
 export const blockedRuntimeAdapter: VerificationAdapter = {
   async verify() {
@@ -92,10 +111,12 @@ export async function staticChecks(files: GeneratedFile[]): Promise<Check[]> {
     const options: ts.CompilerOptions = { noEmit: true, allowJs: true, checkJs: true,
       jsx: ts.JsxEmit.ReactJSX, module: ts.ModuleKind.ESNext,
       moduleResolution: ts.ModuleResolutionKind.Bundler, target: ts.ScriptTarget.ES2022,
-      skipLibCheck: true, types: [], strict: false };
+      skipLibCheck: true, types: [], strict: false, allowUmdGlobalAccess: true };
     const host = ts.createCompilerHost(options);
     const virtualRoot = "/__scoped_candidate__";
     const virtual = new Map(sources.map(f => [resolve(virtualRoot, f.path), f.content]));
+    virtual.set(resolve(virtualRoot, "__trusted_preview_api__.d.ts"),
+      "declare const ReactDOM: typeof import('react-dom/client'); interface Window { ReactDOM?: typeof import('react-dom/client'); React?: typeof import('react'); __LOCALFORGE_PREVIEW_STORE__?: { read(): Promise<string | null>; write(value: string): Promise<void> } }");
     const trustedRoots = [dirname(ts.getDefaultLibFilePath(options)),
       ...["@types/react", "@types/react-dom", "@types/prop-types", "@types/scheduler",
         "csstype", "react", "react-dom", "vite"].map(name => resolve(process.cwd(), "node_modules", name))]
@@ -193,10 +214,11 @@ function criterionChecks(project: Project, checks: Check[], reported: Check[]): 
   }));
 }
 
-export async function verifyScopedCandidate(projectId: string, runId: string, adapter: VerificationAdapter = blockedRuntimeAdapter) {
+export async function verifyScopedCandidate(projectId: string, runId: string, adapter: VerificationAdapter = nativeRuntimeAdapter) {
   if (locks.has(runId)) throw new ScopedBuildError("Verification already running");
   const controller = new AbortController();
   locks.set(runId, controller);
+  const ownerId = randomUUID();
   let candidateDigest = "";
   try {
     const project = await storage.withProjectTransaction(projectId, async store => {
@@ -208,7 +230,8 @@ export async function verifyScopedCandidate(projectId: string, runId: string, ad
       await store.updateProject(projectId, { plan: { ...plan, scopedBuild: { ...run, verification: {
         candidateDigest, briefDigest: run.briefDigest, baseDigest: run.baseDigest, checkedAt: Date.now(),
         checks: [{ id: "verification:pending", kind: "progress", status: "blocked", message: "Verification in progress; no passing evidence yet." }],
-        status: "running", attempts: Object.values(run.repairAttempts ?? {}).reduce((a, b) => a + b, 0),
+        status: "running", ownerId, leaseExpiresAt: Date.now() + 180_000,
+        attempts: Object.values(run.repairAttempts ?? {}).reduce((a, b) => a + b, 0),
       } } } });
       return current;
     });
@@ -219,14 +242,13 @@ export async function verifyScopedCandidate(projectId: string, runId: string, ad
     if (checks.every(c => c.status !== "failed")) {
       // Never execute generated files through code-runner/local-project-builder:
       // those tools inherit the host environment and are not isolation adapters.
-      reported = (await adapter.verify(run.candidateFiles, controller.signal)).checks;
+      reported = (await adapter.verify(run.candidateFiles, controller.signal, {
+        starter: run.starter, criteria: project.plan!.brief!.criteria,
+      })).checks;
       // Reject duplicate/unknown evidence; the adapter's criterion assertions
       // are normalized below, never trusted as arbitrary extra "passing" rows.
-      const required = new Set([...runtimeKinds.map(k => `runtime:${k}`), ...reported.filter(c => c.id.startsWith("boundary:") && c.status === "blocked").map(c => c.id),
-        ...project.plan!.brief!.criteria.filter(c => c.verification === "machine").map(c => `criterion:${c.id}`)]);
-      if (new Set(reported.map(c => c.id)).size !== reported.length || reported.some(c => !required.has(c.id)))
-        throw new ScopedBuildError("Execution adapter returned invalid check identities");
-      checks.push(...reported.filter(c => c.id.startsWith("runtime:") || c.id.startsWith("boundary:")));
+      checks.push(...normalizeRuntimeEvidence(reported,
+        project.plan!.brief!.criteria.filter(c => c.verification === "machine").map(c => c.id)));
     } else {
       checks.push(...runtimeKinds.map(kind => ({
         id: `runtime:${kind}`, kind, status: "skipped" as const, message: "Compilation failed; runtime not attempted.",
@@ -236,6 +258,10 @@ export async function verifyScopedCandidate(projectId: string, runId: string, ad
       if (!checks.some(c => c.id === `runtime:${kind}`))
         checks.push({ id: `runtime:${kind}`, kind, status: "blocked", message: "Execution adapter omitted a required check." });
     }
+    for (const kind of BOUNDARY_IDS) {
+      if (!checks.some(c => c.id === `boundary:${kind}`))
+        checks.push({ id: `boundary:${kind}`, kind: "isolation", status: "blocked", message: "No execution-boundary preflight was performed." });
+    }
     checks.push(...criterionChecks(project, checks, reported));
     if (controller.signal.aborted) throw new ScopedBuildError("Verification cancelled");
     const result = await storage.withProjectTransaction(projectId, async store => {
@@ -243,7 +269,9 @@ export async function verifyScopedCandidate(projectId: string, runId: string, ad
       const current = await store.getProject(projectId);
       if (!current) throw new ScopedBuildError("Project not found", 404);
       const { plan, run: active } = eligible(current, runId);
-      if (active.verification?.status !== "running" || hash(active.candidateFiles) !== candidateDigest)
+      if (active.verification?.status !== "running" || active.verification.ownerId !== ownerId ||
+          !active.verification.leaseExpiresAt || active.verification.leaseExpiresAt < Date.now() ||
+          hash(active.candidateFiles) !== candidateDigest)
         throw new ScopedBuildError("Candidate changed during verification");
       if (controller.signal.aborted) throw new ScopedBuildError("Verification cancelled");
       const status = checks.some(c => c.status === "failed") ? "failed" : checks.some(c => c.status !== "passed") ? "blocked" : "passed";
@@ -262,7 +290,7 @@ export async function verifyScopedCandidate(projectId: string, runId: string, ad
       await storage.withProjectTransaction(projectId, async store => {
         const project = await store.getProject(projectId);
         const run = project?.plan?.scopedBuild;
-        if (run?.id === runId && run.verification?.status === "running" &&
+        if (run?.id === runId && run.verification?.status === "running" && run.verification.ownerId === ownerId &&
             hash(run.candidateFiles) === candidateDigest) {
           const verification = { ...run.verification, status: "blocked" as const,
             checkedAt: Date.now(), checks: [{ id: "verification:interrupted", kind: "progress",
@@ -279,7 +307,8 @@ export async function interruptStaleVerification(projectId: string): Promise<voi
   await storage.withProjectTransaction(projectId, async store => {
     const project = await store.getProject(projectId);
     const run = project?.plan?.scopedBuild;
-    if (run?.verification?.status !== "running" || locks.has(run.id)) return;
+    if (run?.verification?.status !== "running" || locks.has(run.id) ||
+        (run.verification.leaseExpiresAt ?? 0) > Date.now()) return;
     await store.updateProject(projectId, { plan: { ...project!.plan!, scopedBuild: { ...run,
       verification: { ...run.verification, status: "blocked", checks: [{
         id: "verification:interrupted", kind: "progress", status: "blocked",
@@ -303,7 +332,7 @@ export async function promoteScopedCandidate(projectId: string, runId: string, c
     if (!project) throw new ScopedBuildError("Project not found", 404);
     const { plan, run } = eligible(project, runId);
     const evidence = run.verification;
-    const requiredIds = ["linked-compile", "semantic-types",
+    const requiredIds = ["linked-compile", "semantic-types", ...BOUNDARY_IDS.map(kind => `boundary:${kind}`),
       ...run.candidateFiles.filter(f => /\.[cm]?[jt]sx?$/.test(f.path)).map(f => `syntax:${f.path}`),
       ...runtimeKinds.map(kind => `runtime:${kind}`),
       ...plan.brief!.criteria.map(c => `criterion:${c.id}`)];
@@ -367,7 +396,8 @@ export async function repairScopedCandidate(
       if (!step) throw new ScopedBuildError("Choose a completed scoped step");
       const relevant = run.verification.checks.filter(c => c.status === "failed" &&
         (c.id === `syntax:${step.allowedFiles[0]}` || c.id === `type:${step.allowedFiles[0]}` ||
-         c.id === "semantic-types" || step.requirementIds.some(id => c.id === `criterion:${id}`)));
+         c.id === "semantic-types" || (step.allowedFiles.includes(run.starter?.entryPath ?? "") && c.id.startsWith("runtime:")) ||
+         step.requirementIds.some(id => c.id === `criterion:${id}`)));
       if (!relevant.length) throw new ScopedBuildError("No failed diagnostic applies to this step");
       const attempts = run.repairAttempts?.[stepId] ?? 0;
       if (attempts >= 2) throw new ScopedBuildError("Two repair attempts exhausted. Review diagnostics and revise the brief.");

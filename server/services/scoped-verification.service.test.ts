@@ -1,7 +1,19 @@
 import { describe, expect, it } from "vitest";
-import { blockedRuntimeAdapter, preflightExecutionBoundary, staticChecks } from "./scoped-verification.service";
+import { blockedRuntimeAdapter, normalizeRuntimeEvidence, preflightExecutionBoundary, staticChecks } from "./scoped-verification.service";
+import { BOUNDARY_IDS } from "./scoped-native-adapter.service";
 
 describe("scoped candidate verification safety boundary", () => {
+  it("accepts exactly the attested boundary IDs and blocks missing or forged evidence", () => {
+    const ids = BOUNDARY_IDS.map(kind => ({
+      id: `boundary:${kind}`, kind: "isolation", status: "passed" as const, message: "Synthetic only",
+    }));
+    const normalized = normalizeRuntimeEvidence([...ids, ...["starter-contract", "persistence", "interaction", "responsive"]
+      .map(kind => ({ id: `runtime:${kind}`, kind, status: "passed" as const, message: "Synthetic only" }))], []);
+    expect(normalized.every(c => c.status === "passed")).toBe(true);
+    expect(normalizeRuntimeEvidence(ids.slice(1), []).find(c => c.id === `boundary:${BOUNDARY_IDS[0]}`)?.status).toBe("blocked");
+    expect(() => normalizeRuntimeEvidence([...ids, { id: "boundary:unverified", kind: "isolation",
+      status: "passed", message: "forged" }], [])).toThrow("invalid check identities");
+  });
   it("reports all execution-dependent checks blocked, never passed by a host fallback", async () => {
     const result = await blockedRuntimeAdapter.verify([{ path: "src/App.jsx", content: "throw Error('never execute')" }], new AbortController().signal);
     expect(result.checks.filter(c => c.id.startsWith("runtime:")).map(c => c.id)).toEqual([

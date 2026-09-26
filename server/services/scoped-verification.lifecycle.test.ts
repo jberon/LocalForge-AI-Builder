@@ -35,8 +35,9 @@ vi.mock("../storage", () => {
   };
   return { storage: store };
 });
-import { makeManifest, workingDigest } from "./scoped-build.service";
-import { cancelScopedVerification, interruptStaleVerification, promoteScopedCandidate, recoverScopedBuild, verifyScopedCandidate, type VerificationAdapter } from "./scoped-verification.service";
+import { executeScopedStep, makeManifest, workingDigest } from "./scoped-build.service";
+import { BOUNDARY_IDS } from "./scoped-native-adapter.service";
+import { blockedRuntimeAdapter, cancelScopedVerification, interruptStaleVerification, promoteScopedCandidate, recoverScopedBuild, verifyScopedCandidate, type VerificationAdapter } from "./scoped-verification.service";
 
 beforeEach(() => {
   state.versions = [];
@@ -64,6 +65,8 @@ beforeEach(() => {
 const simulatedIsolatedEvidence: VerificationAdapter = {
   // Test double verifies lifecycle only. It is never registered on the server.
   async verify() { return { checks: [
+    ...BOUNDARY_IDS.map(kind =>
+      ({ id: `boundary:${kind}`, kind: "isolation", status: "passed" as const, message: "Synthetic test double only" })),
     ...["starter-contract", "persistence", "interaction", "responsive"].map(kind =>
       ({ id: `runtime:${kind}`, kind, status: "passed" as const, message: "Synthetic test double only" })),
     { id: "criterion:AC-001", kind: "machine", status: "passed" as const, message: "Synthetic test double only" },
@@ -72,11 +75,51 @@ const simulatedIsolatedEvidence: VerificationAdapter = {
 const runId = () => state.project!.plan!.scopedBuild!.id;
 
 describe("synthetic scoped promotion transaction (not runtime qualification)", () => {
-  it("blocks the real adapter and leaves working code and versions untouched", async () => {
-    const evidence = await verifyScopedCandidate("synthetic", runId());
+  it("threads an approved brief through starter staging, one scoped model patch, static checks, blocked native runtime and synthetic recovery", async () => {
+    const project = state.project!;
+    project.generatedFiles = [];
+    project.plan!.filePlan = [{ path: "src/App.jsx", purpose: "Private records interface" }];
+    project.plan!.brief!.criteria[0].outcome = "Starter CRUD persists after reload";
+    project.plan!.approvedBriefDigest = briefDigest(project.plan!.brief!);
+    const run = makeManifest(project, { starterId: "internal-records", starterEntryPath: "src/App.jsx",
+      endpoint: "http://127.0.0.1:1234/v1", model: "qwen-32k-local", maxContextTokens: 32768,
+      mappings: [{ stepId: "one", file: "src/App.jsx", criteria: ["AC-001"] }] });
+    project.plan!.scopedBuild = run;
+    const staged = await executeScopedStep("synthetic", run.id, async prompt => {
+      expect(JSON.parse(prompt).visibleExcerpt).toContain("const CONFIG =");
+      return JSON.stringify({ path: "src/App.jsx", find: "const CONFIG =",
+        replace: "const CONFIG = /* scoped fixture */" });
+    });
+    expect(staged.status).toBe("awaiting_verification");
+    expect(state.project!.generatedFiles).toEqual([]);
+    const blocked = await verifyScopedCandidate("synthetic", run.id, blockedRuntimeAdapter);
+    expect(blocked.status).toBe("blocked");
+    await expect(promoteScopedCandidate("synthetic", run.id, blocked.candidateDigest)).rejects.toThrow("not passed");
+    // Simulated runtime results validate the promotion contract, NOT Chromium.
+    const evidence = await verifyScopedCandidate("synthetic", run.id, simulatedIsolatedEvidence);
+    expect(evidence.status).toBe("passed");
+    const promoted = await promoteScopedCandidate("synthetic", run.id, evidence.candidateDigest);
+    expect(state.project!.generatedFiles?.some(f => f.path === "src/App.jsx")).toBe(true);
+    expect(state.versions).toHaveLength(2);
+    await recoverScopedBuild("synthetic", run.id, promoted.workingDigest);
+    expect(state.project!.generatedFiles).toEqual([]);
+  });
+  it("blocks the explicitly unavailable adapter and leaves working code and versions untouched", async () => {
+    const evidence = await verifyScopedCandidate("synthetic", runId(), blockedRuntimeAdapter);
     expect(evidence.status).toBe("blocked");
     await expect(promoteScopedCandidate("synthetic", runId(), evidence.candidateDigest)).rejects.toThrow("not passed");
     expect(state.project!.generatedFiles![0].content).toContain("= 1");
+    expect(state.versions).toHaveLength(0);
+  });
+  it("cannot promote otherwise passing synthetic checks if even one isolation boundary is omitted", async () => {
+    const incomplete: VerificationAdapter = { verify: async () => ({
+      checks: (await simulatedIsolatedEvidence.verify([], new AbortController().signal)).checks
+        .filter(check => check.id !== `boundary:${BOUNDARY_IDS[0]}`),
+    }) };
+    const evidence = await verifyScopedCandidate("synthetic", runId(), incomplete);
+    expect(evidence.status).toBe("blocked");
+    expect(evidence.checks.find(c => c.id === `boundary:${BOUNDARY_IDS[0]}`)?.status).toBe("blocked");
+    await expect(promoteScopedCandidate("synthetic", runId(), evidence.candidateDigest)).rejects.toThrow("not passed");
     expect(state.versions).toHaveLength(0);
   });
   it("promotes only checked revision, saves both versions atomically and guards recovery", async () => {
@@ -120,6 +163,26 @@ describe("synthetic scoped promotion transaction (not runtime qualification)", (
     await rejected;
     expect(state.project!.plan!.scopedBuild!.verification?.status).toBe("blocked");
     state.project!.plan!.scopedBuild!.verification!.status = "running";
+    state.project!.plan!.scopedBuild!.verification!.leaseExpiresAt = Date.now() + 120_000;
+    await interruptStaleVerification("synthetic");
+    expect(state.project!.plan!.scopedBuild!.verification?.status).toBe("running");
+    state.project!.plan!.scopedBuild!.verification!.leaseExpiresAt = Date.now() - 1;
+    await interruptStaleVerification("synthetic");
+    expect(state.project!.plan!.scopedBuild!.verification?.status).toBe("blocked");
+  });
+  it("refuses to commit evidence after another server takes the persisted owner lease", async () => {
+    let release!: (value: Awaited<ReturnType<VerificationAdapter["verify"]>>) => void;
+    const waiting = verifyScopedCandidate("synthetic", runId(), {
+      verify: async () => new Promise(resolve => { release = resolve; }),
+    });
+    const rejected = expect(waiting).rejects.toThrow("Candidate changed");
+    await vi.waitFor(() => expect(release).toBeTypeOf("function"));
+    state.project!.plan!.scopedBuild!.verification!.ownerId = "99999999-9999-4999-9999-999999999999";
+    release(await simulatedIsolatedEvidence.verify([], new AbortController().signal));
+    await rejected;
+    expect(state.project!.plan!.scopedBuild!.verification?.status).toBe("running");
+    expect(state.project!.plan!.scopedBuild!.verification?.checks.some(c => c.status === "passed")).toBe(false);
+    state.project!.plan!.scopedBuild!.verification!.leaseExpiresAt = Date.now() - 1;
     await interruptStaleVerification("synthetic");
     expect(state.project!.plan!.scopedBuild!.verification?.status).toBe("blocked");
   });

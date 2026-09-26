@@ -80,7 +80,7 @@ before loading the app. Native macOS/Windows and human screen-reader checks
 need their own supported runners/operators. Until then, the full journey
 remains unfinished; passing additional unit tests does not remove this gate.
 
-## Scoped-build candidate gate (#73, 2026-09-25)
+## Scoped-build candidate gate (#73, 2026-09-26)
 
 The scoped verification route now records candidate, approval and working-base
 digests, fixed-option virtual source compilation and semantic type diagnostics.
@@ -94,18 +94,57 @@ Execution capability is evaluated per attempt. This Linux host has no supported
 attested runner: `/usr/bin/sandbox-exec` is absent; `unshare -n true` failed
 with `Operation not permitted`; `bwrap` and `firejail` were absent. The
 preflight records launcher, child secret and write denial, outbound denial,
-disposable storage, resource limits and browser boundary as **blocked**:
-none was validated by an OS-enforced controlled probe. Even on a macOS host
-where `sandbox-exec` exists, binary presence alone is blocked until an audited
-child+browser runner verifies *every* boundary. No generated candidate was
-executed for this qualification, and production promotion remains unavailable.
+disposable storage, resource limits and browser boundary as **blocked**
+on this host: none was validated by an OS-enforced controlled probe.
+
+An opt-in-by-capability native adapter is implemented for macOS installations
+with `/usr/bin/sandbox-exec`. It prepares only an immutable-pinned React starter
+from virtual source (no candidate config or scripts), disposable private HOME,
+strict read roots (including copied, symlink-checked Playwright packages, not
+workspace source), an explicit executable allowlist instead of `process*`,
+OS-denied network, writes confined to a scratch HOME, scrubbed environment,
+shell-enforced process limits and a parent-enforced process-group deadline and
+output limit. **Before opening the candidate**, a separate trusted
+runner probes denial of a sibling canary file read and write, the
+child-process environment/read/write/loopback boundary, loopback access from
+Node and Chromium, and browser navigation to the canary. Browser denial must
+report an access-denied error, with successful local canary page navigation
+both before and after (a timeout/crash is not proof). A failed/missing probe or browser launch blocks the
+candidate. After successful probes, a fixed Playwright runner exercises
+starter add/edit/reload/delete, cancellation and two viewport widths, checks
+unexpected requests and page errors, and reports per-check evidence. No
+arbitrary brief criterion is presumed satisfied: only the exact machine
+outcome `Starter CRUD persists after reload` maps to that fixed journey;
+manual and other criteria remain blocked.
+
+**Mac execution is implemented but not yet qualified on a Mac**; Chromium's
+actual sandbox permissions/resource behavior and denial probes still require
+on-device measurement. The adapter defaults to blocked even when
+`sandbox-exec` is present. An operator must first independently audit it
+on the target Mac and explicitly opt in with
+`SCOPED_NATIVE_RUNNER_AUDITED=1`; this flag is not itself isolation evidence,
+and every denial probe must still pass on each candidate attempt. If any
+required permission is unavailable, the adapter
+reports blocked, not passed. No generated candidate was executed for this
+qualification on the current Linux host, so production promotion here remains
+unavailable.
 Passing synthetic adapter checks in the unit suite exercise transaction logic
 only and are not production runtime evidence.
 
-Validation: fixed synthetic scoped-verification tests passed (7/7);
+Verification runs carry a persisted owner ID and expiry lease. Another server
+cannot overwrite active evidence or promote it; interrupted evidence only
+becomes blocked when its lease expires. Promotion requires all explicit
+isolation-boundary IDs to be passing. These are transaction and normalization
+properties, not a substitute for a live Mac qualification.
+
+Validation: fixed synthetic scoped-verification and trusted-bundling tests
+passed (15/15), including approved brief → real starter staging → scoped
+fixture patch → static checks → blocked native adapter → synthetic-only
+promotion and recovery;
 `NODE_OPTIONS=--max-old-space-size=3072 npx tsc --noEmit --incremental false
---pretty false` exited 0. The full `npx vitest run --reporter=dot` exited 1:
-255 test files passed, 1 unrelated `template-gallery.test.ts` failed because
+--pretty false` exited 0. The prior full `npx vitest run --reporter=dot`
+(before the read-only security review changes) exited 1:
+256 test files and 4,236 tests passed; 1 unrelated `template-gallery.test.ts` failed because
 the pre-existing `server/routes/__tests__/files.test.ts` logger mock omits the
 named `logger` export; its asynchronous snapshot rejections also produced five
 unhandled errors. This is not evidence of a passing full suite. No normal

@@ -157,6 +157,8 @@ export const scopedBuildSchema = z.object({
     })),
     status: z.enum(["running", "passed", "failed", "blocked"]),
     attempts: z.number().int().nonnegative(),
+    ownerId: z.string().uuid().optional(),
+    leaseExpiresAt: z.number().optional(),
     preVersionId: z.string().optional(),
     promotedVersionId: z.string().optional(),
     promotedWorkingDigest: z.string().optional(),
