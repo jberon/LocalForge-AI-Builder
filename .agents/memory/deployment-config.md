@@ -40,6 +40,12 @@ purely the workspace memory cap. Same family as the tsc/vitest heap quirks.
 
 # Misc
 
+Production smoke tests must run the compiled CommonJS bundle, not only the development server.
+
+**Why:** ESM-only module resolution can survive Vite/tsx development and even compile successfully, then fail on production startup. Compiler packages also locate runtime assets relative to their installed package directories.
+
+**How to apply:** Guard ESM module-location APIs for CommonJS, preserve compiler packages as external dependencies, and check the compiled server's root HTTP response after changing runtime imports.
+
 - LocalForge's own server does NOT use express-session / SESSION_SECRET (those
   only appear in code it *generates* for users). No session secret needed in prod.
 - If the published app gets its own separate database, run `npm run db:push`

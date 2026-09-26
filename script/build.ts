@@ -28,7 +28,7 @@ async function buildAll() {
     // Playwright (loaded lazily by the E2E test runner) ships native browser
     // binaries and optional deps like chromium-bidi that cannot be bundled.
     // Keep it external so it is resolved from node_modules at runtime.
-    external: ["playwright", "playwright-core", "@playwright/test", "chromium-bidi"],
+    external: ["playwright", "playwright-core", "@playwright/test", "chromium-bidi", "esbuild", "typescript"],
     minify: true,
     logLevel: "info",
   });

@@ -2,7 +2,7 @@ import type { HubDeliverable } from "@shared/schema";
 import { createRequire } from "module";
 import type { Readable } from "stream";
 
-const require_ = createRequire(import.meta.url);
+const require_ = createRequire(typeof __filename === "string" ? __filename : import.meta.url);
 const PDFDocumentLib = require_("pdfkit");
 const PDFDocumentCtor: new (opts?: Record<string, unknown>) => PDFDocument =
   PDFDocumentLib.default || PDFDocumentLib;

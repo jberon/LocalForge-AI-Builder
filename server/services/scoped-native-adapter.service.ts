@@ -10,7 +10,7 @@ import type { GeneratedFile, ProductBrief } from "@shared/schema";
 import { getProvenStarter, STARTER_DEPENDENCIES } from "./proven-starters.service";
 import type { VerificationAdapter } from "./scoped-verification.service";
 
-const require = createRequire(import.meta.url);
+const require = createRequire(typeof __filename === "string" ? __filename : import.meta.url);
 const runner = resolve(process.cwd(), "server/services/scoped-native-runner.cjs");
 export const BOUNDARY_IDS = ["launcher", "child-secret-denial", "child-write-denial", "outbound-denial",
   "disposable-storage", "cpu-memory-time-limits", "browser-boundary"];
