@@ -20,3 +20,4 @@
 - [Redacted settings validation](settings-redaction-validation.md) — test save/reload/edit/save and legacy upgrades; blank redacted inputs must not silently delete or redirect saved credentials.
 - [History compatibility](history-compatibility.md) — preserve legacy duplicates and file-only history; stronger database constraints require a non-destructive migration review.
 - [Opaque preview controls](opaque-preview-browser-controls.md) — jsdom misses sandbox-blocked forms/dialogs; unique storage keys are not an origin isolation boundary.
+- [GitHub push workflow scope](github-push-workflow-scope.md) — Agent git proxy lacks `workflow` scope; recreate workflow-touching commits via API with same SHA, push the rest.
