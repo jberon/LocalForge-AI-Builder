@@ -42,7 +42,7 @@ export function registerContextRoutes(router: Router): void {
   router.post("/context/build-graph", asyncHandler((req, res) => {
     const parsed = buildGraphSchema.safeParse(req.body);
     if (!parsed.success) {
-      return res.status(400).json({ error: "Invalid request", details: parsed.error.errors });
+      return res.status(400).json({ error: "Invalid request", details: parsed.error.issues });
     }
     const { projectId, files } = parsed.data;
     autoContextInjectionService.buildDependencyGraph(projectId, files);
@@ -52,7 +52,7 @@ export function registerContextRoutes(router: Router): void {
   router.post("/context/inject", asyncHandler((req, res) => {
     const parsed = injectContextSchema.safeParse(req.body);
     if (!parsed.success) {
-      return res.status(400).json({ error: "Invalid request", details: parsed.error.errors });
+      return res.status(400).json({ error: "Invalid request", details: parsed.error.issues });
     }
     const { projectId, targetFile, files, maxTokens } = parsed.data;
     const result = autoContextInjectionService.injectContext(projectId, targetFile, files, maxTokens);
@@ -69,7 +69,7 @@ export function registerContextRoutes(router: Router): void {
   router.post("/error-prevention/analyze", asyncHandler((req, res) => {
     const parsed = errorPreventionAnalyzeSchema.safeParse(req.body);
     if (!parsed.success) {
-      return res.status(400).json({ error: "Invalid request", details: parsed.error.errors });
+      return res.status(400).json({ error: "Invalid request", details: parsed.error.issues });
     }
     const { projectId, files } = parsed.data;
     const result = errorPreventionService.analyzeCode(projectId, files);
@@ -79,7 +79,7 @@ export function registerContextRoutes(router: Router): void {
   router.post("/error-prevention/record", asyncHandler((req, res) => {
     const parsed = errorPreventionRecordSchema.safeParse(req.body);
     if (!parsed.success) {
-      return res.status(400).json({ error: "Invalid request", details: parsed.error.errors });
+      return res.status(400).json({ error: "Invalid request", details: parsed.error.issues });
     }
     const { projectId, error, filePath } = parsed.data;
     errorPreventionService.recordError(projectId, error, filePath);
@@ -94,7 +94,7 @@ export function registerContextRoutes(router: Router): void {
   router.post("/semantic-search/index", asyncHandler((req, res) => {
     const parsed = semanticIndexSchema.safeParse(req.body);
     if (!parsed.success) {
-      return res.status(400).json({ error: "Invalid request", details: parsed.error.errors });
+      return res.status(400).json({ error: "Invalid request", details: parsed.error.issues });
     }
     const { projectId, files } = parsed.data;
     const chunkCount = semanticCodeSearchService.indexProject(projectId, files);
@@ -111,7 +111,7 @@ export function registerContextRoutes(router: Router): void {
   router.post("/semantic-search/:projectId/similar", asyncHandler((req, res) => {
     const parsed = semanticSimilarSchema.safeParse(req.body);
     if (!parsed.success) {
-      return res.status(400).json({ error: "Invalid request", details: parsed.error.errors });
+      return res.status(400).json({ error: "Invalid request", details: parsed.error.issues });
     }
     const { code, limit } = parsed.data;
     const results = semanticCodeSearchService.findSimilar(req.params.projectId as string, code, limit);

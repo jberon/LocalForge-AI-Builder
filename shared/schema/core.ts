@@ -163,7 +163,7 @@ export const scopedBuildSchema = z.object({
     promotedVersionId: z.string().optional(),
     promotedWorkingDigest: z.string().optional(),
   }).optional(),
-  repairAttempts: z.record(z.number().int().nonnegative()).optional(),
+  repairAttempts: z.record(z.string(), z.number().int().nonnegative()).optional(),
   steps: z.array(z.object({
     id: z.string(),
     title: z.string(),

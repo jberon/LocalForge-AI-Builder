@@ -45,7 +45,7 @@ export function registerPerformanceRoutes(router: Router): void {
   router.post("/performance/track", asyncHandler(async (req, res) => {
     const parsed = trackPerformanceSchema.safeParse(req.body);
     if (!parsed.success) {
-      return res.status(400).json({ error: "Invalid request", details: parsed.error.errors });
+      return res.status(400).json({ error: "Invalid request", details: parsed.error.issues });
     }
     const { name, category, duration, success = true, metadata } = parsed.data;
 
@@ -106,7 +106,7 @@ export function registerPerformanceRoutes(router: Router): void {
   router.post("/preferences/track", asyncHandler((req, res) => {
     const parsed = preferencesTrackSchema.safeParse(req.body);
     if (!parsed.success) {
-      return res.status(400).json({ error: "Invalid request", details: parsed.error.errors });
+      return res.status(400).json({ error: "Invalid request", details: parsed.error.issues });
     }
     const { projectId, originalCode, modifiedCode, filePath, changeType } = parsed.data;
     userPreferenceLearningService.trackModification(projectId, {
@@ -131,7 +131,7 @@ export function registerPerformanceRoutes(router: Router): void {
   router.post("/style-memory/analyze", asyncHandler((req, res) => {
     const parsed = styleMemoryAnalyzeSchema.safeParse(req.body);
     if (!parsed.success) {
-      return res.status(400).json({ error: "Invalid request", details: parsed.error.errors });
+      return res.status(400).json({ error: "Invalid request", details: parsed.error.issues });
     }
     const { projectId, files } = parsed.data;
     const analysis = styleMemoryService.analyzeAndRemember(projectId, files);
@@ -151,7 +151,7 @@ export function registerPerformanceRoutes(router: Router): void {
   router.post("/feedback", asyncHandler((req, res) => {
     const parsed = feedbackSchema.safeParse(req.body);
     if (!parsed.success) {
-      return res.status(400).json({ error: "Invalid request", details: parsed.error.errors });
+      return res.status(400).json({ error: "Invalid request", details: parsed.error.issues });
     }
     const { projectId, generationId, rating, originalPrompt, generatedCode, userComment } = parsed.data;
     const ratingValue = rating >= 4 ? "positive" : rating <= 2 ? "negative" : "neutral";
@@ -175,7 +175,7 @@ export function registerPerformanceRoutes(router: Router): void {
   router.post("/feedback/refine-prompt", asyncHandler((req, res) => {
     const parsed = refinePromptSchema.safeParse(req.body);
     if (!parsed.success) {
-      return res.status(400).json({ error: "Invalid request", details: parsed.error.errors });
+      return res.status(400).json({ error: "Invalid request", details: parsed.error.issues });
     }
     const { prompt, context } = parsed.data;
     const refinedPrompt = feedbackLoopService.refinePrompt(prompt, context);

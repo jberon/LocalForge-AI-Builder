@@ -88,7 +88,7 @@ export function registerDecomposeRoutes(router: Router): void {
 
     const parsed = decomposeRequestSchema.safeParse(req.body);
     if (!parsed.success) {
-      return res.status(400).json({ error: "Invalid request", details: parsed.error.errors });
+      return res.status(400).json({ error: "Invalid request", details: parsed.error.issues });
     }
 
     const { prompt } = parsed.data;
@@ -130,7 +130,7 @@ export function registerDecomposeRoutes(router: Router): void {
 
     const parsed = executeStepSchema.safeParse(req.body);
     if (!parsed.success) {
-      return res.status(400).json({ error: "Invalid request", details: parsed.error.errors });
+      return res.status(400).json({ error: "Invalid request", details: parsed.error.issues });
     }
 
     const { stepIndex } = parsed.data;

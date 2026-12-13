@@ -51,7 +51,7 @@ export function registerReasoningRoutes(router: Router): void {
   router.post("/reasoning/decompose", asyncHandler((req, res) => {
     const parsed = decomposeSchema.safeParse(req.body);
     if (!parsed.success) {
-      return res.status(400).json({ error: "Invalid request", details: parsed.error.errors });
+      return res.status(400).json({ error: "Invalid request", details: parsed.error.issues });
     }
     const { projectId, objective, context } = parsed.data;
     const result = multiStepReasoningService.decomposeTask(projectId, objective, context);
@@ -71,7 +71,7 @@ export function registerReasoningRoutes(router: Router): void {
   router.post("/reasoning/chains/:chainId/steps/:stepId/skip", asyncHandler((req, res) => {
     const parsed = skipStepSchema.safeParse(req.body);
     if (!parsed.success) {
-      return res.status(400).json({ error: "Invalid request", details: parsed.error.errors });
+      return res.status(400).json({ error: "Invalid request", details: parsed.error.issues });
     }
     const { reason } = parsed.data;
     const success = multiStepReasoningService.skipStep(
@@ -101,7 +101,7 @@ export function registerReasoningRoutes(router: Router): void {
   router.put("/thinking", asyncHandler((req, res) => {
     const parsed = thinkingModeSchema.safeParse(req.body);
     if (!parsed.success) {
-      return res.status(400).json({ error: "Invalid request", details: parsed.error.errors });
+      return res.status(400).json({ error: "Invalid request", details: parsed.error.issues });
     }
     const { mode, projectId } = parsed.data;
     extendedThinkingService.setMode(mode, projectId);
@@ -111,7 +111,7 @@ export function registerReasoningRoutes(router: Router): void {
   router.post("/thinking/should-trigger", asyncHandler((req, res) => {
     const parsed = shouldTriggerSchema.safeParse(req.body);
     if (!parsed.success) {
-      return res.status(400).json({ error: "Invalid request", details: parsed.error.errors });
+      return res.status(400).json({ error: "Invalid request", details: parsed.error.issues });
     }
     const { prompt, projectId } = parsed.data;
     const result = extendedThinkingService.shouldTriggerExtended(prompt, projectId);
@@ -121,7 +121,7 @@ export function registerReasoningRoutes(router: Router): void {
   router.post("/thinking/analyze-complexity", asyncHandler((req, res) => {
     const parsed = analyzeComplexitySchema.safeParse(req.body);
     if (!parsed.success) {
-      return res.status(400).json({ error: "Invalid request", details: parsed.error.errors });
+      return res.status(400).json({ error: "Invalid request", details: parsed.error.issues });
     }
     const { prompt } = parsed.data;
     const result = extendedThinkingService.analyzeComplexity(prompt);
@@ -131,7 +131,7 @@ export function registerReasoningRoutes(router: Router): void {
   router.post("/thinking/sessions", asyncHandler((req, res) => {
     const parsed = startSessionSchema.safeParse(req.body);
     if (!parsed.success) {
-      return res.status(400).json({ error: "Invalid request", details: parsed.error.errors });
+      return res.status(400).json({ error: "Invalid request", details: parsed.error.issues });
     }
     const { projectId, prompt, mode, triggerReason } = parsed.data;
     const session = extendedThinkingService.startSession(projectId, prompt, mode, triggerReason);
@@ -146,7 +146,7 @@ export function registerReasoningRoutes(router: Router): void {
   router.post("/thinking/sessions/:sessionId/steps", asyncHandler((req, res) => {
     const parsed = addStepSchema.safeParse(req.body);
     if (!parsed.success) {
-      return res.status(400).json({ error: "Invalid request", details: parsed.error.errors });
+      return res.status(400).json({ error: "Invalid request", details: parsed.error.issues });
     }
     const { type, content, insights, questions } = parsed.data;
     const step = extendedThinkingService.addStep(
@@ -162,7 +162,7 @@ export function registerReasoningRoutes(router: Router): void {
   router.post("/thinking/sessions/:sessionId/complete", asyncHandler((req, res) => {
     const parsed = completeSessionSchema.safeParse(req.body);
     if (!parsed.success) {
-      return res.status(400).json({ error: "Invalid request", details: parsed.error.errors });
+      return res.status(400).json({ error: "Invalid request", details: parsed.error.issues });
     }
     const { conclusion, confidence } = parsed.data;
     const session = extendedThinkingService.completeSession(

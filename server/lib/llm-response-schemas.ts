@@ -111,7 +111,7 @@ export function safeParseJSON<T>(
 
     return {
       success: false,
-      error: result.error.errors.map(e => `${e.path.join(".")}: ${e.message}`).join("; "),
+      error: result.error.issues.map(e => `${e.path.join(".")}: ${e.message}`).join("; "),
       raw: parsed,
     };
   } catch (e: unknown) {

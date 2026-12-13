@@ -59,7 +59,7 @@ export const strategySchema = z.object({
   currentPhase: z.string().optional(),
   iteration: z.number().default(0),
   insights: z.array(z.string()).default([]),
-}).default({});
+}).prefault({});
 export type Strategy = z.infer<typeof strategySchema>;
 
 export const hubConfigSchema = z.object({
@@ -67,7 +67,7 @@ export const hubConfigSchema = z.object({
   focusAreas: z.array(z.string()).default(["marketing", "growth", "monetization"]),
   maxIterations: z.number().optional(),
   webSearchEnabled: z.boolean().default(true),
-}).default({});
+}).prefault({});
 export type HubConfig = z.infer<typeof hubConfigSchema>;
 
 export const businessHubs = pgTable("business_hubs", {

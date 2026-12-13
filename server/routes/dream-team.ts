@@ -113,7 +113,7 @@ router.get("/projects/:projectId/readme", asyncHandler(async (req, res) => {
 router.post("/business-case/generate", dreamTeamRateLimit, asyncHandler(async (req, res) => {
   const parsed = generateBusinessCaseSchema.safeParse(req.body);
   if (!parsed.success) {
-    return res.status(400).json({ error: "Invalid request", details: parsed.error.errors });
+    return res.status(400).json({ error: "Invalid request", details: parsed.error.issues });
   }
 
   const { projectId, userRequest, context, endpoint, model, temperature } = parsed.data;
@@ -160,7 +160,7 @@ router.post("/business-case/generate", dreamTeamRateLimit, asyncHandler(async (r
 router.post("/specialists/analyze", dreamTeamRateLimit, asyncHandler(async (req, res) => {
   const parsed = analyzeSpecialistsSchema.safeParse(req.body);
   if (!parsed.success) {
-    return res.status(400).json({ error: "Invalid request", details: parsed.error.errors });
+    return res.status(400).json({ error: "Invalid request", details: parsed.error.issues });
   }
 
   const { projectId, endpoint, model, temperature } = parsed.data;
@@ -219,7 +219,7 @@ router.post("/readme/generate", dreamTeamRateLimit, asyncHandler(async (req, res
 
   const parsed = schema.safeParse(req.body);
   if (!parsed.success) {
-    return res.status(400).json({ error: "Invalid request", details: parsed.error.errors });
+    return res.status(400).json({ error: "Invalid request", details: parsed.error.issues });
   }
 
   const { projectId, endpoint, model } = parsed.data;
@@ -271,7 +271,7 @@ router.post("/readme/generate", dreamTeamRateLimit, asyncHandler(async (req, res
 router.post("/discuss", dreamTeamRateLimit, asyncHandler(async (req, res) => {
   const parsed = dreamTeamDiscussionSchema.safeParse(req.body);
   if (!parsed.success) {
-    return res.status(400).json({ error: "Invalid request", details: parsed.error.errors });
+    return res.status(400).json({ error: "Invalid request", details: parsed.error.issues });
   }
 
   const { topic, context, personas, discussionDepth, endpoint, temperature } = parsed.data;

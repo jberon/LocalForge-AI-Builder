@@ -36,7 +36,7 @@ export function registerBuildModeRoutes(router: Router): void {
   router.put("/build-mode", asyncHandler((req, res) => {
     const parsed = setModeSchema.safeParse(req.body);
     if (!parsed.success) {
-      return res.status(400).json({ error: "Invalid request", details: parsed.error.errors });
+      return res.status(400).json({ error: "Invalid request", details: parsed.error.issues });
     }
     const { mode, projectId, reason } = parsed.data;
     buildModeService.setMode(mode, projectId, reason);
@@ -46,7 +46,7 @@ export function registerBuildModeRoutes(router: Router): void {
   router.post("/build-mode/detect", asyncHandler((req, res) => {
     const parsed = detectModeSchema.safeParse(req.body);
     if (!parsed.success) {
-      return res.status(400).json({ error: "Invalid request", details: parsed.error.errors });
+      return res.status(400).json({ error: "Invalid request", details: parsed.error.issues });
     }
     const { prompt, complexityScore } = parsed.data;
     let score = complexityScore;
@@ -76,7 +76,7 @@ export function registerBuildModeRoutes(router: Router): void {
   router.put("/build-mode/fast-settings", asyncHandler((req, res) => {
     const parsed = settingsSchema.safeParse(req.body);
     if (!parsed.success) {
-      return res.status(400).json({ error: "Invalid request", details: parsed.error.errors });
+      return res.status(400).json({ error: "Invalid request", details: parsed.error.issues });
     }
     buildModeService.setFastSettings(parsed.data);
     res.json({ success: true });
@@ -90,7 +90,7 @@ export function registerBuildModeRoutes(router: Router): void {
   router.put("/build-mode/full-settings", asyncHandler((req, res) => {
     const parsed = settingsSchema.safeParse(req.body);
     if (!parsed.success) {
-      return res.status(400).json({ error: "Invalid request", details: parsed.error.errors });
+      return res.status(400).json({ error: "Invalid request", details: parsed.error.issues });
     }
     buildModeService.setFullSettings(parsed.data);
     res.json({ success: true });

@@ -46,7 +46,7 @@ const createTaskSchema = z.object({
 router.post("/:projectId/tasks", asyncHandler(async (req, res) => {
   const parsed = createTaskSchema.safeParse(req.body);
   if (!parsed.success) {
-    return res.status(400).json({ error: "Invalid request", details: parsed.error.errors });
+    return res.status(400).json({ error: "Invalid request", details: parsed.error.issues });
   }
 
   const project = await storage.getProject(req.params.projectId);
@@ -94,7 +94,7 @@ const updateTaskSchema = z.object({
 router.patch("/:projectId/tasks/:taskId", asyncHandler(async (req, res) => {
   const parsed = updateTaskSchema.safeParse(req.body);
   if (!parsed.success) {
-    return res.status(400).json({ error: "Invalid request", details: parsed.error.errors });
+    return res.status(400).json({ error: "Invalid request", details: parsed.error.issues });
   }
 
   const existing = await storage.getProjectTask(req.params.taskId);
@@ -246,7 +246,7 @@ router.post("/:projectId/tasks/reorder", asyncHandler(async (req, res) => {
   });
   const parsed = schema.safeParse(req.body);
   if (!parsed.success) {
-    return res.status(400).json({ error: "Invalid request", details: parsed.error.errors });
+    return res.status(400).json({ error: "Invalid request", details: parsed.error.issues });
   }
 
   for (let i = 0; i < parsed.data.taskIds.length; i++) {

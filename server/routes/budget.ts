@@ -27,7 +27,7 @@ router.put("/:id/budget", asyncHandler(async (req, res) => {
 
     const parsed = schema.safeParse(req.body);
     if (!parsed.success) {
-      return res.status(400).json({ error: "Invalid budget data", details: parsed.error.errors });
+      return res.status(400).json({ error: "Invalid budget data", details: parsed.error.issues });
     }
 
     await budgetControlService.setLimits(projectId, parsed.data.tokenLimit, parsed.data.costLimit);

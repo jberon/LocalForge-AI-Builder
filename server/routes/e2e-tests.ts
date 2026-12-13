@@ -26,7 +26,7 @@ router.post("/:projectId/generate", asyncHandler(async (req: Request, res: Respo
     const projectId = String(req.params.projectId);
     const parsed = generateTestsSchema.safeParse(req.body);
     if (!parsed.success) {
-      return res.status(400).json({ error: "Invalid request", details: parsed.error.errors });
+      return res.status(400).json({ error: "Invalid request", details: parsed.error.issues });
     }
 
     const project = await storage.getProject(projectId);
@@ -64,7 +64,7 @@ router.post("/:projectId/run", asyncHandler(async (req: Request, res: Response) 
     const projectId = String(req.params.projectId);
     const parsed = runTestsSchema.safeParse(req.body);
     if (!parsed.success) {
-      return res.status(400).json({ error: "Invalid request", details: parsed.error.errors });
+      return res.status(400).json({ error: "Invalid request", details: parsed.error.issues });
     }
 
     const buildStatus = localProjectBuilder.getStatus(projectId);
@@ -132,7 +132,7 @@ router.post("/:projectId/run-with-fix", asyncHandler(async (req: Request, res: R
     const projectId = String(req.params.projectId);
     const parsed = runTestsSchema.safeParse(req.body);
     if (!parsed.success) {
-      return res.status(400).json({ error: "Invalid request", details: parsed.error.errors });
+      return res.status(400).json({ error: "Invalid request", details: parsed.error.issues });
     }
 
     const buildStatus = localProjectBuilder.getStatus(projectId);

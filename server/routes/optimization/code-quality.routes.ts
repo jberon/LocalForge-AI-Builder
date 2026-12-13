@@ -19,7 +19,7 @@ const validateSyntaxSchema = z.object({
 router.post("/validate-syntax", asyncHandler(async (req, res) => {
   const parsed = validateSyntaxSchema.safeParse(req.body);
   if (!parsed.success) {
-    return res.status(400).json({ error: "Invalid request", details: parsed.error.errors });
+    return res.status(400).json({ error: "Invalid request", details: parsed.error.issues });
   }
   const { code, language } = parsed.data;
   const validLanguage = language === "javascript" ? "javascript" : "typescript";
@@ -35,7 +35,7 @@ const formatCodeSchema = z.object({
 router.post("/format-code", asyncHandler(async (req, res) => {
   const parsed = formatCodeSchema.safeParse(req.body);
   if (!parsed.success) {
-    return res.status(400).json({ error: "Invalid request", details: parsed.error.errors });
+    return res.status(400).json({ error: "Invalid request", details: parsed.error.issues });
   }
   const { code, options } = parsed.data;
   const result = codeStyleEnforcerService.formatCode(code, options);
@@ -49,7 +49,7 @@ const formatFilesSchema = z.object({
 router.post("/format-files", asyncHandler(async (req, res) => {
   const parsed = formatFilesSchema.safeParse(req.body);
   if (!parsed.success) {
-    return res.status(400).json({ error: "Invalid request", details: parsed.error.errors });
+    return res.status(400).json({ error: "Invalid request", details: parsed.error.issues });
   }
   const { files } = parsed.data;
   const results = codeStyleEnforcerService.formatMultipleFiles(files);
@@ -65,7 +65,7 @@ const errorLearningRecordSchema = z.object({
 router.post("/error-learning/record", asyncHandler(async (req, res) => {
   const parsed = errorLearningRecordSchema.safeParse(req.body);
   if (!parsed.success) {
-    return res.status(400).json({ error: "Invalid request", details: parsed.error.errors });
+    return res.status(400).json({ error: "Invalid request", details: parsed.error.issues });
   }
   const { error: errorMsg, context, filePath } = parsed.data;
   errorLearningService.recordError({ errorMessage: errorMsg, code: context || "", filePath: filePath || "", wasFixed: false });
@@ -96,7 +96,7 @@ const contextBudgetAllocateSchema = z.object({
 router.post("/context-budget/allocate", asyncHandler(async (req, res) => {
   const parsed = contextBudgetAllocateSchema.safeParse(req.body);
   if (!parsed.success) {
-    return res.status(400).json({ error: "Invalid request", details: parsed.error.errors });
+    return res.status(400).json({ error: "Invalid request", details: parsed.error.issues });
   }
   const { model, taskProfile } = parsed.data;
   const allocation = contextBudgetService.calculateM4OptimizedAllocation(model, taskProfile);
@@ -111,7 +111,7 @@ const parallelAnalyzeSchema = z.object({
 router.post("/parallel/analyze", asyncHandler(async (req, res) => {
   const parsed = parallelAnalyzeSchema.safeParse(req.body);
   if (!parsed.success) {
-    return res.status(400).json({ error: "Invalid request", details: parsed.error.errors });
+    return res.status(400).json({ error: "Invalid request", details: parsed.error.issues });
   }
   const { files } = parsed.data;
   const fileDescriptions = files.map((f: string | { path: string; description: string }) => 
@@ -132,7 +132,7 @@ const autofixValidateSchema = z.object({
 router.post("/autofix/validate-and-fix", asyncHandler(async (req, res) => {
   const parsed = autofixValidateSchema.safeParse(req.body);
   if (!parsed.success) {
-    return res.status(400).json({ error: "Invalid request", details: parsed.error.errors });
+    return res.status(400).json({ error: "Invalid request", details: parsed.error.issues });
   }
   const { code, filePath, modelUsed, config } = parsed.data;
   const result = unifiedAutoFixService.validateAndFix(code, filePath, modelUsed, config);
@@ -149,7 +149,7 @@ const autofixEnhancePromptSchema = z.object({
 router.post("/autofix/enhance-prompt", asyncHandler(async (req, res) => {
   const parsed = autofixEnhancePromptSchema.safeParse(req.body);
   if (!parsed.success) {
-    return res.status(400).json({ error: "Invalid request", details: parsed.error.errors });
+    return res.status(400).json({ error: "Invalid request", details: parsed.error.issues });
   }
   const { prompt, modelName, taskType, fileTypes } = parsed.data;
   const enhancement = unifiedAutoFixService.enhancePreGeneration(
@@ -171,7 +171,7 @@ const autofixBuildFixPromptSchema = z.object({
 router.post("/autofix/build-fix-prompt", asyncHandler(async (req, res) => {
   const parsed = autofixBuildFixPromptSchema.safeParse(req.body);
   if (!parsed.success) {
-    return res.status(400).json({ error: "Invalid request", details: parsed.error.errors });
+    return res.status(400).json({ error: "Invalid request", details: parsed.error.issues });
   }
   const { code, errors, strategy, modelUsed } = parsed.data;
   const fixPrompt = unifiedAutoFixService.buildFixPrompt(
@@ -204,7 +204,7 @@ const autofixConfigSchema = z.object({}).passthrough();
 router.post("/autofix/config", asyncHandler(async (req, res) => {
   const parsed = autofixConfigSchema.safeParse(req.body);
   if (!parsed.success) {
-    return res.status(400).json({ error: "Invalid request", details: parsed.error.errors });
+    return res.status(400).json({ error: "Invalid request", details: parsed.error.issues });
   }
   const config = parsed.data;
   unifiedAutoFixService.configure(config);
@@ -226,7 +226,7 @@ const autofixValidateMultipleSchema = z.object({
 router.post("/autofix/validate-and-fix-multiple", asyncHandler(async (req, res) => {
   const parsed = autofixValidateMultipleSchema.safeParse(req.body);
   if (!parsed.success) {
-    return res.status(400).json({ error: "Invalid request", details: parsed.error.errors });
+    return res.status(400).json({ error: "Invalid request", details: parsed.error.issues });
   }
   const { files, modelUsed, config } = parsed.data;
   const results = files.map((file: { path: string; content: string }) => ({

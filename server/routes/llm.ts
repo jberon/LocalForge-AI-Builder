@@ -214,7 +214,7 @@ router.post("/performance-profiles/apply", asyncHandler(async (req, res) => {
   const schema = z.object({ profile: z.enum(["efficiency", "balanced", "performance"]) });
   const parsed = schema.safeParse(req.body);
   if (!parsed.success) {
-    return res.status(400).json({ error: "Invalid profile", details: parsed.error.errors });
+    return res.status(400).json({ error: "Invalid profile", details: parsed.error.issues });
   }
 
   const profile = parsed.data.profile as PerformanceProfile;
@@ -250,7 +250,7 @@ const enhancePromptSchema = z.object({
 router.post("/enhance-prompt", enhancePromptRateLimit, asyncHandler(async (req, res) => {
   const parsed = enhancePromptSchema.safeParse(req.body);
   if (!parsed.success) {
-    return res.status(400).json({ error: "Invalid request", details: parsed.error.errors });
+    return res.status(400).json({ error: "Invalid request", details: parsed.error.issues });
   }
 
   const { prompt, settings } = parsed.data;
@@ -288,7 +288,7 @@ const polishPromptSchema = z.object({
 router.post("/polish-prompt", enhancePromptRateLimit, asyncHandler(async (req, res) => {
   const parsed = polishPromptSchema.safeParse(req.body);
   if (!parsed.success) {
-    return res.status(400).json({ error: "Invalid request", details: parsed.error.errors });
+    return res.status(400).json({ error: "Invalid request", details: parsed.error.issues });
   }
 
   const { prompt, weakDimensions, settings } = parsed.data;
@@ -324,7 +324,7 @@ const fixCodeSchema = z.object({
 router.post("/fix-code", llmRateLimiter, asyncHandler(async (req, res) => {
   const parsed = fixCodeSchema.safeParse(req.body);
   if (!parsed.success) {
-    return res.status(400).json({ error: "Invalid request", details: parsed.error.errors });
+    return res.status(400).json({ error: "Invalid request", details: parsed.error.issues });
   }
 
   const { code, errors, settings } = parsed.data;
@@ -370,7 +370,7 @@ const assistCodeSchema = z.object({
 router.post("/assist", llmRateLimiter, asyncHandler(async (req, res) => {
   const parsed = assistCodeSchema.safeParse(req.body);
   if (!parsed.success) {
-    return res.status(400).json({ error: "Invalid request", details: parsed.error.errors });
+    return res.status(400).json({ error: "Invalid request", details: parsed.error.issues });
   }
 
   const { prompt, action, code, settings } = parsed.data;

@@ -61,7 +61,7 @@ router.post("/:id/knowledge-base/research", asyncHandler(async (req, res) => {
 
   const parsed = researchSchema.safeParse(req.body);
   if (!parsed.success) {
-    return res.status(400).json({ error: "Invalid request", details: parsed.error.errors });
+    return res.status(400).json({ error: "Invalid request", details: parsed.error.issues });
   }
 
   try {
@@ -130,7 +130,7 @@ router.post("/:id/knowledge-base/entries", asyncHandler(async (req, res) => {
 
   const parsed = manualEntrySchema.safeParse(req.body);
   if (!parsed.success) {
-    return res.status(400).json({ error: "Invalid request", details: parsed.error.errors });
+    return res.status(400).json({ error: "Invalid request", details: parsed.error.issues });
   }
 
   const entry = await knowledgeBaseService.addManualEntry(projectId, parsed.data);

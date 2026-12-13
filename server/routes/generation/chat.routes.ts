@@ -23,7 +23,7 @@ export function registerChatRoutes(router: Router): void {
   router.post("/:id/chat", chatRateLimit, asyncHandler(async (req, res) => {
     const parsed = chatRequestSchema.safeParse(req.body);
     if (!parsed.success) {
-      return res.status(400).json({ error: "Invalid chat request", details: parsed.error.errors });
+      return res.status(400).json({ error: "Invalid chat request", details: parsed.error.issues });
     }
 
     const { content, settings, buildMode } = parsed.data;
@@ -58,7 +58,7 @@ export function registerChatRoutes(router: Router): void {
   router.post("/:id/refine", chatRateLimit, asyncHandler(async (req, res) => {
     const parsed = refineRequestSchema.safeParse(req.body);
     if (!parsed.success) {
-      return res.status(400).json({ error: "Invalid request", details: parsed.error.errors });
+      return res.status(400).json({ error: "Invalid request", details: parsed.error.issues });
     }
 
     const { refinement, settings } = parsed.data;

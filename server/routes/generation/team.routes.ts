@@ -29,7 +29,7 @@ export function registerTeamRoutes(router: Router): void {
     try {
       const parsed = dreamTeamRequestSchema.safeParse(req.body);
       if (!parsed.success) {
-        return res.status(400).json({ error: "Invalid request", details: parsed.error.errors });
+        return res.status(400).json({ error: "Invalid request", details: parsed.error.issues });
       }
       
       const { content, settings } = parsed.data;
@@ -180,7 +180,7 @@ export function registerTeamRoutes(router: Router): void {
     try {
       const parsed = productionRequestSchema.safeParse(req.body);
       if (!parsed.success) {
-        return res.status(400).json({ error: "Invalid request", details: parsed.error.errors });
+        return res.status(400).json({ error: "Invalid request", details: parsed.error.issues });
       }
       
       const { content, settings } = parsed.data;

@@ -63,7 +63,7 @@ router.post("/errors", asyncHandler(async (req: Request, res: Response) => {
   try {
     const parsed = reportErrorSchema.safeParse(req.body);
     if (!parsed.success) {
-      return res.status(400).json({ error: "Invalid request", details: parsed.error.errors });
+      return res.status(400).json({ error: "Invalid request", details: parsed.error.issues });
     }
     const { projectId, ...data } = parsed.data;
     const error = runtimeExecutionService.reportError(projectId, data);
@@ -101,7 +101,7 @@ router.post("/logs", asyncHandler(async (req: Request, res: Response) => {
   try {
     const parsed = reportLogSchema.safeParse(req.body);
     if (!parsed.success) {
-      return res.status(400).json({ error: "Invalid request", details: parsed.error.errors });
+      return res.status(400).json({ error: "Invalid request", details: parsed.error.issues });
     }
     const { projectId, ...data } = parsed.data;
     const log = runtimeExecutionService.reportLog(projectId, data);
@@ -165,7 +165,7 @@ router.post("/autofix/:projectId", asyncHandler(async (req: Request, res: Respon
   try {
     const parsed = autofixSchema.safeParse(req.body);
     if (!parsed.success) {
-      return res.status(400).json({ error: "Invalid request", details: parsed.error.errors });
+      return res.status(400).json({ error: "Invalid request", details: parsed.error.issues });
     }
     const result = await runtimeExecutionService.startAutofix(String(req.params.projectId), parsed.data.maxIterations);
     if (result.noErrors) {
@@ -186,7 +186,7 @@ router.post("/analyze-ui/:projectId", asyncHandler(async (req: Request, res: Res
   try {
     const parsed = analyzeUiSchema.safeParse(req.body);
     if (!parsed.success) {
-      return res.status(400).json({ error: "Invalid request", details: parsed.error.errors });
+      return res.status(400).json({ error: "Invalid request", details: parsed.error.issues });
     }
     const analysis = await runtimeExecutionService.analyzeUi(parsed.data.files);
     res.json({ success: true, analysis });
@@ -208,7 +208,7 @@ router.post("/impact/:projectId", asyncHandler(async (req: Request, res: Respons
   try {
     const parsed = impactSchema.safeParse(req.body);
     if (!parsed.success) {
-      return res.status(400).json({ error: "Invalid request", details: parsed.error.errors });
+      return res.status(400).json({ error: "Invalid request", details: parsed.error.issues });
     }
     const impact = await runtimeExecutionService.getChangeImpact(String(req.params.projectId), parsed.data.filePath);
     res.json({ success: true, impact });
@@ -221,7 +221,7 @@ router.post("/auto-heal/:projectId", asyncHandler(async (req: Request, res: Resp
   try {
     const parsed = autoHealSchema.safeParse(req.body);
     if (!parsed.success) {
-      return res.status(400).json({ error: "Invalid request", details: parsed.error.errors });
+      return res.status(400).json({ error: "Invalid request", details: parsed.error.issues });
     }
     const sse = createSSEConnection(req, res, "auto-heal");
     const abortController = new AbortController();

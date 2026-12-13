@@ -21,7 +21,7 @@ router.post(
     if (!parsed.success) {
       return res.status(400).json({
         error: "Invalid request",
-        details: parsed.error.errors,
+        details: parsed.error.issues,
       });
     }
 

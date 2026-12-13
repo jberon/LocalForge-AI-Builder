@@ -80,7 +80,7 @@ router.post("/", asyncHandler(async (req, res) => {
   try {
     const parsed = insertProjectSchema.safeParse(req.body);
     if (!parsed.success) {
-      return res.status(400).json({ error: "Invalid project data", details: parsed.error.errors });
+      return res.status(400).json({ error: "Invalid project data", details: parsed.error.issues });
     }
     const project = await storage.createProject({
       name: parsed.data.name || "New Project",
@@ -106,7 +106,7 @@ router.post("/import", asyncHandler(async (req, res) => {
   try {
     const parsed = importProjectSchema.safeParse(req.body);
     if (!parsed.success) {
-      return res.status(400).json({ error: "Invalid import data", details: parsed.error.errors });
+      return res.status(400).json({ error: "Invalid import data", details: parsed.error.issues });
     }
 
     const sanitizedFiles = parsed.data.files
@@ -171,7 +171,7 @@ router.put("/:id", asyncHandler(async (req, res) => {
   try {
     const parsed = updateProjectSchema.safeParse(req.body);
     if (!parsed.success) {
-      return res.status(400).json({ error: "Invalid request", details: parsed.error.errors });
+      return res.status(400).json({ error: "Invalid request", details: parsed.error.issues });
     }
 
     const existing = await storage.getProject(req.params.id as string);
@@ -198,7 +198,7 @@ router.patch("/:id/name", asyncHandler(async (req, res) => {
   try {
     const parsed = updateNameSchema.safeParse(req.body);
     if (!parsed.success) {
-      return res.status(400).json({ error: "Invalid request", details: parsed.error.errors });
+      return res.status(400).json({ error: "Invalid request", details: parsed.error.issues });
     }
 
     const project = await storage.updateProject(req.params.id as string, {
@@ -223,7 +223,7 @@ router.patch("/:id/code", asyncHandler(async (req, res) => {
   try {
     const parsed = updateCodeSchema.safeParse(req.body);
     if (!parsed.success) {
-      return res.status(400).json({ error: "Invalid request", details: parsed.error.errors });
+      return res.status(400).json({ error: "Invalid request", details: parsed.error.issues });
     }
 
     const project = await storage.updateProject(req.params.id as string, {
@@ -440,7 +440,7 @@ router.post("/:id/package", asyncHandler(async (req, res) => {
 
     const parsed = packageSchema.safeParse(req.body);
     if (!parsed.success) {
-      return res.status(400).json({ error: "Invalid request", details: parsed.error.errors });
+      return res.status(400).json({ error: "Invalid request", details: parsed.error.issues });
     }
 
     const config = parsed.data;

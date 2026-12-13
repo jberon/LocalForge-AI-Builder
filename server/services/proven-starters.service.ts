@@ -11,7 +11,7 @@ export const STARTER_VERSION = "1.0.0";
 export const STARTER_DEPENDENCIES = {
   react: "18.3.1",
   "react-dom": "18.3.1",
-  vite: "7.3.5",
+  vite: "7.3.8",
 } as const;
 
 export type StarterId = "internal-records" | "project-tracker" | "workflow-dashboard";

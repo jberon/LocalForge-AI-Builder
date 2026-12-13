@@ -39,7 +39,7 @@ export function registerAnalysisRoutes(router: Router): void {
     try {
       const parsed = filesSchema.safeParse(req.body);
       if (!parsed.success) {
-        return res.status(400).json({ error: "Invalid request", details: parsed.error.errors });
+        return res.status(400).json({ error: "Invalid request", details: parsed.error.issues });
       }
       const { files } = parsed.data;
       const result = await bundleOptimizerService.analyzeBundle(files);
@@ -53,7 +53,7 @@ export function registerAnalysisRoutes(router: Router): void {
     try {
       const parsed = filesSchema.safeParse(req.body);
       if (!parsed.success) {
-        return res.status(400).json({ error: "Invalid request", details: parsed.error.errors });
+        return res.status(400).json({ error: "Invalid request", details: parsed.error.issues });
       }
       const { files } = parsed.data;
       const breakdown = bundleOptimizerService.getSizeBreakdown(files);
@@ -67,7 +67,7 @@ export function registerAnalysisRoutes(router: Router): void {
     try {
       const parsed = dependenciesSchema.safeParse(req.body);
       if (!parsed.success) {
-        return res.status(400).json({ error: "Invalid request", details: parsed.error.errors });
+        return res.status(400).json({ error: "Invalid request", details: parsed.error.issues });
       }
       const { dependencies } = parsed.data;
       const estimatedSize = bundleOptimizerService.estimateBundleSize(dependencies);
@@ -81,7 +81,7 @@ export function registerAnalysisRoutes(router: Router): void {
     try {
       const parsed = filesSchema.safeParse(req.body);
       if (!parsed.success) {
-        return res.status(400).json({ error: "Invalid request", details: parsed.error.errors });
+        return res.status(400).json({ error: "Invalid request", details: parsed.error.issues });
       }
       const { files } = parsed.data;
       const result = await testCoverageService.analyzeCoverage(files);
@@ -95,7 +95,7 @@ export function registerAnalysisRoutes(router: Router): void {
     try {
       const parsed = coverageTemplateSchema.safeParse(req.body);
       if (!parsed.success) {
-        return res.status(400).json({ error: "Invalid request", details: parsed.error.errors });
+        return res.status(400).json({ error: "Invalid request", details: parsed.error.issues });
       }
       const { functionName, isAsync, isComponent, importPath } = parsed.data;
       const template = testCoverageService.generateTestTemplate(
@@ -114,7 +114,7 @@ export function registerAnalysisRoutes(router: Router): void {
     try {
       const parsed = filesSchema.safeParse(req.body);
       if (!parsed.success) {
-        return res.status(400).json({ error: "Invalid request", details: parsed.error.errors });
+        return res.status(400).json({ error: "Invalid request", details: parsed.error.issues });
       }
       const { files } = parsed.data;
       const result = await accessibilityCheckerService.checkAccessibility(files);
@@ -128,7 +128,7 @@ export function registerAnalysisRoutes(router: Router): void {
     try {
       const parsed = checkFileSchema.safeParse(req.body);
       if (!parsed.success) {
-        return res.status(400).json({ error: "Invalid request", details: parsed.error.errors });
+        return res.status(400).json({ error: "Invalid request", details: parsed.error.issues });
       }
       const { content, filePath } = parsed.data;
       const issues = accessibilityCheckerService.checkSingleFile(content, filePath);
@@ -142,7 +142,7 @@ export function registerAnalysisRoutes(router: Router): void {
     try {
       const parsed = filesSchema.safeParse(req.body);
       if (!parsed.success) {
-        return res.status(400).json({ error: "Invalid request", details: parsed.error.errors });
+        return res.status(400).json({ error: "Invalid request", details: parsed.error.issues });
       }
       const { files } = parsed.data;
       const result = await codeDeduplicationService.findDuplicates(files);
@@ -156,7 +156,7 @@ export function registerAnalysisRoutes(router: Router): void {
     try {
       const parsed = filesSchema.safeParse(req.body);
       if (!parsed.success) {
-        return res.status(400).json({ error: "Invalid request", details: parsed.error.errors });
+        return res.status(400).json({ error: "Invalid request", details: parsed.error.issues });
       }
       const { files } = parsed.data;
       const result = await apiContractValidationService.validateContracts(files);
@@ -170,7 +170,7 @@ export function registerAnalysisRoutes(router: Router): void {
     try {
       const parsed = filesSchema.safeParse(req.body);
       if (!parsed.success) {
-        return res.status(400).json({ error: "Invalid request", details: parsed.error.errors });
+        return res.status(400).json({ error: "Invalid request", details: parsed.error.issues });
       }
       const { files } = parsed.data;
       const result = await importOptimizerService.optimizeImports(files);
@@ -184,7 +184,7 @@ export function registerAnalysisRoutes(router: Router): void {
     try {
       const parsed = filesSchema.safeParse(req.body);
       if (!parsed.success) {
-        return res.status(400).json({ error: "Invalid request", details: parsed.error.errors });
+        return res.status(400).json({ error: "Invalid request", details: parsed.error.issues });
       }
       const { files } = parsed.data;
       const result = await importOptimizerService.optimizeImports(files);
@@ -198,7 +198,7 @@ export function registerAnalysisRoutes(router: Router): void {
     try {
       const parsed = packageJsonSchema.safeParse(req.body);
       if (!parsed.success) {
-        return res.status(400).json({ error: "Invalid request", details: parsed.error.errors });
+        return res.status(400).json({ error: "Invalid request", details: parsed.error.issues });
       }
       const { packageJson } = parsed.data;
       const report = await dependencyHealthService.analyzePackageJson(packageJson);

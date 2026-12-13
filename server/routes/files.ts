@@ -17,7 +17,7 @@ router.patch("/:id/files", asyncHandler(async (req, res) => {
   try {
     const parsed = updateFileSchema.safeParse(req.body);
     if (!parsed.success) {
-      return res.status(400).json({ error: "Invalid request", details: parsed.error.errors });
+      return res.status(400).json({ error: "Invalid request", details: parsed.error.issues });
     }
 
     const project = await storage.getProject(req.params.id as string);
@@ -52,7 +52,7 @@ router.post("/:id/files", asyncHandler(async (req, res) => {
   try {
     const parsed = updateFileSchema.safeParse(req.body);
     if (!parsed.success) {
-      return res.status(400).json({ error: "Invalid request", details: parsed.error.errors });
+      return res.status(400).json({ error: "Invalid request", details: parsed.error.issues });
     }
 
     const project = await storage.getProject(req.params.id as string);
@@ -91,7 +91,7 @@ router.delete("/:id/files", asyncHandler(async (req, res) => {
   try {
     const parsed = deleteFileSchema.safeParse(req.body);
     if (!parsed.success) {
-      return res.status(400).json({ error: "Invalid request", details: parsed.error.errors });
+      return res.status(400).json({ error: "Invalid request", details: parsed.error.issues });
     }
     const filePath = parsed.data.path;
     

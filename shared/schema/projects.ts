@@ -53,7 +53,7 @@ export const analyticsEventSchema = z.object({
   id: z.string(),
   type: z.enum(analyticsEventTypes),
   projectId: z.string().optional(),
-  data: z.record(z.any()),
+  data: z.record(z.string(), z.any()),
   timestamp: z.number(),
 });
 
@@ -75,7 +75,7 @@ export const insightSchema = z.object({
   description: z.string(),
   actionable: z.boolean(),
   priority: z.enum(["low", "medium", "high"]),
-  data: z.record(z.any()).optional(),
+  data: z.record(z.string(), z.any()).optional(),
   generatedAt: z.number(),
   expiresAt: z.number().optional(),
 });
@@ -86,7 +86,7 @@ export const analyticsOverviewSchema = z.object({
   failedGenerations: z.number(),
   successRate: z.number(),
   averageGenerationTime: z.number(),
-  templateUsage: z.record(z.number()),
+  templateUsage: z.record(z.string(), z.number()),
   feedbackStats: z.object({
     positive: z.number(),
     negative: z.number(),

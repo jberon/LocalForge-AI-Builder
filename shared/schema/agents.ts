@@ -144,7 +144,7 @@ export const activityLogEntrySchema = z.object({
     "refactoring",
   ]),
   content: z.string(),
-  metadata: z.record(z.any()).optional(),
+  metadata: z.record(z.string(), z.any()).optional(),
   timestamp: z.number(),
 });
 

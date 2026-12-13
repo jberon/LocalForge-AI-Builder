@@ -30,7 +30,7 @@ export function registerValidationRoutes(router: Router): void {
   router.post("/validation/validate", asyncHandler((req, res) => {
     const parsed = validateCodeSchema.safeParse(req.body);
     if (!parsed.success) {
-      return res.status(400).json({ error: "Invalid request", details: parsed.error.errors });
+      return res.status(400).json({ error: "Invalid request", details: parsed.error.issues });
     }
     const { code, filePath } = parsed.data;
     const result = selfValidationService.validate(code, filePath || "");
@@ -45,7 +45,7 @@ export function registerValidationRoutes(router: Router): void {
   router.put("/validation/config", asyncHandler((req, res) => {
     const parsed = validationConfigSchema.safeParse(req.body);
     if (!parsed.success) {
-      return res.status(400).json({ error: "Invalid request", details: parsed.error.errors });
+      return res.status(400).json({ error: "Invalid request", details: parsed.error.issues });
     }
     selfValidationService.setConfig(parsed.data);
     res.json({ success: true });
@@ -59,7 +59,7 @@ export function registerValidationRoutes(router: Router): void {
   router.put("/validation/rules/:ruleId", asyncHandler((req, res) => {
     const parsed = ruleToggleSchema.safeParse(req.body);
     if (!parsed.success) {
-      return res.status(400).json({ error: "Invalid request", details: parsed.error.errors });
+      return res.status(400).json({ error: "Invalid request", details: parsed.error.issues });
     }
     const { enabled } = parsed.data;
     selfValidationService.enableRule(req.params.ruleId as string, enabled);
@@ -69,7 +69,7 @@ export function registerValidationRoutes(router: Router): void {
   router.post("/patterns", asyncHandler((req, res) => {
     const parsed = patternSchema.safeParse(req.body);
     if (!parsed.success) {
-      return res.status(400).json({ error: "Invalid request", details: parsed.error.errors });
+      return res.status(400).json({ error: "Invalid request", details: parsed.error.issues });
     }
     const pattern = patternLibraryService.addPattern(parsed.data as Parameters<typeof patternLibraryService.addPattern>[0]);
     res.status(201).json(pattern);
@@ -96,7 +96,7 @@ export function registerValidationRoutes(router: Router): void {
   router.post("/patterns/suggest", asyncHandler((req, res) => {
     const parsed = suggestPatternsSchema.safeParse(req.body);
     if (!parsed.success) {
-      return res.status(400).json({ error: "Invalid request", details: parsed.error.errors });
+      return res.status(400).json({ error: "Invalid request", details: parsed.error.issues });
     }
     const { code, filePath } = parsed.data;
     const suggestions = patternLibraryService.suggestPatterns(code, filePath || "");
@@ -106,7 +106,7 @@ export function registerValidationRoutes(router: Router): void {
   router.post("/patterns/:patternId/usage", asyncHandler((req, res) => {
     const parsed = patternUsageSchema.safeParse(req.body);
     if (!parsed.success) {
-      return res.status(400).json({ error: "Invalid request", details: parsed.error.errors });
+      return res.status(400).json({ error: "Invalid request", details: parsed.error.issues });
     }
     const { successful } = parsed.data;
     patternLibraryService.recordUsage(req.params.patternId as string, successful);

@@ -29,7 +29,7 @@ router.post("/:projectId/deploy", asyncHandler(async (req, res) => {
     const projectId = req.params.projectId;
     const parsed = deployRequestSchema.safeParse(req.body);
     if (!parsed.success) {
-      return res.status(400).json({ error: "Invalid request", details: parsed.error.errors });
+      return res.status(400).json({ error: "Invalid request", details: parsed.error.issues });
     }
 
     const { provider, apiToken, projectName: customName } = parsed.data;
@@ -147,7 +147,7 @@ router.post("/:projectId/deployments/:deployId/redeploy", asyncHandler(async (re
     const projectId = req.params.projectId;
     const parsed = deployRequestSchema.safeParse(req.body);
     if (!parsed.success) {
-      return res.status(400).json({ error: "Invalid request", details: parsed.error.errors });
+      return res.status(400).json({ error: "Invalid request", details: parsed.error.issues });
     }
 
     const { provider, apiToken, projectName: customName } = parsed.data;

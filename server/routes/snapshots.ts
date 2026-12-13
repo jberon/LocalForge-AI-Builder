@@ -14,7 +14,7 @@ router.get("/:id/snapshots", asyncHandler(async (req, res) => {
       offset: z.coerce.number().int().min(0).default(0),
     }).safeParse(req.query);
     if (!pagination.success) {
-      return res.status(400).json({ error: "Invalid pagination", details: pagination.error.errors });
+      return res.status(400).json({ error: "Invalid pagination", details: pagination.error.issues });
     }
     const { limit, offset } = pagination.data;
     const snapshots = await snapshotService.getTimeline(req.params.id, limit, offset);
@@ -44,7 +44,7 @@ router.post("/:id/snapshots", asyncHandler(async (req, res) => {
   try {
     const parsed = createSnapshotSchema.safeParse(req.body);
     if (!parsed.success) {
-      return res.status(400).json({ error: "Invalid request", details: parsed.error.errors });
+      return res.status(400).json({ error: "Invalid request", details: parsed.error.issues });
     }
 
     const snapshot = await snapshotService.captureSnapshot(

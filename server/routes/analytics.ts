@@ -17,13 +17,13 @@ const router = Router();
 const trackEventSchema = z.object({
   type: z.enum(analyticsEventTypes),
   projectId: z.string().optional(),
-  data: z.record(z.any()).optional(),
+  data: z.record(z.string(), z.any()).optional(),
 });
 
 router.post("/events", asyncHandler(async (req, res) => {
   const parsed = trackEventSchema.safeParse(req.body);
   if (!parsed.success) {
-    return res.status(400).json({ error: "Invalid event data", details: parsed.error.errors });
+    return res.status(400).json({ error: "Invalid event data", details: parsed.error.issues });
   }
   
   const event = await analyticsStorage.trackEvent(
@@ -54,7 +54,7 @@ const feedbackRequestSchema = z.object({
 router.post("/feedback", asyncHandler(async (req, res) => {
   const parsed = feedbackRequestSchema.safeParse(req.body);
   if (!parsed.success) {
-    return res.status(400).json({ error: "Invalid feedback data", details: parsed.error.errors });
+    return res.status(400).json({ error: "Invalid feedback data", details: parsed.error.issues });
   }
   
   const feedback = await analyticsStorage.submitFeedback(parsed.data);
@@ -90,7 +90,7 @@ const generateInsightsSchema = z.object({
 router.post("/generate-insights", asyncHandler(async (req, res) => {
   const parsed = generateInsightsSchema.safeParse(req.body);
   if (!parsed.success) {
-    return res.status(400).json({ error: "Invalid request", details: parsed.error.errors });
+    return res.status(400).json({ error: "Invalid request", details: parsed.error.issues });
   }
 
   const { settings } = parsed.data;
@@ -166,7 +166,7 @@ const analyticsQuerySchema = z.object({
 router.post("/query", asyncHandler(async (req, res) => {
   const parsed = analyticsQuerySchema.safeParse(req.body);
   if (!parsed.success) {
-    return res.status(400).json({ error: "Invalid request", details: parsed.error.errors });
+    return res.status(400).json({ error: "Invalid request", details: parsed.error.issues });
   }
 
   const { query, settings } = parsed.data;

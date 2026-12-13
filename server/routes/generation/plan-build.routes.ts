@@ -42,7 +42,7 @@ export function registerPlanBuildRoutes(router: Router): void {
   router.post("/:id/generate-fullstack", generateRateLimit, asyncHandler(async (req, res) => {
     const parsed = generateRequestSchema.safeParse(req.body);
     if (!parsed.success) {
-      return res.status(400).json({ error: "Invalid request", details: parsed.error.errors });
+      return res.status(400).json({ error: "Invalid request", details: parsed.error.issues });
     }
 
     const { projectName, dataModel, prompt } = parsed.data;
@@ -235,7 +235,7 @@ export function registerPlanBuildRoutes(router: Router): void {
       expectedVersion: z.number().int().positive(),
       brief: productBriefSchema.omit({ version: true }),
     }).safeParse(req.body);
-    if (!input.success) return res.status(400).json({ error: "Invalid brief", details: input.error.errors });
+    if (!input.success) return res.status(400).json({ error: "Invalid brief", details: input.error.issues });
     const result = await storage.withProjectTransaction(id, async store => {
       const project = await store.getProject(id);
       if (!project) return { status: 404, error: "Project not found" };

@@ -149,7 +149,7 @@ const jobsQuerySchema = z.object({
 router.get("/jobs", asyncHandler(async (req, res) => {
   const parsed = jobsQuerySchema.safeParse(req.query);
   if (!parsed.success) {
-    return res.status(400).json({ error: "Invalid query params", details: parsed.error.errors });
+    return res.status(400).json({ error: "Invalid query params", details: parsed.error.issues });
   }
   res.json(parallelAgentQueue.getRecentJobs(parsed.data.limit));
 }));
@@ -181,7 +181,7 @@ const enqueueSchema = z.object({
 router.post("/enqueue", writeRateLimit, agentQueueJobsRateLimit, asyncHandler(async (req, res) => {
   const parsed = enqueueSchema.safeParse(req.body);
   if (!parsed.success) {
-    return res.status(400).json({ error: "Invalid request", details: parsed.error.errors });
+    return res.status(400).json({ error: "Invalid request", details: parsed.error.issues });
   }
 
   if (parsed.data.idempotencyKey) {
@@ -229,7 +229,7 @@ const batchEnqueueSchema = z.object({
 router.post("/enqueue/batch", writeRateLimit, agentQueueBatchRateLimit, asyncHandler(async (req, res) => {
   const parsed = batchEnqueueSchema.safeParse(req.body);
   if (!parsed.success) {
-    return res.status(400).json({ error: "Invalid request", details: parsed.error.errors });
+    return res.status(400).json({ error: "Invalid request", details: parsed.error.issues });
   }
   const result = parallelAgentQueue.enqueueBatch(parsed.data.items);
   logger.info("Batch enqueue completed", { correlationId: req.correlationId, enqueued: result.jobs.length, skipped: result.skipped.length });
@@ -290,7 +290,7 @@ const eventsQuerySchema = z.object({
 router.get("/events", asyncHandler(async (req, res) => {
   const parsed = eventsQuerySchema.safeParse(req.query);
   if (!parsed.success) {
-    return res.status(400).json({ error: "Invalid query params", details: parsed.error.errors });
+    return res.status(400).json({ error: "Invalid query params", details: parsed.error.issues });
   }
   res.json(parallelAgentQueue.getEvents(parsed.data.since, parsed.data.projectId, parsed.data.limit));
 }));
@@ -302,7 +302,7 @@ const configSchema = z.object({
 router.post("/config", asyncHandler(async (req, res) => {
   const parsed = configSchema.safeParse(req.body);
   if (!parsed.success) {
-    return res.status(400).json({ error: "Invalid config", details: parsed.error.errors });
+    return res.status(400).json({ error: "Invalid config", details: parsed.error.issues });
   }
   parallelAgentQueue.setMaxConcurrent(parsed.data.maxConcurrent);
   res.json({ success: true, maxConcurrent: parsed.data.maxConcurrent });
@@ -339,7 +339,7 @@ const reorderSchema = z.object({
 router.post("/jobs/:id/reorder", asyncHandler(async (req, res) => {
   const parsed = reorderSchema.safeParse(req.body);
   if (!parsed.success) {
-    return res.status(400).json({ error: "Invalid request", details: parsed.error.errors });
+    return res.status(400).json({ error: "Invalid request", details: parsed.error.issues });
   }
   const job = parallelAgentQueue.getJob(String(req.params.id));
   if (!job) return res.status(404).json({ error: "Job not found" });
@@ -394,7 +394,7 @@ const rerunSchema = z.object({
 router.post("/rerun/:jobId", writeRateLimit, asyncHandler(async (req, res) => {
   const parsed = rerunSchema.safeParse(req.body || {});
   if (!parsed.success) {
-    return res.status(400).json({ error: "Invalid request", details: parsed.error.errors });
+    return res.status(400).json({ error: "Invalid request", details: parsed.error.issues });
   }
   const { jobId } = req.params;
   const originalJob = parallelAgentQueue.getAllJobs().find(j => j.id === jobId);
@@ -427,7 +427,7 @@ const estimateSchema = z.object({
 router.post("/estimate", asyncHandler(async (req, res) => {
   const parsed = estimateSchema.safeParse(req.body);
   if (!parsed.success) {
-    return res.status(400).json({ error: "Invalid request", details: parsed.error.errors });
+    return res.status(400).json({ error: "Invalid request", details: parsed.error.issues });
   }
   res.json(parallelAgentQueue.getEstimate(parsed.data.prompts, parsed.data.projectCount));
 }));
@@ -445,7 +445,7 @@ const refactorSchema = z.object({
 router.post("/refactor", writeRateLimit, asyncHandler(async (req, res) => {
   const parsed = refactorSchema.safeParse(req.body);
   if (!parsed.success) {
-    return res.status(400).json({ error: "Invalid request", details: parsed.error.errors });
+    return res.status(400).json({ error: "Invalid request", details: parsed.error.issues });
   }
   const { projectIds, prompt, label } = parsed.data;
 
@@ -524,7 +524,7 @@ router.get("/webhooks", asyncHandler(async (_req, res) => {
 router.post("/webhooks", asyncHandler(async (req, res) => {
   const parsed = webhookSchema.safeParse(req.body);
   if (!parsed.success) {
-    return res.status(400).json({ error: "Invalid request", details: parsed.error.errors });
+    return res.status(400).json({ error: "Invalid request", details: parsed.error.issues });
   }
   const registration = webhookService.register(parsed.data.url, parsed.data.events, parsed.data.projectId);
   res.json(registration);
@@ -609,7 +609,7 @@ router.post("/feedback", asyncHandler(async (req, res) => {
     templateUsed: z.string().optional(),
   });
   const parsed = schema.safeParse(req.body);
-  if (!parsed.success) return res.status(400).json({ error: "Invalid request", details: parsed.error.errors });
+  if (!parsed.success) return res.status(400).json({ error: "Invalid request", details: parsed.error.issues });
   const { feedbackService } = await import("../services/agent-queue/feedback-service");
   const entry = await feedbackService.submit(parsed.data.jobId, parsed.data.projectId, parsed.data.rating, parsed.data.comment);
   const { feedbackLoopService } = await import("../services/feedback-manager.service");
@@ -667,7 +667,7 @@ router.get("/specializations", asyncHandler(async (_req, res) => {
 router.post("/suggest-templates", asyncHandler(async (req, res) => {
   const schema = z.object({ prompt: z.string().min(1) });
   const parsed = schema.safeParse(req.body);
-  if (!parsed.success) return res.status(400).json({ error: "Invalid request", details: parsed.error.errors });
+  if (!parsed.success) return res.status(400).json({ error: "Invalid request", details: parsed.error.issues });
 
   const { detectRole, AGENT_SPECIALIZATIONS } = await import("../services/agent-queue/agent-specialization");
   const role = detectRole(parsed.data.prompt);

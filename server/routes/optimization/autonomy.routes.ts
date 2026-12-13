@@ -37,7 +37,7 @@ export function registerAutonomyRoutes(router: Router): void {
   router.put("/autonomy", asyncHandler((req, res) => {
     const parsed = setLevelSchema.safeParse(req.body);
     if (!parsed.success) {
-      return res.status(400).json({ error: "Invalid request", details: parsed.error.errors });
+      return res.status(400).json({ error: "Invalid request", details: parsed.error.issues });
     }
     const { level, projectId } = parsed.data;
     autonomyLevelService.setLevel(level, projectId);
@@ -47,7 +47,7 @@ export function registerAutonomyRoutes(router: Router): void {
   router.put("/autonomy/custom", asyncHandler((req, res) => {
     const parsed = setCustomConfigSchema.safeParse(req.body);
     if (!parsed.success) {
-      return res.status(400).json({ error: "Invalid request", details: parsed.error.errors });
+      return res.status(400).json({ error: "Invalid request", details: parsed.error.issues });
     }
     const { projectId, config } = parsed.data;
     autonomyLevelService.setCustomConfig(projectId, config);
@@ -57,7 +57,7 @@ export function registerAutonomyRoutes(router: Router): void {
   router.post("/autonomy/can-perform", asyncHandler((req, res) => {
     const parsed = canPerformSchema.safeParse(req.body);
     if (!parsed.success) {
-      return res.status(400).json({ error: "Invalid request", details: parsed.error.errors });
+      return res.status(400).json({ error: "Invalid request", details: parsed.error.issues });
     }
     const { action, projectId } = parsed.data;
     const result = autonomyLevelService.canPerformAction(action, projectId);
@@ -73,7 +73,7 @@ export function registerAutonomyRoutes(router: Router): void {
   router.post("/autonomy/session/start", asyncHandler((req, res) => {
     const parsed = sessionProjectSchema.safeParse(req.body);
     if (!parsed.success) {
-      return res.status(400).json({ error: "Invalid request", details: parsed.error.errors });
+      return res.status(400).json({ error: "Invalid request", details: parsed.error.issues });
     }
     const { projectId } = parsed.data;
     autonomyLevelService.startSession(projectId);
@@ -83,7 +83,7 @@ export function registerAutonomyRoutes(router: Router): void {
   router.post("/autonomy/session/end", asyncHandler((req, res) => {
     const parsed = sessionProjectSchema.safeParse(req.body);
     if (!parsed.success) {
-      return res.status(400).json({ error: "Invalid request", details: parsed.error.errors });
+      return res.status(400).json({ error: "Invalid request", details: parsed.error.issues });
     }
     const { projectId } = parsed.data;
     autonomyLevelService.endSession(projectId);

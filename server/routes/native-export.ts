@@ -20,7 +20,7 @@ const nativeExportSchema = z.object({
 router.post("/:id/native-export", asyncHandler(async (req, res) => {
   const parsed = nativeExportSchema.safeParse(req.body);
   if (!parsed.success) {
-    return res.status(400).json({ error: "Invalid request", details: parsed.error.errors });
+    return res.status(400).json({ error: "Invalid request", details: parsed.error.issues });
   }
 
   const project = await storage.getProject(req.params.id as string);

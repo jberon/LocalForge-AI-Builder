@@ -47,7 +47,7 @@ export function registerDesignModeRoutes(router: Router): void {
   router.put("/design-mode", asyncHandler((req, res) => {
     const parsed = designModeToggleSchema.safeParse(req.body);
     if (!parsed.success) {
-      return res.status(400).json({ error: "Invalid request", details: parsed.error.errors });
+      return res.status(400).json({ error: "Invalid request", details: parsed.error.issues });
     }
     const { enabled } = parsed.data;
     designModeService.setEnabled(enabled);
@@ -73,7 +73,7 @@ export function registerDesignModeRoutes(router: Router): void {
   router.post("/design-mode/infer", asyncHandler((req, res) => {
     const parsed = designModeInferSchema.safeParse(req.body);
     if (!parsed.success) {
-      return res.status(400).json({ error: "Invalid request", details: parsed.error.errors });
+      return res.status(400).json({ error: "Invalid request", details: parsed.error.issues });
     }
     const { prompt } = parsed.data;
     const result = designModeService.inferDesignFromPrompt(prompt);
@@ -83,7 +83,7 @@ export function registerDesignModeRoutes(router: Router): void {
   router.post("/design-mode/mockups", asyncHandler((req, res) => {
     const parsed = designModeMockupSchema.safeParse(req.body);
     if (!parsed.success) {
-      return res.status(400).json({ error: "Invalid request", details: parsed.error.errors });
+      return res.status(400).json({ error: "Invalid request", details: parsed.error.issues });
     }
     const { projectId, name, description, style, templateId } = parsed.data;
     const mockup = designModeService.createMockup(projectId, name, description || "", style, templateId);
@@ -103,7 +103,7 @@ export function registerDesignModeRoutes(router: Router): void {
   router.post("/design-mode/mockups/:mockupId/components", asyncHandler((req, res) => {
     const parsed = designModeComponentSchema.safeParse(req.body);
     if (!parsed.success) {
-      return res.status(400).json({ error: "Invalid request", details: parsed.error.errors });
+      return res.status(400).json({ error: "Invalid request", details: parsed.error.issues });
     }
     const component = designModeService.addComponent(req.params.mockupId as string, parsed.data as Parameters<typeof designModeService.addComponent>[1]);
     res.json(component || { error: "Failed to add component" });
@@ -112,7 +112,7 @@ export function registerDesignModeRoutes(router: Router): void {
   router.put("/design-mode/mockups/:mockupId/layout", asyncHandler((req, res) => {
     const parsed = designModeLayoutSchema.safeParse(req.body);
     if (!parsed.success) {
-      return res.status(400).json({ error: "Invalid request", details: parsed.error.errors });
+      return res.status(400).json({ error: "Invalid request", details: parsed.error.issues });
     }
     const success = designModeService.updateLayout(req.params.mockupId as string, parsed.data);
     res.json({ success });
@@ -121,7 +121,7 @@ export function registerDesignModeRoutes(router: Router): void {
   router.put("/design-mode/mockups/:mockupId/colors", asyncHandler((req, res) => {
     const parsed = designModeColorSchemeSchema.safeParse(req.body);
     if (!parsed.success) {
-      return res.status(400).json({ error: "Invalid request", details: parsed.error.errors });
+      return res.status(400).json({ error: "Invalid request", details: parsed.error.issues });
     }
     const success = designModeService.updateColorScheme(req.params.mockupId as string, parsed.data);
     res.json({ success });
@@ -153,7 +153,7 @@ export function registerDesignModeRoutes(router: Router): void {
   router.post("/design-mode/detect-keywords", asyncHandler((req, res) => {
     const parsed = detectKeywordsSchema.safeParse(req.body);
     if (!parsed.success) {
-      return res.status(400).json({ error: "Invalid request", details: parsed.error.errors });
+      return res.status(400).json({ error: "Invalid request", details: parsed.error.issues });
     }
     const { prompt } = parsed.data;
     const keywords = designModeService.detectKeywordsInPrompt(prompt);
@@ -164,7 +164,7 @@ export function registerDesignModeRoutes(router: Router): void {
   router.post("/design-mode/enhance-prompt", asyncHandler((req, res) => {
     const parsed = enhancePromptSchema.safeParse(req.body);
     if (!parsed.success) {
-      return res.status(400).json({ error: "Invalid request", details: parsed.error.errors });
+      return res.status(400).json({ error: "Invalid request", details: parsed.error.issues });
     }
     const { prompt, keywords } = parsed.data;
     const enhanced = designModeService.enhancePromptWithKeywords(prompt, keywords as DesignKeyword[] | undefined);
@@ -175,7 +175,7 @@ export function registerDesignModeRoutes(router: Router): void {
   router.post("/design-mode/keyword-styles", asyncHandler((req, res) => {
     const parsed = keywordStylesSchema.safeParse(req.body);
     if (!parsed.success) {
-      return res.status(400).json({ error: "Invalid request", details: parsed.error.errors });
+      return res.status(400).json({ error: "Invalid request", details: parsed.error.issues });
     }
     const { keywords } = parsed.data;
     const cssProperties = designModeService.getKeywordCSSProperties(keywords as DesignKeyword[]);

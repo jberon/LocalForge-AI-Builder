@@ -42,7 +42,7 @@ const startSchema = z.object({
     focusAreas: z.array(z.string()).default(["marketing", "growth", "monetization"]),
     maxIterations: z.number().min(1).max(50).default(5),
     webSearchEnabled: z.boolean().default(true),
-  }).default({}),
+  }).prefault({}),
   serperApiKey: z.string().optional(),
 });
 
@@ -55,7 +55,7 @@ router.post("/:id/business-hub/start", asyncHandler(async (req, res) => {
 
   const parsed = startSchema.safeParse(req.body);
   if (!parsed.success) {
-    return res.status(400).json({ error: "Invalid request", details: parsed.error.errors });
+    return res.status(400).json({ error: "Invalid request", details: parsed.error.issues });
   }
 
   try {
@@ -133,7 +133,7 @@ router.patch("/:id/business-hub/deliverables/:delivId", asyncHandler(async (req,
 
   const parsed = updateSchema.safeParse(req.body);
   if (!parsed.success) {
-    return res.status(400).json({ error: "Invalid request", details: parsed.error.errors });
+    return res.status(400).json({ error: "Invalid request", details: parsed.error.issues });
   }
 
   const updated = await storage.updateHubDeliverable(delivId, parsed.data);
@@ -152,7 +152,7 @@ router.patch("/:id/business-hub/budget", asyncHandler(async (req, res) => {
   const projectId = req.params.id;
   const parsed = budgetSchema.safeParse(req.body);
   if (!parsed.success) {
-    return res.status(400).json({ error: "Invalid request", details: parsed.error.errors });
+    return res.status(400).json({ error: "Invalid request", details: parsed.error.issues });
   }
 
   const hub = await storage.getBusinessHub(projectId);
@@ -197,7 +197,7 @@ router.post("/:id/business-hub/goals", asyncHandler(async (req, res) => {
 
   const parsed = createGoalSchema.safeParse(req.body);
   if (!parsed.success) {
-    return res.status(400).json({ error: "Invalid request", details: parsed.error.errors });
+    return res.status(400).json({ error: "Invalid request", details: parsed.error.issues });
   }
 
   const goal = await storage.createHubGoal({
@@ -231,7 +231,7 @@ router.post("/:id/business-hub/goals/bulk", asyncHandler(async (req, res) => {
 
   const parsed = bulkCreateGoalsSchema.safeParse(req.body);
   if (!parsed.success) {
-    return res.status(400).json({ error: "Invalid request", details: parsed.error.errors });
+    return res.status(400).json({ error: "Invalid request", details: parsed.error.issues });
   }
 
   const created = [];
@@ -270,7 +270,7 @@ router.patch("/:id/business-hub/goals/:goalId", asyncHandler(async (req, res) =>
 
   const parsed = updateGoalSchema.safeParse(req.body);
   if (!parsed.success) {
-    return res.status(400).json({ error: "Invalid request", details: parsed.error.errors });
+    return res.status(400).json({ error: "Invalid request", details: parsed.error.issues });
   }
 
   const goals = await storage.getHubGoals(hub.id);

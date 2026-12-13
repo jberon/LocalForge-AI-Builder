@@ -8,7 +8,7 @@ import { componentTemplateRegistryService } from "../../services/component-templ
 const composeRequestSchema = z.object({
   templateIds: z.array(z.string()).min(1, "At least one template ID is required"),
   projectName: z.string().min(1, "Project name is required"),
-  customizations: z.record(z.string()).optional(),
+  customizations: z.record(z.string(), z.string()).optional(),
 });
 
 const suggestRequestSchema = z.object({
@@ -49,7 +49,7 @@ export function registerTemplateComposeRoutes(router: Router): void {
   router.post("/:id/template-compose", asyncHandler(async (req, res) => {
     const parsed = composeRequestSchema.safeParse(req.body);
     if (!parsed.success) {
-      return res.status(400).json({ error: "Invalid compose request", details: parsed.error.errors });
+      return res.status(400).json({ error: "Invalid compose request", details: parsed.error.issues });
     }
 
     const projectId = String(req.params.id);
@@ -92,7 +92,7 @@ export function registerTemplateComposeRoutes(router: Router): void {
   router.post("/:id/template-suggest", asyncHandler(async (req, res) => {
     const parsed = suggestRequestSchema.safeParse(req.body);
     if (!parsed.success) {
-      return res.status(400).json({ error: "Invalid suggest request", details: parsed.error.errors });
+      return res.status(400).json({ error: "Invalid suggest request", details: parsed.error.issues });
     }
 
     const projectId = String(req.params.id);

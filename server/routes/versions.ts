@@ -25,7 +25,7 @@ router.post("/:id/versions", asyncHandler(async (req, res) => {
   try {
     const parsed = createVersionSchema.safeParse(req.body);
     if (!parsed.success) {
-      return res.status(400).json({ error: "Invalid request", details: parsed.error.errors });
+      return res.status(400).json({ error: "Invalid request", details: parsed.error.issues });
     }
 
     const version = await storage.createVersion(
