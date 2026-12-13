@@ -11,11 +11,18 @@ jobs:
     permissions:
       contents: read
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
         with:
-          node-version: '20'
+          node-version: '22'
           cache: npm
+      - name: Point lockfile at the public npm registry
+        # Installs made inside Replit record its internal registry mirror, which CI cannot reach.
+        run: |
+          if grep -q 'package-firewall\.replit' package-lock.json; then
+            echo "::warning file=package-lock.json::Lockfile points at Replit's internal registry; rewriting to registry.npmjs.org for CI"
+            sed -i -E 's#http://package-firewall\.replit\.(local|internal)/npm/#https://registry.npmjs.org/#g' package-lock.json
+          fi
       - run: npm ci
       - name: Audit production dependency advisories
         run: npm audit --omit=dev --audit-level=high
@@ -35,7 +42,7 @@ jobs:
         run: npm run test:coverage
       - name: Upload coverage artifacts
         if: always()
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v5
         with:
           name: unit-coverage
           path: coverage/
@@ -47,11 +54,18 @@ jobs:
     permissions:
       contents: read
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
         with:
-          node-version: '20'
+          node-version: '22'
           cache: npm
+      - name: Point lockfile at the public npm registry
+        # Installs made inside Replit record its internal registry mirror, which CI cannot reach.
+        run: |
+          if grep -q 'package-firewall\.replit' package-lock.json; then
+            echo "::warning file=package-lock.json::Lockfile points at Replit's internal registry; rewriting to registry.npmjs.org for CI"
+            sed -i -E 's#http://package-firewall\.replit\.(local|internal)/npm/#https://registry.npmjs.org/#g' package-lock.json
+          fi
       - run: npm ci
       - name: Install PostgreSQL 16 binaries for private socket-only cluster
         run: |
