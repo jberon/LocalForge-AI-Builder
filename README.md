@@ -10,6 +10,15 @@ Privacy-first, AI-powered web application builder. Generates working React code 
 
 For an architectural overview, see [`replit.md`](./replit.md).
 
+## How this was built
+
+I'm an AI product leader, not a software engineer. LocalForge is my longest-running build: more than 850 commits since February 2026, nearly all of them written by AI coding agents working to my direction.
+
+- **My part: the product calls.** Local models come first, so your work stays on your computer. A beginner can install it without opening a terminal. The interface stays quiet and shows advanced tools only when you ask for them. These preferences are written down for the agents in [`replit.md`](./replit.md).
+- **The agents' part: the code.** Replit Agent did the build. Claude did a later review pass that fixed installs outside Replit, patched vulnerable dependencies and brought out-of-date tests back in line. Both appear in the commit history.
+- **How it's checked.** Every push runs the [Quality workflow](https://github.com/jberon/LocalForge-AI-Builder/actions/workflows/quality.yml): a dependency audit, type checks, a production build, more than 5,000 automated tests, and a database migration test against a throwaway PostgreSQL.
+- **What the agents wrote down.** [`.agents/memory`](./.agents/memory) holds the notes the agent kept as it worked. Two examples: back up layout measurements with screenshots, because squeezed or overlapping text can still fit the screen; and a blank, hidden API-key field in settings must never silently delete the saved key.
+
 ## Easiest install (recommended)
 
 No command-line know-how needed — just two one-time installs, then double-click:
