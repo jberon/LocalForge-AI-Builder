@@ -1,5 +1,7 @@
 # LocalForge
 
+[![Quality](https://github.com/jberon/LocalForge-AI-Builder/actions/workflows/quality.yml/badge.svg)](https://github.com/jberon/LocalForge-AI-Builder/actions/workflows/quality.yml)
+
 Privacy-first, AI-powered web application builder. Generates working React code from natural language descriptions using local or cloud LLMs. Built with React 18, Vite, Express, and PostgreSQL.
 
 ![LocalForge home screen, where you describe the app you want and choose local or cloud AI](docs/screenshots/localforge-home.jpg)
