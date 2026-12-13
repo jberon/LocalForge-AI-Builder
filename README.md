@@ -8,7 +8,7 @@ Privacy-first, AI-powered web application builder. Generates working React code 
 
 **Security target: private, single-user use on your own computer.** Both `npm run dev` and `npm start` bind the app to `127.0.0.1` by default, not your LAN. Local requests must have a loopback Host; API requests with a browser Origin or Fetch Metadata must come from the same local origin. This is a browser-request safeguard, **not authentication**: local processes and other users on the computer can access the API. Only open trusted projects; generated code, preview content and dependencies are **not sandboxed**. Replit preview uses an explicitly separate proxy-compatible mode when `REPL_ID` is present; it does **not** provide hosted authentication or make public deployment safe. See [local-private guarantees and limitations](docs/quality/local-private.md).
 
-For an architectural overview and user preferences see [`replit.md`](./replit.md).
+For an architectural overview, see [`replit.md`](./replit.md).
 
 ## Easiest install (recommended)
 
