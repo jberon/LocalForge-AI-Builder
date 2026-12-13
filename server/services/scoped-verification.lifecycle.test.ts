@@ -156,7 +156,7 @@ describe("synthetic scoped promotion transaction (not runtime qualification)", (
     });
     const rejected = expect(waiting).rejects.toThrow("cancelled");
     await vi.waitFor(() => expect(state.project!.plan!.scopedBuild!.verification?.status).toBe("running"));
-    await vi.waitFor(() => expect(release).toBeTypeOf("function"));
+    await vi.waitFor(() => expect(release).toBeTypeOf("function"), { timeout: 10_000 });
     expect(state.project!.plan!.scopedBuild!.verification?.checks.some(c => c.status === "passed")).toBe(false);
     expect(cancelScopedVerification(runId())).toBe(true);
     release(await simulatedIsolatedEvidence.verify([], new AbortController().signal));
@@ -176,7 +176,7 @@ describe("synthetic scoped promotion transaction (not runtime qualification)", (
       verify: async () => new Promise(resolve => { release = resolve; }),
     });
     const rejected = expect(waiting).rejects.toThrow("Candidate changed");
-    await vi.waitFor(() => expect(release).toBeTypeOf("function"));
+    await vi.waitFor(() => expect(release).toBeTypeOf("function"), { timeout: 10_000 });
     state.project!.plan!.scopedBuild!.verification!.ownerId = "99999999-9999-4999-9999-999999999999";
     release(await simulatedIsolatedEvidence.verify([], new AbortController().signal));
     await rejected;

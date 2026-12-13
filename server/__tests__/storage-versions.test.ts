@@ -15,7 +15,7 @@ describe("version storage isolation and fidelity", () => {
     expect(versions.map(v => v!.version)).toEqual(Array.from({ length: 30 }, (_, i) => i + 1));
     await expect(storage.withProjectTransaction(project.id, async store => {
       await store.updateProject(project.id, { generatedCode: "partial" });
-      await store.createProjectSnapshot({ projectId: project.id, trigger: "manual", label: "partial", fileDiff: { added: [], modified: [], deleted: [] } });
+      await store.createProjectSnapshot({ projectId: project.id, trigger: "manual_edit", label: "partial", fileDiff: { added: [], modified: [], deleted: [] } });
       throw new Error("failed");
     })).rejects.toThrow("failed");
     expect((await storage.getProject(project.id))!.generatedCode).toBeUndefined();

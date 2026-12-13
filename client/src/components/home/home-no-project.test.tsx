@@ -71,6 +71,18 @@ describe("HomeNoProject", () => {
       checkConnection: defaultProps.checkConnection,
       testModeActive: false,
       testModeConnected: false,
+      activeProjectId: null,
+      settings: props.settings,
+      setSettings: props.setSettings,
+      toast: props.toast,
+      panels: {
+        showHomeSettings: props.showHomeSettings,
+        showHooksConfig: props.showHooksConfig,
+        showFeatureManifest: props.showFeatureManifest,
+        showBuildProgress: props.showBuildProgress,
+        showProjectDashboard: props.showProjectDashboard,
+        setPanel: props.setPanel,
+      },
     } as unknown as WorkspaceState}>
       <HomeNoProject {...props} />
     </WorkspaceProvider>

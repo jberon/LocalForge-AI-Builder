@@ -6,9 +6,10 @@ const mockStorage = {
 };
 
 vi.mock("../../db", () => ({ db: null }));
-vi.mock("../../lib/logger", () => ({
-  default: { info: vi.fn(), warn: vi.fn(), error: vi.fn(), debug: vi.fn() },
-}));
+vi.mock("../../lib/logger", () => {
+  const log = { info: vi.fn(), warn: vi.fn(), error: vi.fn(), debug: vi.fn() };
+  return { default: log, logger: log };
+});
 vi.mock("../../lib/async-handler", () => ({ asyncHandler: (fn: any) => fn }));
 vi.mock("../../storage", () => ({ storage: mockStorage }));
 vi.mock("../../lib/errors", () => ({

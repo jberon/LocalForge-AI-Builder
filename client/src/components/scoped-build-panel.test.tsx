@@ -18,7 +18,7 @@ const plan: Plan = {
 };
 const run = {
   schemaVersion: 1 as const, id: "a0000000-0000-4000-8000-000000000001", planId: "p1",
-  briefVersion: 1, briefDigest: "digest", baseDigest: "base",
+  briefVersion: 1, briefDigest: "digest", baseDigest: "base", scopeDigest: "scope",
   model: "local", endpoint: "http://127.0.0.1:1234/v1", maxContextTokens: 8192, maxOutputTokens: 2048,
   createdAt: 1, status: "ready" as const, candidateFiles: [],
   steps: [{ id: "s1", title: "Search", description: "Search records", status: "pending" as const,

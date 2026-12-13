@@ -105,7 +105,7 @@ describe("first-party starters", () => {
       const first = assembleProvenStarter(id, "98eb5f46-1dc2-48d6-9773-5918a9202aa0");
       const second = assembleProvenStarter(id, "98eb5f46-1dc2-48d6-9773-5918a9202aa0");
       expect(first).toEqual(second);
-      expect(first.files.find(f => f.path === "package.json")?.content).toContain('"vite": "7.3.5"');
+      expect(first.files.find(f => f.path === "package.json")?.content).toContain('"vite": "7.3.8"');
       expect(first.files.find(f => f.path === "localforge-starter.json")?.content).toContain('"sourceSha256"');
       expect(first.metadata.components).toEqual(["StarterNavigation", "StarterForm", "StarterTable", "StarterStatus", "StarterSettings"]);
       expect(first.code).not.toContain("__CONFIG__");

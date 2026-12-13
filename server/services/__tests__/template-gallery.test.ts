@@ -1,9 +1,10 @@
 import { describe, it, expect, beforeEach, vi } from "vitest";
 
 vi.mock("../../db", () => ({ db: null }));
-vi.mock("../../lib/logger", () => ({
-  default: { info: vi.fn(), warn: vi.fn(), error: vi.fn(), debug: vi.fn() },
-}));
+vi.mock("../../lib/logger", () => {
+  const log = { info: vi.fn(), warn: vi.fn(), error: vi.fn(), debug: vi.fn(), request: vi.fn() };
+  return { default: log, logger: log };
+});
 vi.mock("../../lib/lazy-service", () => ({
   lazyService: (fn: () => any) => fn(),
 }));

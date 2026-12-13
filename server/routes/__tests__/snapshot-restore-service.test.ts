@@ -62,7 +62,7 @@ describe("snapshot restore service with isolated persistence", () => {
     fakeStorage.getProject.mockResolvedValue({ messages: [], generatedFiles: [] });
     fakeStorage.getProjectSnapshots.mockResolvedValue([]);
     fakeStorage.createProjectSnapshot.mockRejectedValue(new Error("disk failure"));
-    await expect(snapshotService.captureSnapshot("a", "manual", "save")).rejects.toThrow("disk failure");
+    await expect(snapshotService.captureSnapshot("a", "manual_edit", "save")).rejects.toThrow("disk failure");
   });
 
   it("captures context-only changes and restores exact checkpoint fields", async () => {
@@ -76,7 +76,7 @@ describe("snapshot restore service with isolated persistence", () => {
     fakeStorage.getProjectSnapshots.mockResolvedValue([target]);
     fakeStorage.getProject.mockResolvedValue({ ...checkpoint, messages: [{ content: "changed" }], plan: { summary: "new" } });
     fakeStorage.createProjectSnapshot.mockResolvedValue({ id: "new" });
-    await snapshotService.captureSnapshot("a", "manual", "context");
+    await snapshotService.captureSnapshot("a", "manual_edit", "context");
     expect(fakeStorage.createProjectSnapshot).toHaveBeenCalledTimes(1);
     fakeStorage.updateProject.mockResolvedValue(checkpoint);
     await snapshotService.restoreSnapshot("a", "s");
@@ -93,7 +93,7 @@ describe("snapshot restore service with isolated persistence", () => {
       id: "s", snapshotNumber: 1,
       fileDiff: { added: [], modified: [], deleted: [], checkpoint: { ...project, formatVersion: 1 } },
     }]);
-    expect(await snapshotService.captureSnapshot("a", "manual", "unchanged")).toBeNull();
+    expect(await snapshotService.captureSnapshot("a", "manual_edit", "unchanged")).toBeNull();
     expect(fakeStorage.createProjectSnapshot).not.toHaveBeenCalled();
   });
 
