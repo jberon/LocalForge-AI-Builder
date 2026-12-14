@@ -6,6 +6,12 @@ Privacy-first, AI-powered web application builder. Generates working React code 
 
 ![LocalForge home screen, where you describe the app you want and choose local or cloud AI](docs/screenshots/localforge-home.jpg)
 
+**Try it:** [the public demo](https://local-dev-suite.replit.app). Bring your own API key; each browser gets its own private workspace.
+
+![Walkthrough of the public demo: the welcome screen, the home screen with the bring-your-own-key note, the template gallery, and a starter project's React code](docs/images/walkthrough.gif)
+
+<sub>A 14-second walkthrough of the public demo, captured screen by screen.</sub>
+
 **Security target: private, single-user use on your own computer.** Both `npm run dev` and `npm start` bind the app to `127.0.0.1` by default, not your LAN. Local requests must have a loopback Host; API requests with a browser Origin or Fetch Metadata must come from the same local origin. This is a browser-request safeguard, **not authentication**: local processes and other users on the computer can access the API. Only open trusted projects; generated code, preview content and dependencies are **not sandboxed**. Replit preview uses an explicitly separate proxy-compatible mode when `REPL_ID` is present; it does **not** provide hosted authentication or make public deployment safe. See [local-private guarantees and limitations](docs/quality/local-private.md).
 
 For an architectural overview, see [`replit.md`](./replit.md).
