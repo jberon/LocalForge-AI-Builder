@@ -1,4 +1,5 @@
 import { useState, useCallback, useRef, useEffect, useMemo } from "react";
+import { usePublicDemo } from "@/hooks/use-public-demo";
 import { useLocation } from "wouter";
 import { useQuery, useMutation } from "@tanstack/react-query";
 import { Button } from "@/components/ui/button";
@@ -614,7 +615,7 @@ function ChangeHistoryPanel({
   );
 }
 
-export default function PlatformEditorPage() {
+function PlatformEditorContent() {
   const [, navigate] = useLocation();
   const { toast } = useToast();
   const [messages, setMessages] = useState<Message[]>(loadSavedMessages);
@@ -1254,4 +1255,21 @@ export default function PlatformEditorPage() {
       </div>
     </div>
   );
+}
+
+export default function PlatformEditorPage() {
+  const { ready, isBlocked, message } = usePublicDemo();
+  if (!ready) return null;
+  if (isBlocked("self-edit")) {
+    return (
+      <div className="flex h-screen items-center justify-center bg-background p-6" data-testid="platform-editor-unavailable">
+        <div className="max-w-md space-y-3 rounded-2xl border bg-card p-6 text-center shadow-sm">
+          <h1 className="text-lg font-semibold">Platform Editor is not available here</h1>
+          <p className="text-sm text-muted-foreground">{message}</p>
+          <a href="/" className="inline-block text-sm text-primary underline-offset-4 hover:underline">Back to home</a>
+        </div>
+      </div>
+    );
+  }
+  return <PlatformEditorContent />;
 }

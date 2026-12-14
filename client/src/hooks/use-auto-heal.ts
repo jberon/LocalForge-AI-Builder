@@ -1,5 +1,6 @@
 import { useState, useRef, useCallback, useEffect } from "react";
 import { getErrorMessage } from "@/lib/errors";
+import { usePublicDemo } from "@/hooks/use-public-demo";
 
 interface RuntimeError {
   message: string;
@@ -44,6 +45,7 @@ export function useAutoHeal({
   onCodeFixed,
   isGenerating,
 }: UseAutoHealOptions) {
+  const runtimeBlocked = usePublicDemo().isBlocked("runtime");
   const [state, setState] = useState<AutoHealState>({
     isHealing: false,
     healCount: 0,
@@ -110,7 +112,7 @@ export function useAutoHeal({
   }, []);
 
   const triggerHeal = useCallback(async (errors: RuntimeError[]) => {
-    if (!projectId || !enabled || isHealingRef.current) return;
+    if (runtimeBlocked || !projectId || !enabled || isHealingRef.current) return;
     if (healCountRef.current >= maxAutoHeals) return;
 
     const now = Date.now();
@@ -240,7 +242,7 @@ export function useAutoHeal({
         setState(prev => ({ ...prev, isHealing: false }));
       }
     }
-  }, [projectId, enabled, maxAutoHeals, cooldownMs, settings, onCodeFixed, processSSEBuffer]);
+  }, [projectId, enabled, maxAutoHeals, cooldownMs, settings, onCodeFixed, processSSEBuffer, runtimeBlocked]);
 
   const reportError = useCallback((error: RuntimeError) => {
     if (!enabled || healCountRef.current >= maxAutoHeals || isHealingRef.current) return;

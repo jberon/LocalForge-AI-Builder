@@ -1,5 +1,6 @@
 import { useState, useCallback } from "react";
 import { apiRequest } from "@/lib/queryClient";
+import { usePublicDemo } from "@/hooks/use-public-demo";
 
 interface DetectedEnvVar {
   name: string;
@@ -21,8 +22,11 @@ export function useEnvDetection(projectId: string | number | null) {
   const [isDetecting, setIsDetecting] = useState(false);
   const [dismissed, setDismissed] = useState(false);
 
+  const { isBlocked } = usePublicDemo();
+  const runtimeBlocked = isBlocked("runtime");
+
   const detect = useCallback(async (code: string) => {
-    if (!projectId || !code || code.length < 50) return;
+    if (runtimeBlocked || !projectId || !code || code.length < 50) return;
 
     setIsDetecting(true);
     try {
@@ -40,7 +44,7 @@ export function useEnvDetection(projectId: string | number | null) {
     } finally {
       setIsDetecting(false);
     }
-  }, [projectId]);
+  }, [projectId, runtimeBlocked]);
 
   const dismiss = useCallback(() => {
     setDismissed(true);

@@ -26,6 +26,11 @@ export function registerDecomposeRoutes(router: Router): void {
     catch (error) { return fail(res, error); }
   }));
   router.post("/:id/scoped-build/:runId/verify/cancel", asyncHandler(async (req, res) => {
+    // Only a run that belongs to this project may be cancelled.
+    const project = await storage.getProject(String(req.params.id));
+    if (!project || project.plan?.scopedBuild?.id !== String(req.params.runId)) {
+      return res.status(404).json({ error: "Build not found" });
+    }
     return res.json({ cancelled: cancelScopedVerification(String(req.params.runId)) });
   }));
   router.post("/:id/scoped-build/:runId/promote", asyncHandler(async (req, res) => {

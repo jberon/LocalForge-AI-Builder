@@ -136,7 +136,12 @@ router.patch("/:id/business-hub/deliverables/:delivId", asyncHandler(async (req,
     return res.status(400).json({ error: "Invalid request", details: parsed.error.issues });
   }
 
-  const updated = await storage.updateHubDeliverable(delivId, parsed.data);
+  // Only deliverables of this project's hub may be changed.
+  const hub = await storage.getBusinessHub(req.params.id);
+  if (!hub) {
+    return res.status(404).json({ error: "Business hub not found" });
+  }
+  const updated = await storage.updateHubDeliverable(delivId, parsed.data, hub.id);
   if (!updated) {
     return res.status(404).json({ error: "Deliverable not found" });
   }

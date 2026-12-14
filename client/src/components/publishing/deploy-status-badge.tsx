@@ -1,4 +1,5 @@
 import { useQuery } from "@tanstack/react-query";
+import { usePublicDemo } from "@/hooks/use-public-demo";
 import { Badge } from "@/components/ui/badge";
 import { CheckCircle2, Loader2, AlertCircle, Cloud } from "lucide-react";
 import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/ui/tooltip";
@@ -52,6 +53,12 @@ const statusStyles: Record<string, { label: string; dotColor: string; badgeClass
 };
 
 export function DeployStatusBadge({ projectId }: { projectId: string }) {
+  const { ready, isBlocked } = usePublicDemo();
+  if (!ready || isBlocked("deploy")) return null;
+  return <DeployStatusBadgeInner projectId={projectId} />;
+}
+
+function DeployStatusBadgeInner({ projectId }: { projectId: string }) {
   const { data } = useQuery<DeployStatusResponse>({
     queryKey: ["/api/deploy", projectId, "deploy-status"],
     queryFn: async () => {

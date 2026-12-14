@@ -231,6 +231,10 @@ router.post("/:projectId/tasks/:taskId/complete-build", asyncHandler(async (req,
 }));
 
 router.post("/:projectId/tasks/:taskId/cancel-plan", asyncHandler(async (req, res) => {
+  const existing = await storage.getProjectTask(req.params.taskId);
+  if (!existing || existing.projectId !== req.params.projectId) {
+    return res.status(404).json({ error: "Task not found" });
+  }
   const cancelled = taskPlannerService.cancelPlanning(req.params.taskId);
   res.json({ success: cancelled });
 }));
@@ -249,6 +253,12 @@ router.post("/:projectId/tasks/reorder", asyncHandler(async (req, res) => {
     return res.status(400).json({ error: "Invalid request", details: parsed.error.issues });
   }
 
+  // Only this project's tasks can be reordered.
+  const projectTaskIds = new Set((await storage.getProjectTasks(req.params.projectId)).map(t => t.id));
+  const foreign = parsed.data.taskIds.filter(id => !projectTaskIds.has(id));
+  if (foreign.length > 0) {
+    return res.status(400).json({ error: "Invalid task IDs", invalidIds: foreign });
+  }
   for (let i = 0; i < parsed.data.taskIds.length; i++) {
     await storage.updateProjectTask(parsed.data.taskIds[i], { position: i });
   }

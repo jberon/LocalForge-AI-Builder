@@ -52,6 +52,8 @@ import { generationMetricsService } from "./services/generation-metrics.service"
 import { errorLearningService } from "./services/error-learning.service";
 import { unifiedAutoFixService } from "./services/unified-autofix.service";
 import { eventBus } from "./lib/event-bus";
+import { publicDemoMiddleware, publicDemoStatus } from "./middleware/public-demo";
+import { ensureOwnerSchema } from "./lib/ensure-owner-schema";
 
 // =============================================================================
 // API Route Registry — grouped by domain
@@ -71,8 +73,16 @@ export async function registerRoutes(
   app: Express
 ): Promise<Server> {
   registerEventSubscribers();
+  await ensureOwnerSchema();
   
   app.use(requestMetrics);
+
+  // --- Public demo (published deployment only): visitor identity, per-visitor
+  // isolation, default-deny route allowlist and limits. No-op locally.
+  app.use(publicDemoMiddleware());
+  app.get("/api/visitor/status", (_req, res) => {
+    res.json(publicDemoStatus());
+  });
 
   // --- Infrastructure (no rate limiting for health probes) ---
   app.use("/api/health", healthRoutes);

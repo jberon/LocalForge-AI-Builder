@@ -1,6 +1,7 @@
 import { useState, useCallback, useEffect, useRef } from "react";
 import { apiRequest } from "@/lib/queryClient";
 import { getErrorMessage } from "@/lib/errors";
+import { usePublicDemo } from "@/hooks/use-public-demo";
 
 type BuildPhase = "idle" | "writing" | "installing" | "building" | "running" | "error" | "stopped";
 
@@ -57,7 +58,12 @@ function parseServerError(logLine: string): { message: string; line?: number; ty
   return null;
 }
 
-export function useLocalBuild({ projectId, toast, autoStart = false, generatedFiles, isGenerating, onServerError }: UseLocalBuildOptions): UseLocalBuildReturn {
+export function useLocalBuild({ projectId, toast, autoStart: autoStartRequested = false, generatedFiles, isGenerating, onServerError }: UseLocalBuildOptions): UseLocalBuildReturn {
+  // The public demo cannot run dev servers on the host; the in-browser quick
+  // preview keeps working.
+  const publicDemo = usePublicDemo();
+  const localBuildBlocked = publicDemo.isBlocked("local-build");
+  const autoStart = autoStartRequested && publicDemo.ready && !localBuildBlocked;
   const [localBuildStatus, setLocalBuildStatus] = useState<BuildPhase>("idle");
   const [localBuildPort, setLocalBuildPort] = useState<number | null>(null);
   const [localBuildLogs, setLocalBuildLogs] = useState<string[]>([]);
@@ -123,6 +129,10 @@ export function useLocalBuild({ projectId, toast, autoStart = false, generatedFi
   }, []);
 
   const handleLocalBuild = useCallback(async () => {
+    if (localBuildBlocked) {
+      toast({ title: "Not available in the public demo", description: publicDemo.message });
+      return;
+    }
     if (!projectId) {
       toast({ title: "Error", description: "No project selected", variant: "destructive" });
       return;
@@ -243,7 +253,7 @@ export function useLocalBuild({ projectId, toast, autoStart = false, generatedFi
         variant: "destructive",
       });
     }
-  }, [projectId, toast, startRuntimeLogStream]);
+  }, [projectId, toast, startRuntimeLogStream, localBuildBlocked, publicDemo.message]);
 
   const handleHotUpdate = useCallback(async () => {
     if (!projectId) return;
@@ -296,6 +306,7 @@ export function useLocalBuild({ projectId, toast, autoStart = false, generatedFi
   const hasCheckedInitialRef = useRef(false);
 
   const checkIfRunning = useCallback((pid: string) => {
+    if (localBuildBlocked) return;
     isCheckingRunningRef.current = true;
     setIsCheckingRunning(true);
     apiRequest("GET", `/api/local-build/${pid}/is-running`)
@@ -316,9 +327,11 @@ export function useLocalBuild({ projectId, toast, autoStart = false, generatedFi
         isCheckingRunningRef.current = false;
         setIsCheckingRunning(false);
       });
-  }, [startRuntimeLogStream]);
+  }, [startRuntimeLogStream, localBuildBlocked]);
 
   useEffect(() => {
+    // Wait until we know whether local builds exist here at all.
+    if (!publicDemo.ready || localBuildBlocked) return;
     if (!hasCheckedInitialRef.current && projectId) {
       hasCheckedInitialRef.current = true;
       prevProjectIdRef.current = projectId;
@@ -348,7 +361,7 @@ export function useLocalBuild({ projectId, toast, autoStart = false, generatedFi
         checkIfRunning(projectId);
       }
     }
-  }, [projectId, isGenerating, checkIfRunning]);
+  }, [projectId, isGenerating, checkIfRunning, publicDemo.ready, localBuildBlocked]);
 
   useEffect(() => {
     if (!autoStart || !projectId || !generatedFiles || generatedFiles.length === 0) return;

@@ -138,7 +138,8 @@ router.post("/:id/knowledge-base/entries", asyncHandler(async (req, res) => {
 }));
 
 router.delete("/:id/knowledge-base/entries/:entryId", asyncHandler(async (req, res) => {
-  const deleted = await storage.deleteKnowledgeEntry(req.params.entryId);
+  // Only entries of this project may be deleted.
+  const deleted = await storage.deleteKnowledgeEntry(req.params.entryId, req.params.id);
   if (!deleted) {
     return res.status(404).json({ error: "Entry not found" });
   }

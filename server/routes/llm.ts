@@ -20,7 +20,9 @@ import {
   checkCloudConnection,
   getActiveLLMClient,
   isReplitIntegrationAvailable,
+  persistCloudSettings,
 } from "../llm-client";
+import { getVisitorContext } from "../lib/public-demo";
 import { llmSettingsSchema } from "@shared/schema";
 import { z } from "zod";
 import { llmRateLimiter } from "../middleware/rate-limit";
@@ -545,7 +547,11 @@ router.post("/cloud-settings", asyncHandler(async (req, res) => {
   if (req.body.provider === "custom" && !req.body.customEndpoint && !(sameProvider && existing.customEndpoint)) {
     return res.status(400).json({ error: "A custom endpoint is required" });
   }
+  if (req.body.provider === "replit" && !isReplitIntegrationAvailable()) {
+    return res.status(400).json({ error: "Built-in test AI is not available here. Connect your own model endpoint or API key." });
+  }
   setCloudSettings(req.body);
+  await persistCloudSettings();
   logger.info("Cloud LLM settings updated", { provider: req.body.provider });
   res.json({ success: true });
 }));
@@ -578,7 +584,9 @@ const TEST_MODE_CACHE_TTL_MS = 2000;
 
 router.get("/test-mode/status", asyncHandler(async (_req, res) => {
   const now = Date.now();
-  if (testModeStatusCache && now < testModeStatusCache.expiresAt) {
+  // The cache holds the operator's status; visitors always get their own.
+  const cacheable = !getVisitorContext();
+  if (cacheable && testModeStatusCache && now < testModeStatusCache.expiresAt) {
     return res.json(testModeStatusCache.data);
   }
 
@@ -603,7 +611,7 @@ router.get("/test-mode/status", asyncHandler(async (_req, res) => {
     model: isActive ? (settings.model || "gpt-4o-mini") : null,
   };
 
-  testModeStatusCache = { data: responseData, expiresAt: now + TEST_MODE_CACHE_TTL_MS };
+  if (cacheable) testModeStatusCache = { data: responseData, expiresAt: now + TEST_MODE_CACHE_TTL_MS };
   res.json(responseData);
 }));
 

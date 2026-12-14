@@ -4,6 +4,7 @@ import { componentMemories } from "@shared/schema";
 import type { ComponentMemory, ComponentMemoryDb } from "@shared/schema";
 import { eq, desc, sql, and } from "drizzle-orm";
 import { randomUUID } from "crypto";
+import { getOwnerScope } from "../lib/public-demo";
 
 interface RecommendedComponent {
   id: string;
@@ -233,7 +234,8 @@ class ComponentMemoryService extends BaseService {
     currentProjectId?: string,
     limit = 5
   ): Promise<RecommendedComponent[]> {
-    if (!db) return [];
+    // Cross-project memory is shared; public-demo visitors never read it.
+    if (!db || getOwnerScope() !== undefined) return [];
 
     const allComponents = await db
       .select()
@@ -345,6 +347,8 @@ class ComponentMemoryService extends BaseService {
     projectName: string,
     files: Array<{ path: string; content: string }>
   ): Promise<void> {
+    // Never copy a public-demo visitor's code into the shared memory.
+    if (getOwnerScope() !== undefined) return;
     for (const file of files) {
       if (!/\.(tsx?|jsx?)$/.test(file.path)) continue;
       if (file.path.includes(".test.") || file.path.includes(".config.")) continue;

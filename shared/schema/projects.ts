@@ -22,10 +22,24 @@ export const projects = pgTable("projects", {
   plan: jsonb("plan"),
   createdAt: bigint("created_at", { mode: "number" }).notNull(),
   updatedAt: bigint("updated_at", { mode: "number" }).notNull(),
+  // "owner" = the operator's own (workspace/local) projects. In a published
+  // deployment each anonymous visitor's projects carry their visitor id.
+  ownerId: varchar("owner_id", { length: 64 }).notNull().default("owner"),
+}, (table) => [
+  index("idx_projects_owner").on(table.ownerId),
+]);
+
+// Per-visitor settings for the published demo. The payload is AES-GCM
+// encrypted with a key derived from SESSION_SECRET; it holds API keys.
+export const visitorSettings = pgTable("visitor_settings", {
+  visitorId: varchar("visitor_id", { length: 64 }).primaryKey(),
+  encryptedSettings: text("encrypted_settings").notNull(),
+  updatedAt: bigint("updated_at", { mode: "number" }).notNull(),
 });
 
 export const insertProjectDbSchema = createInsertSchema(projects).omit({
   id: true,
+  ownerId: true,
   createdAt: true,
   updatedAt: true,
 });

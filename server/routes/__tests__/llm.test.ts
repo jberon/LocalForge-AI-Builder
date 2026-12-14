@@ -73,6 +73,7 @@ vi.mock("../../llm-client", () => ({
   getCloudSettings: vi.fn(),
   getPublicCloudSettings: vi.fn(),
   setCloudSettings: vi.fn(),
+  persistCloudSettings: vi.fn().mockResolvedValue(undefined),
   isCloudProviderActive: vi.fn(),
   checkCloudConnection: vi.fn(),
   getActiveLLMClient: vi.fn(),
@@ -422,25 +423,25 @@ describe("GET /llm/cloud-settings", () => {
 });
 
 describe("POST /llm/cloud-settings", () => {
-  it("updates cloud settings", () => {
+  it("updates cloud settings", async () => {
     const req = createMockReq({ body: { provider: "anthropic", apiKey: "sentinel-new-key" } });
     const res = createMockRes();
-    getHandler("post", "/cloud-settings")(req, res);
+    await getHandler("post", "/cloud-settings")(req, res);
     expect(setCloudSettings).toHaveBeenCalledWith({ provider: "anthropic", apiKey: "sentinel-new-key" });
     expect(res._json.success).toBe(true);
   });
 
-  it("rejects selecting a cloud provider without a new or retained credential", () => {
+  it("rejects selecting a cloud provider without a new or retained credential", async () => {
     const res = createMockRes();
-    getHandler("post", "/cloud-settings")(createMockReq({ body: { provider: "openai" } }), res);
+    await getHandler("post", "/cloud-settings")(createMockReq({ body: { provider: "openai" } }), res);
     expect(res.statusCode).toBe(400);
     expect(setCloudSettings).not.toHaveBeenCalled();
   });
 
-  it("allows a metadata edit using the saved credential", () => {
+  it("allows a metadata edit using the saved credential", async () => {
     (getCloudSettings as any).mockReturnValue({ provider: "openai", apiKey: "sentinel-saved-key" });
     const res = createMockRes();
-    getHandler("post", "/cloud-settings")(createMockReq({ body: { provider: "openai", model: "gpt-test" } }), res);
+    await getHandler("post", "/cloud-settings")(createMockReq({ body: { provider: "openai", model: "gpt-test" } }), res);
     expect(res.statusCode).toBe(200);
     expect(setCloudSettings).toHaveBeenCalledWith({ provider: "openai", model: "gpt-test" });
   });
@@ -451,7 +452,7 @@ describe("POST /llm/cloud-settings", () => {
       provider: "custom", apiKey: sentinel, customEndpoint: "https://trusted.example/v1",
     });
     const attempted = createMockRes();
-    getHandler("post", "/cloud-settings")(createMockReq({
+    await getHandler("post", "/cloud-settings")(createMockReq({
       body: { provider: "custom", customEndpoint: "https://attacker.example/v1" },
     }), attempted);
     expect(attempted.statusCode).toBe(400);
@@ -469,18 +470,18 @@ describe("POST /llm/cloud-settings", () => {
     }
   });
 
-  it("permits changing a custom endpoint with an explicitly replaced key", () => {
+  it("permits changing a custom endpoint with an explicitly replaced key", async () => {
     (getCloudSettings as any).mockReturnValue({
       provider: "custom", apiKey: "old-sentinel", customEndpoint: "https://trusted.example/v1",
     });
     const res = createMockRes();
     const body = { provider: "custom", apiKey: "fresh-sentinel", customEndpoint: "https://new.example/v1" };
-    getHandler("post", "/cloud-settings")(createMockReq({ body }), res);
+    await getHandler("post", "/cloud-settings")(createMockReq({ body }), res);
     expect(res.statusCode).toBe(200);
     expect(setCloudSettings).toHaveBeenCalledWith(body);
   });
 
-  it("roundtrips a saved custom provider through redacted GET and a model-only edit", () => {
+  it("roundtrips a saved custom provider through redacted GET and a model-only edit", async () => {
     const sentinel = "sentinel-custom-roundtrip-key";
     const endpoint = `https://configured.example/v1?token=${sentinel}`;
     let saved: { provider: string; apiKey?: string; customEndpoint?: string; model?: string } = { provider: "none" };
@@ -502,7 +503,7 @@ describe("POST /llm/cloud-settings", () => {
       providers: { custom: { apiKey: sentinel, baseUrl: endpoint, enabled: true, model: "first" } },
     };
     const first = createMockRes();
-    getHandler("post", "/cloud-settings")(createMockReq({ body: toCloudSettingsPayload(form) }), first);
+    await getHandler("post", "/cloud-settings")(createMockReq({ body: toCloudSettingsPayload(form) }), first);
     expect(first.statusCode).toBe(200);
 
     const publicRes = createMockRes();
@@ -518,28 +519,28 @@ describe("POST /llm/cloud-settings", () => {
     expect(payload).not.toHaveProperty("customEndpoint");
     expect(payload).not.toHaveProperty("apiKey");
     const second = createMockRes();
-    getHandler("post", "/cloud-settings")(createMockReq({ body: payload }), second);
+    await getHandler("post", "/cloud-settings")(createMockReq({ body: payload }), second);
     expect(second.statusCode).toBe(200);
     expect(saved).toMatchObject({ provider: "custom", apiKey: sentinel, customEndpoint: endpoint, model: "second" });
 
     const blank = createMockRes();
-    getHandler("post", "/cloud-settings")(createMockReq({
+    await getHandler("post", "/cloud-settings")(createMockReq({
       body: { provider: "custom", apiKey: "fresh-sentinel", customEndpoint: "" },
     }), blank);
     expect(blank.statusCode).toBe(400);
     expect(saved.customEndpoint).toBe(endpoint);
   });
 
-  it("rejects a new custom provider with a key but without an endpoint", () => {
+  it("rejects a new custom provider with a key but without an endpoint", async () => {
     const res = createMockRes();
-    getHandler("post", "/cloud-settings")(createMockReq({
+    await getHandler("post", "/cloud-settings")(createMockReq({
       body: { provider: "custom", apiKey: "sentinel-new-key" },
     }), res);
     expect(res.statusCode).toBe(400);
     expect(setCloudSettings).not.toHaveBeenCalled();
   });
 
-  it("does not claim a migrated browser-only key exists when the server has none", () => {
+  it("does not claim a migrated browser-only key exists when the server has none", async () => {
     (getCloudSettings as any).mockReturnValue({ provider: "none" });
     (getPublicCloudSettings as any).mockReturnValue({ provider: "none", hasApiKey: false });
     const browserOnly = {
@@ -554,7 +555,7 @@ describe("POST /llm/cloud-settings", () => {
     getHandler("get", "/cloud-settings")(createMockReq(), publicRes);
     expect(publicRes._json.hasApiKey).toBe(false);
     const save = createMockRes();
-    getHandler("post", "/cloud-settings")(createMockReq({ body: toCloudSettingsPayload(migrated) }), save);
+    await getHandler("post", "/cloud-settings")(createMockReq({ body: toCloudSettingsPayload(migrated) }), save);
     expect(save.statusCode).toBe(400);
     expect(setCloudSettings).not.toHaveBeenCalled();
   });

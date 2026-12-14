@@ -6,6 +6,7 @@ import { eq, desc, sql, and, isNull, gt, lt } from "drizzle-orm";
 import { randomUUID, randomBytes } from "crypto";
 import { AsyncLocalStorage } from "node:async_hooks";
 import { rekeyStarterCopy } from "./services/starter-copy.service";
+import { getOwnerScope, getCreatingOwnerId, canAccessOwner } from "./lib/public-demo";
 
 export type ProjectSummary = Pick<Project, "id" | "name" | "description" | "createdAt" | "updatedAt"> & {
   messageCount: number;
@@ -61,7 +62,8 @@ export interface IStorage {
   createHubActivity(data: InsertHubActivity): Promise<HubActivity>;
   getHubDeliverables(hubId: string, type?: string, limit?: number, offset?: number): Promise<HubDeliverable[]>;
   createHubDeliverable(data: InsertHubDeliverable): Promise<HubDeliverable>;
-  updateHubDeliverable(id: string, updates: Partial<HubDeliverable>): Promise<HubDeliverable | undefined>;
+  /** When hubId is given, only a deliverable belonging to that hub is updated. */
+  updateHubDeliverable(id: string, updates: Partial<HubDeliverable>, hubId?: string): Promise<HubDeliverable | undefined>;
 
   getHubGoals(hubId: string): Promise<HubGoal[]>;
   createHubGoal(data: InsertHubGoal): Promise<HubGoal>;
@@ -73,7 +75,8 @@ export interface IStorage {
   updateKnowledgeBase(id: string, updates: Partial<KnowledgeBase>): Promise<KnowledgeBase | undefined>;
   getKnowledgeEntries(knowledgeBaseId: string, options?: { category?: string; limit?: number; offset?: number }): Promise<KBResearchEntry[]>;
   createKnowledgeEntry(data: InsertKBResearchEntry): Promise<KBResearchEntry>;
-  deleteKnowledgeEntry(id: string): Promise<boolean>;
+  /** When projectId is given, only an entry belonging to that project is deleted. */
+  deleteKnowledgeEntry(id: string, projectId?: string): Promise<boolean>;
   searchKnowledgeEntries(projectId: string, query: string, limit?: number): Promise<KBResearchEntry[]>;
   getKnowledgeEntryCount(knowledgeBaseId: string): Promise<number>;
 
@@ -160,13 +163,18 @@ export class MemoryStorage implements IStorage {
   }
   private projects: Map<string, Project> = new Map();
   private versions: Map<string, ProjectVersion> = new Map();
+  private projectOwners: Map<string, string> = new Map();
+
+  private visibleProjects(): Project[] {
+    return Array.from(this.projects.values()).filter(p => canAccessOwner(this.projectOwners.get(p.id)));
+  }
 
   async getProjects(): Promise<Project[]> {
-    return structuredClone(Array.from(this.projects.values()).sort((a, b) => b.updatedAt - a.updatedAt));
+    return structuredClone(this.visibleProjects().sort((a, b) => b.updatedAt - a.updatedAt));
   }
 
   async getProjectSummaries(): Promise<ProjectSummary[]> {
-    return Array.from(this.projects.values())
+    return this.visibleProjects()
       .sort((a, b) => b.updatedAt - a.updatedAt)
       .map(p => ({
         id: p.id,
@@ -181,6 +189,7 @@ export class MemoryStorage implements IStorage {
   }
 
   async getProject(id: string): Promise<Project | undefined> {
+    if (!canAccessOwner(this.projectOwners.get(id))) return undefined;
     return structuredClone(this.projects.get(id));
   }
 
@@ -199,13 +208,14 @@ export class MemoryStorage implements IStorage {
       updatedAt: now,
     };
     this.projects.set(id, structuredClone(project));
+    this.projectOwners.set(id, getCreatingOwnerId());
     return structuredClone(project);
   }
 
   async updateProject(id: string, updates: Partial<Project>): Promise<Project | undefined> {
     if (this.transactionContext.getStore() !== id) return this.withProjectTransaction(id, s => s.updateProject(id, updates));
     const existing = this.projects.get(id);
-    if (!existing) return undefined;
+    if (!existing || !canAccessOwner(this.projectOwners.get(id))) return undefined;
     const updated = { ...existing, ...structuredClone(updates), updatedAt: Date.now() };
     this.projects.set(id, updated);
     return structuredClone(updated);
@@ -213,13 +223,15 @@ export class MemoryStorage implements IStorage {
 
   async deleteProject(id: string): Promise<boolean> {
     if (this.transactionContext.getStore() !== id) return this.withProjectTransaction(id, s => s.deleteProject(id));
+    if (!canAccessOwner(this.projectOwners.get(id))) return false;
+    this.projectOwners.delete(id);
     return this.projects.delete(id);
   }
 
   async addMessage(projectId: string, message: Omit<Message, "id" | "timestamp">): Promise<Message | undefined> {
     if (this.transactionContext.getStore() !== projectId) return this.withProjectTransaction(projectId, s => s.addMessage(projectId, message));
     const project = this.projects.get(projectId);
-    if (!project) return undefined;
+    if (!project || !canAccessOwner(this.projectOwners.get(projectId))) return undefined;
     const newMessage: Message = { ...structuredClone(message), id: randomUUID(), timestamp: Date.now() };
     project.messages = [...project.messages, newMessage];
     project.updatedAt = Date.now();
@@ -345,7 +357,7 @@ export class MemoryStorage implements IStorage {
   }
   async forkProject(sourceId: string, name: string): Promise<Project | undefined> {
     const source = this.projects.get(sourceId);
-    if (!source) return undefined;
+    if (!source || !canAccessOwner(this.projectOwners.get(sourceId))) return undefined;
     const copied = rekeyStarterCopy(source.generatedCode, source.generatedFiles);
     const forked: Project = {
       ...source,
@@ -356,6 +368,7 @@ export class MemoryStorage implements IStorage {
       updatedAt: Date.now(),
     };
     this.projects.set(forked.id, forked);
+    this.projectOwners.set(forked.id, getCreatingOwnerId());
     return forked;
   }
   async createImportJob(sourceUrl: string): Promise<ImportJob> {
@@ -463,9 +476,9 @@ export class MemoryStorage implements IStorage {
     this.memHubDeliverables.set(d.id, d);
     return d;
   }
-  async updateHubDeliverable(id: string, updates: Partial<HubDeliverable>): Promise<HubDeliverable | undefined> {
+  async updateHubDeliverable(id: string, updates: Partial<HubDeliverable>, hubId?: string): Promise<HubDeliverable | undefined> {
     const d = this.memHubDeliverables.get(id);
-    if (!d) return undefined;
+    if (!d || (hubId !== undefined && d.hubId !== hubId)) return undefined;
     const updated = { ...d, ...updates, updatedAt: Date.now() };
     this.memHubDeliverables.set(id, updated);
     return updated;
@@ -524,7 +537,9 @@ export class MemoryStorage implements IStorage {
     this.memKBEntries.set(entry.id, entry);
     return entry;
   }
-  async deleteKnowledgeEntry(id: string): Promise<boolean> {
+  async deleteKnowledgeEntry(id: string, projectId?: string): Promise<boolean> {
+    const entry = this.memKBEntries.get(id);
+    if (!entry || (projectId !== undefined && entry.projectId !== projectId)) return false;
     return this.memKBEntries.delete(id);
   }
   async searchKnowledgeEntries(projectId: string, query: string, limit?: number): Promise<KBResearchEntry[]> {
@@ -833,7 +848,10 @@ export class DatabaseStorage implements IStorage {
   }
   async getProjects(): Promise<Project[]> {
     const db = this.connection;
-    const rows = await db!.select().from(projects).orderBy(projects.updatedAt);
+    const scope = getOwnerScope();
+    const rows = await db!.select().from(projects)
+      .where(scope === undefined ? undefined : eq(projects.ownerId, scope))
+      .orderBy(projects.updatedAt);
     return rows.map(dbToProject).reverse();
   }
 
@@ -847,7 +865,9 @@ export class DatabaseStorage implements IStorage {
       messageCount: sql<number>`coalesce(jsonb_array_length(${projects.messages}), 0)`,
       fileCount: sql<number>`coalesce(jsonb_array_length(${projects.generatedFiles}), 0)`,
       hasCode: sql<boolean>`${projects.generatedCode} is not null`,
-    }).from(projects).orderBy(projects.updatedAt);
+    }).from(projects)
+      .where(getOwnerScope() === undefined ? undefined : eq(projects.ownerId, getOwnerScope()!))
+      .orderBy(projects.updatedAt);
 
     return rows.reverse().map(row => ({
       id: row.id,
@@ -863,7 +883,9 @@ export class DatabaseStorage implements IStorage {
 
   async getProject(id: string): Promise<Project | undefined> {
     const db = this.connection;
-    const [row] = await db!.select().from(projects).where(eq(projects.id, id));
+    const scope = getOwnerScope();
+    const [row] = await db!.select().from(projects)
+      .where(scope === undefined ? eq(projects.id, id) : and(eq(projects.id, id), eq(projects.ownerId, scope)));
     return row ? dbToProject(row) : undefined;
   }
 
@@ -882,6 +904,7 @@ export class DatabaseStorage implements IStorage {
       dataModel: insertProject.dataModel ?? null,
       createdAt: now,
       updatedAt: now,
+      ownerId: getCreatingOwnerId(),
     }).returning();
     
     return dbToProject(row);
@@ -920,7 +943,10 @@ export class DatabaseStorage implements IStorage {
 
   async deleteProject(id: string): Promise<boolean> {
     const db = this.connection;
-    const result = await db!.delete(projects).where(eq(projects.id, id)).returning();
+    const scope = getOwnerScope();
+    const result = await db!.delete(projects)
+      .where(scope === undefined ? eq(projects.id, id) : and(eq(projects.id, id), eq(projects.ownerId, scope)))
+      .returning();
     return result.length > 0;
   }
 
@@ -1249,6 +1275,7 @@ export class DatabaseStorage implements IStorage {
       plan: source.plan ?? null,
       createdAt: now,
       updatedAt: now,
+      ownerId: getCreatingOwnerId(),
     }).returning();
     return dbToProject(row);
   }
@@ -1453,13 +1480,15 @@ export class DatabaseStorage implements IStorage {
     return row;
   }
 
-  async updateHubDeliverable(id: string, updates: Partial<HubDeliverable>): Promise<HubDeliverable | undefined> {
+  async updateHubDeliverable(id: string, updates: Partial<HubDeliverable>, hubId?: string): Promise<HubDeliverable | undefined> {
     const updateData: Record<string, unknown> = { updatedAt: Date.now() };
     if (updates.status !== undefined) updateData.status = updates.status;
     if (updates.title !== undefined) updateData.title = updates.title;
     if (updates.content !== undefined) updateData.content = updates.content;
 
-    const [row] = await db!.update(businessHubDeliverables).set(updateData).where(eq(businessHubDeliverables.id, id)).returning();
+    const [row] = await db!.update(businessHubDeliverables).set(updateData)
+      .where(hubId === undefined ? eq(businessHubDeliverables.id, id) : and(eq(businessHubDeliverables.id, id), eq(businessHubDeliverables.hubId, hubId)))
+      .returning();
     return row ?? undefined;
   }
 
@@ -1550,8 +1579,10 @@ export class DatabaseStorage implements IStorage {
     return row;
   }
 
-  async deleteKnowledgeEntry(id: string): Promise<boolean> {
-    const result = await db!.delete(kbResearchEntries).where(eq(kbResearchEntries.id, id)).returning();
+  async deleteKnowledgeEntry(id: string, projectId?: string): Promise<boolean> {
+    const result = await db!.delete(kbResearchEntries)
+      .where(projectId === undefined ? eq(kbResearchEntries.id, id) : and(eq(kbResearchEntries.id, id), eq(kbResearchEntries.projectId, projectId)))
+      .returning();
     return result.length > 0;
   }
 
@@ -1956,6 +1987,7 @@ export class DatabaseStorage implements IStorage {
       dataModel: (tpl.dataModel as DataModel) ?? null,
       createdAt: now,
       updatedAt: now,
+      ownerId: getCreatingOwnerId(),
     }).returning();
     await this.incrementProjectTemplateUsage(templateId);
     return dbToProject(row);

@@ -282,7 +282,9 @@ export async function getScopedBuild(projectId: string) {
 }
 
 export async function cancelScopedBuild(projectId: string, runId: string) {
-  locks.get(runId)?.abort();
+  // Only abort a run that belongs to this project.
+  const owner = await storage.getProject(projectId);
+  if (owner?.plan?.scopedBuild?.id === runId) locks.get(runId)?.abort();
   return storage.withProjectTransaction(projectId, async store => {
     const project = await store.getProject(projectId);
     if (!project?.plan?.scopedBuild || project.plan.scopedBuild.id !== runId) throw new ScopedBuildError("Build not found");

@@ -30,6 +30,7 @@ import {
 } from "@/components/ui/sidebar";
 import { PanelLeftClose } from "lucide-react";
 import { useExperienceLevel } from "@/contexts/experience-level-context";
+import { usePublicDemo } from "@/hooks/use-public-demo";
 
 interface HomeSidebarProps {
   activeNav: string;
@@ -49,6 +50,7 @@ export function HomeSidebar({
   autopilotActive = false,
 }: HomeSidebarProps) {
   const { isFeatureVisible } = useExperienceLevel();
+  const { isBlocked } = usePublicDemo();
   return (
     <Sidebar collapsible="icon" data-testid="nav-sidebar">
       <SidebarHeader className="p-3">
@@ -211,16 +213,18 @@ export function HomeSidebar({
                   <span>Settings</span>
                 </SidebarMenuButton>
               </SidebarMenuItem>
-              <SidebarMenuItem>
-                <SidebarMenuButton
-                  isActive={activeNav === "GitPublishing"}
-                  onClick={() => onNavClick("GitPublishing")}
-                  data-testid="nav-git-publishing"
-                >
-                  <GitBranch className="h-4 w-4" />
-                  <span>Git Publishing</span>
-                </SidebarMenuButton>
-              </SidebarMenuItem>
+              {!isBlocked("git") && (
+                <SidebarMenuItem>
+                  <SidebarMenuButton
+                    isActive={activeNav === "GitPublishing"}
+                    onClick={() => onNavClick("GitPublishing")}
+                    data-testid="nav-git-publishing"
+                  >
+                    <GitBranch className="h-4 w-4" />
+                    <span>Git Publishing</span>
+                  </SidebarMenuButton>
+                </SidebarMenuItem>
+              )}
             </SidebarMenu>
           </SidebarGroupContent>
         </SidebarGroup>

@@ -6,6 +6,7 @@ import { APP_VERSION } from "@shared/version";
 import type { LLMSettings } from "@shared/schema";
 import { useExperienceLevel } from "@/contexts/experience-level-context";
 import { useLocation } from "wouter";
+import { usePublicDemo } from "@/hooks/use-public-demo";
 
 interface SidebarFooterActionsProps {
   settings: LLMSettings;
@@ -22,20 +23,23 @@ export function SidebarFooterActions({
 }: SidebarFooterActionsProps) {
   const { isFeatureVisible } = useExperienceLevel();
   const [, navigate] = useLocation();
+  const { isBlocked } = usePublicDemo();
   return (
     <>
       <HealthDashboard />
       
-      <Button
-        variant="ghost"
-        size="sm"
-        className="w-full justify-start gap-2 h-8"
-        onClick={() => navigate("/platform-editor")}
-        data-testid="button-sidebar-platform-editor"
-      >
-        <Wrench className="h-4 w-4" />
-        <span className="text-sm">Platform Editor</span>
-      </Button>
+      {!isBlocked("self-edit") && (
+        <Button
+          variant="ghost"
+          size="sm"
+          className="w-full justify-start gap-2 h-8"
+          onClick={() => navigate("/platform-editor")}
+          data-testid="button-sidebar-platform-editor"
+        >
+          <Wrench className="h-4 w-4" />
+          <span className="text-sm">Platform Editor</span>
+        </Button>
+      )}
       
       <div className="flex gap-1">
         {onOpenDatabase && (

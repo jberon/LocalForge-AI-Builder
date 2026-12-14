@@ -1,5 +1,6 @@
 import { Router } from "express";
 import { storage } from "../storage";
+import { runAsGrantedRead } from "../lib/public-demo";
 import { z } from "zod";
 import { asyncHandler } from "../lib/async-handler";
 import { getErrorMessage } from "../lib/errors";
@@ -320,7 +321,8 @@ router.get("/shared/:token", asyncHandler(async (req, res) => {
       return res.status(404).json({ error: "Share token expired" });
     }
 
-    const project = await storage.getProject(shareToken.projectId);
+    // A valid, unexpired share token is the owner's explicit grant to read.
+    const project = await runAsGrantedRead(() => storage.getProject(shareToken.projectId));
     if (!project) {
       return res.status(404).json({ error: "Project not found" });
     }

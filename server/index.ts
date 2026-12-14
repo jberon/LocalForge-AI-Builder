@@ -13,6 +13,12 @@ import { heapMonitorService } from "./services/heap-monitor.service";
 import { parallelAgentQueue } from "./services/parallel-agent-queue.service";
 import { webhookDeliveryService } from "./services/webhook-delivery.service";
 import { seedFeatureData } from "./seed-features";
+import { isPublicDemo } from "./lib/public-demo";
+import { installGuardedGlobalFetch, SsrfBlockedError } from "./lib/ssrf-guard";
+
+// Public demo: visitors supply model endpoints, so every outbound fetch must
+// refuse private, loopback, link-local and metadata addresses.
+if (isPublicDemo()) installGuardedGlobalFetch();
 
 const app = express();
 const httpServer = createServer(app);
@@ -26,6 +32,10 @@ declare module "http" {
     rawBody: unknown;
   }
 }
+
+// Published deployments sit behind Replit's proxy; without this every visitor
+// shares the proxy's address and IP-keyed rate limits become global.
+if (isPublicDemo()) app.set("trust proxy", true);
 
 app.use(securityHeaders);
 // Run before body parsing, routes, static files and Vite's catch-all.
@@ -74,6 +84,11 @@ app.use((req, res, next) => {
   await registerRoutes(httpServer, app);
 
   app.use((err: Error, _req: Request, res: Response, next: NextFunction) => {
+    if (err instanceof SsrfBlockedError) {
+      logger.warn("Blocked outbound request", { path: _req.path, error: err.message });
+      if (!res.headersSent) res.status(400).json({ error: err.message, code: err.code });
+      return;
+    }
     interface HttpError extends Error { status?: number; statusCode?: number; }
     const httpErr = err as HttpError;
     const status = httpErr.status || httpErr.statusCode || 500;

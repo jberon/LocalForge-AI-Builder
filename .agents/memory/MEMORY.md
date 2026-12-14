@@ -21,3 +21,4 @@
 - [History compatibility](history-compatibility.md) — preserve legacy duplicates and file-only history; stronger database constraints require a non-destructive migration review.
 - [Opaque preview controls](opaque-preview-browser-controls.md) — jsdom misses sandbox-blocked forms/dialogs; unique storage keys are not an origin isolation boundary.
 - [GitHub push workflow scope](github-push-workflow-scope.md) — Agent git proxy lacks `workflow` scope; recreate workflow-touching commits via API with same SHA, push the rest.
+- [Public demo isolation](public-demo-isolation.md) — published app is open multi-visitor; new /api routes are default-denied until allowlisted; shared stores must skip visitor scope.

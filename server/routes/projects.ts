@@ -2,6 +2,7 @@ import { Router } from "express";
 import path from "path";
 import { randomUUID } from "crypto";
 import { storage } from "../storage";
+import { getOwnerScope } from "../lib/public-demo";
 import { insertProjectSchema, publishedApps as publishedAppsTable } from "@shared/schema";
 import { z } from "zod";
 import archiver from "archiver";
@@ -45,11 +46,15 @@ router.get("/", asyncHandler(async (req, res) => {
 
 router.get("/status/generations", asyncHandler(async (_req, res) => {
   try {
-    const statuses = generationTracker.getAllStatuses();
-    res.json({
-      activeCount: generationTracker.getActiveCount(),
-      statuses,
-    });
+    let statuses = generationTracker.getAllStatuses();
+    let activeCount = generationTracker.getActiveCount();
+    if (getOwnerScope() !== undefined) {
+      // Public demo: only report generations for this visitor's projects.
+      const owned = new Set((await storage.getProjectSummaries()).map(p => p.id));
+      statuses = statuses.filter(s => owned.has(s.projectId));
+      activeCount = statuses.filter(s => s.status === "generating").length;
+    }
+    res.json({ activeCount, statuses });
   } catch (error: unknown) {
     res.status(500).json({ error: getErrorMessage(error) });
   }

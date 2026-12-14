@@ -15,11 +15,16 @@ import { PackageTab } from "./publishing/package-tab";
 import { DockerTab } from "./publishing/docker-tab";
 import { DeployTab } from "./publishing/deploy-tab";
 import { NativeTab } from "./publishing/native-tab";
+import { usePublicDemo } from "@/hooks/use-public-demo";
 
 export type { GeneratedFile, PublishingPanelProps } from "./publishing/types";
 
 export function PublishingPanel({ projectId, projectName, generatedFiles, isFullStack }: PublishingPanelProps) {
   const [activeTab, setActiveTab] = useState<"package" | "docker" | "deploy" | "native">("package");
+  const { isBlocked } = usePublicDemo();
+  const showNative = !isBlocked("native-export");
+  const showDeploy = !isBlocked("deploy");
+  const tabCount = 2 + (showNative ? 1 : 0) + (showDeploy ? 1 : 0);
   const [buildConfig, setBuildConfig] = useState<BuildConfig>({
     target: "standalone",
     includeDocker: true,
@@ -61,23 +66,27 @@ export function PublishingPanel({ projectId, projectName, generatedFiles, isFull
       <div className="flex-1 overflow-hidden">
         <Tabs value={activeTab} onValueChange={(v) => setActiveTab(v as typeof activeTab)} className="h-full flex flex-col">
           <div className="px-4 pt-2">
-            <TabsList className="grid w-full grid-cols-4">
+            <TabsList className={`grid w-full ${tabCount === 4 ? "grid-cols-4" : tabCount === 3 ? "grid-cols-3" : "grid-cols-2"}`}>
               <TabsTrigger value="package" data-testid="tab-package">
                 <Package className="h-4 w-4 mr-2" />
                 Package
               </TabsTrigger>
-              <TabsTrigger value="native" data-testid="tab-native">
-                <Smartphone className="h-4 w-4 mr-2" />
-                Native
-              </TabsTrigger>
+              {showNative && (
+                <TabsTrigger value="native" data-testid="tab-native">
+                  <Smartphone className="h-4 w-4 mr-2" />
+                  Native
+                </TabsTrigger>
+              )}
               <TabsTrigger value="docker" data-testid="tab-docker">
                 <Container className="h-4 w-4 mr-2" />
                 Docker
               </TabsTrigger>
-              <TabsTrigger value="deploy" data-testid="tab-deploy">
-                <Cloud className="h-4 w-4 mr-2" />
-                Deploy
-              </TabsTrigger>
+              {showDeploy && (
+                <TabsTrigger value="deploy" data-testid="tab-deploy">
+                  <Cloud className="h-4 w-4 mr-2" />
+                  Deploy
+                </TabsTrigger>
+              )}
             </TabsList>
           </div>
 

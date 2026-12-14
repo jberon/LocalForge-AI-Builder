@@ -3,6 +3,8 @@ import { llmCircuitBreaker, CircuitOpenError } from "./lib/circuit-breaker";
 import { getErrorMessage } from "./lib/errors";
 import { TIMING, LIMITS, LLM, normalizeLocalEndpoint } from "./lib/constants";
 import { getOptimalConfig } from "./lib/m4-pro-config";
+import { getVisitorContext, type VisitorCloudSettings } from "./lib/public-demo";
+import { saveVisitorSettings } from "./lib/visitor-settings-store";
 
 interface LLMClientConfig {
   endpoint: string;
@@ -111,38 +113,56 @@ const clientCache = new Map<string, OpenAI>();
 // CLOUD LLM PROVIDER SUPPORT
 // ============================================================================
 
-interface CloudLLMSettings {
-  provider: "none" | "replit" | "openai" | "anthropic" | "google" | "groq" | "together" | "custom";
-  apiKey?: string;
-  model?: string;
-  customEndpoint?: string;
-  temperature?: number;
-}
+type CloudLLMSettings = VisitorCloudSettings;
 
-// Check if Replit AI Integrations is available
-export function isReplitIntegrationAvailable(): boolean {
-  return !!(process.env.AI_INTEGRATIONS_OPENAI_API_KEY && process.env.AI_INTEGRATIONS_OPENAI_BASE_URL);
+// Check if Replit AI Integrations is available.
+// A published deployment is a public URL with no accounts, so the owner's
+// Replit AI credits are never offered there: visitors bring their own local
+// model endpoint or cloud API key. Test Mode stays available in the workspace.
+export function isReplitIntegrationAvailable(env: NodeJS.ProcessEnv = process.env): boolean {
+  if (env.REPLIT_DEPLOYMENT === "1") return false;
+  return !!(env.AI_INTEGRATIONS_OPENAI_API_KEY && env.AI_INTEGRATIONS_OPENAI_BASE_URL);
 }
 
 // Auto-enable test mode if Replit AI Integrations are available
 // This ensures test mode persists across server restarts in Replit environment
-let cloudSettings: CloudLLMSettings = isReplitIntegrationAvailable() 
+let operatorCloudSettings: CloudLLMSettings = isReplitIntegrationAvailable() 
   ? { provider: "replit", model: "gpt-4o-mini", temperature: 0.7 }
   : { provider: "none" };
 
+// In the public demo every request runs in a visitor context that carries
+// that visitor's own settings. There is no fallback to the operator's (or any
+// other visitor's) settings.
+function currentSettings(): CloudLLMSettings {
+  const visitor = getVisitorContext();
+  if (visitor) return visitor.cloudSettings;
+  return operatorCloudSettings;
+}
+
+function replaceCurrentSettings(next: CloudLLMSettings): void {
+  const visitor = getVisitorContext();
+  if (visitor) {
+    // Visitors can never select the operator's Replit AI credits.
+    visitor.cloudSettings = next.provider === "replit" ? { provider: "none" } : next;
+  } else {
+    operatorCloudSettings = next;
+  }
+}
+
 export function getCloudSettings(): CloudLLMSettings {
-  return { ...cloudSettings };
+  return { ...currentSettings() };
 }
 
 // Only this representation may be sent to the browser. Never return the key,
 // even partially masked with its prefix/suffix.
 export function getPublicCloudSettings() {
-  const { provider, model, temperature, apiKey } = cloudSettings;
+  const { provider, model, temperature, apiKey } = currentSettings();
   // A custom endpoint can itself contain credentials in its URL.
   return { provider, model, temperature, hasApiKey: !!apiKey };
 }
 
 export function setCloudSettings(settings: CloudLLMSettings): void {
+  const cloudSettings = currentSettings();
   const sameProvider = settings.provider === cloudSettings.provider;
   const incomingKey = settings.apiKey;
   const changedCustomEndpoint = sameProvider && settings.provider === "custom"
@@ -153,10 +173,18 @@ export function setCloudSettings(settings: CloudLLMSettings): void {
     ? incomingKey
     : sameProvider && !changedCustomEndpoint ? cloudSettings.apiKey : undefined;
   const customEndpoint = settings.customEndpoint?.trim() || (sameProvider ? cloudSettings.customEndpoint : undefined);
-  cloudSettings = { ...settings, apiKey, customEndpoint };
+  replaceCurrentSettings({ ...settings, apiKey, customEndpoint });
+}
+
+/** Persists the current visitor's settings (no-op outside the public demo). */
+export async function persistCloudSettings(): Promise<void> {
+  const visitor = getVisitorContext();
+  if (!visitor) return;
+  await saveVisitorSettings(visitor.visitorId, visitor.cloudSettings);
 }
 
 export function isCloudProviderActive(): boolean {
+  const cloudSettings = currentSettings();
   // Replit provider uses automatic env vars, no manual API key needed
   if (cloudSettings.provider === "replit") {
     return isReplitIntegrationAvailable();
@@ -214,6 +242,7 @@ export function createCloudLLMClient(settings: CloudLLMSettings): OpenAI | null 
 
 // Get active LLM client (cloud or local based on settings)
 export function getActiveLLMClient(localSettings?: { endpoint?: string; model?: string; temperature?: number }): { client: OpenAI; isCloud: boolean; provider: string } {
+  const cloudSettings = currentSettings();
   if (isCloudProviderActive()) {
     const cloudClient = createCloudLLMClient(cloudSettings);
     if (cloudClient) {
@@ -237,6 +266,7 @@ export function getActiveLLMClient(localSettings?: { endpoint?: string; model?: 
 
 // Check cloud provider connection
 export async function checkCloudConnection(): Promise<{ connected: boolean; provider: string; error?: string }> {
+  const cloudSettings = currentSettings();
   if (!isCloudProviderActive()) {
     return { connected: false, provider: "none", error: "No cloud provider configured" };
   }
