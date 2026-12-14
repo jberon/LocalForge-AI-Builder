@@ -49,7 +49,7 @@ export function PreviewReveal({ isGenerating, children }: PreviewRevealProps) {
         key={revealKey}
         initial={revealKey === 0 ? false : { opacity: 0.4, scale: 0.98 }}
         animate={{ opacity: 1, scale: 1, transition: springs.gentle }}
-        className="h-full w-full"
+        className="h-full w-full flex flex-col"
         style={{
           boxShadow: glow
             ? "0 0 0 1px hsl(var(--primary) / 0.25), 0 12px 40px -8px hsl(var(--primary) / 0.35)"
