@@ -3,7 +3,7 @@ import { llmCircuitBreaker, CircuitOpenError } from "./lib/circuit-breaker";
 import { getErrorMessage } from "./lib/errors";
 import { TIMING, LIMITS, LLM, normalizeLocalEndpoint } from "./lib/constants";
 import { getOptimalConfig } from "./lib/m4-pro-config";
-import { getVisitorContext, type VisitorCloudSettings } from "./lib/public-demo";
+import { bindVisitorContext, getVisitorContext, type VisitorCloudSettings } from "./lib/public-demo";
 import { saveVisitorSettings } from "./lib/visitor-settings-store";
 
 interface LLMClientConfig {
@@ -311,7 +311,7 @@ function getDynamicMaxConcurrent(fallback: number): number {
   return fallback;
 }
 
-class RequestQueue {
+export class RequestQueue {
   private queue: QueuedRequest<unknown>[] = [];
   private activeRequests = 0;
   private maxConcurrent: number;
@@ -330,7 +330,8 @@ class RequestQueue {
 
     return new Promise<T>((resolve, reject) => {
       this.queue.push({
-        execute: execute as () => Promise<unknown>,
+        // Run under the caller's visitor, not whoever drains the queue.
+        execute: bindVisitorContext(execute) as () => Promise<unknown>,
         resolve: resolve as (value: unknown) => void,
         reject,
       });

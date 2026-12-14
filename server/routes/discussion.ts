@@ -21,8 +21,11 @@ router.post("/message", discussionRateLimit, asyncHandler(async (req: Request, r
     const body = discussMessageSchema.parse(req.body);
     const { projectId, message } = body;
 
-    const session = body.sessionId
-      ? discussionModeService.getSession(body.sessionId) || discussionModeService.getOrCreateSession(projectId)
+    // A session id is only honoured for the project it belongs to, so a
+    // caller cannot read or write another project's conversation by id.
+    const requested = body.sessionId ? discussionModeService.getSession(body.sessionId) : undefined;
+    const session = requested && requested.projectId === projectId
+      ? requested
       : discussionModeService.getOrCreateSession(projectId);
 
     discussionModeService.addMessage(session.id, "user", message);

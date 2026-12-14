@@ -12,9 +12,9 @@ const { default: llmRoutes } = await import("../routes/llm");
 const { default: businessHubRoutes } = await import("../routes/business-hub");
 const { default: knowledgeBaseRoutes } = await import("../routes/knowledge-base");
 const { storage } = await import("../storage");
-const { runWithVisitor } = await import("../lib/public-demo");
+const { runWithVisitor, getVisitorContext } = await import("../lib/public-demo");
 const { encryptSettings, decryptSettings } = await import("../lib/visitor-settings-store");
-const { getCloudSettings, setCloudSettings, getActiveLLMClient } = await import("../llm-client");
+const { getCloudSettings, setCloudSettings, getActiveLLMClient, RequestQueue } = await import("../llm-client");
 
 function buildApp() {
   const app = express();
@@ -171,6 +171,20 @@ describe("public demo: two visitors are isolated", () => {
     expect(withoutKey.isCloud).toBe(false);
   });
 
+  it("blocks server-acting tools however the path is capitalised", async () => {
+    for (const path of ["/API/self-edit/files", "/Api/Git/status", "/api/SELF-EDIT/files", "/API/Deploy/x"]) {
+      const res = await request(app).get(path).set("Cookie", alice);
+      expect(res.status, path).toBe(403);
+      expect(res.body.code).toBe("PUBLIC_DEMO_BLOCKED");
+    }
+  });
+
+  it("checks project ownership however the path is capitalised", async () => {
+    const id = (await request(app).post("/api/projects").set("Cookie", alice).send({ name: "Caps" })).body.id as string;
+    expect((await request(app).get(`/API/Projects/${id}`).set("Cookie", bob)).status).toBe(404);
+    expect((await request(app).get(`/API/Projects/${id}`).set("Cookie", alice)).status).toBe(200);
+  });
+
   it("blocks server-acting tools with a clear message", async () => {
     for (const path of ["/api/self-edit/files", "/api/git/status"]) {
       const res = await request(app).get(path).set("Cookie", alice);
@@ -224,5 +238,31 @@ describe("visitor settings encryption", () => {
     expect(payload).not.toContain("sk-plain");
     expect(decryptSettings(payload, env)).toMatchObject({ provider: "openai", apiKey: "sk-plain" });
     expect(() => decryptSettings(payload, { SESSION_SECRET: "a-different-secret-value" } as NodeJS.ProcessEnv)).toThrow();
+  });
+});
+
+describe("queued AI calls keep the caller's visitor", () => {
+  it("runs each queued call with the settings of the visitor who queued it", async () => {
+    const queue = new RequestQueue(1, 10);
+    const alice = { visitorId: "alice-visitor-0001", cloudSettings: { provider: "openai" as const, apiKey: "sk-alice" } };
+    const bob = { visitorId: "bob-visitor-00001", cloudSettings: { provider: "groq" as const, apiKey: "gsk-bob" } };
+    let releaseAlice!: () => void;
+    const aliceGate = new Promise<void>(resolve => { releaseAlice = resolve; });
+
+    const aliceRun = runWithVisitor(alice, () => queue.enqueue(async () => {
+      await aliceGate;
+      return getVisitorContext()?.visitorId;
+    }));
+    // Bob's call waits in the queue and is started from Alice's completion.
+    const bobRun = runWithVisitor(bob, () => queue.enqueue(async () => ({
+      visitorId: getVisitorContext()?.visitorId,
+      key: getCloudSettings().apiKey,
+    })));
+    const operatorRun = queue.enqueue(async () => getVisitorContext());
+
+    releaseAlice();
+    expect(await aliceRun).toBe("alice-visitor-0001");
+    expect(await bobRun).toEqual({ visitorId: "bob-visitor-00001", key: "gsk-bob" });
+    expect(await operatorRun).toBeUndefined();
   });
 });

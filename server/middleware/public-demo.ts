@@ -140,7 +140,7 @@ const EXPLICITLY_BLOCKED = /^\/(self-edit|git|deploy|local-build|runtime|e2e-tes
 function projectIdFor(rule: Rule, path: string, req: Request): string | undefined {
   switch (rule.project) {
     case "path": {
-      const match = path.match(/^\/(?:projects|generation-metrics|autofix\/events|discussion\/session|dream-team\/projects)\/([^/]+)/);
+      const match = path.match(/^\/(?:projects|generation-metrics|autofix\/events|discussion\/session|dream-team\/projects)\/([^/]+)/i);
       return match?.[1];
     }
     case "body": {
@@ -163,8 +163,11 @@ function wantsHtml(req: Request): boolean {
 }
 
 export function findRule(method: string, path: string): Rule | undefined {
-  if (BLOCKED_PROJECT_SUBPATHS.test(path) || EXPLICITLY_BLOCKED.test(path)) return undefined;
-  return RULES.find(rule => (rule.methods === "*" || rule.methods.includes(method)) && rule.pattern.test(path));
+  // Express routes case-insensitively, so /API/Self-Edit reaches the same
+  // handler as /api/self-edit. Match the rules the same way.
+  const lower = path.toLowerCase();
+  if (BLOCKED_PROJECT_SUBPATHS.test(lower) || EXPLICITLY_BLOCKED.test(lower)) return undefined;
+  return RULES.find(rule => (rule.methods === "*" || rule.methods.includes(method)) && rule.pattern.test(lower));
 }
 
 // ---------------------------------------------------------------------------
@@ -207,12 +210,12 @@ export function publicDemoMiddleware(options: PublicDemoOptions = {}): RequestHa
   return async (req: Request, res: Response, next: NextFunction) => {
     if (!isPublicDemo(env)) return next();
 
-    const isApi = req.path === "/api" || req.path.startsWith("/api/");
+    const isApi = /^\/api(?:\/|$)/i.test(req.path);
     const path = isApi ? req.path.slice(4) || "/" : req.path;
 
     // Health probes carry no visitor and must never be rate limited or depend
     // on the database.
-    if (isApi && HEALTH_PATH.test(path)) return next();
+    if (isApi && HEALTH_PATH.test(path.toLowerCase())) return next();
 
     try {
       let visitorId = verifyVisitorCookieValue(readCookie(req, VISITOR_COOKIE), env);

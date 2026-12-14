@@ -22,10 +22,15 @@ import { changeSummaryService } from "./agent-queue/change-summary";
 
 export type { AgentJob, AgentEvent, ResourceInfo, QueueStats } from "@shared/agent-types";
 import type { AgentJob, AgentEvent, ResourceInfo, QueueStats } from "@shared/agent-types";
+import { bindVisitorContext, runAsGrantedRead } from "../lib/public-demo";
+
+/** Jobs restored from the database have no visitor; run them unscoped. */
+const runAsOperator = (fn: () => void) => runAsGrantedRead(fn);
 
 export { calculateComplexityScore, selectModelAffinity } from "./agent-queue/complexity-scorer";
 
 class ParallelAgentQueueService extends BaseService {
+  private jobRunners = new Map<string, (fn: () => void) => void>();
   private eventBus = new AgentEventBus();
   private persistence = new JobPersistenceService();
   private executionEngine: ExecutionEngine;
@@ -127,6 +132,9 @@ class ParallelAgentQueueService extends BaseService {
     };
 
     this.jobs.set(id, job);
+    // Jobs start later from whichever request drains the queue; keep each
+    // job tied to the visitor (or operator) that queued it.
+    this.jobRunners.set(id, bindVisitorContext((fn: () => void) => fn()));
     this.eventBus.addEvent(projectId, projectName, "queued", `Project "${projectName}" added to build queue`);
 
     logger.info(`Agent job enqueued`, { jobId: id, projectId, projectName, priority });
@@ -352,7 +360,8 @@ class ParallelAgentQueueService extends BaseService {
       const slotsAvailable = maxConcurrent - running.length;
       for (let i = 0; i < Math.min(slotsAvailable, queued.length); i++) {
         const job = queued[i];
-        this.tryStartJob(job);
+        const runAsOwner = this.jobRunners.get(job.id) ?? runAsOperator;
+        runAsOwner(() => { void this.tryStartJob(job); });
       }
     } finally {
       this.draining = false;
@@ -620,6 +629,7 @@ class ParallelAgentQueueService extends BaseService {
     for (const [id, job] of Array.from(this.jobs.entries())) {
       if (job.status === "completed" || job.status === "failed" || job.status === "cancelled") {
         this.jobs.delete(id);
+        this.jobRunners.delete(id);
         count++;
       }
     }

@@ -57,6 +57,18 @@ export function getVisitorContext(): VisitorContext | undefined {
 }
 
 /**
+ * Binds fn to the visitor (or the absence of one) that is current right now.
+ * Use it for work that is queued and run later from whatever request happens
+ * to drain the queue, so it never runs with another visitor's settings/key.
+ */
+export function bindVisitorContext<A extends unknown[], R>(fn: (...args: A) => R): (...args: A) => R {
+  const context = visitorStorage.getStore();
+  return (...args: A) => context
+    ? visitorStorage.run(context, () => fn(...args))
+    : visitorStorage.exit(() => fn(...args));
+}
+
+/**
  * The owner id that data access must be restricted to, or undefined when no
  * restriction applies (local/workspace use, or trusted background work that
  * did not originate from a visitor request).

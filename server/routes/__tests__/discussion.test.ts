@@ -196,3 +196,21 @@ describe("POST /message", () => {
     expect(res.status).toHaveBeenCalledWith(400);
   });
 });
+
+describe("POST /message session ownership", () => {
+  it("ignores a session id that belongs to another project", async () => {
+    mockDiscussionModeService.getSession.mockReturnValue({ id: "sess-other", projectId: "p2", messages: [] });
+    const req = createMockReq({ body: { projectId: "p1", message: "hi", sessionId: "sess-other" } });
+    await getHandler("post", "/message")(req, createMockRes());
+    expect(mockDiscussionModeService.getOrCreateSession).toHaveBeenCalledWith("p1");
+    expect(mockDiscussionModeService.addMessage).toHaveBeenCalledWith("sess-1", "user", "hi");
+    expect(mockDiscussionModeService.addMessage).not.toHaveBeenCalledWith("sess-other", expect.anything(), expect.anything());
+  });
+
+  it("keeps using the session id when it belongs to the same project", async () => {
+    mockDiscussionModeService.getSession.mockReturnValue({ id: "sess-own", projectId: "p1", messages: [] });
+    const req = createMockReq({ body: { projectId: "p1", message: "hi", sessionId: "sess-own" } });
+    await getHandler("post", "/message")(req, createMockRes());
+    expect(mockDiscussionModeService.addMessage).toHaveBeenCalledWith("sess-own", "user", "hi");
+  });
+});
