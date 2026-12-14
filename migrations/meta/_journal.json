@@ -85,6 +85,13 @@
       "when": 1779298338363,
       "tag": "0011_pretty_strong_guy",
       "breakpoints": true
+    },
+    {
+      "idx": 12,
+      "version": "7",
+      "when": 1797222087252,
+      "tag": "0012_visitor_ownership",
+      "breakpoints": true
     }
   ]
 }
