@@ -1,6 +1,11 @@
 import { useEffect } from "react";
-import { Wifi, WifiOff, Loader2, X, RefreshCw } from "lucide-react";
+import { Wifi, WifiOff, Loader2, X, RefreshCw, KeyRound } from "lucide-react";
+import { Link } from "wouter";
 import { Button } from "@/components/ui/button";
+import { usePublicDemo } from "@/hooks/use-public-demo";
+
+export const PUBLIC_DEMO_CONNECT_MESSAGE = "Public demo. Add your own API key in Settings to build. Only your builds use it.";
+export const CLOUD_SETTINGS_HREF = "/settings?tab=cloud";
 import type { ConnectionState, ActiveProvider } from "@/hooks/use-llm-connection";
 
 interface ConnectionStatusBannerProps {
@@ -29,6 +34,7 @@ export function ConnectionStatusBanner({
   testModeConnected,
 }: ConnectionStatusBannerProps) {
   const label = getProviderLabel(activeProvider, testModeActive);
+  const { publicDemo } = usePublicDemo();
 
   useEffect(() => {
     if (wasReconnected) {
@@ -54,6 +60,24 @@ export function ConnectionStatusBanner({
         >
           <X className="h-3 w-3" />
         </Button>
+      </div>
+    );
+  }
+
+  if (connectionState === "disconnected" && publicDemo) {
+    return (
+      <div
+        className="flex items-center justify-center gap-2 px-3 py-1.5 bg-primary/5 border-b border-primary/15 text-foreground text-xs"
+        data-testid="banner-public-demo"
+      >
+        <KeyRound className="h-3 w-3 shrink-0 text-primary" />
+        <Link
+          href={CLOUD_SETTINGS_HREF}
+          className="underline-offset-4 hover:underline"
+          data-testid="link-public-demo-cloud-settings"
+        >
+          {PUBLIC_DEMO_CONNECT_MESSAGE}
+        </Link>
       </div>
     );
   }

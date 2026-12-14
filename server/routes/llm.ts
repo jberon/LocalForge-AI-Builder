@@ -22,7 +22,8 @@ import {
   isReplitIntegrationAvailable,
   persistCloudSettings,
 } from "../llm-client";
-import { getVisitorContext } from "../lib/public-demo";
+import { getVisitorContext, isPublicDemo } from "../lib/public-demo";
+import { publicEndpointError } from "../lib/ssrf-guard";
 import { llmSettingsSchema } from "@shared/schema";
 import { z } from "zod";
 import { llmRateLimiter } from "../middleware/rate-limit";
@@ -62,6 +63,17 @@ const router = Router();
 router.post("/status", asyncHandler(async (req, res) => {
   try {
     const { endpoint } = req.body;
+    if (isPublicDemo()) {
+      // Visitors may only check their own public endpoint, never the server's
+      // loopback, private network, link-local or metadata addresses.
+      if (typeof endpoint !== "string" || !endpoint.trim()) {
+        return res.status(400).json({ connected: false, error: "Enter a public model endpoint or add your own API key in Settings." });
+      }
+      const blocked = publicEndpointError(endpoint);
+      if (blocked) {
+        return res.status(400).json({ connected: false, error: blocked, code: "SSRF_BLOCKED" });
+      }
+    }
     const result = await checkConnection(endpoint || LLM.DEFAULT_ENDPOINT);
     res.json(result);
   } catch (error: unknown) {
@@ -99,6 +111,10 @@ router.post("/reset-circuit-breaker", asyncHandler(async (_req, res) => {
 
 router.get("/models", asyncHandler(async (req, res) => {
   const endpoint = (req.query.endpoint as string) || LLM.DEFAULT_ENDPOINT;
+  if (isPublicDemo()) {
+    const blocked = publicEndpointError(endpoint);
+    if (blocked) return res.status(400).json({ success: false, error: blocked, code: "SSRF_BLOCKED", endpoint });
+  }
   const result = await checkConnection(endpoint);
   
   if (result.connected && result.models) {
@@ -546,6 +562,10 @@ router.post("/cloud-settings", asyncHandler(async (req, res) => {
   }
   if (req.body.provider === "custom" && !req.body.customEndpoint && !(sameProvider && existing.customEndpoint)) {
     return res.status(400).json({ error: "A custom endpoint is required" });
+  }
+  if (isPublicDemo() && req.body.provider === "custom" && typeof req.body.customEndpoint === "string" && req.body.customEndpoint.trim()) {
+    const blocked = publicEndpointError(req.body.customEndpoint.trim());
+    if (blocked) return res.status(400).json({ error: blocked, code: "SSRF_BLOCKED" });
   }
   if (req.body.provider === "replit" && !isReplitIntegrationAvailable()) {
     return res.status(400).json({ error: "Built-in test AI is not available here. Connect your own model endpoint or API key." });

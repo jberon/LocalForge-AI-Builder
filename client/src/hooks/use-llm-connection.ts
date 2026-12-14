@@ -1,5 +1,6 @@
 import { useState, useCallback, useEffect, useRef } from "react";
 import { useQuery } from "@tanstack/react-query";
+import { usePublicDemo } from "@/hooks/use-public-demo";
 
 interface UseLLMConnectionOptions {
   endpoint: string;
@@ -33,6 +34,18 @@ interface TestModeData {
   active: boolean;
   connected: boolean;
   model?: string;
+}
+
+interface PublicCloudSettings {
+  provider?: string;
+  model?: string;
+  hasApiKey?: boolean;
+}
+
+/** A visitor's own cloud provider is usable when it is enabled and has a key. */
+export function isOwnCloudProviderReady(settings: PublicCloudSettings | undefined): boolean {
+  if (!settings?.provider || settings.provider === "none" || settings.provider === "replit") return false;
+  return !!settings.hasApiKey;
 }
 
 export type ConnectionState = "connected" | "disconnected" | "reconnecting" | "checking";
@@ -74,6 +87,18 @@ export function useLLMConnection(options?: Partial<UseLLMConnectionOptions>): Us
   const effectiveInterval = isConnected === false ? FAST_POLL_MS : pollInterval;
   const safeInterval = effectiveInterval > 0 ? effectiveInterval : false;
 
+  // Public demo only: the visitor's own cloud key counts as a connection.
+  // Their saved settings are private to them on the server.
+  const { publicDemo, ready: demoStatusReady } = usePublicDemo();
+  const { data: ownCloud, isPending: ownCloudPending } = useQuery<PublicCloudSettings>({
+    queryKey: ["/api/llm/cloud-settings"],
+    enabled: publicDemo,
+    staleTime: 5000,
+  });
+  const ownCloudReady = publicDemo && isOwnCloudProviderReady(ownCloud);
+  // Don't probe an endpoint until we know which kind of connection applies.
+  const waitingForDemoInfo = !demoStatusReady || (publicDemo && ownCloudPending);
+
   const { data: testModeData, isFetching: isFetchingTestMode, refetch: refetchTestMode } = useQuery<TestModeData>({
     queryKey: ["/api/llm/test-mode/status"],
     refetchInterval: safeInterval,
@@ -84,7 +109,19 @@ export function useLLMConnection(options?: Partial<UseLLMConnectionOptions>): Us
   const testModeConnected = testModeData?.connected ?? false;
   const isTestModeHandling = testModeActive && testModeConnected;
 
-  const activeProvider: ActiveProvider = testModeActive ? "cloud" : endpoint ? "local" : "unknown";
+  const activeProvider: ActiveProvider = testModeActive || ownCloudReady ? "cloud" : endpoint ? "local" : "unknown";
+
+  useEffect(() => {
+    if (!ownCloudReady) return;
+    prevConnectedRef.current = true;
+    setIsConnected(true);
+    const cloudModel = ownCloud?.model || null;
+    setLoadedModel(cloudModel);
+    setAvailableModels(cloudModel ? [cloudModel] : []);
+    setQueueStatus(null);
+    setHealth({ isHealthy: true, consecutiveFailures: 0 });
+    setTelemetry(null);
+  }, [ownCloudReady, ownCloud?.model]);
 
   useEffect(() => {
     if (testModeActive && testModeConnected) {
@@ -165,8 +202,15 @@ export function useLLMConnection(options?: Partial<UseLLMConnectionOptions>): Us
     }
   }, [endpoint, model]);
 
+  const prevOwnCloudReadyRef = useRef(false);
+  const initialCheckDoneRef = useRef(false);
+
   useEffect(() => {
-    if (testModeActive) return;
+    const wasOwnCloudReady = prevOwnCloudReadyRef.current;
+    prevOwnCloudReadyRef.current = ownCloudReady;
+    if (testModeActive || ownCloudReady || waitingForDemoInfo) return;
+    // The visitor just removed their cloud key: re-check immediately.
+    if (wasOwnCloudReady) fetchLlmStatus();
 
     const wasTestMode = prevTestModeRef.current;
     prevTestModeRef.current = isTestModeHandling;
@@ -175,31 +219,34 @@ export function useLLMConnection(options?: Partial<UseLLMConnectionOptions>): Us
       fetchLlmStatus();
     }
 
-    if (wasTestMode === undefined) {
+    if (wasTestMode === undefined || !initialCheckDoneRef.current) {
+      initialCheckDoneRef.current = true;
       fetchLlmStatus();
     }
 
     if (!safeInterval) return;
     const interval = setInterval(fetchLlmStatus, safeInterval as number);
     return () => clearInterval(interval);
-  }, [fetchLlmStatus, safeInterval, isTestModeHandling, testModeActive]);
+  }, [fetchLlmStatus, safeInterval, isTestModeHandling, testModeActive, ownCloudReady, waitingForDemoInfo]);
 
   useEffect(() => {
     prevTestModeRef.current = isTestModeHandling;
   }, [isTestModeHandling]);
 
   const checkConnection = useCallback(async () => {
+    if (ownCloudReady) return;
     const { data } = await refetchTestMode();
     if (data?.active && data?.connected) return;
     if (data?.active && !data?.connected) return;
     await fetchLlmStatus();
-  }, [refetchTestMode, fetchLlmStatus]);
+  }, [refetchTestMode, fetchLlmStatus, ownCloudReady]);
 
   const dismissReconnected = useCallback(() => {
     setWasReconnected(false);
   }, []);
 
   const connectionState: ConnectionState = (() => {
+    if (ownCloudReady) return "connected";
     if (testModeActive && testModeConnected) return "connected";
     if (testModeActive && !testModeConnected && isFetchingTestMode) return "reconnecting";
     if (testModeActive && !testModeConnected) return "disconnected";

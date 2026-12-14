@@ -76,6 +76,20 @@ export function assertPublicUrl(rawUrl: string | URL): URL {
   return url;
 }
 
+/**
+ * Public demo rule for any model endpoint a visitor supplies (connection
+ * check or saved custom provider): it must be a public http(s) address.
+ * Returns an error message, or undefined when the endpoint is allowed.
+ */
+export function publicEndpointError(rawUrl: string): string | undefined {
+  try {
+    assertPublicUrl(rawUrl);
+    return undefined;
+  } catch (error) {
+    return error instanceof SsrfBlockedError ? error.message : "Invalid endpoint";
+  }
+}
+
 type LookupCallback = (err: NodeJS.ErrnoException | null, address?: string | LookupAddress[], family?: number) => void;
 
 export function safeLookup(hostname: string, options: dns.LookupOptions, callback: LookupCallback): void {

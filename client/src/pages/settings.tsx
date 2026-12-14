@@ -1,4 +1,6 @@
 import { useState, useEffect, useCallback, useMemo, useRef } from "react";
+import { usePublicDemo } from "@/hooks/use-public-demo";
+import { queryClient } from "@/lib/queryClient";
 import { useLocation } from "wouter";
 import { z } from "zod";
 import { Button } from "@/components/ui/button";
@@ -118,7 +120,13 @@ export default function SettingsPage() {
   const { isDarkMode, toggleTheme } = useTheme();
 
   const { level: experienceLevel, setLevel: setExperienceLevel, isFeatureVisible } = useExperienceLevel();
-  const [activeTab, setActiveTab] = useState<string>("connection");
+  const { publicDemo } = usePublicDemo();
+  // The public demo always offers Cloud: a visitor's own key is how they build.
+  const showCloudTab = publicDemo || isFeatureVisible("settings-cloud");
+  const [activeTab, setActiveTab] = useState<string>(() => {
+    const requested = typeof window !== "undefined" ? new URLSearchParams(window.location.search).get("tab") : null;
+    return requested || "connection";
+  });
   const [searchQuery, setSearchQuery] = useState<string>("");
   const contentRef = useRef<HTMLDivElement | null>(null);
   const matchedElsRef = useRef<HTMLElement[]>([]);
@@ -207,6 +215,7 @@ export default function SettingsPage() {
       setCloudSettings(cleaned);
       if (confirmedProvider) setReentryProviders(confirmCloudKey(confirmedProvider));
       cloudDraftDirtyRef.current = false;
+      queryClient.invalidateQueries({ queryKey: ["/api/llm/cloud-settings"] });
       toast({ title: "Cloud settings saved", description: "Cloud provider configurations updated." });
     } catch (error) {
       toast({ title: "Cloud settings not saved", description: error instanceof Error ? error.message : "Could not save cloud settings", variant: "destructive" });
@@ -292,11 +301,11 @@ export default function SettingsPage() {
       { id: "connection", label: "Connection", keywords: "endpoint url lm studio model temperature web search serper production", visible: true },
       { id: "models", label: "Models", keywords: "planner builder dual model temperature creativity", visible: isFeatureVisible("settings-models") },
       { id: "hardware", label: "Hardware", keywords: "cpu gpu efficiency balanced performance profile vram ram", visible: isFeatureVisible("settings-hardware") },
-      { id: "cloud", label: "Cloud", keywords: "openai groq together anthropic google api key provider", visible: isFeatureVisible("settings-cloud") },
+      { id: "cloud", label: "Cloud", keywords: "openai groq together anthropic google api key provider", visible: showCloudTab },
       { id: "interface", label: "Interface", keywords: "theme dark light experience beginner intermediate advanced sound haptic feedback chime click tick keyboard shortcuts", visible: true },
       { id: "privacy", label: "Privacy", keywords: "air gap data locality on-device", visible: isFeatureVisible("settings-privacy") },
     ],
-    [isFeatureVisible],
+    [isFeatureVisible, showCloudTab],
   );
 
   const matchedTabIds = useMemo(() => {
@@ -432,7 +441,7 @@ export default function SettingsPage() {
                 Hardware
               </TabsTrigger>
             )}
-            {isFeatureVisible("settings-cloud") && (
+            {showCloudTab && (
               <TabsTrigger value="cloud" className={`shrink-0 whitespace-nowrap ${searchQuery && !matchedTabIds.has("cloud") ? "opacity-40" : ""}`} data-testid="tab-cloud">
                 <Cloud className="w-4 h-4 mr-2" />
                 Cloud
@@ -492,7 +501,7 @@ export default function SettingsPage() {
             </TabsContent>
           )}
 
-          {isFeatureVisible("settings-cloud") && (
+          {showCloudTab && (
             <TabsContent value="cloud">
               <CloudTab
                 cloudSettings={cloudSettings}

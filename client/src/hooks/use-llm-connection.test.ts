@@ -5,6 +5,7 @@ import { useLLMConnection } from "./use-llm-connection";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { getQueryFn } from "@/lib/queryClient";
 import { createElement, type ReactNode } from "react";
+import { __setPublicDemoStatusForTests } from "./use-public-demo";
 
 function createWrapper() {
   const qc = new QueryClient({
@@ -23,6 +24,7 @@ function createWrapper() {
 
 describe("useLLMConnection", () => {
   beforeEach(() => {
+    __setPublicDemoStatusForTests({ publicDemo: false, blockedFeatures: [] });
     vi.restoreAllMocks();
     vi.useFakeTimers();
   });

@@ -14,7 +14,7 @@ const { default: knowledgeBaseRoutes } = await import("../routes/knowledge-base"
 const { storage } = await import("../storage");
 const { runWithVisitor } = await import("../lib/public-demo");
 const { encryptSettings, decryptSettings } = await import("../lib/visitor-settings-store");
-const { getCloudSettings, setCloudSettings } = await import("../llm-client");
+const { getCloudSettings, setCloudSettings, getActiveLLMClient } = await import("../llm-client");
 
 function buildApp() {
   const app = express();
@@ -141,6 +141,36 @@ describe("public demo: two visitors are isolated", () => {
     expect(ownPatch.body.deliverable?.title ?? ownPatch.body.title).toBe("updated");
   });
 
+  it.each([
+    "http://127.0.0.1:1234/v1", "http://localhost:1234/v1", "http://[::1]:1234/v1", "http://10.0.0.5/v1",
+    "http://192.168.1.20:1234/v1", "http://169.254.169.254/latest", "http://metadata.google.internal/v1",
+  ])("rejects connection checks to internal address %s", async endpoint => {
+    const res = await request(app).post("/api/llm/status").set("Cookie", alice).send({ endpoint });
+    expect(res.status).toBe(400);
+    expect(res.body).toMatchObject({ connected: false, code: "SSRF_BLOCKED" });
+  });
+
+  it("requires an endpoint for the connection check instead of probing the server's own LM Studio", async () => {
+    const res = await request(app).post("/api/llm/status").set("Cookie", alice).send({});
+    expect(res.status).toBe(400);
+    expect(res.body.connected).toBe(false);
+  });
+
+  it("rejects saving a custom provider that points at an internal address", async () => {
+    const res = await request(app).post("/api/llm/cloud-settings").set("Cookie", bob)
+      .send({ provider: "custom", apiKey: "k", customEndpoint: "http://10.1.2.3/v1" });
+    expect(res.status).toBe(400);
+    expect(res.body.code).toBe("SSRF_BLOCKED");
+  });
+
+  it("lets Build use the visitor's own cloud key, and only that visitor's", async () => {
+    const id = (cookie: string) => verifyVisitorCookieValue(cookie.split("=")[1])!;
+    const withKey = runWithVisitor({ visitorId: id(alice), cloudSettings: { provider: "openai", apiKey: "sk-alice" } }, () => getActiveLLMClient());
+    expect(withKey).toMatchObject({ isCloud: true, provider: "openai" });
+    const withoutKey = runWithVisitor({ visitorId: id(bob), cloudSettings: { provider: "none" } }, () => getActiveLLMClient());
+    expect(withoutKey.isCloud).toBe(false);
+  });
+
   it("blocks server-acting tools with a clear message", async () => {
     for (const path of ["/api/self-edit/files", "/api/git/status"]) {
       const res = await request(app).get(path).set("Cookie", alice);
@@ -150,12 +180,6 @@ describe("public demo: two visitors are isolated", () => {
     }
   });
 
-  it("refuses visitor-supplied private model endpoints", async () => {
-    const res = await request(app).post("/api/llm/status").set("Cookie", alice).send({ endpoint: "http://127.0.0.1:1234/v1" });
-    // The route itself reports the failure; the guard is exercised in ssrf-guard tests.
-    expect(res.status).toBe(200);
-    expect(res.body.connected).toBe(false);
-  });
 });
 
 describe("local mode is unchanged", () => {
@@ -176,6 +200,11 @@ describe("local mode is unchanged", () => {
       expect(list.body.length).toBeGreaterThanOrEqual(2);
 
       expect((await request(app).get("/api/self-edit/files")).body).toEqual({ reached: true });
+
+      // Local use keeps checking the operator's own LM Studio on this computer.
+      const local = await request(app).post("/api/llm/status").send({ endpoint: "http://127.0.0.1:9/v1" });
+      expect(local.status).toBe(200);
+      expect(local.body.code).toBeUndefined();
     } finally {
       vi.unstubAllEnvs();
     }

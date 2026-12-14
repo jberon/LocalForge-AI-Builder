@@ -1,4 +1,5 @@
 import { useState, useEffect, useRef } from "react";
+import { queryClient } from "@/lib/queryClient";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Switch } from "@/components/ui/switch";
@@ -285,6 +286,7 @@ export function CloudLLMSettings({ settings, onSettingsChange }: CloudLLMSetting
         onSettingsChange(cleaned);
         if (confirmedProvider) setReentryProviders(confirmCloudKey(confirmedProvider));
         cloudDraftDirtyRef.current = false;
+        queryClient.invalidateQueries({ queryKey: ["/api/llm/cloud-settings"] });
         toast({
           title: "Settings Saved",
           description: "Cloud LLM settings have been updated successfully.",
