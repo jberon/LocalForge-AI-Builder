@@ -67,10 +67,17 @@ jobs:
             sed -i -E 's#http://package-firewall\.replit\.(local|internal)/npm/#https://registry.npmjs.org/#g' package-lock.json
           fi
       - run: npm ci
-      - name: Install PostgreSQL 16 binaries for private socket-only cluster
+      - name: Find or install PostgreSQL 16 binaries for private socket-only cluster
+        # The ubuntu-24.04 runner image already ships PostgreSQL 16, so apt is only a fallback.
+        # Skipping it keeps an outage in an unrelated apt source (a 403 from packages.microsoft.com
+        # on 2026-12-14) from failing the run.
         run: |
-          sudo apt-get update
-          sudo apt-get install -y postgresql-16
-          echo /usr/lib/postgresql/16/bin >> "$GITHUB_PATH"
+          pg_bin=/usr/lib/postgresql/16/bin
+          if [ ! -x "$pg_bin/initdb" ]; then
+            sudo apt-get update || echo "::warning::apt-get update reported errors; trying the install anyway"
+            sudo apt-get install -y postgresql-16
+          fi
+          "$pg_bin/initdb" --version
+          echo "$pg_bin" >> "$GITHUB_PATH"
       - name: Migrate and test disposable database across restart
         run: bash scripts/quality-db.sh
